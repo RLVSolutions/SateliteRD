@@ -795,7 +795,7 @@ html.dv-escritorio .fila>.c>.inp,html.dv-escritorio .fila>.c2>.inp,html.dv-table
 
 </style>
 <style>
-/* 2.50.4 · Cubicación: fila compacta de captura de bulto */
+/* 2.50.6 · Cubicación: una sola grilla real de siete columnas */
 @media (min-width:700px){
  html.dv-escritorio .cub-form .cf-sec.cf-med,html.dv-tablet .cub-form .cf-sec.cf-med,.cub-form .cf-sec.cf-med{display:grid!important;grid-template-columns:minmax(145px,1.45fr) minmax(190px,1.9fr) minmax(68px,.62fr) minmax(92px,.88fr) minmax(112px,1.02fr)!important;column-gap:8px!important;row-gap:4px!important;align-items:end!important}
  .cub-form .cf-med>.cf-prod,.cub-form .cf-med>.cf-dims,.cub-form .cf-med>.cf-peso,.cub-form .cf-med>.cf-valor,.cub-form .cf-med>.cf-add{grid-column:auto!important;min-width:0!important;width:100%!important}
@@ -815,6 +815,136 @@ html.dv-escritorio .fila>.c>.inp,html.dv-escritorio .fila>.c2>.inp,html.dv-table
 }
 @media (min-width:700px) and (max-width:850px){.cub-form .cf-sec.cf-med{grid-template-columns:minmax(125px,1.3fr) minmax(170px,1.8fr) minmax(58px,.6fr) minmax(82px,.85fr) minmax(96px,.95fr)!important;column-gap:6px!important}.cub-form .cf-med .cf .lbl,.cub-form .cf-med .cf-dims .lbl{font-size:9.5px!important}.cub-form .cf-med .cf-add .btn{font-size:10px!important}}
 
+
+/* Corrección definitiva de alineación: las tres dimensiones dejan de ocupar
+   una celda contenedora y pasan a ser tres columnas reales de la grilla. */
+@media (min-width:700px){
+  html.dv-escritorio .cub-form .cf-sec.cf-med,
+  html.dv-tablet .cub-form .cf-sec.cf-med,
+  .cub-form .cf-sec.cf-med{
+    display:grid!important;
+    grid-template-columns:
+      minmax(112px,1.55fr)
+      repeat(3,minmax(48px,.64fr))
+      minmax(62px,.72fr)
+      minmax(82px,1fr)
+      minmax(100px,1.15fr)!important;
+    column-gap:7px!important;
+    row-gap:4px!important;
+    align-items:end!important;
+  }
+  .cub-form .cf-med>.cf-prod,
+  .cub-form .cf-med>.cf-peso,
+  .cub-form .cf-med>.cf-valor,
+  .cub-form .cf-med>.cf-add{
+    grid-column:auto!important;
+    min-width:0!important;
+    width:100%!important;
+    align-self:end!important;
+  }
+  .cub-form .cf-med>.cf-dims.fila{
+    display:contents!important;
+    grid-column:auto!important;
+    margin:0!important;
+  }
+  .cub-form .cf-med>.cf-dims.fila>.c{
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:flex-end!important;
+    min-width:0!important;
+    width:100%!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  .cub-form .cf-med .cf .lbl,
+  .cub-form .cf-med .cf-dims>.c>.lbl{
+    display:flex!important;
+    align-items:flex-end!important;
+    box-sizing:border-box!important;
+    height:28px!important;
+    min-height:28px!important;
+    max-height:28px!important;
+    margin:0 0 4px!important;
+    padding:0!important;
+    font-size:10px!important;
+    line-height:1.12!important;
+    white-space:normal!important;
+    overflow:hidden!important;
+    text-overflow:clip!important;
+  }
+  .cub-form .cf-med .cf .inp,
+  .cub-form .cf-med .cf-dims>.c>.inp{
+    display:block!important;
+    box-sizing:border-box!important;
+    width:100%!important;
+    height:36px!important;
+    min-height:36px!important;
+    max-height:36px!important;
+    margin:0!important;
+    padding:5px 6px!important;
+    font-size:12px!important;
+  }
+  .cub-form .cf-med .cf-dims>.c>.inp{text-align:center!important;padding-left:2px!important;padding-right:2px!important}
+  .cub-form .cf-med .cf-prod .unidad{display:block!important;font-size:8.5px!important;line-height:1.05!important;margin-top:2px!important;white-space:normal!important}
+  .cub-form .cf-med .cf-prod #cuProd{font-size:11.5px!important}
+  .cub-form .cf-med .cf-valor .inp{text-align:right!important;font-size:11.5px!important}
+  .cub-form .cf-med .cf-add{
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:flex-end!important;
+    align-self:end!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  .cub-form .cf-med .cf-add:before{display:none!important;content:none!important}
+  .cub-form .cf-med .cf-add>.btn{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    box-sizing:border-box!important;
+    width:100%!important;
+    height:36px!important;
+    min-height:36px!important;
+    max-height:36px!important;
+    margin:0!important;
+    padding:4px 5px!important;
+    font-size:10px!important;
+    line-height:1.05!important;
+    white-space:normal!important;
+  }
+  .cub-form .cf-med>.cf-calc{grid-column:1/-1!important}
+}
+@media (min-width:700px) and (max-width:850px){
+  .cub-form .cf-sec.cf-med{column-gap:5px!important;grid-template-columns:minmax(102px,1.45fr) repeat(3,minmax(43px,.62fr)) minmax(56px,.68fr) minmax(74px,.95fr) minmax(88px,1.08fr)!important}
+  .cub-form .cf-med .cf .lbl,.cub-form .cf-med .cf-dims>.c>.lbl{font-size:9px!important}
+  .cub-form .cf-med .cf-add>.btn{font-size:9px!important;padding:3px!important}
+}
+
+/* v2.50.6: fila única de ingreso; cálculo de flete en una línea independiente */
+.cub-form .cf-sec.cf-med{
+  display:grid!important;
+  grid-template-columns:minmax(112px,1.55fr) repeat(3,minmax(48px,.64fr)) minmax(62px,.72fr) minmax(82px,1fr) minmax(100px,1.15fr)!important;
+  column-gap:7px!important;row-gap:6px!important;align-items:end!important;
+}
+.cub-form .cf-med>.cf-prod,.cub-form .cf-med>.cf-peso,.cub-form .cf-med>.cf-valor,.cub-form .cf-med>.cf-add{grid-column:auto!important;min-width:0!important;width:100%!important;align-self:end!important}
+.cub-form .cf-med>.cf-dims.fila{display:contents!important;grid-column:auto!important;margin:0!important}
+.cub-form .cf-med>.cf-dims.fila>.c{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;min-width:0!important;width:100%!important;padding:0!important;margin:0!important}
+.cub-form .cf-med .cf .lbl,.cub-form .cf-med .cf-dims>.c>.lbl{display:flex!important;align-items:flex-end!important;box-sizing:border-box!important;height:28px!important;min-height:28px!important;max-height:28px!important;margin:0 0 4px!important;padding:0!important;font-size:10px!important;line-height:1.12!important;white-space:normal!important;overflow:hidden!important}
+.cub-form .cf-med .cf .inp,.cub-form .cf-med .cf-dims>.c>.inp{display:block!important;box-sizing:border-box!important;width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;padding:5px 6px!important;font-size:12px!important}
+.cub-form .cf-med .cf-dims>.c>.inp{text-align:center!important;padding-left:2px!important;padding-right:2px!important}
+.cub-form .cf-med .cf-prod #cuProd{font-size:11px!important}
+.cub-form .cf-med .cf-valor .inp{text-align:right!important;font-size:11px!important}
+.cub-form .cf-med .cf-add{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;align-self:end!important;padding:0!important;margin:0!important}
+.cub-form .cf-med .cf-add:before{display:none!important;content:none!important}
+.cub-form .cf-med .cf-add>.btn{display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;padding:3px 4px!important;font-size:10px!important;line-height:1.05!important;white-space:normal!important}
+.cub-form .cf-med>.cf-calc{grid-column:1/-1!important;grid-row:auto!important;display:block!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;padding:5px 8px!important;font-size:11px!important;line-height:1.35!important;white-space:normal!important}
+.cub-form .cf-med>.cf-envref{grid-column:1/-1!important;grid-row:auto!important;display:block!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;padding:0!important;line-height:1.35!important}
+@media (min-width:700px) and (max-width:850px){
+ .cub-form .cf-sec.cf-med{grid-template-columns:minmax(102px,1.45fr) repeat(3,minmax(43px,.62fr)) minmax(56px,.68fr) minmax(74px,.95fr) minmax(88px,1.08fr)!important;column-gap:5px!important}
+ .cub-form .cf-med .cf .lbl,.cub-form .cf-med .cf-dims>.c>.lbl{font-size:9px!important}
+ .cub-form .cf-med .cf-add>.btn{font-size:9px!important;padding:2px!important}
+}
+@media (max-width:699px){.cub-form .cf-sec.cf-med{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cub-form .cf-med>.cf-calc{grid-column:1/-1!important}}
 </style>
 </head>
 <body>
@@ -4564,13 +4694,13 @@ var CotCorreos = {
   },
   bulto: function (b, c, canal, aereo) {
     var a = Number(b.ancho) || 0, al = Number(b.alto) || 0, la = Number(b.largo) || 0, real = Number(b.peso) || 0, ls = [a, al, la].sort(function (x, y) { return x - y; });
-    var vol = a * al * la / c.fv, kg = canal === 'SUCURSAL' ? real : Math.max(real, vol), no = '';
+    var vol = a * al * la / c.fv, kg = canal === 'SUCURSAL' ? real : Math.max(real, vol), no = '', avisos = [];
     if (!(real > 0) || !(ls[0] > 0)) no = 'faltan medidas o peso';
-    else if (c.maxKg && real > c.maxKg) no = 'pesa más de ' + c.maxKg + ' kg';
-    else if (c.maxLado && ls[2] > c.maxLado) no = 'un lado supera ' + c.maxLado + ' cm';
-    else if (c.maxSuma && a + al + la > c.maxSuma) no = 'la suma de lados supera ' + c.maxSuma + ' cm';
-    else if (aereo && c.aereoLado && ls[2] > c.aereoLado) no = 'destino aéreo: un lado supera ' + c.aereoLado + ' cm';
-    return { real: real, vol: Math.round(vol * 100) / 100, kg: Math.round(kg * 100) / 100, dom: vol > real ? 'vol' : 'real', usaVol: canal !== 'SUCURSAL', sd: false, no: no };
+    if (c.maxKg && real > c.maxKg) avisos.push('peso físico supera ' + c.maxKg + ' kg');
+    if (c.maxLado && ls[2] > c.maxLado) avisos.push('un lado supera ' + c.maxLado + ' cm');
+    if (c.maxSuma && a + al + la > c.maxSuma) avisos.push('la suma de lados supera ' + c.maxSuma + ' cm');
+    if (aereo && c.aereoLado && ls[2] > c.aereoLado) avisos.push('destino aéreo: un lado supera ' + c.aereoLado + ' cm');
+    return { real: real, vol: Math.round(vol * 100) / 100, kg: Math.round(kg * 100) / 100, dom: vol > real ? 'vol' : 'real', usaVol: canal !== 'SUCURSAL', sd: false, no: no, avisos: avisos };
   },
   calcular: function (op, dest, ori, base) {
     var c = CotCorreos.cfg(), canal = CotCorreos.CANAL[op.canal] ? op.canal : c.canal, mod = op.modalidad === 'SUCURSAL' ? 'SUCURSAL' : 'DOMICILIO', z = CotCorreos.zona(dest, ori, c);
@@ -4578,7 +4708,9 @@ var CotCorreos = {
     U.each(ps, function (x) { tr += x.real; tv += x.vol; tk += x.kg; });
     var pesos = { factor: c.fv, fOk: true, soloFis: canal === 'SUCURSAL', bultos: ps, real: Math.round(tr * 100) / 100, vol: Math.round(tv * 100) / 100, kg: Math.round(tk * 100) / 100 };
     var p = U.assign(U.clone(base.p), { cobro: 'BULTO', fv: c.fv, volDesde: 0, sucFisico: true, fuente: CotCorreos.FUENTE, desde: '2025-10-01', hasta: '' });
-    var b0 = U.assign(U.clone(base), { p: p, pesos: pesos, kg: pesos.kg, avisos: [], canal: canal, zona: z, modalidad: mod });
+    var avisosLim = [];
+    U.each(ps, function (x, i) { U.each(x.avisos || [], function (a) { avisosLim.push('Bulto ' + (i + 1) + ': ' + a + ' (se cotiza como referencia; confirmar aceptación con Correos).'); }); });
+    var b0 = U.assign(U.clone(base), { p: p, pesos: pesos, kg: pesos.kg, avisos: avisosLim, canal: canal, zona: z, modalidad: mod });
     var noAd = U.find(ps, function (x) { return !!x.no; });
     if (noAd) return [U.assign(b0, { servicio: '', estado: 'NO_ADMITE', total: 0, motivo: 'Bulto ' + (ps.indexOf(noAd) + 1) + ': ' + noAd.no })];
     if (!z) return [U.assign(b0, { servicio: '', estado: 'SIN_DESTINO', total: 0, motivo: 'indique la comuna o región de destino' })];
@@ -4588,7 +4720,7 @@ var CotCorreos = {
       if (!f) return;
       var total = 0, trs = [];
       U.each(ps, function (x) { var t = CotCorreos.tramo(f, x.kg, c.red); total += t.monto; trs.push(t.txt); });
-      var r = U.assign(U.clone(b0), { serv: s, servicio: (s + ' ' + mod).toUpperCase(), fuente: 'CORREOS', estado: 'CORREOS', total: total, sub: total, d: { flete: total }, plazo: null, avisos: [], tramos: trs, publicada: !!f[7] });
+      var r = U.assign(U.clone(b0), { serv: s, servicio: (s + ' ' + mod).toUpperCase(), fuente: 'CORREOS', estado: 'CORREOS', total: total, sub: total, d: { flete: total }, plazo: null, avisos: U.clone(b0.avisos || []), tramos: trs, publicada: !!f[7] });
       r.p = p; r.pesos = pesos;
       r.nota = CotCorreos.SERV[s] + ' ' + mod.toLowerCase() + ' · zona ' + z.toLowerCase() + ' · canal ' + CotCorreos.CANAL[canal].toLowerCase() + ' · tramo ' + trs.join(' / ') + ' · valores exentos de IVA';
       r.conf = f[7] ? 88 : 62;
@@ -4724,9 +4856,13 @@ var Cotizador = {
     return 0;
   },
   precio: function (rows, kg) {
-    var e = 1e-9, t = U.find(rows, function (x) { return (kg > x.de + e || (x.de === 0 && kg >= 0)) && (x.ha == null || kg <= x.ha + e); });
+    var e = 1e-9, t = U.find(rows, function (x) { return (kg > x.de + e || (x.de === 0 && kg >= 0)) && (x.ha == null || kg <= x.ha + e); }), extrapolado = false;
+    if (!t && rows && rows.length) {
+      var ult = rows[rows.length - 1];
+      if (kg > ult.de && ult.ha != null && kg > ult.ha) { t = ult; extrapolado = true; }
+    }
     if (!t) return null;
-    return { monto: t.pr + (t.ad > 0 ? t.ad * Math.max(0, Math.ceil(kg - t.de - e)) : 0), pl: t.pl };
+    return { monto: t.pr + (t.ad > 0 ? t.ad * Math.max(0, Math.ceil(kg - t.de - e)) : 0), pl: t.pl, extrapolado: extrapolado };
   },
   dims: function (t) { var m = String(t || '').toLowerCase().replace(/\s/g, '').replace(/[×*]/g, 'x').split('x'); if (m.length !== 3) return null; var r = U.map(m, function (v) { return U.num(v); }); for (var i = 0; i < 3; i++) if (!(r[i] > 0)) return null; return r.sort(function (a, b) { return a - b; }); },
   enLista: function (lista, dest) {
@@ -4739,13 +4875,14 @@ var Cotizador = {
     var f = p.fv || 4000, l = [], tr = 0, tv = 0, tb = 0, sdLim = Cotizador.dims(p.sdDims), soloFis = op.modalidad === 'SUCURSAL' && p.sucFisico;
     U.each(bultos, function (b) {
       var a = Number(b.ancho) || 0, al = Number(b.alto) || 0, la = Number(b.largo) || 0, real = Number(b.peso) || 0, ls = [a, al, la].sort(function (x, y) { return x - y; }), maxL = ls[2], suma = a + al + la;
-      var usa = !soloFis && (!p.volDesde || maxL > p.volDesde), vol = usa ? a * al * la / f : 0, base = Math.max(real, vol, p.min), kg = Cotizador.redondear(base, p.red), no = '';
-      if (p.maxKg && real > p.maxKg) no = 'pesa más de ' + p.maxKg + ' kg';
-      else if (p.maxLado && maxL > p.maxLado) no = 'un lado supera ' + p.maxLado + ' cm';
-      else if (p.maxSuma && suma > p.maxSuma) no = 'la suma de lados supera ' + p.maxSuma + ' cm';
+      var usa = !soloFis && (!p.volDesde || maxL > p.volDesde), vol = usa ? a * al * la / f : 0, base = Math.max(real, vol, p.min), kg = Cotizador.redondear(base, p.red), no = '', avisos = [];
+      if (!(real > 0) || !(ls[0] > 0)) no = 'faltan medidas o peso';
+      if (p.maxKg && real > p.maxKg) avisos.push('peso físico supera ' + p.maxKg + ' kg');
+      if (p.maxLado && maxL > p.maxLado) avisos.push('un lado supera ' + p.maxLado + ' cm');
+      if (p.maxSuma && suma > p.maxSuma) avisos.push('la suma de lados supera ' + p.maxSuma + ' cm');
       var sd = (p.sdKg > 0 && real > p.sdKg) || (!!sdLim && (ls[0] > sdLim[0] || ls[1] > sdLim[1] || ls[2] > sdLim[2]));
       tr += real; tv += vol; tb += Math.max(real, vol);
-      l.push({ real: real, vol: Math.round(vol * 100) / 100, kg: kg, dom: vol > real ? 'vol' : 'real', usaVol: usa, sd: sd && (p.sdCargo > 0), no: no });
+      l.push({ real: real, vol: Math.round(vol * 100) / 100, kg: kg, dom: vol > real ? 'vol' : 'real', usaVol: usa, sd: sd && (p.sdCargo > 0), no: no, avisos: avisos });
     });
     var kgEnv = Cotizador.redondear(Math.max(tb, p.min), p.red), kgSum = 0;
     U.each(l, function (x) { kgSum += x.kg; });
@@ -4774,7 +4911,9 @@ var Cotizador = {
     var fin = function (r) { var pct = CotRef.rango(r.conf); r.min = Math.round(r.total * (1 - pct) / 10) * 10; r.max = Math.round(r.total * (1 + pct) / 10) * 10; out.push(r); };
     U.each(Cotizador.couriers(), function (c) {
       var p = c.p, cal = Cotizador.cal[c.v] || null, ps = Cotizador.pesos(op.bultos, p, { modalidad: mod }), ts = Cotizador.tarifas(c.v);
-      var base = { courier: c.v, nombre: c.n, p: p, pesos: ps, kg: ps.kg, url: p.url || p.urlErp, avisos: [], conf: 0, fuente: '' };
+      var avisosLim = [];
+      U.each(ps.bultos, function (x, i) { U.each(x.avisos || [], function (a) { avisosLim.push('Bulto ' + (i + 1) + ': ' + a + ' (límite del courier; cotización referencial, confirmar aceptación).'); }); });
+      var base = { courier: c.v, nombre: c.n, p: p, pesos: ps, kg: ps.kg, url: p.url || p.urlErp, avisos: avisosLim, conf: 0, fuente: '' };
       var noAd = U.find(ps.bultos, function (x) { return !!x.no; });
       if (noAd) { out.push(U.assign(base, { servicio: '', estado: 'NO_ADMITE', total: 0, motivo: 'Bulto ' + (U.map(ps.bultos, function (x) { return x.no; }).indexOf(noAd.no) + 1) + ': ' + noAd.no })); return; }
       var hechos = 0, motivoRef = '';
@@ -4789,9 +4928,9 @@ var Cotizador = {
           var sel = U.filter(rows, function (t) { return Cotizador.nivel(t, dest) === mejor; });
           sel.sort(function (a, b) { return a.de - b.de; });
           var flete = 0, falla = false, pl = null, kgs = p.cobro === 'ENVIO' ? [ps.kg] : U.map(ps.bultos, function (x) { return x.kg; });
-          U.each(kgs, function (kg) { var q = Cotizador.precio(sel, kg); if (!q) { falla = true; return; } flete += q.monto; if (q.pl != null && (pl == null || q.pl > pl)) pl = q.pl; });
+          U.each(kgs, function (kg) { var q = Cotizador.precio(sel, kg); if (!q) { falla = true; return; } flete += q.monto; if (q.extrapolado) base.avisos.push('El peso excede el último tramo de la tarifa cargada; se extendió el valor del último tramo solo como referencia. Confirme el precio con el courier.'); if (q.pl != null && (pl == null || q.pl > pl)) pl = q.pl; });
           if (falla) { motivoRef = 'el peso queda fuera de los tramos de la tarifa cargada'; return; }
-          var r = U.assign(U.clone(base), { servicio: s, nivel: mejor, plazo: pl, fuente: 'TARIFA', avisos: [] });
+          var r = U.assign(U.clone(base), { servicio: s, nivel: mejor, plazo: pl, fuente: 'TARIFA', avisos: U.clone(base.avisos || []) });
           r.p = p; r.pesos = ps;
           r.estado = p.hasta && p.hasta < hoy ? 'VENCIDA' : (p.desde && p.desde > hoy ? 'FUTURA' : 'OK');
           var conf = 90;
@@ -4812,7 +4951,7 @@ var Cotizador = {
         if (!ce) { out.push(U.assign(base, { servicio: '', estado: 'SIN_DESTINO', total: 0, motivo: 'destino sin zona en el ERP' })); return; }
         if (!(ce.sub > 0)) { out.push(U.assign(base, { servicio: '', estado: 'SIN_DESTINO', total: 0, motivo: 'el ERP no tiene tarifa de este servicio para ' + ce.zona.nombre })); return; }
         var psE = U.assign(U.clone(ps), { factor: CotERP.FV, fOk: true, soloFis: false, real: pe.fisico, vol: pe.volumetrico, kg: pe.cobrable });
-        var re = U.assign(base, { servicio: ce.zona.nombre.toUpperCase(), fuente: 'ERP', estado: 'ERP', plazo: ce.plazo, kg: pe.cobrable, pesos: psE, p: U.assign(U.clone(p), { cobro: 'ENVIO', fv: CotERP.FV, volDesde: 0, sucFisico: false }), avisos: [],
+        var re = U.assign(base, { servicio: ce.zona.nombre.toUpperCase(), fuente: 'ERP', estado: 'ERP', plazo: ce.plazo, kg: pe.cobrable, pesos: psE, p: U.assign(U.clone(p), { cobro: 'ENVIO', fv: CotERP.FV, volDesde: 0, sucFisico: false }), avisos: U.clone(base.avisos || []),
           nota: 'base ' + U.clp(ce.base) + ' + ' + U.clp(ce.precioKg) + ' por kg × ' + U.fx(pe.cobrable, 1) + ' kg' + (eo.tipo ? ' · operador ' + eo.tipo.toLowerCase() + ' en el ERP' : '') });
         if (motivoRef) re.avisos.push('Se usó la fórmula del ERP porque ' + motivoRef + '.');
         if (mod === 'SUCURSAL') re.avisos.push('La fórmula del ERP no distingue sucursal y domicilio: el monto es el mismo.');
@@ -7766,11 +7905,11 @@ Pantallas.cubicacion = function (m) {
     '<div class="cf cf-tipo"><label class="lbl">TIPO DOCUMENTO <span class="unidad">opcional · se exige al pasar a Packing</span></label><select id="cuTipo" class="inp sm" data-next="cuDoc"><option value=""' + ((pedSel ? !pedSel.tipoDocumento : CubUI.tipo === '') ? ' selected' : '') + '>(SIN DOCUMENTO AÚN)</option>' + CubUI.tipos(pedSel ? pedSel.tipoDocumento : CubUI.tipo) + '</select></div>' +
     '<div class="cf cf-num"><label class="lbl">N° DOCUMENTO</label><input id="cuDoc" class="inp" autocomplete="off" enterkeyhint="next" placeholder="Puede quedar vacío si aún no existe" value="'+U.esc(pedSel?pedSel.numeroDocumento:'')+'" data-next="cuProd"></div>' +
     '<div class="cf cf-env"><div class="btns"><button class="btn btn-sec btn-sm" data-a="cuEnvio">'+(function(){var pe=pedSel||null;return pe&&pe.envio?'✓ DATOS DE ENVÍO':'DATOS DE ENVÍO';})()+'</button></div></div><div id="cuEnvioRes" class="muted cf-envres"></div></div>' +
-    '<div class="cf-tit">BULTO</div><div class="cf-sec cf-med"><div class="cf cf-prod"><label class="lbl">PRODUCTO <span class="unidad">opcional · trae medidas y ubicación</span></label><input id="cuProd" class="inp sm" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Código, barra, nombre o marca" data-enter="prodEnter"><div id="cuProdRes"></div><div id="cuProdSel"></div><div id="cuEnvRef" class="cf-envref"></div></div>' +
+    '<div class="cf-tit">BULTO</div><div class="cf-sec cf-med"><div class="cf cf-prod"><label class="lbl">CÓDIGO / PRODUCTO <span class="unidad">opcional · trae medidas y ubicación</span></label><input id="cuProd" class="inp sm" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Código, barra, nombre o marca" data-enter="prodEnter"><div id="cuProdRes"></div><div id="cuProdSel"></div></div>' +
     '<div class="cf cf-dims fila num"><div class="c"><label class="lbl">ANCHO cm</label><input id="cuAncho" class="inp" type="number" step="any" inputmode="decimal" enterkeyhint="next" data-next="cuAlto"></div><div class="c"><label class="lbl">ALTO cm</label><input id="cuAlto" class="inp" type="number" step="any" inputmode="decimal" enterkeyhint="next" data-next="cuLargo"></div><div class="c"><label class="lbl">LARGO cm</label><input id="cuLargo" class="inp" type="number" step="any" inputmode="decimal" enterkeyhint="next" data-next="cuPeso"></div></div>' +
     '<div class="cf cf-peso num"><label class="lbl">PESO kg</label><input id="cuPeso" class="inp" type="number" step="any" inputmode="decimal" enterkeyhint="done" data-enter="agregar"></div>' +
     '<div class="cf cf-valor num"><label class="lbl" for="cuValor">VALOR REF. $ <span class="unidad">opcional</span></label><input id="cuValor" class="inp" inputmode="numeric" autocomplete="off" enterkeyhint="done" data-enter="agregar"></div>' +
-    '<div class="cf cf-add"><button class="btn btn-ok btn-xl" data-a="agregar">+ AGREGAR BULTO</button></div><div id="cuCalc" class="calc cf-calc"></div></div>' +
+    '<div class="cf cf-add"><button class="btn btn-ok btn-xl" data-a="agregar">+ AGREGAR BULTO</button></div><div id="cuCalc" class="calc cf-calc"></div><div id="cuEnvRef" class="cf-envref"></div></div>' +
     '<div class="btns cf-acc"><button class="btn btn-sec" data-a="repetir">REPETIR MEDIDAS</button><button class="btn btn-sec" data-a="igual">OTRO IGUAL</button><button class="btn btn-sec" data-a="cotForm">COTIZAR</button><button class="btn btn-warn" data-a="limpiarDoc">LIMPIAR DOCUMENTO</button><button class="btn btn-sec" data-a="nuevo">NUEVO ID CUBICACIÓN</button></div></div>' +
     '<div class="card cub-lista"><div class="cl-head"><div class="btns"><button class="btn btn-ok" data-a="cuPend">PENDIENTES</button><button class="btn btn-sec" data-a="cuHist">HISTÓRICO</button></div><h2 id="cuTitulo">BULTOS PENDIENTES DE PACKING</h2><input id="cuBuscar" class="inp" placeholder="Buscar orden, ticket o documento…"></div><div id="cuPag"></div><div id="cuLista" class="lista-int"></div><div class="accbar"><div class="btns"><button class="btn btn-ok" data-a="etiqCub" id="cuEtq">ETIQUETAS DE VARIOS</button><button class="btn btn-sec" data-a="vouCub" id="cuVou">VOUCHER DE VARIOS</button><button class="btn btn-ok" data-a="compartir">COMPARTIR</button></div><div class="btns"><button class="btn btn-sec" data-a="pdfA4">PDF A4</button><button class="btn btn-sec" data-a="pdf80">PDF 80</button><button class="btn btn-sec" data-a="pdf58">PDF 58</button><button class="btn" data-a="packing">PACKING →</button></div></div></div>';
   m.innerHTML = h;
