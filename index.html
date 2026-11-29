@@ -649,13 +649,180 @@ html.dv-escritorio #modalHost .mp.mp-ancho{max-width:1180px}
 .btn:focus-visible,.mini:focus-visible,#nav button:focus-visible,.subtabs button:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
 .inp::placeholder{color:#6f6874;opacity:1}
 </style>
-<style id="pageRule">@page { size: 58mm auto; margin: 2mm; }</style>
+<style id="pageRule">@page { size: 58mm auto; margin: 2mm; }
+#nav{white-space:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+#nav button{float:none;display:inline-block;width:auto;min-width:88px;padding:0 12px;vertical-align:top}
+.dsh-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.dsh-tab{flex:1 1 auto;min-height:40px;padding:6px 12px;border:1px solid var(--borde);border-radius:999px;background:#fff;color:var(--txt);font-size:13px;font-weight:600;cursor:pointer}
+.dsh-tab.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.dsh-tab b{margin-left:6px;opacity:.8}
+.dsh-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.dsh-k{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.dsh-k.on{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri-suave)}
+.dsh-k .v{font-size:24px;font-weight:600;line-height:1.1}
+.dsh-k .t{font-size:11px;font-weight:600;letter-spacing:.4px;color:var(--pri-osc);margin-top:3px}
+.dsh-k.al .v{color:#b02a37}
+.dsh-k.ok .v{color:#0a7d24}
+.dsh-sec{font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--txt2);margin:10px 2px 6px}
+.dsh-fil{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dsh-fil .q{grid-column:1/-1}
+.dsh-fil .inp{width:100%}
+.dsh-row{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px;margin-bottom:8px;cursor:pointer;font-size:14px}
+.dsh-row>div:first-child{grid-column:1/-1;font-weight:700;font-size:16px}
+.dsh-row .lb{display:block;font-size:11px;color:var(--txt2);font-weight:400}
+.dsh-th{display:none}
+@media (max-width:899px){.dsh-row .vac{display:none}}
+.pk-a2{flex-wrap:wrap}
+html.dv-tablet .pk-a2>.btn,html.dv-escritorio .pk-a2>.btn{min-width:0;white-space:normal}
+.dsh-canal{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--pri-suave);color:var(--pri-osc);margin-left:6px;vertical-align:middle}
+.dsh-canal.pend{background:#fde8e8;color:#8a1c1c}
+@media (min-width:900px){
+.dsh-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+.dsh-fil{grid-template-columns:2fr 1.1fr 1fr 1fr 1fr 1fr}
+.dsh-fil .q{grid-column:auto}
+.dsh-th,.dsh-row{grid-template-columns:1.5fr 1.1fr .8fr 1.1fr 1.1fr .9fr .9fr 1fr .8fr 1.1fr;gap:8px;align-items:center}
+.dsh-th{display:grid;font-size:11px;font-weight:700;letter-spacing:.4px;color:var(--txt2);padding:0 10px 4px}
+.dsh-row{padding:8px 10px;margin-bottom:4px;border-radius:6px;font-size:13px}
+.dsh-row>div:first-child{grid-column:auto;font-size:14px}
+.dsh-row .lb{display:none}
+.dsh-row:hover{border-color:var(--pri)}
+}
+.pt-ext .tile .ic{font-size:16px}
+.pt-adm{display:flex;align-items:center;gap:8px;border:1px solid var(--borde);border-radius:8px;padding:8px;margin-bottom:6px;background:#fff}
+.pt-adm .n{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis}
+.pt-adm .n.off{opacity:.5}
+
+/* RDM Satélite 2.50.1 · normalización de formularios y Cubicación */
+.cub-form,.cub-form .cf-sec,.cub-form .cf{min-width:0}
+.cub-form .cf-sec{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 14px;align-items:stretch}
+.cub-form .cf{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;width:100%}
+.cub-form .cf .lbl{display:flex;align-items:flex-end;min-height:2.35em;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}
+.cub-form .cf .inp{display:block;width:100%;max-width:100%;min-width:0;margin:0}
+.cub-form .cf-doc{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(140px,.9fr)}
+.cub-form .cf-ped .muted{min-height:2.6em;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+.cub-form .cf-env{align-self:end;padding:0}
+.cub-form .cf-env .btns{display:block;margin:0;width:100%}
+.cub-form .cf-env .btn{width:100%;min-height:42px;margin:0}
+.cub-form .cf-envres{grid-column:1/-1;min-width:0;overflow-wrap:anywhere}
+.cub-form .cf-med{grid-template-columns:minmax(190px,1.1fr) minmax(270px,1.7fr) minmax(100px,.58fr) minmax(130px,.75fr) minmax(155px,.9fr)}
+.cub-form .cf-dims.fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.cub-form .cf-dims.fila>.c{padding:0;min-width:0}
+.cub-form .cf-dims .lbl{min-height:1.3em}
+.cub-form .cf-dims .inp{text-align:center;padding-left:3px;padding-right:3px}
+.cub-form .cf-peso .inp,.cub-form .cf-valor .inp{text-align:center}
+.cub-form .cf-valor .inp{text-align:right}
+.cub-form .cf-add .btn{width:100%;min-height:48px;margin:0}
+.cub-form .cf-calc{grid-column:1/-1;min-width:0;overflow-wrap:anywhere}
+.cub-form .cf-acc{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0;padding-top:12px;border-top:1px solid var(--linea);align-items:stretch}
+.cub-form .cf-acc>.btn{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:42px;flex:none;margin:0;padding:7px 8px;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+.cub-form .cf-acc>.btn:focus-visible,.cub-form .cf-add>.btn:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.cub-form .cf-tit{margin:8px 0 6px}
+@media (min-width:700px) and (max-width:1023px){
+  .cub-form .cf-doc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cub-form .cf-med{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cub-form .cf-prod,.cub-form .cf-dims,.cub-form .cf-add,.cub-form .cf-calc,.cub-form .cf-envres{grid-column:1/-1}
+  .cub-form .cf-acc{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cub-form .cf-env{padding:0}
+}
+@media (max-width:699px){
+  .cub-form{padding:12px}
+  .cub-form .cf-doc{grid-template-columns:minmax(0,1fr)}
+  .cub-form .cf-med{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px}
+  .cub-form .cf-prod,.cub-form .cf-dims,.cub-form .cf-add,.cub-form .cf-calc{grid-column:1/-1}
+  .cub-form .cf-acc{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .cub-form .cf-acc>.btn{min-height:46px;font-size:12px;padding:7px 6px}
+  .cub-form .cf-ped .muted{min-height:0}
+  .cub-form .cf-env{padding:0}
+  .cub-form .cf-env .btn{min-height:46px}
+}
+
+/* Ajustes de especificidad para las reglas heredadas de escritorio/tablet */
+html.dv-escritorio .cub-form .cf .lbl,html.dv-tablet .cub-form .cf .lbl{white-space:normal;overflow:visible;text-overflow:clip;min-height:2.35em}
+html.dv-escritorio .cub-form .cf-dims .lbl,html.dv-tablet .cub-form .cf-dims .lbl{min-height:1.3em}
+html.dv-escritorio .cub-form .cf-ped .muted,html.dv-tablet .cub-form .cf-ped .muted{min-height:2.6em;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+html.dv-escritorio .cub-form .cf-env,html.dv-tablet .cub-form .cf-env{padding:0}
+html.dv-escritorio .cub-form .cf-env .btn,html.dv-tablet .cub-form .cf-env .btn{width:100%;margin:0;min-height:40px}
+html.dv-escritorio .cub-form .cf-acc .btn,html.dv-tablet .cub-form .cf-acc .btn{width:100%;min-width:0;min-height:42px;margin:0;white-space:normal;overflow-wrap:anywhere}
+
+
+/* Alineación transversal de formularios y grupos de acciones */
+.inp,select.inp,textarea.inp{box-sizing:border-box;min-width:0;max-width:100%}
+.fila>.c,.fila>.c2{min-width:0}
+.fila>.c>.lbl,.fila>.c2>.lbl{display:flex;align-items:flex-end;min-height:2.2em;line-height:1.2;white-space:normal}
+.fila>.c>.inp,.fila>.c2>.inp{display:block;width:100%;min-width:0;max-width:100%}
+.btns{align-items:stretch}
+.btns>.btn{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+html.dv-escritorio .fila>.c>.lbl,html.dv-escritorio .fila>.c2>.lbl,html.dv-tablet .fila>.c>.lbl,html.dv-tablet .fila>.c2>.lbl{min-height:2.35em}
+html.dv-escritorio .fila>.c>.inp,html.dv-escritorio .fila>.c2>.inp,html.dv-tablet .fila>.c>.inp,html.dv-tablet .fila>.c2>.inp{margin-bottom:0}
+
+/* 2.50.3 · Normalización visual global: alineación de grillas, controles y ayudas */
+:root{--ui-gap:10px;--ui-control-h:40px;--ui-radius:8px}
+.card,.panel,.modal,.box{box-sizing:border-box}
+.fila,.btns{gap:var(--ui-gap);align-items:stretch}
+.fila{margin-left:0;margin-right:0}
+.fila>.c,.fila>.c2{padding:0;min-width:0;display:flex;flex-direction:column}
+.fila>.c>.lbl,.fila>.c2>.lbl,.cf>.lbl,label.lbl{box-sizing:border-box;min-height:2.45em;max-height:none;display:flex;align-items:flex-end;line-height:1.2;margin:0 0 5px;font-size:13px}
+.fila>.c>.inp,.fila>.c2>.inp,.cf>.inp,.inp,select.inp,textarea.inp{box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin-top:0}
+.btns{margin-left:0;margin-right:0;gap:8px}
+.btns>.btn,.btns>div{margin:0;min-width:0;box-sizing:border-box}
+.btns>.btn{min-height:var(--ui-control-h);padding:8px 10px;line-height:1.2}
+.muted,.nota,.help,.ayuda,.hint,.cf-envres,.cf-ped .muted,.cf-envref{font-size:11px!important;line-height:1.35!important;color:var(--txt2,#68717d);margin-top:4px;min-height:0!important;max-height:none!important;white-space:normal!important;overflow:visible!important}
+.muted:empty,.nota:empty,.help:empty,.ayuda:empty,.hint:empty{display:none}
+.cf-form,.form-grid,.form-row{min-width:0}
+.cub-form{gap:12px}
+.cub-form .cf-sec{gap:12px;align-items:stretch}
+.cub-form .cf{min-width:0;display:flex;flex-direction:column;justify-content:flex-start;align-self:stretch}
+.cub-form .cf .lbl{min-height:2.45em;max-height:none;flex:0 0 auto;margin-bottom:5px;align-items:flex-end}
+.cub-form .cf .inp{height:var(--ui-control-h);min-height:var(--ui-control-h);margin:0}
+.cub-form .cf-ped .muted{min-height:0!important;max-height:none!important;margin-top:4px;font-size:11px!important}
+.cub-form .cf-env{display:flex;flex-direction:column;justify-content:flex-end;align-self:stretch;padding:0!important}
+.cub-form .cf-env:before{content:' ';display:block;height:2.45em;flex:0 0 auto;margin-bottom:5px}
+.cub-form .cf-env .btns{display:flex;margin:0;width:100%;gap:0}
+.cub-form .cf-env .btn{width:100%;min-height:var(--ui-control-h);height:var(--ui-control-h);margin:0;padding:7px 8px;white-space:normal;line-height:1.2}
+.cub-form .cf-envres{grid-column:1/-1;margin-top:0;font-size:11px!important}
+.cub-form .cf-prod .unidad{font-size:10px!important;font-weight:normal;line-height:1.25;display:inline-block;vertical-align:baseline}
+.cub-form .cf-prod #cuProd{height:var(--ui-control-h)}
+.cub-form .cf-prod #cuProdRes,.cub-form .cf-prod #cuProdSel,.cub-form .cf-envref{font-size:11px;line-height:1.35;min-width:0}
+.cub-form .cf-dims .lbl{min-height:1.5em!important}
+.cub-form .cf-dims .inp{height:var(--ui-control-h)}
+.cub-form .cf-add{display:flex;flex-direction:column;justify-content:flex-end}
+.cub-form .cf-add:before{content:' ';height:2.45em;display:block;flex:0 0 auto;margin-bottom:5px}
+.cub-form .cf-add .btn{height:var(--ui-control-h);min-height:var(--ui-control-h);margin:0;padding:8px;line-height:1.2}
+.cub-form .cf-acc{gap:8px!important;padding-top:10px!important;align-items:stretch}
+.cub-form .cf-acc>.btn{height:auto;min-height:44px;margin:0!important;box-sizing:border-box;line-height:1.2;padding:8px;white-space:normal}
+@media(max-width:1023px){.fila{gap:8px}.cub-form .cf-env:before,.cub-form .cf-add:before{display:none}.cub-form .cf-env{align-self:stretch}.cub-form .cf-env .btn{height:auto;min-height:44px}}
+@media(max-width:699px){:root{--ui-gap:8px;--ui-control-h:44px}.fila{flex-wrap:wrap}.fila>.c,.fila>.c2{flex:1 1 100%}.btns>.btn{min-height:44px}.cub-form .cf .lbl{min-height:0;margin-bottom:4px}.cub-form .cf-acc{gap:8px!important}.cub-form .cf-acc>.btn{min-height:46px}.cub-form .cf-env:before,.cub-form .cf-add:before{display:none}}
+
+</style>
+<style>
+/* 2.50.4 · Cubicación: fila compacta de captura de bulto */
+@media (min-width:700px){
+ html.dv-escritorio .cub-form .cf-sec.cf-med,html.dv-tablet .cub-form .cf-sec.cf-med,.cub-form .cf-sec.cf-med{display:grid!important;grid-template-columns:minmax(145px,1.45fr) minmax(190px,1.9fr) minmax(68px,.62fr) minmax(92px,.88fr) minmax(112px,1.02fr)!important;column-gap:8px!important;row-gap:4px!important;align-items:end!important}
+ .cub-form .cf-med>.cf-prod,.cub-form .cf-med>.cf-dims,.cub-form .cf-med>.cf-peso,.cub-form .cf-med>.cf-valor,.cub-form .cf-med>.cf-add{grid-column:auto!important;min-width:0!important;width:100%!important}
+ .cub-form .cf-med>.cf-dims.fila{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;margin:0!important;align-self:stretch!important}
+ .cub-form .cf-med>.cf-dims.fila>.c{display:flex!important;flex-direction:column!important;min-width:0!important;width:100%!important;padding:0!important}
+ .cub-form .cf-med .cf .lbl,.cub-form .cf-med .cf-dims .lbl{font-size:10.5px!important;line-height:1.15!important;min-height:2.3em!important;margin:0 0 4px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+ .cub-form .cf-med .cf .inp,.cub-form .cf-med .cf-dims .inp{height:36px!important;min-height:36px!important;font-size:13px!important;padding:6px 7px!important;box-sizing:border-box!important;margin:0!important}
+ .cub-form .cf-med .cf-dims .inp{text-align:center!important;padding-left:2px!important;padding-right:2px!important}
+ .cub-form .cf-med .cf-peso .inp{font-size:14px!important;text-align:center!important}
+ .cub-form .cf-med .cf-valor .inp{font-size:12px!important;text-align:right!important}
+ .cub-form .cf-med .cf-prod .unidad{display:block!important;font-size:9px!important;line-height:1.1!important;white-space:normal!important;margin-top:2px!important}
+ .cub-form .cf-med .cf-prod #cuProd{font-size:12px!important}
+ .cub-form .cf-med .cf-add{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;align-self:stretch!important}
+ .cub-form .cf-med .cf-add:before{content:none!important;display:none!important}
+ .cub-form .cf-med .cf-add .btn{width:100%!important;height:36px!important;min-height:36px!important;margin:0!important;padding:5px 6px!important;font-size:11px!important;line-height:1.1!important;white-space:normal!important}
+ .cub-form .cf-med .cf-calc{grid-column:1/-1!important;font-size:11px!important;margin:0!important;padding:2px 0 0!important}
+}
+@media (min-width:700px) and (max-width:850px){.cub-form .cf-sec.cf-med{grid-template-columns:minmax(125px,1.3fr) minmax(170px,1.8fr) minmax(58px,.6fr) minmax(82px,.85fr) minmax(96px,.95fr)!important;column-gap:6px!important}.cub-form .cf-med .cf .lbl,.cub-form .cf-med .cf-dims .lbl{font-size:9.5px!important}.cub-form .cf-med .cf-add .btn{font-size:10px!important}}
+
+</style>
 </head>
 <body>
 <div id="banner"></div>
 <div id="hdr"><div class="t"><span class="lg">RD</span>RDMusico Packing</div><div class="syncnow" id="hdrSyncNow" title="Sincronizar ahora">↻</div><div class="sy" id="hdrSync" style="display:none"></div><div class="ot" id="hdrOt"></div></div>
 <div id="nav">
-  <button data-p="inicio">DASHBOARD</button>
+  <button data-p="inicio">INICIO</button>
+  <button data-p="dashboard">DASHBOARD</button>
   <button data-p="pedidos">PEDIDOS</button>
   <button data-p="cubicacion">CUBICACIÓN</button>
   <button data-p="packing">PACKING</button>
@@ -682,7 +849,7 @@ html.dv-escritorio #modalHost .mp.mp-ancho{max-width:1180px}
 <div id="printArea"></div>
 
 <script>
-var APP = { nombre: 'RDMusico Packing', version: '2.47.0-beta', build: '2026-10-27', formatoRespaldo: 4 };
+var APP = { nombre: 'RDMusico Packing', version: '2.50.3-beta', build: '2026-11-28', formatoRespaldo: 4 };
 var CLAVES = { config: 'rdm_config', catalogo: 'rdm_catalogo', ordenes: 'rdm_ordenes_transporte', cubicacion: 'rdm_cubicaciones', formatos: 'rdm_formatos_etiqueta', pedidos: 'rdm_pedidos', medidas: 'rdm_medidas', correos: 'rdm_correos', ubicaciones: 'rdm_ubicaciones', archivados: 'rdm_archivados', cotizador: 'rdm_cotizador', conflictos: 'rdm_conflictos', operaciones: 'rdm_operaciones' };
 var CLAVE_LEGACY_DESPACHOS = 'rdm_despachos';
 var CLAVE_LEGACY_RESPALDADA = 'rdm_despachos_respaldado_v150';
@@ -2396,6 +2563,19 @@ var Pedidos = {
     Pedidos.lista = U.esArray(l) ? l : [];
   },
   guardar: function () { return StorageManager.guardar(CLAVES.pedidos, Pedidos.lista); },
+  evento: function (p, accion, anterior, nuevo, motivo, ref, fecha) {
+    if (!p) return;
+    if (!U.esArray(p.historial)) p.historial = [];
+    var ts = fecha || new Date().toISOString();
+    p.historial.push({
+      fecha: ts, usuario: U.trim(DB.cfg.operador || DB.cfg.nombreAdmin || ''),
+      accion: U.trim(accion || 'CAMBIO_ESTADO'),
+      estadoAnterior: U.trim(anterior || ''), estadoNuevo: U.trim(nuevo || ''),
+      motivo: U.trim(motivo || ''), ref: U.trim(ref || '')
+    });
+    if (p.historial.length > 70) p.historial = p.historial.slice(-70);
+    return ts;
+  },
   clave: function (origen, tipo, numero) { return U.norm(origen || 'MANUAL') + '|' + U.norm(tipo || 'PEDIDO') + '|' + U.norm(numero); },
   porId: function (id) { return U.find(Pedidos.lista, function (p) { return p.id === id; }); },
   porClave: function (origen, tipo, numero) {
@@ -2404,6 +2584,55 @@ var Pedidos = {
       U.find(Pedidos.lista, function (p) { return Pedidos.clave(p.origen, p.tipo, p.numero) === k; });
   },
   vigentes: function () { return U.filter(Pedidos.lista, function (p) { return p.estado !== 'ELIMINADO'; }); },
+  CANAL_PEND: 'PENDIENTE DE CLASIFICACIÓN',
+  CIERRE_ADM: 'CIERRE ADMINISTRATIVO',
+  esCierreAdm: function (p) { return !!p && p.estado === 'CIERRE ADMINISTRATIVO'; },
+  canalGrupo: function (origen) {
+    var o = U.sinAcentos(U.norm(origen || ''));
+    if (!o || o === 'PENDIENTE DE CLASIFICACION') return 'PENDIENTE DE CLASIFICACIÓN';
+    if (o === 'WEB') return 'WEB';
+    if (/^(MERCADO ?PUBLICO|MP)$/.test(o)) return 'MERCADO PÚBLICO';
+    if (/^REQUISICION(ES)?$/.test(o)) return 'REQUISICIONES';
+    var conocidos = U.map(Listas.activos('CANAL', []), function (x) { return U.sinAcentos(U.norm(x)); });
+    if (o === 'MANUAL' || conocidos.indexOf(o) >= 0) return 'OTROS';
+    return 'PENDIENTE DE CLASIFICACIÓN';
+  },
+  siguienteCA: function () {
+    var ymd = U.fechaISO().replace(/-/g, ''), eq = U.norm(DB.cfg.equipo || '').replace(/[^A-Z0-9]/g, ''), pref = 'CA-' + ymd + '-' + (eq ? eq + '-' : ''), max = 0;
+    var ver = function (id) { if (id && String(id).indexOf(pref) === 0) { var n = parseInt(String(id).substr(pref.length), 10) || 0; if (n > max) max = n; } };
+    U.each(Pedidos.lista, function (p) { if (p.cierreAdm) ver(p.cierreAdm.id); U.each(p.historial || [], function (h) { ver(h.ref); }); });
+    return pref + U.pad(max + 1, 3);
+  },
+  validarCierre: function (p) {
+    if (!p) return 'Pedido no encontrado';
+    if (Pedidos.esCierreAdm(p)) return 'El pedido ya tiene cierre administrativo';
+    if (['ELIMINADO', 'CANCELADO', 'ENTREGADO', 'ENVIADO'].indexOf(p.estado) >= 0) return 'Un pedido ' + p.estado + ' no admite cierre administrativo';
+    if (Pedidos.evidencia(p)) return 'El pedido ya tiene cubicación u OT. Para cerrarlo use CANCELADO o libere primero sus bultos';
+    return '';
+  },
+  cerrarAdm: function (p, motivo) {
+    var mot = U.trim(motivo || '');
+    if (mot.length < 3) return { ok: false, error: 'Indique el motivo del cierre administrativo' };
+    var e = Pedidos.validarCierre(p); if (e) return { ok: false, error: e };
+    var ahora = new Date().toISOString(), usu = DB.cfg.operador || DB.cfg.nombreAdmin || '', id = Pedidos.siguienteCA();
+    p.estadoAntesCierre = p.estado;
+    p.cierreAdm = { id: id, fecha: ahora, usuario: usu, equipo: DB.cfg.equipo || '', motivo: mot, estadoAnterior: p.estado };
+    Pedidos.evento(p, 'CIERRE ADMINISTRATIVO', p.estado, 'CIERRE ADMINISTRATIVO', mot, id, ahora);
+    p.estado = 'CIERRE ADMINISTRATIVO'; p.actualizado = ahora;
+    SyncReg.marcar(p); Pedidos.guardar();
+    if (typeof Sync !== 'undefined') Sync.programar(1500);
+    return { ok: true, id: id };
+  },
+  reabrirAdm: function (p, aut) {
+    if (!Pedidos.esCierreAdm(p)) return { ok: false, error: 'El pedido no está en cierre administrativo' };
+    var ahora = new Date().toISOString(), prev = p.estadoAntesCierre, dest = Pedidos.estados.indexOf(prev) >= 0 && ESTADOS_COLA.indexOf(prev) < 0 ? prev : 'RECIBIDO';
+    Pedidos.evento(p, 'REAPERTURA', 'CIERRE ADMINISTRATIVO', dest, aut ? aut.motivo : '', p.cierreAdm ? p.cierreAdm.id : '', ahora);
+    if (p.cierreAdm) p.cierreAdm.reabierto = { fecha: ahora, usuario: aut ? aut.usuario : '', motivo: aut ? aut.motivo : '' };
+    p.estado = dest; p.actualizado = ahora;
+    SyncReg.marcar(p); Pedidos.guardar();
+    if (typeof Sync !== 'undefined') Sync.programar(1500);
+    return { ok: true, estado: dest };
+  },
   PREVIOS: ['RECIBIDO','EN RECOLECCIÓN','PARA REVISIÓN','REVISADO'],
   AUTOMATICOS: ['CUBICADO','EN PREPARACIÓN','ENVIADO'],
   sinRespaldo: function (p) {
@@ -2469,6 +2698,7 @@ var Pedidos = {
     if (bs.length) CubPool.guardar();
     var nota = 'ELIMINADO ' + U.fechaCL(ahora.slice(0, 10)) + ' por ' + (aut && aut.usuario || DB.cfg.operador || 'usuario') + ': ' + (aut && aut.motivo || '(sin motivo)') + ' [estado previo ' + p.estado + ']';
     p.eliminado = { fecha: ahora, usuario: aut && aut.usuario || '', motivo: aut && aut.motivo || '', estadoPrevio: p.estado, bultos: bs.length };
+    Pedidos.evento(p, 'ELIMINADO', p.estado, 'ELIMINADO', aut && aut.motivo || '', '', ahora);
     p.observacion = U.trim((p.observacion ? p.observacion + ' · ' : '') + nota).substr(0, 480);
     p.estado = 'ELIMINADO'; p.actualizado = ahora;
     SyncReg.marcar(p); Pedidos.guardar();
@@ -2477,7 +2707,9 @@ var Pedidos = {
   restaurar: function (id) {
     var p = Pedidos.porId(id);
     if (!p || p.estado !== 'ELIMINADO') return { ok: false, error: 'El pedido no está eliminado.' };
-    p.estado = 'RECIBIDO'; p.eliminado = null; p.actualizado = new Date().toISOString();
+    var prev = p.estado, ahora = new Date().toISOString();
+    p.estado = 'RECIBIDO'; p.eliminado = null; p.actualizado = ahora;
+    Pedidos.evento(p, 'RESTAURADO', prev, 'RECIBIDO', '', '', ahora);
     p.observacion = U.trim(p.observacion + ' · RESTAURADO ' + U.fechaCL(p.actualizado.slice(0, 10))).substr(0, 480);
     SyncReg.marcar(p); Pedidos.guardar(); Pedidos.reconciliarEstados();
     return { ok: true, pedido: p };
@@ -2486,10 +2718,10 @@ var Pedidos = {
     p = p || {};
     var numero = U.trim(p.numero || p.pedido || p.orden || '');
     if (!numero) return { ok:false, error:'Falta número de pedido / O.C.' };
-    var origen = U.norm(p.origen || 'MANUAL'), tipo = U.norm(p.tipo || 'PEDIDO');
+    var origen = U.norm(p.origen || Pedidos.CANAL_PEND), tipo = U.norm(p.tipo || 'PEDIDO');
     var x = p.id ? Pedidos.porId(p.id) : (p.nuevo ? null : Pedidos.porClave(origen, tipo, numero));
     if (x && !p.id && x.estado !== 'ELIMINADO' && U.trim(p.numeroDocumento) && U.trim(x.numeroDocumento) && (U.norm(p.numeroDocumento) !== U.norm(x.numeroDocumento) || U.norm(p.tipoDocumento || '') !== U.norm(x.tipoDocumento || ''))) x = null;
-    var ahora = new Date().toISOString(), nuevo = !x || x.estado === 'ELIMINADO', aviso = '';
+    var ahora = new Date().toISOString(), nuevo = !x || x.estado === 'ELIMINADO', estadoPrevio = x ? x.estado : '', aviso = '';
     if (!x) {
       x = { id: U.uid('ped-'), creado: ahora };
       Pedidos.lista.push(x);
@@ -2508,6 +2740,7 @@ var Pedidos = {
     if (p.modo !== undefined) { var md = Modos.valido(p.modo); if (md) { x.modo = md; x.retiro = true; } else { delete x.modo; delete x.retiro; delete x.modoObs; } }
     else if (p.retiro !== undefined) { if (p.retiro) { x.retiro = true; if (!x.modo) x.modo = 'RETIRO'; } else { delete x.retiro; delete x.modo; delete x.modoObs; } }
     if (p.modoObs !== undefined && x.retiro) { var mo = U.trim(p.modoObs); if (mo) x.modoObs = mo; else delete x.modoObs; }
+    if (x.estado && x.estado !== estadoPrevio && !nuevo) Pedidos.evento(x, 'CAMBIO_ESTADO', estadoPrevio, x.estado, 'Actualización de pedido', '', ahora);
     x.actualizado = ahora;
     SyncReg.marcar(x);
     Pedidos.guardar();
@@ -2572,7 +2805,7 @@ var Pedidos = {
     for(i=inicio;i<filas.length;i++){
       f=filas[i];
       var get=function(k){return mapa[k]==null?'':Pedidos._limpiarCelda(f[mapa[k]]||'');};
-      var p={origen:get('origen')||'EXCEL',tipo:'PEDIDO',numero:get('numero'),tipoDocumento:get('tipoDocumento'),
+      var p={origen:get('origen')||Pedidos.CANAL_PEND,tipo:'PEDIDO',numero:get('numero'),tipoDocumento:get('tipoDocumento'),
         numeroDocumento:get('numeroDocumento'),fecha:Pedidos.fechaCanon(get('fecha')),
         monto:get('monto'),observacion:''};
       if(!p.numero||!p.tipoDocumento||!p.numeroDocumento||!p.fecha){invalidos++;continue;}
@@ -2595,17 +2828,19 @@ var Pedidos = {
   marcarCubicado: function (id) {
     var p=Pedidos.porId(id); if(!p)return;
     if(Pedidos.PREVIOS.indexOf(p.estado)>=0)p.estadoAntesCub=p.estado;
-    else if(Pedidos.estados.indexOf(p.estado)>Pedidos.estados.indexOf('CUBICADO')||p.estado==='CANCELADO'||p.estado==='ELIMINADO')return;
-    p.estado='CUBICADO'; p.actualizado=new Date().toISOString(); SyncReg.marcar(p); Pedidos.guardar();
+    else if(Pedidos.estados.indexOf(p.estado)>Pedidos.estados.indexOf('CUBICADO')||p.estado==='CANCELADO'||p.estado==='CIERRE ADMINISTRATIVO'||p.estado==='ELIMINADO')return;
+    var prev=p.estado, ahora=new Date().toISOString();
+    p.estado='CUBICADO'; p.actualizado=ahora; Pedidos.evento(p,'CAMBIO_ESTADO',prev,'CUBICADO','Cubicación registrada','',ahora); SyncReg.marcar(p); Pedidos.guardar();
   },
   revisarCubicado: function (id) {
     var p=Pedidos.porId(id); if(!p||p.estado!=='CUBICADO'||Pedidos.evidencia(p))return false;
-    p.estado=Pedidos.PREVIOS.indexOf(p.estadoAntesCub)>=0?p.estadoAntesCub:'RECIBIDO'; p.actualizado=new Date().toISOString(); SyncReg.marcar(p); Pedidos.guardar();
+    var prev=p.estado, ahora=new Date().toISOString();
+    p.estado=Pedidos.PREVIOS.indexOf(p.estadoAntesCub)>=0?p.estadoAntesCub:'RECIBIDO'; p.actualizado=ahora; Pedidos.evento(p,'CAMBIO_ESTADO',prev,p.estado,'Se revirtió la cubicación','',ahora); SyncReg.marcar(p); Pedidos.guardar();
     return true;
   },
   estadoOperativo: function(p) {
     if(!p)return 'RECIBIDO';
-    if(p.estado==='ENTREGADO'||p.estado==='CANCELADO')return p.estado;
+    if(p.estado==='ENTREGADO'||p.estado==='CANCELADO'||p.estado==='CIERRE ADMINISTRATIVO')return p.estado;
     return Pedidos.evidencia(p)||p.estado;
   },
   evidencia: function(p) {
@@ -2630,7 +2865,12 @@ var Pedidos = {
     var cambio=false;
     U.each(Pedidos.lista,function(p){
       var e=Pedidos.estadoOperativo(p);
-      if(e!==p.estado && p.estado!=='ENTREGADO' && p.estado!=='CANCELADO' && Pedidos.estados.indexOf(p.estado)>=0){p.estado=e;p.actualizado=new Date().toISOString();SyncReg.marcar(p);cambio=true;}
+      if(e!==p.estado && p.estado!=='ENTREGADO' && p.estado!=='CANCELADO' && p.estado!=='CIERRE ADMINISTRATIVO' && Pedidos.estados.indexOf(p.estado)>=0){
+        var prev=p.estado, ahora=new Date().toISOString();
+        p.estado=e; p.actualizado=ahora;
+        Pedidos.evento(p,'CAMBIO_ESTADO',prev,e,'Actualización automática según evidencia logística','',ahora);
+        SyncReg.marcar(p); cambio=true;
+      }
     });
     if(cambio){Pedidos.guardar();if(typeof Sync!=='undefined')Sync.programar(2000);}
   }
@@ -3221,6 +3461,20 @@ var OT = {
   etiquetaDoc: function (x) { return OT.tipoDoc(x) + ' ' + OT.numeroDoc(x); },
   porId: function (id) { return U.find(OT.lista, function (o) { return o.id === id; }); },
   activa: function () { return DB.cfg.otActivaId ? OT.porId(DB.cfg.otActivaId) : null; },
+  enHistorico: function (o) {
+    if (!o || !o.manifiesto || !o.manifiesto.generado || o.manifiesto.desactualizado) return false;
+    if (o.archivada === true) return true;
+    if (o.archivada === false) return !!(o.despacho && o.despacho.estado === 'COMPLETO');
+    return true;
+  },
+  archivar: function (ot, archivar) {
+    var ahora = new Date().toISOString(), antes = ot.archivada;
+    ot.archivada = !!archivar;
+    if (!U.esArray(ot.correcciones)) ot.correcciones = [];
+    ot.correcciones.push({ fecha: ahora, usuario: DB.cfg.operador || '', operador: DB.cfg.operador || '', equipo: DB.cfg.equipo || '', accion: archivar ? 'ARCHIVAR_OT' : 'VOLVER_A_VIGENTES', antes: { archivada: antes === undefined ? '' : antes }, despues: { archivada: ot.archivada } });
+    ot.actualizado = ahora;
+    OT.guardar(ot);
+  },
   conManifiesto: function (o) { return !!(o && o.estado === 'CERRADA' && o.manifiesto && o.manifiesto.generado && !o.manifiesto.desactualizado); },
   setActiva: function (id) { DB.cfg.otActivaId = id; DB.guardarCfg(); },
   ordenadas: function () {
@@ -3239,7 +3493,7 @@ var OT = {
     var ahora = new Date().toISOString();
     var ot = { id: U.uid('ot-'), numero: pref + U.pad(n, 3), fecha: U.fechaISO(d), hora: U.hora(d), estado: 'ABIERTA',
       documentos: [], bultos: [], totales: { documentos: 0, bultos: 0, peso: 0, volumen: 0, pesoVol: 0 },
-      manifiesto: { generado: false, version: 0, fecha: '', hora: '', desactualizado: false },
+      manifiesto: { generado: false, version: 0, fecha: '', hora: '', desactualizado: false }, archivada: false,
       despacho: { estado: 'PENDIENTE', cerrado: '', cambiosForzados: [] },
       transporte: { transportista: '', patente: '', conductor: '' }, ultimoDoc: null, creado: ahora, actualizado: ahora };
     OT.lista.push(ot);
@@ -3407,6 +3661,7 @@ var OT = {
     var m = ot.manifiesto, d = new Date();
     if (!m.generado || m.desactualizado) { m.version = (m.version || 0) + 1; m.fecha = U.fechaISO(d); m.hora = U.hora(d); OT.recalcPV(ot); }
     m.generado = true; m.desactualizado = false;
+    ot.archivada = false;
     ot.estado = 'CERRADA';
     OT.recalcular(ot); ot.actualizado = d.toISOString();
     OT.guardar(ot);
@@ -6319,6 +6574,17 @@ var CubPool = {
       b.factura = b.numeroDocumento;
       if (!b.estado) b.estado = b.otId ? 'ASIGNADO' : 'DISPONIBLE';
     });
+    var ultimo = null, tsUltimo = '';
+    U.each(CubPool.lista, function (b) {
+      if (!b || b.estado === 'ELIMINADO') return;
+      var ts = String(b.act || (b.fecha || '') + ' ' + (b.hora || ''));
+      if (!ultimo || ts >= tsUltimo) { ultimo = b; tsUltimo = ts; }
+    });
+    CubPool.ultimo = ultimo ? {
+      ancho: ultimo.ancho, alto: ultimo.alto, largo: ultimo.largo, peso: ultimo.peso,
+      valor: ultimo.valor != null ? ultimo.valor : '', producto: ultimo.producto || '',
+      productoDesc: ultimo.productoDesc || ''
+    } : null;
   },
   guardar: function () { U.each(CubPool.lista, SyncReg.detectar); StorageManager.guardar(CLAVES.cubicacion, CubPool.lista); CubPool.subir(); },
   subir: function () {
@@ -6337,11 +6603,12 @@ var CubPool = {
   agregar: function (d) {
     var c = OT.calcular(d.ancho, d.alto, d.largo), a = new Date(), cub = d.cubicacionId || CubPool.siguienteId();
     var mismos = U.filter(CubPool.lista, function (x) { return x.cubicacionId === cub; });
-    var b = { id: U.uid('cub-'), pedidoId: d.pedidoId || '', cubicacionId: cub, numero: mismos.length + 1, orden: U.norm(d.orden), tipoDocumento: U.norm(d.tipoDocumento || (U.trim(d.numeroDocumento) ? 'FACTURA' : '')), numeroDocumento: U.norm(d.numeroDocumento), factura: U.norm(d.numeroDocumento), ancho: d.ancho, alto: d.alto, largo: d.largo, peso: d.peso, volumen: c.volumen, pesoVol: c.pesoVol, fecha: U.fechaISO(a), hora: U.hora(a), estado: 'DISPONIBLE', otId: '', otNumero: '', act: a.toISOString() };
+    var pedOrigen = d.pedidoId && typeof Pedidos !== 'undefined' && Pedidos.porId(d.pedidoId) ? Pedidos.porId(d.pedidoId).origen : '';
+    var b = { id: U.uid('cub-'), pedidoId: d.pedidoId || '', origen: U.norm(d.origen || pedOrigen || 'MANUAL'), cubicacionId: cub, numero: mismos.length + 1, orden: U.norm(d.orden), tipoDocumento: U.norm(d.tipoDocumento || (U.trim(d.numeroDocumento) ? 'FACTURA' : '')), numeroDocumento: U.norm(d.numeroDocumento), factura: U.norm(d.numeroDocumento), ancho: d.ancho, alto: d.alto, largo: d.largo, peso: d.peso, volumen: c.volumen, pesoVol: c.pesoVol, fecha: U.fechaISO(a), hora: U.hora(a), estado: 'DISPONIBLE', otId: '', otNumero: '', act: a.toISOString() };
     if (d.producto) { b.producto = d.producto; b.productoDesc = d.productoDesc || ''; }
     if (Valores.num(d.valor) != null) b.valor = Math.round(Valores.num(d.valor));
     SyncReg.marcar(b);
-    CubPool.lista.push(b); CubPool.ultimo = { ancho: b.ancho, alto: b.alto, largo: b.largo, peso: b.peso, producto: b.producto || '', productoDesc: b.productoDesc || '' }; CubPool.guardar(); return b;
+    CubPool.lista.push(b); CubPool.ultimo = { ancho: b.ancho, alto: b.alto, largo: b.largo, peso: b.peso, valor: b.valor != null ? b.valor : '', producto: b.producto || '', productoDesc: b.productoDesc || '' }; CubPool.guardar(); return b;
   },
   disponibles: function (orden) { return U.filter(CubPool.lista, function (b) { return b.estado === 'DISPONIBLE' && (!orden || U.norm(b.orden) === U.norm(orden)); }); },
   reconciliar: function () {
@@ -6420,6 +6687,10 @@ var CubPool = {
 var CubUI = {
   pedidoId: null, cubId: '', tipo: 'FACTURA', ultimoClick: 0, vista: 'pendientes', selDocs: {} };
 
+CubUI.pedidoCA = function (d) {
+  var pe = d.pedidoId ? Pedidos.porId(d.pedidoId) : EnvioDatos.buscarPedido(d.orden, d.tipoDocumento, d.numeroDocumento);
+  return pe && Pedidos.esCierreAdm(pe) ? pe : null;
+};
 CubUI.keyDe = function (b) { return OT.docKey(b.orden, b.tipoDocumento, b.numeroDocumento); };
 CubUI.botonEntrega = function (k, g) {
   var b0 = g[0], p = CubPool.pedidoDe(b0) || EnvioDatos.buscarPedido(b0.orden, b0.tipoDocumento, b0.numeroDocumento), ok = p && p.estado === 'ENTREGADO' && p.retiroDatos && p.retiroDatos.fecha;
@@ -6553,7 +6824,7 @@ CubUI.editarBulto = function (id, op) {
   var fin = function () { if (op.alFin) op.alFin(); else App.ir(App.pantalla || 'cubicacion'); };
   var pedAct = virtual ? (b.pedidoId ? Pedidos.porId(b.pedidoId) : Plantillas.pedidoDoc(ot, U.find(ot.documentos, function (q) { return q.key === ob.docKey; }) || { key: ob.docKey, orden: ob.orden, tipoDocumento: ob.tipoDocumento, numeroDocumento: ob.numeroDocumento })) : CubPool.pedidoDe(b), keyAnt = OT.docKey(b.orden, b.tipoDocumento, b.numeroDocumento);
   var hermanos = virtual ? [] : U.filter(CubPool.lista, function (x) { return x.id !== b.id && x.estado === 'DISPONIBLE' && OT.docKey(x.orden, x.tipoDocumento, x.numeroDocumento) === keyAnt; });
-  var peds = U.filter(Pedidos.vigentes(), function (p) { return p.estado !== 'CANCELADO' && p.estado !== 'ENTREGADO'; });
+  var peds = U.filter(Pedidos.vigentes(), function (p) { return p.estado !== 'CANCELADO' && p.estado !== 'ENTREGADO' && p.estado !== 'CIERRE ADMINISTRATIVO'; });
   if (pedAct && !U.find(peds, function (p) { return p.id === pedAct.id; })) peds.push(pedAct);
   peds.sort(function (x, y) { return String(x.fecha || '') < String(y.fecha || '') ? 1 : -1; });
   var ops = '<option value="">— SIN PEDIDO (MANUAL) —</option>' + U.map(peds, function (p) { return '<option value="' + p.id + '"' + (pedAct && pedAct.id === p.id ? ' selected' : '') + '>' + U.esc(p.numero) + (p.numeroDocumento ? ' · ' + U.esc(p.tipoDocumento + ' ' + p.numeroDocumento) : ' · sin documento') + ' · ' + U.esc(p.estado) + '</option>'; }).join('');
@@ -6686,59 +6957,9 @@ CubUI.editarBulto = function (id, op) {
 
 
 
-Pantallas.inicio = function (m) {
-  Pedidos.reconciliarEstados();
-  var pedAct=0, pedCub=0, otAb=0, otDesp=0, otCer=0, bultos=0, cubPend=0, porPrep=PorPreparar.hoy();
-  U.each(Pedidos.vigentes(),function(p){
-    if(['ENVIADO','ENTREGADO','CANCELADO'].indexOf(p.estado)<0) pedAct++;
-    if(p.estado==='CUBICADO') pedCub++;
-  });
-  U.each(OT.lista,function(o){
-    bultos += (o.bultos||[]).length;
-    if(o.estado==='CERRADA') otCer++; else otAb++;
-    if(o.despacho && o.despacho.estado && o.despacho.estado!=='PENDIENTE') otDesp++;
-  });
-  try {
-    U.each(CubPool.lista||[],function(c){ if(c.estado==='DISPONIBLE' && !c.otId) cubPend++; });
-  } catch(e) {}
-
-  var k=function(n,t,s,c,dest){return '<div class="kpi '+(c||'')+'" role="button" tabindex="0" data-a="iniKpi" data-x="'+dest+'"><div class="v">'+n+'</div><div class="t">'+U.esc(t)+'</div><div class="s">'+U.esc(s||'')+'</div></div>';};
-  var acceso=function(p,ic,t,sub,pri){return '<button class="tile'+(pri?' pri':'')+'" data-a="iniIr" data-x="'+p+'"><span class="ic">'+ic+'</span><span class="tt">'+U.esc(t)+'</span><span class="ts">'+U.esc(sub)+'</span></button>';};
-  var fila=function(t,v,dest){return '<button type="button" class="rl" data-a="iniKpi" data-x="'+dest+'">'+U.esc(t)+'<b>'+v+'</b></button>';};
-
-  m.innerHTML =
-    '<div class="dash-h"><div class="t">Dashboard</div><div class="s">Centro de operación · RDMusico Packing '+U.esc(APP.version)+'</div></div>'+
-    '<div class="kpis">'+
-      k(pedAct,'PEDIDOS ACTIVOS','Pendientes de completar','','pedidos:ACTIVOS')+
-      k(cubPend,'CUBICACIONES','Disponibles / pendientes','k2','cubicacion:pendientes')+
-      k(otAb,'OT ABIERTAS','En preparación','k3','packing:ots')+
-      k(bultos,'BULTOS','Registrados en OT','k4','seguimiento:bultos')+
-    '</div>'+
-    '<button type="button" class="pp-dash" data-a="iniPrep"><span class="pp-n">'+porPrep+'</span><span class="pp-t"><b>POR PREPARAR HOY</b><span>Pedidos del día sin cubicar · consultar por fechas e imprimir lista de control</span></span><span class="pp-go">VER / IMPRIMIR ›</span></button>'+
-    '<div class="card"><h2>OPERACIÓN</h2><div class="tiles">'+
-      acceso('pedidos','PE','Pedidos','Pedidos y órdenes de compra',true)+
-      acceso('cubicacion','CU','Cubicación','Medidas y peso de bultos')+
-      acceso('packing','PK','Packing','Preparación de OT')+
-      acceso('despacho','DE','Despacho','Courier y verificación')+
-      acceso('manifiesto','MA','Manifiesto','Cierre y documentos')+
-      acceso('seguimiento','SG','Seguimiento','Consulta de documentos')+
-    '</div></div>'+
-    '<div class="card"><h2>RESUMEN</h2><div class="res-l">'+
-      fila('Pedidos cubicados',pedCub,'pedidos:CUBICADO')+
-      fila('OT despachadas / en proceso',otDesp,'despacho:')+
-      fila('OT cerradas',otCer,'packing:historico')+
-    '</div></div>'+
-    '<div class="card"><h2>HERRAMIENTAS</h2><div class="tiles">'+
-      acceso('rotulado','RO','Rotulado','Etiquetas de producto')+
-      acceso('catalogo','CA','Catálogo','Productos y códigos')+
-      acceso('datos','DA','Datos','Sincronización y respaldo')+
-    '</div></div>';
-  UI.delegar(m,{iniIr:function(p){App.ir(p);},iniKpi:function(x){Dash.ir(x);},iniPrep:function(){PorPreparar.abrir();}});
-  m.onkeydown=function(e){if((e.keyCode===13||e.keyCode===32)&&e.target&&e.target.getAttribute&&e.target.getAttribute('data-a')==='iniKpi'){e.preventDefault();Dash.ir(e.target.getAttribute('data-x'));}};
-};
 
 var PorPreparar = {
-  CERRADOS: ['CANCELADO', 'ENTREGADO', 'ELIMINADO', 'ENVIADO'],
+  CERRADOS: ['CANCELADO', 'ENTREGADO', 'ELIMINADO', 'ENVIADO', 'CIERRE ADMINISTRATIVO'],
   lista: function (desde, hasta) {
     var out = [];
     U.each(Pedidos.vigentes(), function (p) {
@@ -6846,6 +7067,327 @@ var Dash = {
     App.ir(pant);
     if (op) setTimeout(function () { var b = document.querySelector('#main [data-a="' + op + '"]') || document.querySelector('[data-a="' + op + '"]'); if (b) b.click(); }, 0);
   }
+};
+
+Dash.canal = 'TODOS';
+Dash.kpi = '';
+Dash.lim = 50;
+Dash.f = { q: '', estado: 'TODAS', desde: '', hasta: '', resp: '', ot: 'TODAS' };
+Dash.CANALES = ['WEB', 'MERCADO PÚBLICO', 'REQUISICIONES', 'OTROS', 'PENDIENTE DE CLASIFICACIÓN'];
+Dash.umbral = function () {
+  var u = DB.cfg.dashUmbral || {};
+  return { antig: Number(u.antig) > 0 ? Number(u.antig) : 5, detenido: Number(u.detenido) > 0 ? Number(u.detenido) : 3 };
+};
+Dash.dias = function (iso) {
+  if (!iso) return 0;
+  var t = Date.parse(String(iso).length === 10 ? iso + 'T00:00:00' : iso);
+  return isNaN(t) ? 0 : Math.floor((Date.now() - t) / 86400000);
+};
+Dash.canalDe = function (d) { return Pedidos.canalGrupo(d.pedido ? d.pedido.origen : (d.origen || 'MANUAL')); };
+Dash.responsable = function (d) { return d.pedido ? U.trim(d.pedido.responsable || '') : ''; };
+Dash.ultimo = function (d) {
+  var m = d.pedido && d.pedido.actualizado ? String(d.pedido.actualizado) : '';
+  U.each(d.ots, function (o) { if (o.actualizado && String(o.actualizado) > m) m = String(o.actualizado); });
+  return m || d.fecha || '';
+};
+Dash.activa = function (d) { return ['PEDIDO', 'CUBICADO', 'EN PACKING', 'DESPACHO PARCIAL', 'VERIFICADO'].indexOf(d.etapa) >= 0; };
+Dash.porRevisar = function (d) { return d.etapa === 'PEDIDO' && !!d.pedido && ['RECIBIDO', 'EN RECOLECCIÓN', 'PARA REVISIÓN'].indexOf(d.pedido.estado) >= 0; };
+Dash.sinDoc = function (d) { return d.etapa !== 'PEDIDO' && Dash.activa(d) && !U.trim(d.numeroDocumento); };
+Dash.cubIncompleta = function (d) {
+  var inc = false;
+  U.each(d.ots, function (o) {
+    var x = U.find(o.documentos || [], function (q) { return q.key === d.key; });
+    if (x && x.esperado && OT.bultosDoc(o, d.key).length < x.esperado) inc = true;
+  });
+  return inc;
+};
+Dash.KPIS = [
+  ['activos', 'PEDIDOS ACTIVOS', function (d) { return Dash.activa(d); }, ''],
+  ['revisar', 'POR REVISAR', Dash.porRevisar, ''],
+  ['cubicar', 'POR CUBICAR', function (d) { return d.etapa === 'PEDIDO' && !!d.pedido && !Dash.porRevisar(d); }, ''],
+  ['cubicados', 'CUBICADOS SIN OT', function (d) { return d.etapa === 'CUBICADO'; }, ''],
+  ['prep', 'EN PREPARACIÓN (OT)', function (d) { return d.etapa === 'EN PACKING'; }, ''],
+  ['desp', 'EN DESPACHO', function (d) { return d.etapa === 'DESPACHO PARCIAL' || d.etapa === 'VERIFICADO'; }, ''],
+  ['despachados', 'DESPACHADOS (MANIFIESTO)', function (d) { return d.etapa === 'DESPACHADO'; }, 'ok'],
+  ['entregados', 'ENTREGADOS', function (d) { return d.etapa === 'ENTREGADO'; }, 'ok'],
+  ['cancel', 'CANCELADOS', function (d) { return d.etapa === 'CANCELADO'; }, ''],
+  ['ca', 'CIERRE ADMINISTRATIVO', function (d) { return d.etapa === 'CIERRE ADMINISTRATIVO'; }, '']
+];
+Dash.ALERTAS = [
+  ['sinresp', 'SIN RESPONSABLE', function (d) { return Dash.activa(d) && !!d.pedido && !Dash.responsable(d); }],
+  ['antig', 'ANTIGÜEDAD SOBRE UMBRAL', function (d) { return Dash.activa(d) && Dash.dias(d.fecha) > Dash.umbral().antig; }],
+  ['detenido', 'DETENIDOS EN SU ETAPA', function (d) { return Dash.activa(d) && Dash.dias(Dash.ultimo(d)) > Dash.umbral().detenido; }],
+  ['sindoc', 'SIN DOCUMENTO TRIBUTARIO', Dash.sinDoc],
+  ['cubinc', 'CUBICACIÓN INCOMPLETA', Dash.cubIncompleta],
+  ['sinclas', 'CANAL SIN CLASIFICAR', function (d) { return Dash.canalDe(d) === Pedidos.CANAL_PEND && ['ENTREGADO', 'CANCELADO', 'CIERRE ADMINISTRATIVO'].indexOf(d.etapa) < 0; }]
+];
+Dash.predDe = function (k) {
+  var x = U.find(Dash.KPIS, function (q) { return q[0] === k; }) || U.find(Dash.ALERTAS, function (q) { return q[0] === k; });
+  return x ? x[2] : null;
+};
+Dash.nombreKpi = function (k) {
+  var x = U.find(Dash.KPIS, function (q) { return q[0] === k; }) || U.find(Dash.ALERTAS, function (q) { return q[0] === k; });
+  return x ? x[1] : k;
+};
+Dash.texto = function (d) {
+  var t = [d.orden, d.numeroDocumento, d.tipoDocumento, d.pedido ? d.pedido.numero : '', d.pedido && d.pedido.cierreAdm ? d.pedido.cierreAdm.id : '', d.couriers.join(' '), d.ordenesCourier.join(' ')];
+  U.each(d.ots, function (o) { t.push(o.numero); });
+  return U.sinAcentos(U.norm(t.join(' ')));
+};
+Dash.docsCanal = function () {
+  return Dash.canal === 'TODOS' ? Dash._docs : U.filter(Dash._docs, function (d) { return Dash.canalDe(d) === Dash.canal; });
+};
+Dash.aplicar = function () {
+  var f = Dash.f, q = U.sinAcentos(U.norm(f.q)), rs = U.sinAcentos(U.norm(f.resp)), pred = Dash.kpi ? Dash.predDe(Dash.kpi) : null, out = [];
+  U.each(Dash.docsCanal(), function (d) {
+    if (pred && !pred(d)) return;
+    if (f.estado !== 'TODAS' && d.etapa !== f.estado) return;
+    if (f.desde && (!d.fecha || d.fecha < f.desde)) return;
+    if (f.hasta && (!d.fecha || d.fecha > f.hasta)) return;
+    if (rs && U.sinAcentos(U.norm(Dash.responsable(d))).indexOf(rs) < 0) return;
+    if (f.ot === 'CON OT' && !d.ots.length) return;
+    if (f.ot === 'SIN OT' && d.ots.length) return;
+    if (q && Dash.texto(d).indexOf(q) < 0) return;
+    out.push(d);
+  });
+  return out;
+};
+Dash.otStats = function () {
+  var st = { abiertas: 0, pend: 0, mf: 0, desact: 0, desp: 0 }, mapa = {};
+  U.each(Dash._docs, function (d) { var c = Dash.canalDe(d); U.each(d.ots, function (o) { (mapa[o.id] = mapa[o.id] || {})[c] = 1; }); });
+  U.each(OT.lista, function (o) {
+    if (o.eliminado) return;
+    if (Dash.canal !== 'TODOS' && !(mapa[o.id] && mapa[o.id][Dash.canal])) return;
+    var mf = o.manifiesto || {};
+    if (o.estado === 'ABIERTA') st.abiertas++;
+    if (mf.generado) { st.mf++; if (!o.despacho || o.despacho.estado !== 'COMPLETO') st.pend++; else st.desp++; }
+    if (mf.generado && mf.desactualizado) st.desact++;
+  });
+  return st;
+};
+Dash.syncInfo = function () {
+  var cf = typeof Conflictos !== 'undefined' ? Conflictos.pendientes().length : 0, err = DB.cfg && DB.cfg.sync && DB.cfg.sync.ultimoError ? 1 : 0;
+  return { n: Sync.modo() === 'local' ? 0 : Sync.nPend(), err: cf + err };
+};
+Dash.fila = function (d) {
+  var c = function (l, v) { return '<div' + (v === '—' ? ' class="vac"' : '') + '><span class="lb">' + l + '</span>' + v + '</div>'; };
+  var canal = Dash.canalDe(d), p = d.pedido;
+  var ots = d.ots.length ? U.esc(d.ots[d.ots.length - 1].numero.replace(/^OT-/, '')) + (d.ots.length > 1 ? ' +' + (d.ots.length - 1) : '') : '—';
+  var nb = d.bultos.length || d.cub.length;
+  var cub = nb ? 'Cubicado · ' + nb : (d.etapa === 'PEDIDO' ? 'Sin cubicar' : '—');
+  var prep = d.ots.length ? (U.find(d.ots, function (o) { return o.estado === 'ABIERTA'; }) ? 'OT abierta' : 'OT cerrada') : (d.cub.length ? 'Sin OT' : '—');
+  var desp = d.etapa === 'ENTREGADO' ? 'Entregado' : d.etapa === 'DESPACHADO' ? 'Manifiesto generado' : d.etapa === 'VERIFICADO' ? 'Verificado' : d.etapa === 'DESPACHO PARCIAL' ? 'Parcial ' + d.verificados + '/' + d.bultos.length : (d.ots.length ? 'Pendiente' : '—');
+  var resp = Dash.responsable(d), ult = Dash.ultimo(d);
+  var estado = (p ? U.esc(p.estado) + '<br>' : '') + '<span class="est ' + (Seguimiento.clases[d.etapa] || 'PENDIENTE') + '">' + U.esc(d.etapa) + '</span>';
+  return '<div class="dsh-row" data-a="dshAbrir" data-x="' + U.esc(d.key) + '" role="button" tabindex="0">' +
+    c('Pedido', U.esc(d.orden || '—') + (p && p.tipo && p.tipo !== 'PEDIDO' ? '<span class="dsh-canal">' + U.esc(p.tipo) + '</span>' : '')) +
+    c('Canal', '<span class="dsh-canal' + (canal === Pedidos.CANAL_PEND ? ' pend' : '') + '">' + U.esc(p ? (canal === Pedidos.CANAL_PEND ? canal : (p.origen || canal)) : (d.origen || canal)) + '</span>') +
+    c('Ingreso', d.fecha ? U.fechaCL(d.fecha) : '—') +
+    c('Documento', d.numeroDocumento ? U.esc(d.tipoDocumento + ' ' + d.numeroDocumento) : '—') +
+    c('Estado', estado) + c('Cubicación', cub) + c('Preparación', prep) + c('Despacho', desp) + c('OT', ots) +
+    c('Resp. · actualizado', U.esc(resp || 'sin responsable') + '<br>' + (ult ? U.fechaCL(String(ult).substr(0, 10)) : '—')) + '</div>';
+};
+Dash.pintarLista = function () {
+  var el = U.$('dshLista'); if (!el) return;
+  var docs = Dash.aplicar(), n = docs.length, vis = docs.slice(0, Dash.lim);
+  var h = '<div class="muted" style="margin:4px 0">' + n + ' registro(s)' + (Dash.kpi ? ' · filtro: <b>' + U.esc(Dash.nombreKpi(Dash.kpi)) + '</b> <button type="button" class="btn btn-sec" data-a="dshQuitar" style="display:inline-block;width:auto;min-height:30px;padding:2px 10px;margin:0 0 0 6px">QUITAR</button>' : '') + '</div>';
+  h += '<div class="dsh-th"><span>Pedido</span><span>Canal</span><span>Ingreso</span><span>Documento</span><span>Estado</span><span>Cubicación</span><span>Preparación</span><span>Despacho</span><span>OT</span><span>Resp. · actualiz.</span></div>';
+  h += U.map(vis, Dash.fila).join('');
+  if (n > vis.length) h += '<button type="button" class="btn btn-sec" data-a="dshMas">VER MÁS (' + (n - vis.length) + ' restantes)</button>';
+  if (!n) h += '<div class="muted">Sin registros con estos filtros.</div>';
+  el.innerHTML = h;
+};
+Dash.asignar = function (p, alFin) {
+  UI.modal({ titulo: 'Responsable del pedido',
+    html: '<div class="msg">Pedido <b>' + U.esc(p.numero) + '</b></div><label class="lbl">RESPONSABLE</label><input id="dsResp" class="inp sm" type="text" maxlength="60" value="' + U.esc(p.responsable || DB.cfg.operador || '') + '">',
+    botones: [
+      { txt: 'CANCELAR', cls: 'btn-sec', fn: function () { UI.cerrarModal(); if (alFin) alFin(); return false; } },
+      { txt: 'GUARDAR', cls: 'btn-ok', fn: function () {
+        p.responsable = U.trim(U.$('dsResp').value); p.actualizado = new Date().toISOString();
+        SyncReg.marcar(p); Pedidos.guardar(); if (typeof Sync !== 'undefined') Sync.programar(1500);
+        UI.cerrarModal(); if (alFin) alFin(); return false;
+      } }
+    ], alAbrir: function () { setTimeout(function () { if (U.$('dsResp')) U.$('dsResp').focus(); }, 50); } });
+};
+Dash.cerrarCA = function (p, alFin) {
+  var e = Pedidos.validarCierre(p); if (e) { UI.toast(e, 'error', 5000); return; }
+  UI.modal({ titulo: 'Cierre administrativo',
+    html: '<div class="msg">Pedido <b>' + U.esc(p.numero) + '</b> · canal ' + U.esc(p.origen || '—') + '<br>Se cierra sin cubicación, preparación ni despacho. No quedará como pendiente logístico, no podrá ir a una OT y conserva todos sus datos con registro en el historial.</div><label class="lbl">MOTIVO (obligatorio)</label><input id="caMot" class="inp sm" type="text" maxlength="200">',
+    botones: [
+      { txt: 'CANCELAR', cls: 'btn-sec', fn: function () { UI.cerrarModal(); if (alFin) alFin(); return false; } },
+      { txt: 'CERRAR REGISTRO', cls: 'btn-warn', fn: function () {
+        var mot = U.trim(U.$('caMot').value);
+        if (mot.length < 3) { UI.toast('Indique el motivo del cierre', 'error'); return false; }
+        UI.cerrarModal();
+        UI.confirmar('¿Confirma el cierre administrativo del pedido ' + p.numero + '?\nMotivo: ' + mot, function () {
+          var r = Pedidos.cerrarAdm(p, mot);
+          if (r.ok) UI.toast('Cierre administrativo ' + r.id + ' registrado', 'ok', 4000); else UI.toast(r.error, 'error', 5000);
+          if (alFin) alFin();
+        }, { titulo: 'Confirmar cierre administrativo', si: 'SÍ, CERRAR' });
+        return false;
+      } }
+    ], alAbrir: function () { setTimeout(function () { if (U.$('caMot')) U.$('caMot').focus(); }, 50); } });
+};
+Dash.reabrirCA = function (p, alFin) {
+  Seguridad.admin('Reabrir registro con cierre administrativo ' + (p.cierreAdm ? p.cierreAdm.id : '') + ' · pedido ' + p.numero, function (aut) {
+    var r = Pedidos.reabrirAdm(p, aut);
+    if (r.ok) UI.toast('Registro reabierto como ' + r.estado, 'ok', 4000); else UI.toast(r.error, 'error', 5000);
+    if (alFin) alFin();
+  });
+};
+Dash.umbrales = function () {
+  var u = Dash.umbral();
+  UI.modal({ titulo: 'Umbrales de alerta',
+    html: '<label class="lbl">DÍAS PARA CONSIDERAR UN PEDIDO ANTIGUO</label><input id="umA" class="inp sm" type="number" min="1" max="365" value="' + u.antig + '"><label class="lbl">DÍAS SIN MOVIMIENTO PARA CONSIDERARLO DETENIDO</label><input id="umD" class="inp sm" type="number" min="1" max="365" value="' + u.detenido + '">',
+    botones: [{ txt: 'CANCELAR', cls: 'btn-sec' }, { txt: 'GUARDAR', cls: 'btn-ok', fn: function () {
+      DB.cfg.dashUmbral = { antig: Math.max(1, parseInt(U.$('umA').value, 10) || 5), detenido: Math.max(1, parseInt(U.$('umD').value, 10) || 3) };
+      DB.guardarCfg();
+      if (typeof Compartida !== 'undefined' && Compartida.activo()) Compartida.subir(function (ok, msg) { if (!ok) UI.toast('Umbrales guardados en este equipo; no se pudieron compartir: ' + (msg || ''), 'warn', 4000); });
+      UI.cerrarModal(); App.ir('dashboard'); return false;
+    } }] });
+};
+
+Pantallas.dashboard = function (m) {
+  Pedidos.reconciliarEstados();
+  Dash._docs = Seguimiento.indice();
+  var porCanal = { TODOS: Dash._docs.length };
+  U.each(Dash.CANALES, function (c) { porCanal[c] = 0; });
+  U.each(Dash._docs, function (d) { porCanal[Dash.canalDe(d)]++; });
+  var docs = Dash.docsCanal(), ot = Dash.otStats(), sy = Dash.syncInfo();
+  var tab = function (c) { return '<button type="button" class="dsh-tab' + (Dash.canal === c ? ' on' : '') + '" data-a="dshCanal" data-x="' + U.esc(c) + '">' + U.esc(c === 'TODOS' ? 'TODOS' : c) + '<b>' + porCanal[c] + '</b></button>'; };
+  var kpi = function (k, t, n, tono, accion, x) { return '<button type="button" class="dsh-k ' + (tono || '') + (Dash.kpi === k ? ' on' : '') + '" data-a="' + accion + '" data-x="' + x + '"><div class="v">' + n + '</div><div class="t">' + U.esc(t) + '</div></button>'; };
+  var kh = U.map(Dash.KPIS, function (q) { return kpi(q[0], q[1], U.filter(docs, q[2]).length, q[3], 'dshKpi', q[0]); }).join('');
+  var ah = U.map(Dash.ALERTAS, function (q) { var n = U.filter(docs, q[2]).length; return kpi(q[0], q[1], n, n ? 'al' : '', 'dshKpi', q[0]); }).join('');
+  var oh = kpi('o1', 'OT ABIERTAS', ot.abiertas, ot.abiertas ? '' : '', 'dshOt', 'abiertas') + kpi('o2', 'ORDENES PEND. DE DESPACHO', ot.pend, ot.pend ? 'al' : '', 'dshOt', 'pend') + kpi('o3', 'MANIFIESTOS GENERADOS', ot.mf, '', 'dshOt', 'mf') + kpi('o4', 'MANIFIESTOS DESACTUALIZADOS', ot.desact, ot.desact ? 'al' : '', 'dshOt', 'desact') + kpi('o5', 'DESPACHOS REALIZADOS', ot.desp, 'ok', 'dshOt', 'desp') + kpi('o6', 'ERRORES DE SINCRONIZACIÓN', sy.err, sy.err ? 'al' : '', 'dshOt', 'sync');
+  var f = Dash.f, sel = function (id, op, v) { return '<select id="' + id + '" class="inp sm">' + U.map(op, function (o) { return '<option value="' + U.esc(o) + '"' + (o === v ? ' selected' : '') + '>' + U.esc(o) + '</option>'; }).join('') + '</select>'; };
+  m.innerHTML = '<div class="dash-h"><div class="t">Dashboard</div><div class="s">Centro de operaciones · ' + U.esc(Dash.canal === 'TODOS' ? 'todos los canales' : Dash.canal) + (sy.n ? ' · ' + sy.n + ' cambio(s) por sincronizar' : '') + '</div></div>' +
+    '<div class="dsh-tabs">' + tab('TODOS') + U.map(Dash.CANALES, tab).join('') + '</div>' +
+    '<div class="dsh-sec">ESTADO DE LOS PEDIDOS</div><div class="dsh-kpis">' + kh + '</div>' +
+    '<div class="dsh-sec">ÓRDENES DE TRANSPORTE Y MANIFIESTOS</div><div class="dsh-kpis">' + oh + '</div>' +
+    '<div class="dsh-sec">ALERTAS</div><div class="dsh-kpis">' + ah + '</div>' +
+    '<button type="button" class="pp-dash" data-a="iniPrep"><span class="pp-n">' + PorPreparar.hoy() + '</span><span class="pp-t"><b>POR PREPARAR HOY</b><span>Pedidos del día sin cubicar · consultar por fechas e imprimir lista de control</span></span><span class="pp-go">VER / IMPRIMIR ›</span></button>' +
+    '<div class="card"><div class="dsh-fil">' +
+      '<div class="q"><label class="lbl" for="dsQ">BUSCAR PEDIDO, O.C., FACTURA U OT</label><input id="dsQ" class="inp sm" type="search" autocomplete="off" value="' + U.esc(f.q) + '"></div>' +
+      '<div><label class="lbl" for="dsE">ESTADO</label>' + sel('dsE', ['TODAS'].concat(Seguimiento.etapas), f.estado) + '</div>' +
+      '<div><label class="lbl" for="dsD">DESDE</label><input id="dsD" class="inp sm" type="date" value="' + U.esc(f.desde) + '"></div>' +
+      '<div><label class="lbl" for="dsH">HASTA</label><input id="dsH" class="inp sm" type="date" value="' + U.esc(f.hasta) + '"></div>' +
+      '<div><label class="lbl" for="dsR">RESPONSABLE</label><input id="dsR" class="inp sm" type="text" value="' + U.esc(f.resp) + '"></div>' +
+      '<div><label class="lbl" for="dsO">ORDEN DE TRANSPORTE</label>' + sel('dsO', ['TODAS', 'CON OT', 'SIN OT'], f.ot) + '</div>' +
+    '</div><div class="btns"><button type="button" class="btn btn-sec" data-a="dshLimpiar">LIMPIAR FILTROS</button><button type="button" class="btn btn-sec" data-a="dshUmbral">UMBRALES</button></div></div>' +
+    '<div id="dshLista"></div>';
+  UI.delegar(m, {
+    dshCanal: function (x) { Dash.canal = x; Dash.kpi = ''; Dash.lim = 50; App.ir('dashboard'); },
+    dshKpi: function (x) { Dash.kpi = Dash.kpi === x ? '' : x; Dash.lim = 50; App.ir('dashboard'); },
+    dshQuitar: function () { Dash.kpi = ''; App.ir('dashboard'); },
+    dshMas: function () { Dash.lim += 50; Dash.pintarLista(); },
+    dshLimpiar: function () { Dash.f = { q: '', estado: 'TODAS', desde: '', hasta: '', resp: '', ot: 'TODAS' }; Dash.kpi = ''; Dash.lim = 50; App.ir('dashboard'); },
+    dshUmbral: function () { Dash.umbrales(); },
+    iniPrep: function () { PorPreparar.abrir(); },
+    dshAbrir: function (x) { var d = U.find(Dash._docs, function (q) { return q.key === x; }); if (d) Seguimiento.detalle(d); },
+    dshOt: function (x) {
+      if (x === 'abiertas') { App.ir('packing'); return; }
+      if (x === 'sync') { App.ir('datos'); return; }
+      if (x === 'pend') { App.ir('despacho'); return; }
+      Manif.vista = 'vigentes'; Manif.otId = null; App.ir('manifiesto');
+    }
+  });
+  var lee = function () { f.q = U.$('dsQ').value; f.estado = U.$('dsE').value; f.desde = U.$('dsD').value; f.hasta = U.$('dsH').value; f.resp = U.$('dsR').value; f.ot = U.$('dsO').value; Dash.lim = 50; Dash.pintarLista(); };
+  var t = null;
+  m.oninput = function (e) { if (!e.target || e.target.id.indexOf('ds') !== 0) return; clearTimeout(t); t = setTimeout(lee, 180); };
+  m.onchange = function (e) { if (e.target && e.target.id && e.target.id.indexOf('ds') === 0) lee(); };
+  m.onkeydown = function (e) { var a = e.target && e.target.getAttribute && e.target.getAttribute('data-a'); if ((e.keyCode === 13 || e.keyCode === 32) && a === 'dshAbrir') { e.preventDefault(); e.target.click(); } };
+  Dash.pintarLista();
+};
+
+var Portal = {
+  MODULOS: [['pedidos', 'PE', 'Pedidos', 'Pedidos y órdenes de compra'], ['cubicacion', 'CU', 'Cubicación', 'Medidas y peso de bultos'], ['packing', 'PK', 'Packing', 'Preparación de OT'], ['despacho', 'DE', 'Despacho', 'Courier y verificación'], ['manifiesto', 'MA', 'Manifiesto', 'Cierre y documentos'], ['seguimiento', 'SG', 'Seguimiento', 'Consulta de documentos'], ['dashboard', 'DB', 'Dashboard', 'Centro de operaciones por canal'], ['rotulado', 'RO', 'Rotulado', 'Etiquetas de producto'], ['catalogo', 'CA', 'Catálogo', 'Productos y códigos'], ['cotizador', 'CT', 'Cotizador', 'Cotización de envíos'], ['datos', 'DA', 'Datos', 'Sincronización y respaldo']],
+  lista: function () { if (!U.esArray(DB.cfg.portalLinks)) DB.cfg.portalLinks = []; return DB.cfg.portalLinks; },
+  ordenadas: function (soloActivos) {
+    var l = U.filter(Portal.lista(), function (x) { return !soloActivos || x.activo !== false; });
+    l.sort(function (a, b) { var oa = Number(a.orden) || 0, ob = Number(b.orden) || 0; return oa !== ob ? oa - ob : String(a.nombre).localeCompare(String(b.nombre), 'es'); });
+    return l;
+  },
+  validarUrl: function (u) {
+    u = U.trim(u);
+    if (!u) return { ok: false, error: 'Falta la URL' };
+    if (u.length > 500) return { ok: false, error: 'La URL es demasiado larga' };
+    if (!/^https:\/\//i.test(u)) return { ok: false, error: 'La URL debe comenzar con https://' };
+    var x; try { x = new URL(u); } catch (e) { return { ok: false, error: 'La URL no es válida' }; }
+    if (x.protocol !== 'https:' || !x.hostname || x.hostname.indexOf('.') < 0) return { ok: false, error: 'La URL no es válida' };
+    if (x.username || x.password) return { ok: false, error: 'La URL no puede incluir usuario ni clave' };
+    return { ok: true, url: x.href };
+  },
+  abrir: function (id) {
+    var l = U.find(Portal.lista(), function (x) { return x.id === id; });
+    if (!l || l.activo === false) return;
+    var v = Portal.validarUrl(l.url);
+    if (!v.ok) { UI.toast(v.error, 'error'); return; }
+    if (l.nueva !== false) window.open(v.url, '_blank', 'noopener,noreferrer'); else window.location.href = v.url;
+  },
+  guardar: function () {
+    DB.guardarCfg();
+    if (typeof Compartida !== 'undefined' && Compartida.activo()) {
+      Compartida.subir(function (ok, msg) {
+        if (!ok) UI.toast('Acceso guardado en este equipo; no se pudo compartir: ' + (msg || 'revise la conexión'), 'warn', 4500);
+      });
+    }
+  },
+  buscar: function () {
+    var q = U.trim(U.$('ptQ') ? U.$('ptQ').value : '');
+    Dash.f = { q: q, estado: 'TODAS', desde: '', hasta: '', resp: '', ot: 'TODAS' }; Dash.canal = 'TODOS'; Dash.kpi = ''; Dash.lim = 50;
+    App.ir('dashboard');
+  },
+  editor: function () {
+    var h = '<div class="muted">' + (Compartida.activo() ? 'Los accesos se comparten con los demás equipos al guardar.' : 'Los accesos se guardan en este equipo. Active la sincronización para compartirlos.') + '</div>';
+    var ls = Portal.ordenadas(false);
+    h += U.map(ls, function (x) {
+      return '<div class="pt-adm"><div class="n' + (x.activo === false ? ' off' : '') + '"><b>' + U.esc(x.icono || '') + ' ' + U.esc(x.nombre) + '</b><br><span class="muted">' + U.esc(x.url) + '</span></div>' +
+        '<button type="button" class="btn btn-sec" style="width:auto;min-height:36px;margin:0" data-pa="ed" data-id="' + U.esc(x.id) + '">EDITAR</button>' +
+        '<button type="button" class="btn btn-sec" style="width:auto;min-height:36px;margin:0" data-pa="on" data-id="' + U.esc(x.id) + '">' + (x.activo === false ? 'ACTIVAR' : 'OCULTAR') + '</button>' +
+        '<button type="button" class="btn btn-warn" style="width:auto;min-height:36px;margin:0" data-pa="del" data-id="' + U.esc(x.id) + '">✕</button></div>';
+    }).join('') || '<div class="muted" style="margin:8px 0">Aún no hay accesos externos.</div>';
+    UI.modal({ titulo: 'Accesos del portal', html: h,
+      botones: [{ txt: 'CERRAR', cls: 'btn-sec', fn: function () { UI.cerrarModal(); App.ir('inicio'); return false; } }, { txt: '+ AGREGAR ACCESO', cls: 'btn-ok', fn: function () { Portal.form(null); return false; } }],
+      alAbrir: function (host) {
+        host.onclick = function (e) {
+          var t = e.target; while (t && t !== host && !(t.getAttribute && t.getAttribute('data-pa'))) t = t.parentNode;
+          if (!t || t === host) return;
+          var a = t.getAttribute('data-pa'), id = t.getAttribute('data-id'), x = U.find(Portal.lista(), function (q) { return q.id === id; });
+          if (!x) return;
+          if (a === 'ed') Portal.form(x);
+          if (a === 'on') { x.activo = x.activo === false; Portal.guardar(); Portal.editor(); }
+          if (a === 'del') UI.confirmar('¿Eliminar el acceso «' + x.nombre + '»?', function () { DB.cfg.portalLinks = U.filter(Portal.lista(), function (q) { return q.id !== id; }); Portal.guardar(); Portal.editor(); }, { titulo: 'Eliminar acceso', si: 'ELIMINAR' });
+        };
+      } });
+  },
+  form: function (x) {
+    var nuevo = !x; x = x || { nombre: '', descripcion: '', icono: '', url: 'https://', nueva: true, activo: true, orden: (Portal.lista().length + 1) * 10 };
+    UI.modal({ titulo: nuevo ? 'Nuevo acceso' : 'Editar acceso',
+      html: '<label class="lbl">NOMBRE</label><input id="pfN" class="inp sm" maxlength="40" value="' + U.esc(x.nombre) + '"><label class="lbl">DESCRIPCIÓN</label><input id="pfD" class="inp sm" maxlength="80" value="' + U.esc(x.descripcion || '') + '"><label class="lbl">ICONO (2 letras o un emoji)</label><input id="pfI" class="inp sm" maxlength="4" value="' + U.esc(x.icono || '') + '"><label class="lbl">URL (https://)</label><input id="pfU" class="inp sm" type="url" maxlength="500" value="' + U.esc(x.url) + '"><label class="lbl">ABRIR EN</label><select id="pfA" class="inp sm"><option value="1"' + (x.nueva !== false ? ' selected' : '') + '>NUEVA PESTAÑA</option><option value="0"' + (x.nueva === false ? ' selected' : '') + '>MISMA VENTANA</option></select><label class="lbl">ORDEN (número menor aparece primero)</label><input id="pfO" class="inp sm" type="number" value="' + (Number(x.orden) || 0) + '">',
+      botones: [{ txt: 'CANCELAR', cls: 'btn-sec', fn: function () { Portal.editor(); return false; } }, { txt: 'GUARDAR', cls: 'btn-ok', fn: function () {
+        var nom = U.trim(U.$('pfN').value); if (!nom) { UI.toast('Falta el nombre', 'error'); return false; }
+        var v = Portal.validarUrl(U.$('pfU').value); if (!v.ok) { UI.toast(v.error, 'error'); return false; }
+        if (nuevo) { x.id = 'pl' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36); Portal.lista().push(x); }
+        x.nombre = nom; x.descripcion = U.trim(U.$('pfD').value); x.icono = U.trim(U.$('pfI').value) || nom.substr(0, 2).toUpperCase(); x.url = v.url; x.nueva = U.$('pfA').value === '1'; x.orden = Number(U.$('pfO').value) || 0; if (x.activo === undefined) x.activo = true;
+        Portal.guardar(); Portal.editor(); return false;
+      } }] });
+  }
+};
+
+Pantallas.inicio = function (m) {
+  var tile = function (a, x, ic, t, sub, pri) { return '<button type="button" class="tile' + (pri ? ' pri' : '') + '" data-a="' + a + '" data-x="' + U.esc(x) + '"><span class="ic">' + U.esc(ic) + '</span><span class="tt">' + U.esc(t) + '</span><span class="ts">' + U.esc(sub || '') + '</span></button>'; };
+  var ext = Portal.ordenadas(true);
+  m.innerHTML = '<div class="dash-h"><div class="t">Inicio</div><div class="s">Portal de aplicaciones · RDMusico Packing ' + U.esc(APP.version) + '</div></div>' +
+    '<div class="card"><label class="lbl" for="ptQ">BUSCAR PEDIDO, O.C., FACTURA U OT</label><input id="ptQ" class="inp" type="search" autocomplete="off"><button type="button" class="btn" data-a="ptBuscar">BUSCAR</button></div>' +
+    '<div class="card"><h2>APLICACIONES</h2><div class="tiles">' + U.map(Portal.MODULOS, function (q, i) { return tile('ptIr', q[0], q[1], q[2], q[3], i === 0); }).join('') + '</div></div>' +
+    '<div class="card pt-ext"><h2>OTRAS HERRAMIENTAS</h2>' + (ext.length ? '<div class="tiles">' + U.map(ext, function (q) { return tile('ptAbrir', q.id, q.icono || q.nombre.substr(0, 2).toUpperCase(), q.nombre, q.descripcion); }).join('') + '</div>' : '<div class="muted">Sin accesos externos configurados.</div>') + '<button type="button" class="btn btn-sec" data-a="ptAdm">ADMINISTRAR ACCESOS</button></div>';
+  UI.delegar(m, {
+    ptIr: function (p) { App.ir(p); },
+    ptAbrir: function (id) { Portal.abrir(id); },
+    ptBuscar: function () { Portal.buscar(); },
+    ptAdm: function () { Seguridad.admin('Administrar accesos del portal', function () { Portal.editor(); }); }
+  });
+  m.onkeydown = function (e) { if (e.keyCode === 13 && e.target && e.target.id === 'ptQ') { e.preventDefault(); Portal.buscar(); } };
 };
 
 var ImpPedidos = {
@@ -6978,7 +7520,8 @@ var ImpPedidos = {
     }
     var pedidos = U.map(grupos, function (g) {
       var v = g.v, av = [], o = U.norm(v.origen || ''), x;
-      var origen = o && canales.indexOf(o) >= 0 ? o : 'WEB';
+      var origen = o && canales.indexOf(o) >= 0 ? o : Pedidos.CANAL_PEND;
+      if (origen === Pedidos.CANAL_PEND) av.push({ t: 'warn', m: (o ? 'canal «' + o + '» no reconocido' : 'sin canal') + ': queda PENDIENTE DE CLASIFICACIÓN' });
       var fecha = ImpPedidos.fecha(v.fecha);
       if (v.fecha && !fecha) av.push({ t: 'warn', m: 'fecha «' + v.fecha + '» no reconocida: se usa hoy' });
       var ent = U.sinAcentos(U.norm(v.entrega || '')), rv = U.sinAcentos(U.norm(v.retiro || ''));
@@ -7073,14 +7616,14 @@ Pantallas.pedidos = function (m) {
     l.sort(function(a,b){ return String(a.fecha||'') < String(b.fecha||'') ? 1 : -1; });
     U.each(l,function(p){
       if ((estadoFiltro === 'ELIMINADOS') !== (p.estado === 'ELIMINADO')) return;
-      if (estadoFiltro === 'ACTIVOS' && (p.estado === 'ENVIADO' || p.estado === 'ENTREGADO' || p.estado === 'CANCELADO')) return;
-      if (estadoFiltro === 'VIGENTES' && ['CUBICADO','EN PREPARACIÓN','ENVIADO','ENTREGADO','CANCELADO'].indexOf(p.estado)>=0) return;
-      if (estadoFiltro === 'HISTÓRICO' && ['CUBICADO','EN PREPARACIÓN','ENVIADO','ENTREGADO','CANCELADO'].indexOf(p.estado)<0) return;
+      if (estadoFiltro === 'ACTIVOS' && (p.estado === 'ENVIADO' || p.estado === 'ENTREGADO' || p.estado === 'CANCELADO' || p.estado === 'CIERRE ADMINISTRATIVO')) return;
+      if (estadoFiltro === 'VIGENTES' && ['CUBICADO','EN PREPARACIÓN','ENVIADO','ENTREGADO','CANCELADO','CIERRE ADMINISTRATIVO'].indexOf(p.estado)>=0) return;
+      if (estadoFiltro === 'HISTÓRICO' && ['CUBICADO','EN PREPARACIÓN','ENVIADO','ENTREGADO','CANCELADO','CIERRE ADMINISTRATIVO'].indexOf(p.estado)<0) return;
       if (estadoFiltro !== 'TODOS' && estadoFiltro !== 'VIGENTES' && estadoFiltro !== 'HISTÓRICO' && estadoFiltro !== 'ACTIVOS' && estadoFiltro !== 'ELIMINADOS' && p.estado !== estadoFiltro) return;
       if (canalFiltro !== 'TODOS' && U.norm(p.origen)!==canalFiltro) return;
       if(q && U.norm([p.numero,p.origen,p.tipo,p.tipoDocumento,p.numeroDocumento,p.estado,Modos.de(p)?Modos.N[Modos.de(p)]+' '+(p.modoObs||''):'',p.envio&&p.envio.destinatario?EnvioDatos.resumen(p.envio.destinatario):''].join(' ')).indexOf(q)<0)return;
       n++;
-      var cls = p.estado === 'ENTREGADO' ? 'COMPLETO' : (p.estado === 'CANCELADO' ? 'ANULADO' : (p.estado === 'ENVIADO' ? 'COMPLETO' : (p.estado === 'CUBICADO' || p.estado === 'EN PREPARACIÓN' ? 'PARCIAL' : 'PENDIENTE')));
+      var cls = p.estado === 'ENTREGADO' ? 'COMPLETO' : ((p.estado === 'CANCELADO' || p.estado === 'CIERRE ADMINISTRATIVO') ? 'ANULADO' : (p.estado === 'ENVIADO' ? 'COMPLETO' : (p.estado === 'CUBICADO' || p.estado === 'EN PREPARACIÓN' ? 'PARCIAL' : 'PENDIENTE')));
       var cubYa = p.estado==='CUBICADO'||p.estado==='EN PREPARACIÓN'||p.estado==='ENVIADO'||p.estado==='ENTREGADO';
       if (p.estado === 'ELIMINADO') {
         hh += '<!--pe--><div class="doc" style="border-left:7px solid #6c757d;background:#f4f4f4"><div class="dh"><div class="cnt"><span class="est ANULADO">ELIMINADO</span></div><div class="o">'+U.esc(p.numero)+'</div><div class="s">'+U.esc(p.origen)+' · '+U.esc(U.fechaCL(p.fecha))+(p.numeroDocumento?' · '+U.esc(p.tipoDocumento)+' '+U.esc(p.numeroDocumento):'')+'</div></div><div class="db"><div class="muted">'+U.esc(p.observacion||'')+'</div><div class="btns"><button class="btn btn-sec btn-sm" data-a="pedRestaurar" data-x="'+p.id+'">RESTAURAR</button></div></div></div>';
@@ -7098,7 +7641,7 @@ Pantallas.pedidos = function (m) {
   m.innerHTML = '<div class="otbar"><div class="n">PEDIDOS / ÓRDENES DE COMPRA</div><div class="muted">Registro previo a Cubicación. El documento de venta puede agregarse después.</div></div>'+
     '<div class="card"><div class="btns"><button class="btn btn-ok" data-a="pedNuevo">+ NUEVO</button><button class="btn btn-sec" data-a="pedPegar">PEGAR DESDE EXCEL</button></div>'+
     '<div class="fila pe-fil"><div class="c2"><label class="lbl">BUSCAR</label><input id="peBuscar" class="inp sm" placeholder="Pedido, O.C., documento, origen…"></div>'+
-    '<div class="c"><label class="lbl">ETAPA / ESTADO</label><select id="peFiltro" class="inp sm">'+U.map(['VIGENTES','ACTIVOS','HISTÓRICO','TODOS'].concat(Pedidos.estados).concat(['ELIMINADOS']),function(e){return '<option value="'+U.esc(e)+'"'+(e===estadoFiltro?' selected':'')+'>'+U.esc(Listas.etq('ESTADO',e))+'</option>';}).join('')+'</select></div><div class="c"><label class="lbl">CANAL</label><select id="peCanal" class="inp sm"><option>TODOS</option>'+U.map(Listas.activos('CANAL',U.map(Pedidos.lista,function(x){return x.origen;})),function(c){return '<option>'+U.esc(c)+'</option>';}).join('')+'</select></div></div>'+
+    '<div class="c"><label class="lbl">ETAPA / ESTADO</label><select id="peFiltro" class="inp sm">'+U.map(['VIGENTES','ACTIVOS','HISTÓRICO','TODOS'].concat(Pedidos.estados).concat(['CIERRE ADMINISTRATIVO','ELIMINADOS']),function(e){return '<option value="'+U.esc(e)+'"'+(e===estadoFiltro?' selected':'')+'>'+U.esc(Listas.etq('ESTADO',e))+'</option>';}).join('')+'</select></div><div class="c"><label class="lbl">CANAL</label><select id="peCanal" class="inp sm"><option>TODOS</option>'+U.map(Listas.activos('CANAL',U.map(Pedidos.lista,function(x){return x.origen;})),function(c){return '<option>'+U.esc(c)+'</option>';}).join('')+'</select></div></div>'+
     '<div id="peConteo" class="muted" style="margin:8px 0"></div><div id="peLista" class="lista-int"></div></div>';
   var editar=function(p){
     p=p||{origen:'MANUAL',tipo:'PEDIDO',numero:'',fecha:U.fechaISO(),tipoDocumento:'',numeroDocumento:'',estado:'RECIBIDO',observacion:''};
@@ -7366,6 +7909,7 @@ Pantallas.cubicacion = function (m) {
       if (er) { UI.toast(er.msg, 'error'); return; }
       if (d.valor && Valores.num(d.valor) == null) { UI.toast('Valor referencial inválido: use solo números (ej. 45.990)', 'error'); U.$('cuValor').focus(); return; }
       if (!U.trim(d.numeroDocumento) && !d.pedidoId) { var pe0 = EnvioDatos.buscarPedido(d.orden, d.tipoDocumento, ''); if (pe0) d.pedidoId = pe0.id; }
+      var peCA = CubUI.pedidoCA(d); if (peCA) { UI.toast('El pedido ' + peCA.numero + ' tiene CIERRE ADMINISTRATIVO: no se puede cubicar. Reábralo primero.', 'error', 5000); return; }
       var b = CubPool.agregar(d); if (d.pedidoId) Pedidos.marcarCubicado(d.pedidoId);
       U.each(['cuAncho', 'cuAlto', 'cuLargo', 'cuPeso', 'cuValor'], function (id) { if (U.$(id)) U.$(id).value = ''; });
       calc(); pintar(); valorAyuda(); U.$('cuAncho').focus(); UI.toast('Bulto ' + Plantillas.nTxt(b) + ' del documento cubicado', 'ok');
@@ -7385,8 +7929,25 @@ Pantallas.cubicacion = function (m) {
       if (prodRes.length === 1 || (prodRes.length && (Medidas.sinCeros(prodRes[0].codigo) === Medidas.sinCeros(q) || Medidas.cod(prodRes[0].codigoBarra) === Medidas.cod(q)))) prodElegir(prodRes[0]);
       else if (!prodRes.length) UI.toast('Producto no encontrado', 'warn');
     },
-    repetir: function () { var x = CubPool.ultimo; if (!x) { UI.toast('No hay medidas anteriores', 'warn'); return; } U.$('cuAncho').value = x.ancho; U.$('cuAlto').value = x.alto; U.$('cuLargo').value = x.largo; U.$('cuPeso').value = x.peso; if (x.producto) { CubUI.prod = { codigo: x.producto, descripcion: x.productoDesc || '', med: null, repetido: true }; prodPintarSel(); } calc(); U.$('cuAncho').focus(); },
-    igual: function () { acciones.repetir(); if (CubPool.ultimo) setTimeout(acciones.agregar, 20); },
+    repetir: function () {
+      var x = CubPool.ultimo; if (!x) { UI.toast('No hay medidas anteriores', 'warn'); return; }
+      U.$('cuAncho').value = x.ancho; U.$('cuAlto').value = x.alto; U.$('cuLargo').value = x.largo;
+      calc(); U.$('cuPeso').focus();
+    },
+    igual: function () {
+      var x = CubPool.ultimo; if (!x) { UI.toast('No hay un bulto anterior para repetir', 'warn'); return; }
+      var now = +new Date(); if (now - CubUI.ultimoClick < 600) return; CubUI.ultimoClick = now;
+      var d = leer();
+      d.ancho = x.ancho; d.alto = x.alto; d.largo = x.largo; d.peso = x.peso; d.valor = x.valor != null ? x.valor : '';
+      d.producto = x.producto || ''; d.productoDesc = x.productoDesc || '';
+      var er = CubPool.validar(d);
+      if (er) { UI.toast(er.msg, 'error'); if (er.campo === 'orden' && U.$('cuOrden')) U.$('cuOrden').focus(); return; }
+      if (!U.trim(d.numeroDocumento) && !d.pedidoId) { var pe0 = EnvioDatos.buscarPedido(d.orden, d.tipoDocumento, ''); if (pe0) d.pedidoId = pe0.id; }
+      var peCA = CubUI.pedidoCA(d); if (peCA) { UI.toast('El pedido ' + peCA.numero + ' tiene CIERRE ADMINISTRATIVO: no se puede cubicar. Reábralo primero.', 'error', 5000); return; }
+      var b = CubPool.agregar(d); if (d.pedidoId) Pedidos.marcarCubicado(d.pedidoId);
+      calc(); pintar(); valorAyuda(); U.$('cuAncho').focus();
+      UI.toast('Otro igual: bulto ' + Plantillas.nTxt(b) + ' del documento cubicado', 'ok');
+    },
     limpiarDoc: function () {
       U.$('cuOrden').value = '';
       U.$('cuTipo').value = 'FACTURA';
@@ -8058,7 +8619,7 @@ Pantallas.packing = function (m) {
     m.appendChild(avc);
     UI.delegar(avc, {
       pkNueva: function () { var o = OT.nueva(); OT.setActiva(o.id); App.ir('packing'); },
-      pkVerManif: function (id) { Manif.vista = 'historico'; Manif.otId = id; App.ir('manifiesto'); }
+      pkVerManif: function (id) { Manif.vista = OT.enHistorico(OT.porId(id)) ? 'historico' : 'vigentes'; Manif.otId = id; App.ir('manifiesto'); }
     });
   }
   if (ot) {
@@ -8491,7 +9052,7 @@ var DespachoGrupo = {
 Pantallas.despacho = function (m) { DespachoGrupo.pantalla(m); };
 
 var Compartida = {
-  CAMPOS: ['empresa', 'subtitulo', 'factorVol', 'whatsapp', 'claveAdmin', 'nombreAdmin', 'formatoBulto', 'barraBulto', 'remitente', 'urlSeguimiento', 'rotuloFmt', 'manifCfg', 'correosTab', 'courierRef'],
+  CAMPOS: ['empresa', 'subtitulo', 'factorVol', 'whatsapp', 'claveAdmin', 'nombreAdmin', 'formatoBulto', 'barraBulto', 'remitente', 'urlSeguimiento', 'rotuloFmt', 'manifCfg', 'correosTab', 'courierRef', 'portalLinks', 'dashUmbral'],
   datos: function () { var o = {}; U.each(Compartida.CAMPOS, function (k) { if (DB.cfg[k] != null) o[k] = DB.cfg[k]; }); return o; },
   activo: function () { return Sync.modo() !== 'local' && !!DB.cfg.sync.token; },
   subir: function (cb) {
@@ -8652,8 +9213,8 @@ var Alta = {
 
 var Seguimiento = {
   kpi: '',
-  etapas: ['PEDIDO', 'CUBICADO', 'EN PACKING', 'DESPACHO PARCIAL', 'VERIFICADO', 'DESPACHADO', 'ENTREGADO', 'CANCELADO'],
-  clases: { 'PEDIDO': 'PENDIENTE', 'CUBICADO': 'PARCIAL', 'EN PACKING': 'PARCIAL', 'DESPACHO PARCIAL': 'PENDIENTE', 'VERIFICADO': 'COMPLETO', 'DESPACHADO': 'COMPLETO', 'ENTREGADO': 'COMPLETO', 'CANCELADO': 'ANULADO' },
+  etapas: ['PEDIDO', 'CUBICADO', 'EN PACKING', 'DESPACHO PARCIAL', 'VERIFICADO', 'DESPACHADO', 'ENTREGADO', 'CANCELADO', 'CIERRE ADMINISTRATIVO'],
+  clases: { 'PEDIDO': 'PENDIENTE', 'CUBICADO': 'PARCIAL', 'EN PACKING': 'PARCIAL', 'DESPACHO PARCIAL': 'PENDIENTE', 'VERIFICADO': 'COMPLETO', 'DESPACHADO': 'COMPLETO', 'ENTREGADO': 'COMPLETO', 'CANCELADO': 'ANULADO', 'CIERRE ADMINISTRATIVO': 'ANULADO' },
   pasos: ['PEDIDO', 'CUBICADO', 'EN PACKING', 'VERIFICADO', 'DESPACHADO'],
   campos: [['TODOS', 'Todos los campos'], ['ORDEN', 'Orden / Ticket'], ['DOCUMENTO', 'N° Factura / Boleta'], ['COURIER', 'OT Courier'], ['OT', 'OT interna'], ['CORREOS', 'Correos: seguimiento o N° Correos']],
   filtro: { campo: 'TODOS', valor: '', etapa: 'TODAS', courier: 'TODOS', desde: '', hasta: '' },
@@ -8681,6 +9242,7 @@ var Seguimiento = {
       U.each(ot.bultos || [], function (b) {
         var d = reg(b.orden, b.tipoDocumento, b.numeroDocumento);
         d.bultos.push({ b: b, ot: ot });
+        if (!d.origen && b.origen) d.origen = U.norm(b.origen);
         if (d.ots.indexOf(ot) < 0) d.ots.push(ot);
         Seguimiento._add(d.couriers, U.norm(b.courier));
         Seguimiento._add(d.ordenesCourier, U.norm(b.ordenCourierEscaneada || b.ordenCourier));
@@ -8691,6 +9253,7 @@ var Seguimiento = {
       if (c.estado === 'ELIMINADO') return;
       var d = reg(c.orden, c.tipoDocumento, c.numeroDocumento);
       d.cub.push(c);
+      if (!d.origen && c.origen) d.origen = U.norm(c.origen);
       if (c.pedidoId && pedPorId[c.pedidoId] && !d.pedido) { d.pedido = pedPorId[c.pedidoId]; usados[c.pedidoId] = 1; }
     });
     U.each(Pedidos.vigentes(), function (p) {
@@ -8701,6 +9264,7 @@ var Seguimiento = {
     U.each(lista, function (d) {
       var fs = [];
       if (d.pedido) { d.origen = U.norm(d.pedido.origen); if (d.pedido.fecha) fs.push(Seguimiento._f(d.pedido.fecha)); }
+      else if (!d.origen) d.origen = 'MANUAL';
       U.each(d.cub, function (c) { if (c.fecha) fs.push(Seguimiento._f(c.fecha)); });
       U.each(d.bultos, function (x) { if (x.b.fecha) fs.push(Seguimiento._f(x.b.fecha)); });
       U.each(d.ots, function (o) { if (o.fecha) fs.push(Seguimiento._f(o.fecha)); });
@@ -8715,6 +9279,7 @@ var Seguimiento = {
   etapa: function (d) {
     var pe = d.pedido ? d.pedido.estado : '';
     if (pe === 'CANCELADO') return 'CANCELADO';
+    if (pe === 'CIERRE ADMINISTRATIVO') return 'CIERRE ADMINISTRATIVO';
     if (pe === 'ENTREGADO') return 'ENTREGADO';
     if (d.bultos.length) {
       var cerradas = true;
@@ -8766,7 +9331,7 @@ var Seguimiento = {
     });
   },
   barra: function (e) {
-    var n = Seguimiento.nivel(e), h = '<div class="seg-pasos' + (e === 'CANCELADO' ? ' anul' : '') + '">';
+    var n = Seguimiento.nivel(e), h = '<div class="seg-pasos' + (e === 'CANCELADO' || e === 'CIERRE ADMINISTRATIVO' ? ' anul' : '') + '">';
     U.each(Seguimiento.pasos, function (p, i) { h += '<span class="' + (i < n ? 'on' : '') + '" title="' + U.esc(p) + '"></span>'; });
     return h + '</div>';
   },
@@ -8806,7 +9371,10 @@ var Seguimiento = {
     var ev = [], p = d.pedido, cubs = {}, k;
     if (p) {
       ev.push({ ts: Seguimiento._ts(p.creado, p.fecha), t: 'Pedido registrado', s: (p.origen || '') + ' · ' + (p.tipo || 'PEDIDO') + ' ' + (p.numero || '') });
-      if (p.estado === 'ENTREGADO' || p.estado === 'CANCELADO') ev.push({ ts: Seguimiento._ts(p.actualizado, p.fecha), t: p.estado === 'ENTREGADO' ? 'Entregado' : 'Cancelado', s: p.observacion || '' });
+      if (p.estado === 'ENTREGADO' || p.estado === 'CANCELADO') {
+        var hayCierreEstado = U.find(p.historial || [], function (x) { return x.estadoNuevo === p.estado || (p.estado === 'CANCELADO' && x.accion === 'ELIMINADO'); });
+        if (!hayCierreEstado) ev.push({ ts: Seguimiento._ts(p.actualizado, p.fecha), t: p.estado === 'ENTREGADO' ? 'Entregado' : 'Cancelado', s: p.observacion || '' });
+      }
     }
     U.each(d.cub, function (c) { var id = c.cubicacionId || 'CUBICACIÓN'; if (!cubs[id]) cubs[id] = { ts: Seguimiento._ts('', c.fecha, c.hora), n: 0 }; cubs[id].n++; });
     for (k in cubs) ev.push({ ts: cubs[k].ts, t: 'Cubicación ' + k, s: cubs[k].n + ' bulto(s) medido(s)' });
@@ -8826,6 +9394,22 @@ var Seguimiento = {
       if (e.idTemprano || !e.seguimiento) ev.push({ ts: Seguimiento._ts(e.creado), t: 'Envío preparado en Correos', s: 'ID ' + (e.idTemprano || e.numeroEnvio || '—') + ' · ' + (e.bultos || (e.bultoIds || []).length) + ' bulto(s)' });
       if (e.seguimiento) ev.push({ ts: Seguimiento._ts(e.actualizado), t: 'En historial de Correos (etiqueta emitida; pago en sucursal sin verificar)', s: 'Seguimiento ' + e.seguimiento + (e.usuario ? ' · ' + e.usuario : '') });
     });
+    if (p) {
+      U.each(p.historial || [], function (h) {
+        var ac = h.accion || '', titulo = ac, detalle = h.motivo || '';
+        if (ac === 'REAPERTURA') titulo = 'Cierre administrativo reabierto';
+        else if (ac === 'CIERRE ADMINISTRATIVO') titulo = 'Cierre administrativo ' + (h.ref || '');
+        else if (ac === 'CAMBIO_ESTADO') {
+          titulo = 'Cambio de estado: ' + (h.estadoNuevo || p.estado || '—');
+          detalle = (h.estadoAnterior ? h.estadoAnterior + ' → ' : '') + (h.estadoNuevo || '') + (detalle ? ' · ' + detalle : '');
+        } else if (ac === 'ELIMINADO') titulo = 'Registro eliminado';
+        else if (ac === 'RESTAURADO') titulo = 'Registro restaurado';
+        ev.push({ ts: Seguimiento._ts(h.fecha), t: titulo, s: detalle + (h.usuario ? ' · ' + h.usuario : '') });
+      });
+      if (p.responsable) ev.push({ ts: Seguimiento._ts(p.actualizado, p.fecha), t: 'Responsable', s: p.responsable });
+      if (['ENTREGADO', 'CANCELADO', 'CIERRE ADMINISTRATIVO', 'ENVIADO'].indexOf(p.estado) < 0 && p.actualizado) ev.push({ ts: Seguimiento._ts(p.actualizado, p.fecha), t: 'Estado del pedido: ' + p.estado, s: 'última actualización registrada' });
+    }
+    U.each(d.ots, function (o) { U.each(o.correcciones || [], function (c) { if (c.accion) ev.push({ ts: Seguimiento._ts(c.fecha), t: c.accion === 'ARCHIVAR_OT' ? o.numero + ' archivada en el histórico' : o.numero + ' devuelta a vigentes', s: c.usuario || '' }); }); });
     ev.sort(function (a, b) { return a.ts < b.ts ? -1 : (a.ts > b.ts ? 1 : 0); });
     return ev;
   },
@@ -8874,15 +9458,18 @@ var Seguimiento = {
       return false;
     } });
     if (abierta) bt.push({ txt: 'IR A PACKING', cls: 'btn-ok', fn: function () { OT.setActiva(abierta.id); UI.cerrarModal(); App.ir('packing'); return false; } });
-    else if (d.ots.length) bt.push({ txt: 'IR A MANIFIESTO', cls: 'btn-ok', fn: function () { var oM = d.ots[d.ots.length - 1]; Manif.vista = oM.manifiesto && oM.manifiesto.generado && !oM.manifiesto.desactualizado ? 'historico' : 'vigentes'; Manif.otId = oM.id; UI.cerrarModal(); App.ir('manifiesto'); return false; } });
-    else if (d.pedido && !d.cub.length) bt.push({ txt: 'CUBICAR →', cls: 'btn-ok', fn: function () { CubUI.pedidoId = d.pedido.id; UI.cerrarModal(); App.ir('cubicacion'); return false; } });
+    else if (d.ots.length) bt.push({ txt: 'IR A MANIFIESTO', cls: 'btn-ok', fn: function () { var oM = d.ots[d.ots.length - 1]; Manif.vista = OT.enHistorico(oM) ? 'historico' : 'vigentes'; Manif.otId = oM.id; UI.cerrarModal(); App.ir('manifiesto'); return false; } });
+    else if (d.pedido && !d.cub.length && !Pedidos.esCierreAdm(d.pedido)) bt.push({ txt: 'CUBICAR →', cls: 'btn-ok', fn: function () { CubUI.pedidoId = d.pedido.id; UI.cerrarModal(); App.ir('cubicacion'); return false; } });
     var volver = function () {
       if (App.pantalla === 'seguimiento') App.ir('seguimiento');
       var n = U.find(Seguimiento.indice(), function (x) { return U.norm(x.orden) === U.norm(d.orden) && U.norm(x.tipoDocumento) === U.norm(d.tipoDocumento) && U.norm(x.numeroDocumento) === U.norm(d.numeroDocumento); });
       if (n) Seguimiento.detalle(n);
     };
     if (d.bultos.length || d.cub.length) bt.push({ txt: 'EVIDENCIA PDF', cls: 'btn-sec', fn: function () { Evid.pdf(Evid.bultosDoc(d.orden, d.tipoDocumento, d.numeroDocumento), DB.cfg.evidFormato); return false; } });
-    if (U.trim(d.orden) && d.etapa !== 'CANCELADO') bt.push({ txt: '+ AGREGAR BULTO', cls: 'btn-sec', fn: function () { CubUI.nuevoBulto({ orden: d.orden, tipoDocumento: d.tipoDocumento, numeroDocumento: d.numeroDocumento, pedidoId: d.pedido ? d.pedido.id : '' }, { ots: U.filter(d.ots, function (o) { return !Flujo.otFinal(o); }), alFin: volver }); return false; } });
+    if (U.trim(d.orden) && d.etapa !== 'CANCELADO' && d.etapa !== 'CIERRE ADMINISTRATIVO') bt.push({ txt: '+ AGREGAR BULTO', cls: 'btn-sec', fn: function () { CubUI.nuevoBulto({ orden: d.orden, tipoDocumento: d.tipoDocumento, numeroDocumento: d.numeroDocumento, pedidoId: d.pedido ? d.pedido.id : '' }, { ots: U.filter(d.ots, function (o) { return !Flujo.otFinal(o); }), alFin: volver }); return false; } });
+    if (d.pedido && Pedidos.esCierreAdm(d.pedido)) bt.push({ txt: 'REABRIR REGISTRO', cls: 'btn-warn', fn: function () { Dash.reabrirCA(d.pedido, volver); return false; } });
+    else if (d.pedido && !Pedidos.validarCierre(d.pedido)) bt.push({ txt: 'CIERRE ADMINISTRATIVO', cls: 'btn-warn', fn: function () { Dash.cerrarCA(d.pedido, volver); return false; } });
+    if (d.pedido && !Pedidos.esCierreAdm(d.pedido)) bt.push({ txt: d.pedido.responsable ? 'RESPONSABLE: ' + d.pedido.responsable : 'ASIGNAR RESPONSABLE', cls: 'btn-sec', fn: function () { Dash.asignar(d.pedido, volver); return false; } });
     bt.push({ txt: 'CERRAR', cls: 'btn-sec' });
     UI.modal({ titulo: 'Seguimiento de documento', html: h, botones: bt, alAbrir: function (host) {
       var abrir = function (tr) { var sb = tr.getAttribute('data-sb'), sc = tr.getAttribute('data-sc'); if (sb) { var p = sb.split('|'); CubUI.editarBulto(null, { otId: p[0], bultoId: p[1], alFin: volver }); } else if (sc) CubUI.editarBulto(sc, { alFin: volver }); };
@@ -9004,7 +9591,7 @@ Pantallas.seguimiento = function (m) {
   var kpi = function (n, t, s, c, k) { var act = (Seguimiento.kpi || '') === k; return '<div class="kpi ' + (c || '') + (act ? ' act' : '') + '" role="button" tabindex="0" aria-pressed="' + act + '" data-a="segKpi" data-x="' + k + '"><div class="v">' + n + '</div><div class="t">' + U.esc(t) + '</div><div class="s">' + U.esc(act && k ? 'Filtro activo · tocar para quitar' : s) + '</div></div>'; };
   var nBultos = function (d) { return d.bultos.length || d.cub.length; };
   var esDesp = function (d) { return d.etapa === 'DESPACHADO' || d.etapa === 'ENTREGADO'; };
-  var KPI_FILTRO = { bultos: function (d) { return nBultos(d) > 0; }, proceso: function (d) { return !esDesp(d) && d.etapa !== 'CANCELADO'; }, despachados: esDesp };
+  var KPI_FILTRO = { bultos: function (d) { return nBultos(d) > 0; }, proceso: function (d) { return !esDesp(d) && d.etapa !== 'CANCELADO' && d.etapa !== 'CIERRE ADMINISTRATIVO'; }, despachados: esDesp };
   var KPI_TXT = { bultos: 'CON BULTOS', proceso: 'EN PROCESO', despachados: 'DESPACHADOS' };
   var render = function () {
     var base = Seguimiento.filtrar(todos);
@@ -9012,7 +9599,7 @@ Pantallas.seguimiento = function (m) {
     U.each(base, function (d) {
       nb += nBultos(d);
       if (esDesp(d)) desp++;
-      else if (d.etapa !== 'CANCELADO') pend++;
+      else if (d.etapa !== 'CANCELADO' && d.etapa !== 'CIERRE ADMINISTRATIVO') pend++;
     });
     if (!KPI_FILTRO[Seguimiento.kpi]) Seguimiento.kpi = '';
     vista = Seguimiento.kpi ? U.filter(base, KPI_FILTRO[Seguimiento.kpi]) : base;
@@ -9221,7 +9808,7 @@ var AsisX = {
     U.each(l, function (d) {
       if (x.tipoDoc && U.norm(d.tipoDocumento) !== U.norm(x.tipoDoc)) return;
       if (x.courier && d.couriers.indexOf(x.courier) < 0 && !(x.courier === 'CORREOS DE CHILE' && (d.correos || []).length)) return;
-      if (x.etapa === 'PENDIENTE') { if (d.etapa === 'DESPACHADO' || d.etapa === 'ENTREGADO' || d.etapa === 'CANCELADO') return; }
+      if (x.etapa === 'PENDIENTE') { if (d.etapa === 'DESPACHADO' || d.etapa === 'ENTREGADO' || d.etapa === 'CANCELADO' || d.etapa === 'CIERRE ADMINISTRATIVO') return; }
       else if (x.etapa === 'DESPACHADO') { if (d.etapa !== 'DESPACHADO' && d.etapa !== 'ENTREGADO') return; }
       else if (x.etapa && d.etapa !== x.etapa) return;
       if (x.destino) { var de = d.pedido && d.pedido.envio && d.pedido.envio.destinatario; if (!de) return; if (x.destino.comuna ? Comunas.clave(de.comuna) !== Comunas.clave(x.destino.comuna) : (de.region !== x.destino.region)) return; }
@@ -9308,7 +9895,7 @@ var AsisIA = {
     var x = AsisX.extraer(preg), tn = Asistente.norm(preg), hoy = U.fechaISO(), d0 = new Date(); d0.setDate(d0.getDate() - 90);
     var desde = x.fecha ? x.fecha.desde : U.fechaISO(d0), hasta = x.fecha ? x.fecha.hasta : hoy, docs = [];
     U.each(Seguimiento.indice(), function (d) {
-      var abierto = d.etapa !== 'DESPACHADO' && d.etapa !== 'ENTREGADO' && d.etapa !== 'CANCELADO', fd = '';
+      var abierto = d.etapa !== 'DESPACHADO' && d.etapa !== 'ENTREGADO' && d.etapa !== 'CANCELADO' && d.etapa !== 'CIERRE ADMINISTRATIVO', fd = '';
       U.each(d.ots, function (o) { if (o.manifiesto && o.manifiesto.generado && o.manifiesto.fecha) { var z = Seguimiento._f(o.manifiesto.fecha); if (z > fd) fd = z; } });
       var enRango = (d.fecha && d.fecha >= desde && d.fecha <= hasta) || (fd && fd >= desde && fd <= hasta);
       if (!enRango && !(abierto && !x.fecha)) return;
@@ -9572,7 +10159,7 @@ var Asistente = {
   },
   resumenHtml: function () {
     var pa = 0, cp = 0, oa = 0, bs = 0, bv = 0, cs = 0, cg = 0, sinEtq = 0;
-    U.each(Pedidos.vigentes(), function (p) { if (p.estado !== 'ENTREGADO' && p.estado !== 'CANCELADO') pa++; });
+    U.each(Pedidos.vigentes(), function (p) { if (p.estado !== 'ENTREGADO' && p.estado !== 'CANCELADO' && p.estado !== 'CIERRE ADMINISTRATIVO') pa++; });
     U.each(CubPool.lista, function (c) { if (c.estado === 'DISPONIBLE' && !c.otId) cp++; });
     U.each(OT.lista, function (o) { if (o.estado !== 'CERRADA') { oa++; U.each(o.bultos || [], function (b) { bs++; if (b.verificadoCourier || b.despachoId) bv++; else if (!CorreosSat.deBulto(b) && !U.trim(b.ordenCourierEscaneada || b.ordenCourier)) sinEtq++; }); } });
     U.each(CorreosSat.lista, function (e) { if (!CorreosSat.ACTIVOS[e.estado]) return; if (e.seguimiento) cg++; else cs++; });
@@ -9866,7 +10453,7 @@ Manif.corregir = function (ot) {
 
 Pantallas.manifiesto = function (m) {
   var todas = OT.ordenadas(), l = U.filter(todas, function (o) {
-    var hist = o.manifiesto && o.manifiesto.generado && !o.manifiesto.desactualizado;
+    var hist = OT.enHistorico(o);
     return Manif.vista === 'historico' ? hist : !hist;
   });
   if (!Manif.otId || !OT.porId(Manif.otId) || !U.find(l, function (x) { return x.id === Manif.otId; })) Manif.otId = l.length ? l[0].id : null;
@@ -9880,7 +10467,7 @@ Pantallas.manifiesto = function (m) {
   OT.recalcular(ot);
   var mf = ot.manifiesto, t = ot.totales, tr = ot.transporte || (ot.transporte = { transportista: '', patente: '', conductor: '' });
   h += '<div class="mf-sel"><label class="lbl">ORDEN DE TRANSPORTE</label><select id="mfSel" class="inp">';
-  U.each(l, function (o) { h += '<option value="' + o.id + '"' + (o.id === ot.id ? ' selected' : '') + '>' + U.esc(o.numero) + ' · ' + o.estado + ' · ' + o.bultos.length + ' bultos</option>'; });
+  U.each(l, function (o) { h += '<option value="' + o.id + '"' + (o.id === ot.id ? ' selected' : '') + '>' + U.esc(o.numero) + ' · ' + o.estado + (o.manifiesto && o.manifiesto.generado ? (o.manifiesto.desactualizado ? ' · MANIF. DESACTUALIZADO' : ' · MANIF. v' + o.manifiesto.version) : '') + ' · ' + o.bultos.length + ' bultos</option>'; });
   h += '</select></div></div>';
   var est = !mf.generado ? '<span class="muted">No generado</span>' : (mf.desactualizado ? '<span class="est DESACT">DESACTUALIZADO</span>' :
     '<span class="est ABIERTA">GENERADO v' + mf.version + '</span>');
@@ -9914,13 +10501,14 @@ Pantallas.manifiesto = function (m) {
       '<div class="muted" id="mfSelTxt"></div>' + Manif.selectorCourier(ot, 'mfCour', Manif.cour) +
       ZoomImp.html() + '<div class="btns"><button class="btn" data-a="imp58">IMPRIMIR 58 mm</button><button class="btn" data-a="imp80">IMPRIMIR 80 mm</button><button class="btn" data-a="impA4">IMPRIMIR A4</button></div>' +
       (mf.desactualizado ? '<button class="btn btn-ok btn-xl" data-a="generar">REGENERAR MANIFIESTO</button>' : '') +
+      (OT.enHistorico(ot) ? '<button class="btn btn-sec" data-a="mfVolver">VOLVER A VIGENTES</button>' : (mf.generado && !mf.desactualizado ? '<button class="btn btn-sec" data-a="mfArchivar">ARCHIVAR EN HISTÓRICO</button>' : '')) +
       '<button class="btn btn-warn" data-a="reabrir">REABRIR OT</button>';
   }
   h += '<button class="btn btn-sec" data-a="todas"' + (t.bultos ? '' : ' disabled') + '>IMPRIMIR TODAS LAS ETIQUETAS</button>' +
     '<div class="btns"><button class="btn btn-sec" data-a="activar">USAR EN PACKING</button><button class="btn btn-sec" data-a="corregir">CORREGIR DATOS (ADMIN)</button><button class="btn btn-dan" data-a="eliminar">ELIMINAR OT</button></div></div>';
   m.innerHTML = h;
   var tb = U.$('mfBul');
-  if (tb) { var abrirB = function (t) { while (t && t !== tb && !(t.getAttribute && t.getAttribute('data-mb'))) t = t.parentNode; if (t && t !== tb) CubUI.editarBulto(null, { otId: ot.id, bultoId: t.getAttribute('data-mb'), alFin: function () { var o = OT.porId(ot.id) || ot; Manif.vista = o.manifiesto && o.manifiesto.generado && !o.manifiesto.desactualizado ? 'historico' : 'vigentes'; Manif.otId = o.id; App.ir('manifiesto'); } }); };
+  if (tb) { var abrirB = function (t) { while (t && t !== tb && !(t.getAttribute && t.getAttribute('data-mb'))) t = t.parentNode; if (t && t !== tb) CubUI.editarBulto(null, { otId: ot.id, bultoId: t.getAttribute('data-mb'), alFin: function () { var o = OT.porId(ot.id) || ot; Manif.vista = OT.enHistorico(o) ? 'historico' : 'vigentes'; Manif.otId = o.id; App.ir('manifiesto'); } }); };
     tb.onclick = function (e) { abrirB(e.target); }; tb.onkeydown = function (e) { if (e.key === 'Enter') abrirB(e.target); }; }
   var selTxt = function () { var e = U.$('mfSelTxt'); if (e) e.innerHTML = Manif.sel.keys.length + ' de ' + ot.documentos.length + ' documento(s) marcados'; };
   if (Manif.sel && Manif.sel.ot === ot.id) selTxt();
@@ -9950,8 +10538,8 @@ Pantallas.manifiesto = function (m) {
       }
       var err = OT.generarManifiesto(ot);
       if (err) { UI.toast(err, 'error'); return; }
-      Manif.vista = 'historico'; Manif.otId = ot.id;
-      UI.toast('Manifiesto v' + ot.manifiesto.version + ' generado · OT CERRADA', 'ok', 2500);
+      Manif.vista = OT.enHistorico(ot) ? 'historico' : 'vigentes'; Manif.otId = ot.id;
+      UI.toast('Manifiesto v' + ot.manifiesto.version + ' generado · la OT sigue en gestión', 'ok', 2500);
       Sync.programar(200);
       App.ir('manifiesto');
     },
@@ -9961,6 +10549,17 @@ Pantallas.manifiesto = function (m) {
     imp80: function () { if (!Manif.puedeImprimir(ot) || !Manif.sel.keys.length) { if (!Manif.sel.keys.length) UI.toast('Marque al menos un documento', 'error'); return; } Impresion.imprimir(Plantillas.manifiesto58(ot, keysImp(), { courier: Manif.opCourier(Manif.cour) }), { tipo: 'rollo', ancho: 80, margen: 3 }); },
     mfCfg: function () { ManifCfg.editar(); },
     impA4: function () { if (!Manif.puedeImprimir(ot) || !Manif.sel.keys.length) { if (!Manif.sel.keys.length) UI.toast('Marque al menos un documento', 'error'); return; } Impresion.imprimir(Plantillas.manifiestoA4(ot, keysImp(), { courier: Manif.opCourier(Manif.cour) }), { tipo: 'a4' }); },
+    mfArchivar: function () {
+      UI.confirmar('¿Archivar la ' + ot.numero + ' en el histórico?\nDejará de aparecer en VIGENTES / EN GESTIÓN. Podrá devolverla a vigentes cuando quiera.', function () {
+        OT.archivar(ot, true); Sync.programar(200); Manif.vista = 'vigentes'; Manif.otId = null; UI.toast('OT archivada en el histórico', 'ok'); App.ir('manifiesto');
+      }, { titulo: 'Archivar OT', si: 'ARCHIVAR' });
+    },
+    mfVolver: function () {
+      OT.archivar(ot, false); Sync.programar(200);
+      if (OT.enHistorico(ot)) UI.toast('El despacho de esta OT está completo, por eso sigue en el histórico. Para gestionarla use REABRIR OT.', 'warn', 5000);
+      else UI.toast('OT devuelta a vigentes', 'ok');
+      Manif.vista = OT.enHistorico(ot) ? 'historico' : 'vigentes'; Manif.otId = ot.id; App.ir('manifiesto');
+    },
     reabrir: function () { Seguridad.admin('Reabrir ' + ot.numero, function (aut) { OT.reabrir(ot, aut); OT.setActiva(ot.id); App.ir('packing'); }); },
     todas: function () { Packing.imprimirTodas(ot); },
     activar: function () { OT.setActiva(ot.id); App.ir('packing'); },
@@ -10134,7 +10733,7 @@ Rotulado.disponibles = function () {
     });
   });
   U.each(Pedidos.lista, function (p) {
-    if (['ENVIADO', 'ENTREGADO', 'CANCELADO', 'ELIMINADO'].indexOf(p.estado) >= 0) return;
+    if (['ENVIADO', 'ENTREGADO', 'CANCELADO', 'CIERRE ADMINISTRATIVO', 'ELIMINADO'].indexOf(p.estado) >= 0) return;
     if (!p.envio || !EnvioDatos.tieneDatos(p.envio.destinatario)) return;
     var f = RotuloDir.fuentePedido(p), key = OT.docKey(f.d.orden, OT.tipoDoc(f.d), OT.numeroDoc(f.d));
     if (vistos[key]) return; vistos[key] = 1;
@@ -10146,7 +10745,7 @@ Rotulado.disponibles = function () {
 
 Rotulado.libre = function (c, acc, m) {
   var conf = DB.cfg.rotuloLibre, libre = conf.modo === 'libre';
-  var peds = U.filter(Pedidos.lista, function (p) { return p.estado !== 'ELIMINADO' && p.estado !== 'CANCELADO'; });
+  var peds = U.filter(Pedidos.lista, function (p) { return p.estado !== 'ELIMINADO' && p.estado !== 'CANCELADO' && p.estado !== 'CIERRE ADMINISTRATIVO'; });
   peds.sort(function (a, b) { return String(a.fecha || '') < String(b.fecha || '') ? 1 : -1; });
   var h = '<div class="card"><div class="btns"><button type="button" class="btn ' + (libre ? 'btn-ok' : 'btn-sec') + '" data-a="rlModo" data-x="libre">SOLO TEXTO LIBRE</button><button type="button" class="btn ' + (libre ? 'btn-sec' : 'btn-ok') + '" data-a="rlModo" data-x="datos">CON DATOS (orden, cliente, N° de bulto, fecha)</button></div>' +
     (libre ? '<div class="muted">Se imprime exactamente lo que escriba en cada cuadro: sin datos de la base, sin fecha ni número de bulto.</div>' :
