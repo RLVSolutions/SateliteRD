@@ -691,260 +691,6 @@ html.dv-tablet .pk-a2>.btn,html.dv-escritorio .pk-a2>.btn{min-width:0;white-spac
 .pt-adm{display:flex;align-items:center;gap:8px;border:1px solid var(--borde);border-radius:8px;padding:8px;margin-bottom:6px;background:#fff}
 .pt-adm .n{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis}
 .pt-adm .n.off{opacity:.5}
-
-/* RDM Satélite 2.50.1 · normalización de formularios y Cubicación */
-.cub-form,.cub-form .cf-sec,.cub-form .cf{min-width:0}
-.cub-form .cf-sec{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 14px;align-items:stretch}
-.cub-form .cf{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;width:100%}
-.cub-form .cf .lbl{display:flex;align-items:flex-end;min-height:2.35em;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}
-.cub-form .cf .inp{display:block;width:100%;max-width:100%;min-width:0;margin:0}
-.cub-form .cf-doc{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(140px,.9fr)}
-.cub-form .cf-ped .muted{min-height:2.6em;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
-.cub-form .cf-env{align-self:end;padding:0}
-.cub-form .cf-env .btns{display:block;margin:0;width:100%}
-.cub-form .cf-env .btn{width:100%;min-height:42px;margin:0}
-.cub-form .cf-envres{grid-column:1/-1;min-width:0;overflow-wrap:anywhere}
-.cub-form .cf-med{grid-template-columns:minmax(190px,1.1fr) minmax(270px,1.7fr) minmax(100px,.58fr) minmax(130px,.75fr) minmax(155px,.9fr)}
-.cub-form .cf-dims.fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
-.cub-form .cf-dims.fila>.c{padding:0;min-width:0}
-.cub-form .cf-dims .lbl{min-height:1.3em}
-.cub-form .cf-dims .inp{text-align:center;padding-left:3px;padding-right:3px}
-.cub-form .cf-peso .inp,.cub-form .cf-valor .inp{text-align:center}
-.cub-form .cf-valor .inp{text-align:right}
-.cub-form .cf-add .btn{width:100%;min-height:48px;margin:0}
-.cub-form .cf-calc{grid-column:1/-1;min-width:0;overflow-wrap:anywhere}
-.cub-form .cf-acc{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0;padding-top:12px;border-top:1px solid var(--linea);align-items:stretch}
-.cub-form .cf-acc>.btn{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:42px;flex:none;margin:0;padding:7px 8px;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
-.cub-form .cf-acc>.btn:focus-visible,.cub-form .cf-add>.btn:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
-.cub-form .cf-tit{margin:8px 0 6px}
-@media (min-width:700px) and (max-width:1023px){
-  .cub-form .cf-doc{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cub-form .cf-med{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cub-form .cf-prod,.cub-form .cf-dims,.cub-form .cf-add,.cub-form .cf-calc,.cub-form .cf-envres{grid-column:1/-1}
-  .cub-form .cf-acc{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .cub-form .cf-env{padding:0}
-}
-@media (max-width:699px){
-  .cub-form{padding:12px}
-  .cub-form .cf-doc{grid-template-columns:minmax(0,1fr)}
-  .cub-form .cf-med{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px}
-  .cub-form .cf-prod,.cub-form .cf-dims,.cub-form .cf-add,.cub-form .cf-calc{grid-column:1/-1}
-  .cub-form .cf-acc{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .cub-form .cf-acc>.btn{min-height:46px;font-size:12px;padding:7px 6px}
-  .cub-form .cf-ped .muted{min-height:0}
-  .cub-form .cf-env{padding:0}
-  .cub-form .cf-env .btn{min-height:46px}
-}
-
-/* Ajustes de especificidad para las reglas heredadas de escritorio/tablet */
-html.dv-escritorio .cub-form .cf .lbl,html.dv-tablet .cub-form .cf .lbl{white-space:normal;overflow:visible;text-overflow:clip;min-height:2.35em}
-html.dv-escritorio .cub-form .cf-dims .lbl,html.dv-tablet .cub-form .cf-dims .lbl{min-height:1.3em}
-html.dv-escritorio .cub-form .cf-ped .muted,html.dv-tablet .cub-form .cf-ped .muted{min-height:2.6em;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
-html.dv-escritorio .cub-form .cf-env,html.dv-tablet .cub-form .cf-env{padding:0}
-html.dv-escritorio .cub-form .cf-env .btn,html.dv-tablet .cub-form .cf-env .btn{width:100%;margin:0;min-height:40px}
-html.dv-escritorio .cub-form .cf-acc .btn,html.dv-tablet .cub-form .cf-acc .btn{width:100%;min-width:0;min-height:42px;margin:0;white-space:normal;overflow-wrap:anywhere}
-
-
-/* Alineación transversal de formularios y grupos de acciones */
-.inp,select.inp,textarea.inp{box-sizing:border-box;min-width:0;max-width:100%}
-.fila>.c,.fila>.c2{min-width:0}
-.fila>.c>.lbl,.fila>.c2>.lbl{display:flex;align-items:flex-end;min-height:2.2em;line-height:1.2;white-space:normal}
-.fila>.c>.inp,.fila>.c2>.inp{display:block;width:100%;min-width:0;max-width:100%}
-.btns{align-items:stretch}
-.btns>.btn{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
-html.dv-escritorio .fila>.c>.lbl,html.dv-escritorio .fila>.c2>.lbl,html.dv-tablet .fila>.c>.lbl,html.dv-tablet .fila>.c2>.lbl{min-height:2.35em}
-html.dv-escritorio .fila>.c>.inp,html.dv-escritorio .fila>.c2>.inp,html.dv-tablet .fila>.c>.inp,html.dv-tablet .fila>.c2>.inp{margin-bottom:0}
-
-/* 2.50.3 · Normalización visual global: alineación de grillas, controles y ayudas */
-:root{--ui-gap:10px;--ui-control-h:40px;--ui-radius:8px}
-.card,.panel,.modal,.box{box-sizing:border-box}
-.fila,.btns{gap:var(--ui-gap);align-items:stretch}
-.fila{margin-left:0;margin-right:0}
-.fila>.c,.fila>.c2{padding:0;min-width:0;display:flex;flex-direction:column}
-.fila>.c>.lbl,.fila>.c2>.lbl,.cf>.lbl,label.lbl{box-sizing:border-box;min-height:2.45em;max-height:none;display:flex;align-items:flex-end;line-height:1.2;margin:0 0 5px;font-size:13px}
-.fila>.c>.inp,.fila>.c2>.inp,.cf>.inp,.inp,select.inp,textarea.inp{box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin-top:0}
-.btns{margin-left:0;margin-right:0;gap:8px}
-.btns>.btn,.btns>div{margin:0;min-width:0;box-sizing:border-box}
-.btns>.btn{min-height:var(--ui-control-h);padding:8px 10px;line-height:1.2}
-.muted,.nota,.help,.ayuda,.hint,.cf-envres,.cf-ped .muted,.cf-envref{font-size:11px!important;line-height:1.35!important;color:var(--txt2,#68717d);margin-top:4px;min-height:0!important;max-height:none!important;white-space:normal!important;overflow:visible!important}
-.muted:empty,.nota:empty,.help:empty,.ayuda:empty,.hint:empty{display:none}
-.cf-form,.form-grid,.form-row{min-width:0}
-.cub-form{gap:12px}
-.cub-form .cf-sec{gap:12px;align-items:stretch}
-.cub-form .cf{min-width:0;display:flex;flex-direction:column;justify-content:flex-start;align-self:stretch}
-.cub-form .cf .lbl{min-height:2.45em;max-height:none;flex:0 0 auto;margin-bottom:5px;align-items:flex-end}
-.cub-form .cf .inp{height:var(--ui-control-h);min-height:var(--ui-control-h);margin:0}
-.cub-form .cf-ped .muted{min-height:0!important;max-height:none!important;margin-top:4px;font-size:11px!important}
-.cub-form .cf-env{display:flex;flex-direction:column;justify-content:flex-end;align-self:stretch;padding:0!important}
-.cub-form .cf-env:before{content:' ';display:block;height:2.45em;flex:0 0 auto;margin-bottom:5px}
-.cub-form .cf-env .btns{display:flex;margin:0;width:100%;gap:0}
-.cub-form .cf-env .btn{width:100%;min-height:var(--ui-control-h);height:var(--ui-control-h);margin:0;padding:7px 8px;white-space:normal;line-height:1.2}
-.cub-form .cf-envres{grid-column:1/-1;margin-top:0;font-size:11px!important}
-.cub-form .cf-prod .unidad{font-size:10px!important;font-weight:normal;line-height:1.25;display:inline-block;vertical-align:baseline}
-.cub-form .cf-prod #cuProd{height:var(--ui-control-h)}
-.cub-form .cf-prod #cuProdRes,.cub-form .cf-prod #cuProdSel,.cub-form .cf-envref{font-size:11px;line-height:1.35;min-width:0}
-.cub-form .cf-dims .lbl{min-height:1.5em!important}
-.cub-form .cf-dims .inp{height:var(--ui-control-h)}
-.cub-form .cf-add{display:flex;flex-direction:column;justify-content:flex-end}
-.cub-form .cf-add:before{content:' ';height:2.45em;display:block;flex:0 0 auto;margin-bottom:5px}
-.cub-form .cf-add .btn{height:var(--ui-control-h);min-height:var(--ui-control-h);margin:0;padding:8px;line-height:1.2}
-.cub-form .cf-acc{gap:8px!important;padding-top:10px!important;align-items:stretch}
-.cub-form .cf-acc>.btn{height:auto;min-height:44px;margin:0!important;box-sizing:border-box;line-height:1.2;padding:8px;white-space:normal}
-@media(max-width:1023px){.fila{gap:8px}.cub-form .cf-env:before,.cub-form .cf-add:before{display:none}.cub-form .cf-env{align-self:stretch}.cub-form .cf-env .btn{height:auto;min-height:44px}}
-@media(max-width:699px){:root{--ui-gap:8px;--ui-control-h:44px}.fila{flex-wrap:wrap}.fila>.c,.fila>.c2{flex:1 1 100%}.btns>.btn{min-height:44px}.cub-form .cf .lbl{min-height:0;margin-bottom:4px}.cub-form .cf-acc{gap:8px!important}.cub-form .cf-acc>.btn{min-height:46px}.cub-form .cf-env:before,.cub-form .cf-add:before{display:none}}
-
-</style>
-<style>
-/* 2.50.6 · Cubicación: una sola grilla real de siete columnas */
-@media (min-width:700px){
- html.dv-escritorio .cub-form .cf-sec.cf-med,html.dv-tablet .cub-form .cf-sec.cf-med,.cub-form .cf-sec.cf-med{display:grid!important;grid-template-columns:minmax(145px,1.45fr) minmax(190px,1.9fr) minmax(68px,.62fr) minmax(92px,.88fr) minmax(112px,1.02fr)!important;column-gap:8px!important;row-gap:4px!important;align-items:end!important}
- .cub-form .cf-med>.cf-prod,.cub-form .cf-med>.cf-dims,.cub-form .cf-med>.cf-peso,.cub-form .cf-med>.cf-valor,.cub-form .cf-med>.cf-add{grid-column:auto!important;min-width:0!important;width:100%!important}
- .cub-form .cf-med>.cf-dims.fila{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;margin:0!important;align-self:stretch!important}
- .cub-form .cf-med>.cf-dims.fila>.c{display:flex!important;flex-direction:column!important;min-width:0!important;width:100%!important;padding:0!important}
- .cub-form .cf-med .cf .lbl,.cub-form .cf-med .cf-dims .lbl{font-size:10.5px!important;line-height:1.15!important;min-height:2.3em!important;margin:0 0 4px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
- .cub-form .cf-med .cf .inp,.cub-form .cf-med .cf-dims .inp{height:36px!important;min-height:36px!important;font-size:13px!important;padding:6px 7px!important;box-sizing:border-box!important;margin:0!important}
- .cub-form .cf-med .cf-dims .inp{text-align:center!important;padding-left:2px!important;padding-right:2px!important}
- .cub-form .cf-med .cf-peso .inp{font-size:14px!important;text-align:center!important}
- .cub-form .cf-med .cf-valor .inp{font-size:12px!important;text-align:right!important}
- .cub-form .cf-med .cf-prod .unidad{display:block!important;font-size:9px!important;line-height:1.1!important;white-space:normal!important;margin-top:2px!important}
- .cub-form .cf-med .cf-prod #cuProd{font-size:12px!important}
- .cub-form .cf-med .cf-add{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;align-self:stretch!important}
- .cub-form .cf-med .cf-add:before{content:none!important;display:none!important}
- .cub-form .cf-med .cf-add .btn{width:100%!important;height:36px!important;min-height:36px!important;margin:0!important;padding:5px 6px!important;font-size:11px!important;line-height:1.1!important;white-space:normal!important}
- .cub-form .cf-med .cf-calc{grid-column:1/-1!important;font-size:11px!important;margin:0!important;padding:2px 0 0!important}
-}
-@media (min-width:700px) and (max-width:850px){.cub-form .cf-sec.cf-med{grid-template-columns:minmax(125px,1.3fr) minmax(170px,1.8fr) minmax(58px,.6fr) minmax(82px,.85fr) minmax(96px,.95fr)!important;column-gap:6px!important}.cub-form .cf-med .cf .lbl,.cub-form .cf-med .cf-dims .lbl{font-size:9.5px!important}.cub-form .cf-med .cf-add .btn{font-size:10px!important}}
-
-
-/* Corrección definitiva de alineación: las tres dimensiones dejan de ocupar
-   una celda contenedora y pasan a ser tres columnas reales de la grilla. */
-@media (min-width:700px){
-  html.dv-escritorio .cub-form .cf-sec.cf-med,
-  html.dv-tablet .cub-form .cf-sec.cf-med,
-  .cub-form .cf-sec.cf-med{
-    display:grid!important;
-    grid-template-columns:
-      minmax(112px,1.55fr)
-      repeat(3,minmax(48px,.64fr))
-      minmax(62px,.72fr)
-      minmax(82px,1fr)
-      minmax(100px,1.15fr)!important;
-    column-gap:7px!important;
-    row-gap:4px!important;
-    align-items:end!important;
-  }
-  .cub-form .cf-med>.cf-prod,
-  .cub-form .cf-med>.cf-peso,
-  .cub-form .cf-med>.cf-valor,
-  .cub-form .cf-med>.cf-add{
-    grid-column:auto!important;
-    min-width:0!important;
-    width:100%!important;
-    align-self:end!important;
-  }
-  .cub-form .cf-med>.cf-dims.fila{
-    display:contents!important;
-    grid-column:auto!important;
-    margin:0!important;
-  }
-  .cub-form .cf-med>.cf-dims.fila>.c{
-    display:flex!important;
-    flex-direction:column!important;
-    justify-content:flex-end!important;
-    min-width:0!important;
-    width:100%!important;
-    padding:0!important;
-    margin:0!important;
-  }
-  .cub-form .cf-med .cf .lbl,
-  .cub-form .cf-med .cf-dims>.c>.lbl{
-    display:flex!important;
-    align-items:flex-end!important;
-    box-sizing:border-box!important;
-    height:28px!important;
-    min-height:28px!important;
-    max-height:28px!important;
-    margin:0 0 4px!important;
-    padding:0!important;
-    font-size:10px!important;
-    line-height:1.12!important;
-    white-space:normal!important;
-    overflow:hidden!important;
-    text-overflow:clip!important;
-  }
-  .cub-form .cf-med .cf .inp,
-  .cub-form .cf-med .cf-dims>.c>.inp{
-    display:block!important;
-    box-sizing:border-box!important;
-    width:100%!important;
-    height:36px!important;
-    min-height:36px!important;
-    max-height:36px!important;
-    margin:0!important;
-    padding:5px 6px!important;
-    font-size:12px!important;
-  }
-  .cub-form .cf-med .cf-dims>.c>.inp{text-align:center!important;padding-left:2px!important;padding-right:2px!important}
-  .cub-form .cf-med .cf-prod .unidad{display:block!important;font-size:8.5px!important;line-height:1.05!important;margin-top:2px!important;white-space:normal!important}
-  .cub-form .cf-med .cf-prod #cuProd{font-size:11.5px!important}
-  .cub-form .cf-med .cf-valor .inp{text-align:right!important;font-size:11.5px!important}
-  .cub-form .cf-med .cf-add{
-    display:flex!important;
-    flex-direction:column!important;
-    justify-content:flex-end!important;
-    align-self:end!important;
-    padding:0!important;
-    margin:0!important;
-  }
-  .cub-form .cf-med .cf-add:before{display:none!important;content:none!important}
-  .cub-form .cf-med .cf-add>.btn{
-    display:flex!important;
-    align-items:center!important;
-    justify-content:center!important;
-    box-sizing:border-box!important;
-    width:100%!important;
-    height:36px!important;
-    min-height:36px!important;
-    max-height:36px!important;
-    margin:0!important;
-    padding:4px 5px!important;
-    font-size:10px!important;
-    line-height:1.05!important;
-    white-space:normal!important;
-  }
-  .cub-form .cf-med>.cf-calc{grid-column:1/-1!important}
-}
-@media (min-width:700px) and (max-width:850px){
-  .cub-form .cf-sec.cf-med{column-gap:5px!important;grid-template-columns:minmax(102px,1.45fr) repeat(3,minmax(43px,.62fr)) minmax(56px,.68fr) minmax(74px,.95fr) minmax(88px,1.08fr)!important}
-  .cub-form .cf-med .cf .lbl,.cub-form .cf-med .cf-dims>.c>.lbl{font-size:9px!important}
-  .cub-form .cf-med .cf-add>.btn{font-size:9px!important;padding:3px!important}
-}
-
-/* v2.50.6: fila única de ingreso; cálculo de flete en una línea independiente */
-.cub-form .cf-sec.cf-med{
-  display:grid!important;
-  grid-template-columns:minmax(112px,1.55fr) repeat(3,minmax(48px,.64fr)) minmax(62px,.72fr) minmax(82px,1fr) minmax(100px,1.15fr)!important;
-  column-gap:7px!important;row-gap:6px!important;align-items:end!important;
-}
-.cub-form .cf-med>.cf-prod,.cub-form .cf-med>.cf-peso,.cub-form .cf-med>.cf-valor,.cub-form .cf-med>.cf-add{grid-column:auto!important;min-width:0!important;width:100%!important;align-self:end!important}
-.cub-form .cf-med>.cf-dims.fila{display:contents!important;grid-column:auto!important;margin:0!important}
-.cub-form .cf-med>.cf-dims.fila>.c{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;min-width:0!important;width:100%!important;padding:0!important;margin:0!important}
-.cub-form .cf-med .cf .lbl,.cub-form .cf-med .cf-dims>.c>.lbl{display:flex!important;align-items:flex-end!important;box-sizing:border-box!important;height:28px!important;min-height:28px!important;max-height:28px!important;margin:0 0 4px!important;padding:0!important;font-size:10px!important;line-height:1.12!important;white-space:normal!important;overflow:hidden!important}
-.cub-form .cf-med .cf .inp,.cub-form .cf-med .cf-dims>.c>.inp{display:block!important;box-sizing:border-box!important;width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;padding:5px 6px!important;font-size:12px!important}
-.cub-form .cf-med .cf-dims>.c>.inp{text-align:center!important;padding-left:2px!important;padding-right:2px!important}
-.cub-form .cf-med .cf-prod #cuProd{font-size:11px!important}
-.cub-form .cf-med .cf-valor .inp{text-align:right!important;font-size:11px!important}
-.cub-form .cf-med .cf-add{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;align-self:end!important;padding:0!important;margin:0!important}
-.cub-form .cf-med .cf-add:before{display:none!important;content:none!important}
-.cub-form .cf-med .cf-add>.btn{display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;padding:3px 4px!important;font-size:10px!important;line-height:1.05!important;white-space:normal!important}
-.cub-form .cf-med>.cf-calc{grid-column:1/-1!important;grid-row:auto!important;display:block!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;padding:5px 8px!important;font-size:11px!important;line-height:1.35!important;white-space:normal!important}
-.cub-form .cf-med>.cf-envref{grid-column:1/-1!important;grid-row:auto!important;display:block!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;padding:0!important;line-height:1.35!important}
-@media (min-width:700px) and (max-width:850px){
- .cub-form .cf-sec.cf-med{grid-template-columns:minmax(102px,1.45fr) repeat(3,minmax(43px,.62fr)) minmax(56px,.68fr) minmax(74px,.95fr) minmax(88px,1.08fr)!important;column-gap:5px!important}
- .cub-form .cf-med .cf .lbl,.cub-form .cf-med .cf-dims>.c>.lbl{font-size:9px!important}
- .cub-form .cf-med .cf-add>.btn{font-size:9px!important;padding:2px!important}
-}
-@media (max-width:699px){.cub-form .cf-sec.cf-med{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cub-form .cf-med>.cf-calc{grid-column:1/-1!important}}
 </style>
 </head>
 <body>
@@ -979,7 +725,7 @@ html.dv-escritorio .fila>.c>.inp,html.dv-escritorio .fila>.c2>.inp,html.dv-table
 <div id="printArea"></div>
 
 <script>
-var APP = { nombre: 'RDMusico Packing', version: '2.50.3-beta', build: '2026-11-28', formatoRespaldo: 4 };
+var APP = { nombre: 'RDMusico Packing', version: '2.52.0-beta', build: '2026-11-30', formatoRespaldo: 4 };
 var CLAVES = { config: 'rdm_config', catalogo: 'rdm_catalogo', ordenes: 'rdm_ordenes_transporte', cubicacion: 'rdm_cubicaciones', formatos: 'rdm_formatos_etiqueta', pedidos: 'rdm_pedidos', medidas: 'rdm_medidas', correos: 'rdm_correos', ubicaciones: 'rdm_ubicaciones', archivados: 'rdm_archivados', cotizador: 'rdm_cotizador', conflictos: 'rdm_conflictos', operaciones: 'rdm_operaciones' };
 var CLAVE_LEGACY_DESPACHOS = 'rdm_despachos';
 var CLAVE_LEGACY_RESPALDADA = 'rdm_despachos_respaldado_v150';
@@ -2693,19 +2439,6 @@ var Pedidos = {
     Pedidos.lista = U.esArray(l) ? l : [];
   },
   guardar: function () { return StorageManager.guardar(CLAVES.pedidos, Pedidos.lista); },
-  evento: function (p, accion, anterior, nuevo, motivo, ref, fecha) {
-    if (!p) return;
-    if (!U.esArray(p.historial)) p.historial = [];
-    var ts = fecha || new Date().toISOString();
-    p.historial.push({
-      fecha: ts, usuario: U.trim(DB.cfg.operador || DB.cfg.nombreAdmin || ''),
-      accion: U.trim(accion || 'CAMBIO_ESTADO'),
-      estadoAnterior: U.trim(anterior || ''), estadoNuevo: U.trim(nuevo || ''),
-      motivo: U.trim(motivo || ''), ref: U.trim(ref || '')
-    });
-    if (p.historial.length > 70) p.historial = p.historial.slice(-70);
-    return ts;
-  },
   clave: function (origen, tipo, numero) { return U.norm(origen || 'MANUAL') + '|' + U.norm(tipo || 'PEDIDO') + '|' + U.norm(numero); },
   porId: function (id) { return U.find(Pedidos.lista, function (p) { return p.id === id; }); },
   porClave: function (origen, tipo, numero) {
@@ -2747,7 +2480,8 @@ var Pedidos = {
     var ahora = new Date().toISOString(), usu = DB.cfg.operador || DB.cfg.nombreAdmin || '', id = Pedidos.siguienteCA();
     p.estadoAntesCierre = p.estado;
     p.cierreAdm = { id: id, fecha: ahora, usuario: usu, equipo: DB.cfg.equipo || '', motivo: mot, estadoAnterior: p.estado };
-    Pedidos.evento(p, 'CIERRE ADMINISTRATIVO', p.estado, 'CIERRE ADMINISTRATIVO', mot, id, ahora);
+    if (!U.esArray(p.historial)) p.historial = [];
+    p.historial.push({ fecha: ahora, usuario: usu, accion: 'CIERRE ADMINISTRATIVO', estadoAnterior: p.estado, motivo: mot, ref: id });
     p.estado = 'CIERRE ADMINISTRATIVO'; p.actualizado = ahora;
     SyncReg.marcar(p); Pedidos.guardar();
     if (typeof Sync !== 'undefined') Sync.programar(1500);
@@ -2756,7 +2490,8 @@ var Pedidos = {
   reabrirAdm: function (p, aut) {
     if (!Pedidos.esCierreAdm(p)) return { ok: false, error: 'El pedido no está en cierre administrativo' };
     var ahora = new Date().toISOString(), prev = p.estadoAntesCierre, dest = Pedidos.estados.indexOf(prev) >= 0 && ESTADOS_COLA.indexOf(prev) < 0 ? prev : 'RECIBIDO';
-    Pedidos.evento(p, 'REAPERTURA', 'CIERRE ADMINISTRATIVO', dest, aut ? aut.motivo : '', p.cierreAdm ? p.cierreAdm.id : '', ahora);
+    if (!U.esArray(p.historial)) p.historial = [];
+    p.historial.push({ fecha: ahora, usuario: aut ? aut.usuario : '', accion: 'REAPERTURA', estadoAnterior: 'CIERRE ADMINISTRATIVO', motivo: aut ? aut.motivo : '', ref: p.cierreAdm ? p.cierreAdm.id : '' });
     if (p.cierreAdm) p.cierreAdm.reabierto = { fecha: ahora, usuario: aut ? aut.usuario : '', motivo: aut ? aut.motivo : '' };
     p.estado = dest; p.actualizado = ahora;
     SyncReg.marcar(p); Pedidos.guardar();
@@ -2828,7 +2563,6 @@ var Pedidos = {
     if (bs.length) CubPool.guardar();
     var nota = 'ELIMINADO ' + U.fechaCL(ahora.slice(0, 10)) + ' por ' + (aut && aut.usuario || DB.cfg.operador || 'usuario') + ': ' + (aut && aut.motivo || '(sin motivo)') + ' [estado previo ' + p.estado + ']';
     p.eliminado = { fecha: ahora, usuario: aut && aut.usuario || '', motivo: aut && aut.motivo || '', estadoPrevio: p.estado, bultos: bs.length };
-    Pedidos.evento(p, 'ELIMINADO', p.estado, 'ELIMINADO', aut && aut.motivo || '', '', ahora);
     p.observacion = U.trim((p.observacion ? p.observacion + ' · ' : '') + nota).substr(0, 480);
     p.estado = 'ELIMINADO'; p.actualizado = ahora;
     SyncReg.marcar(p); Pedidos.guardar();
@@ -2837,9 +2571,7 @@ var Pedidos = {
   restaurar: function (id) {
     var p = Pedidos.porId(id);
     if (!p || p.estado !== 'ELIMINADO') return { ok: false, error: 'El pedido no está eliminado.' };
-    var prev = p.estado, ahora = new Date().toISOString();
-    p.estado = 'RECIBIDO'; p.eliminado = null; p.actualizado = ahora;
-    Pedidos.evento(p, 'RESTAURADO', prev, 'RECIBIDO', '', '', ahora);
+    p.estado = 'RECIBIDO'; p.eliminado = null; p.actualizado = new Date().toISOString();
     p.observacion = U.trim(p.observacion + ' · RESTAURADO ' + U.fechaCL(p.actualizado.slice(0, 10))).substr(0, 480);
     SyncReg.marcar(p); Pedidos.guardar(); Pedidos.reconciliarEstados();
     return { ok: true, pedido: p };
@@ -2851,7 +2583,7 @@ var Pedidos = {
     var origen = U.norm(p.origen || Pedidos.CANAL_PEND), tipo = U.norm(p.tipo || 'PEDIDO');
     var x = p.id ? Pedidos.porId(p.id) : (p.nuevo ? null : Pedidos.porClave(origen, tipo, numero));
     if (x && !p.id && x.estado !== 'ELIMINADO' && U.trim(p.numeroDocumento) && U.trim(x.numeroDocumento) && (U.norm(p.numeroDocumento) !== U.norm(x.numeroDocumento) || U.norm(p.tipoDocumento || '') !== U.norm(x.tipoDocumento || ''))) x = null;
-    var ahora = new Date().toISOString(), nuevo = !x || x.estado === 'ELIMINADO', estadoPrevio = x ? x.estado : '', aviso = '';
+    var ahora = new Date().toISOString(), nuevo = !x || x.estado === 'ELIMINADO', aviso = '';
     if (!x) {
       x = { id: U.uid('ped-'), creado: ahora };
       Pedidos.lista.push(x);
@@ -2870,7 +2602,6 @@ var Pedidos = {
     if (p.modo !== undefined) { var md = Modos.valido(p.modo); if (md) { x.modo = md; x.retiro = true; } else { delete x.modo; delete x.retiro; delete x.modoObs; } }
     else if (p.retiro !== undefined) { if (p.retiro) { x.retiro = true; if (!x.modo) x.modo = 'RETIRO'; } else { delete x.retiro; delete x.modo; delete x.modoObs; } }
     if (p.modoObs !== undefined && x.retiro) { var mo = U.trim(p.modoObs); if (mo) x.modoObs = mo; else delete x.modoObs; }
-    if (x.estado && x.estado !== estadoPrevio && !nuevo) Pedidos.evento(x, 'CAMBIO_ESTADO', estadoPrevio, x.estado, 'Actualización de pedido', '', ahora);
     x.actualizado = ahora;
     SyncReg.marcar(x);
     Pedidos.guardar();
@@ -2959,13 +2690,11 @@ var Pedidos = {
     var p=Pedidos.porId(id); if(!p)return;
     if(Pedidos.PREVIOS.indexOf(p.estado)>=0)p.estadoAntesCub=p.estado;
     else if(Pedidos.estados.indexOf(p.estado)>Pedidos.estados.indexOf('CUBICADO')||p.estado==='CANCELADO'||p.estado==='CIERRE ADMINISTRATIVO'||p.estado==='ELIMINADO')return;
-    var prev=p.estado, ahora=new Date().toISOString();
-    p.estado='CUBICADO'; p.actualizado=ahora; Pedidos.evento(p,'CAMBIO_ESTADO',prev,'CUBICADO','Cubicación registrada','',ahora); SyncReg.marcar(p); Pedidos.guardar();
+    p.estado='CUBICADO'; p.actualizado=new Date().toISOString(); SyncReg.marcar(p); Pedidos.guardar();
   },
   revisarCubicado: function (id) {
     var p=Pedidos.porId(id); if(!p||p.estado!=='CUBICADO'||Pedidos.evidencia(p))return false;
-    var prev=p.estado, ahora=new Date().toISOString();
-    p.estado=Pedidos.PREVIOS.indexOf(p.estadoAntesCub)>=0?p.estadoAntesCub:'RECIBIDO'; p.actualizado=ahora; Pedidos.evento(p,'CAMBIO_ESTADO',prev,p.estado,'Se revirtió la cubicación','',ahora); SyncReg.marcar(p); Pedidos.guardar();
+    p.estado=Pedidos.PREVIOS.indexOf(p.estadoAntesCub)>=0?p.estadoAntesCub:'RECIBIDO'; p.actualizado=new Date().toISOString(); SyncReg.marcar(p); Pedidos.guardar();
     return true;
   },
   estadoOperativo: function(p) {
@@ -2995,12 +2724,7 @@ var Pedidos = {
     var cambio=false;
     U.each(Pedidos.lista,function(p){
       var e=Pedidos.estadoOperativo(p);
-      if(e!==p.estado && p.estado!=='ENTREGADO' && p.estado!=='CANCELADO' && p.estado!=='CIERRE ADMINISTRATIVO' && Pedidos.estados.indexOf(p.estado)>=0){
-        var prev=p.estado, ahora=new Date().toISOString();
-        p.estado=e; p.actualizado=ahora;
-        Pedidos.evento(p,'CAMBIO_ESTADO',prev,e,'Actualización automática según evidencia logística','',ahora);
-        SyncReg.marcar(p); cambio=true;
-      }
+      if(e!==p.estado && p.estado!=='ENTREGADO' && p.estado!=='CANCELADO' && Pedidos.estados.indexOf(p.estado)>=0){p.estado=e;p.actualizado=new Date().toISOString();SyncReg.marcar(p);cambio=true;}
     });
     if(cambio){Pedidos.guardar();if(typeof Sync!=='undefined')Sync.programar(2000);}
   }
@@ -4694,13 +4418,13 @@ var CotCorreos = {
   },
   bulto: function (b, c, canal, aereo) {
     var a = Number(b.ancho) || 0, al = Number(b.alto) || 0, la = Number(b.largo) || 0, real = Number(b.peso) || 0, ls = [a, al, la].sort(function (x, y) { return x - y; });
-    var vol = a * al * la / c.fv, kg = canal === 'SUCURSAL' ? real : Math.max(real, vol), no = '', avisos = [];
+    var vol = a * al * la / c.fv, kg = canal === 'SUCURSAL' ? real : Math.max(real, vol), no = '';
     if (!(real > 0) || !(ls[0] > 0)) no = 'faltan medidas o peso';
-    if (c.maxKg && real > c.maxKg) avisos.push('peso físico supera ' + c.maxKg + ' kg');
-    if (c.maxLado && ls[2] > c.maxLado) avisos.push('un lado supera ' + c.maxLado + ' cm');
-    if (c.maxSuma && a + al + la > c.maxSuma) avisos.push('la suma de lados supera ' + c.maxSuma + ' cm');
-    if (aereo && c.aereoLado && ls[2] > c.aereoLado) avisos.push('destino aéreo: un lado supera ' + c.aereoLado + ' cm');
-    return { real: real, vol: Math.round(vol * 100) / 100, kg: Math.round(kg * 100) / 100, dom: vol > real ? 'vol' : 'real', usaVol: canal !== 'SUCURSAL', sd: false, no: no, avisos: avisos };
+    else if (c.maxKg && real > c.maxKg) no = 'pesa más de ' + c.maxKg + ' kg';
+    else if (c.maxLado && ls[2] > c.maxLado) no = 'un lado supera ' + c.maxLado + ' cm';
+    else if (c.maxSuma && a + al + la > c.maxSuma) no = 'la suma de lados supera ' + c.maxSuma + ' cm';
+    else if (aereo && c.aereoLado && ls[2] > c.aereoLado) no = 'destino aéreo: un lado supera ' + c.aereoLado + ' cm';
+    return { real: real, vol: Math.round(vol * 100) / 100, kg: Math.round(kg * 100) / 100, dom: vol > real ? 'vol' : 'real', usaVol: canal !== 'SUCURSAL', sd: false, no: no };
   },
   calcular: function (op, dest, ori, base) {
     var c = CotCorreos.cfg(), canal = CotCorreos.CANAL[op.canal] ? op.canal : c.canal, mod = op.modalidad === 'SUCURSAL' ? 'SUCURSAL' : 'DOMICILIO', z = CotCorreos.zona(dest, ori, c);
@@ -4708,9 +4432,7 @@ var CotCorreos = {
     U.each(ps, function (x) { tr += x.real; tv += x.vol; tk += x.kg; });
     var pesos = { factor: c.fv, fOk: true, soloFis: canal === 'SUCURSAL', bultos: ps, real: Math.round(tr * 100) / 100, vol: Math.round(tv * 100) / 100, kg: Math.round(tk * 100) / 100 };
     var p = U.assign(U.clone(base.p), { cobro: 'BULTO', fv: c.fv, volDesde: 0, sucFisico: true, fuente: CotCorreos.FUENTE, desde: '2025-10-01', hasta: '' });
-    var avisosLim = [];
-    U.each(ps, function (x, i) { U.each(x.avisos || [], function (a) { avisosLim.push('Bulto ' + (i + 1) + ': ' + a + ' (se cotiza como referencia; confirmar aceptación con Correos).'); }); });
-    var b0 = U.assign(U.clone(base), { p: p, pesos: pesos, kg: pesos.kg, avisos: avisosLim, canal: canal, zona: z, modalidad: mod });
+    var b0 = U.assign(U.clone(base), { p: p, pesos: pesos, kg: pesos.kg, avisos: [], canal: canal, zona: z, modalidad: mod });
     var noAd = U.find(ps, function (x) { return !!x.no; });
     if (noAd) return [U.assign(b0, { servicio: '', estado: 'NO_ADMITE', total: 0, motivo: 'Bulto ' + (ps.indexOf(noAd) + 1) + ': ' + noAd.no })];
     if (!z) return [U.assign(b0, { servicio: '', estado: 'SIN_DESTINO', total: 0, motivo: 'indique la comuna o región de destino' })];
@@ -4720,7 +4442,7 @@ var CotCorreos = {
       if (!f) return;
       var total = 0, trs = [];
       U.each(ps, function (x) { var t = CotCorreos.tramo(f, x.kg, c.red); total += t.monto; trs.push(t.txt); });
-      var r = U.assign(U.clone(b0), { serv: s, servicio: (s + ' ' + mod).toUpperCase(), fuente: 'CORREOS', estado: 'CORREOS', total: total, sub: total, d: { flete: total }, plazo: null, avisos: U.clone(b0.avisos || []), tramos: trs, publicada: !!f[7] });
+      var r = U.assign(U.clone(b0), { serv: s, servicio: (s + ' ' + mod).toUpperCase(), fuente: 'CORREOS', estado: 'CORREOS', total: total, sub: total, d: { flete: total }, plazo: null, avisos: [], tramos: trs, publicada: !!f[7] });
       r.p = p; r.pesos = pesos;
       r.nota = CotCorreos.SERV[s] + ' ' + mod.toLowerCase() + ' · zona ' + z.toLowerCase() + ' · canal ' + CotCorreos.CANAL[canal].toLowerCase() + ' · tramo ' + trs.join(' / ') + ' · valores exentos de IVA';
       r.conf = f[7] ? 88 : 62;
@@ -4856,13 +4578,9 @@ var Cotizador = {
     return 0;
   },
   precio: function (rows, kg) {
-    var e = 1e-9, t = U.find(rows, function (x) { return (kg > x.de + e || (x.de === 0 && kg >= 0)) && (x.ha == null || kg <= x.ha + e); }), extrapolado = false;
-    if (!t && rows && rows.length) {
-      var ult = rows[rows.length - 1];
-      if (kg > ult.de && ult.ha != null && kg > ult.ha) { t = ult; extrapolado = true; }
-    }
+    var e = 1e-9, t = U.find(rows, function (x) { return (kg > x.de + e || (x.de === 0 && kg >= 0)) && (x.ha == null || kg <= x.ha + e); });
     if (!t) return null;
-    return { monto: t.pr + (t.ad > 0 ? t.ad * Math.max(0, Math.ceil(kg - t.de - e)) : 0), pl: t.pl, extrapolado: extrapolado };
+    return { monto: t.pr + (t.ad > 0 ? t.ad * Math.max(0, Math.ceil(kg - t.de - e)) : 0), pl: t.pl };
   },
   dims: function (t) { var m = String(t || '').toLowerCase().replace(/\s/g, '').replace(/[×*]/g, 'x').split('x'); if (m.length !== 3) return null; var r = U.map(m, function (v) { return U.num(v); }); for (var i = 0; i < 3; i++) if (!(r[i] > 0)) return null; return r.sort(function (a, b) { return a - b; }); },
   enLista: function (lista, dest) {
@@ -4875,14 +4593,13 @@ var Cotizador = {
     var f = p.fv || 4000, l = [], tr = 0, tv = 0, tb = 0, sdLim = Cotizador.dims(p.sdDims), soloFis = op.modalidad === 'SUCURSAL' && p.sucFisico;
     U.each(bultos, function (b) {
       var a = Number(b.ancho) || 0, al = Number(b.alto) || 0, la = Number(b.largo) || 0, real = Number(b.peso) || 0, ls = [a, al, la].sort(function (x, y) { return x - y; }), maxL = ls[2], suma = a + al + la;
-      var usa = !soloFis && (!p.volDesde || maxL > p.volDesde), vol = usa ? a * al * la / f : 0, base = Math.max(real, vol, p.min), kg = Cotizador.redondear(base, p.red), no = '', avisos = [];
-      if (!(real > 0) || !(ls[0] > 0)) no = 'faltan medidas o peso';
-      if (p.maxKg && real > p.maxKg) avisos.push('peso físico supera ' + p.maxKg + ' kg');
-      if (p.maxLado && maxL > p.maxLado) avisos.push('un lado supera ' + p.maxLado + ' cm');
-      if (p.maxSuma && suma > p.maxSuma) avisos.push('la suma de lados supera ' + p.maxSuma + ' cm');
+      var usa = !soloFis && (!p.volDesde || maxL > p.volDesde), vol = usa ? a * al * la / f : 0, base = Math.max(real, vol, p.min), kg = Cotizador.redondear(base, p.red), no = '';
+      if (p.maxKg && real > p.maxKg) no = 'pesa más de ' + p.maxKg + ' kg';
+      else if (p.maxLado && maxL > p.maxLado) no = 'un lado supera ' + p.maxLado + ' cm';
+      else if (p.maxSuma && suma > p.maxSuma) no = 'la suma de lados supera ' + p.maxSuma + ' cm';
       var sd = (p.sdKg > 0 && real > p.sdKg) || (!!sdLim && (ls[0] > sdLim[0] || ls[1] > sdLim[1] || ls[2] > sdLim[2]));
       tr += real; tv += vol; tb += Math.max(real, vol);
-      l.push({ real: real, vol: Math.round(vol * 100) / 100, kg: kg, dom: vol > real ? 'vol' : 'real', usaVol: usa, sd: sd && (p.sdCargo > 0), no: no, avisos: avisos });
+      l.push({ real: real, vol: Math.round(vol * 100) / 100, kg: kg, dom: vol > real ? 'vol' : 'real', usaVol: usa, sd: sd && (p.sdCargo > 0), no: no });
     });
     var kgEnv = Cotizador.redondear(Math.max(tb, p.min), p.red), kgSum = 0;
     U.each(l, function (x) { kgSum += x.kg; });
@@ -4911,9 +4628,7 @@ var Cotizador = {
     var fin = function (r) { var pct = CotRef.rango(r.conf); r.min = Math.round(r.total * (1 - pct) / 10) * 10; r.max = Math.round(r.total * (1 + pct) / 10) * 10; out.push(r); };
     U.each(Cotizador.couriers(), function (c) {
       var p = c.p, cal = Cotizador.cal[c.v] || null, ps = Cotizador.pesos(op.bultos, p, { modalidad: mod }), ts = Cotizador.tarifas(c.v);
-      var avisosLim = [];
-      U.each(ps.bultos, function (x, i) { U.each(x.avisos || [], function (a) { avisosLim.push('Bulto ' + (i + 1) + ': ' + a + ' (límite del courier; cotización referencial, confirmar aceptación).'); }); });
-      var base = { courier: c.v, nombre: c.n, p: p, pesos: ps, kg: ps.kg, url: p.url || p.urlErp, avisos: avisosLim, conf: 0, fuente: '' };
+      var base = { courier: c.v, nombre: c.n, p: p, pesos: ps, kg: ps.kg, url: p.url || p.urlErp, avisos: [], conf: 0, fuente: '' };
       var noAd = U.find(ps.bultos, function (x) { return !!x.no; });
       if (noAd) { out.push(U.assign(base, { servicio: '', estado: 'NO_ADMITE', total: 0, motivo: 'Bulto ' + (U.map(ps.bultos, function (x) { return x.no; }).indexOf(noAd.no) + 1) + ': ' + noAd.no })); return; }
       var hechos = 0, motivoRef = '';
@@ -4928,9 +4643,9 @@ var Cotizador = {
           var sel = U.filter(rows, function (t) { return Cotizador.nivel(t, dest) === mejor; });
           sel.sort(function (a, b) { return a.de - b.de; });
           var flete = 0, falla = false, pl = null, kgs = p.cobro === 'ENVIO' ? [ps.kg] : U.map(ps.bultos, function (x) { return x.kg; });
-          U.each(kgs, function (kg) { var q = Cotizador.precio(sel, kg); if (!q) { falla = true; return; } flete += q.monto; if (q.extrapolado) base.avisos.push('El peso excede el último tramo de la tarifa cargada; se extendió el valor del último tramo solo como referencia. Confirme el precio con el courier.'); if (q.pl != null && (pl == null || q.pl > pl)) pl = q.pl; });
+          U.each(kgs, function (kg) { var q = Cotizador.precio(sel, kg); if (!q) { falla = true; return; } flete += q.monto; if (q.pl != null && (pl == null || q.pl > pl)) pl = q.pl; });
           if (falla) { motivoRef = 'el peso queda fuera de los tramos de la tarifa cargada'; return; }
-          var r = U.assign(U.clone(base), { servicio: s, nivel: mejor, plazo: pl, fuente: 'TARIFA', avisos: U.clone(base.avisos || []) });
+          var r = U.assign(U.clone(base), { servicio: s, nivel: mejor, plazo: pl, fuente: 'TARIFA', avisos: [] });
           r.p = p; r.pesos = ps;
           r.estado = p.hasta && p.hasta < hoy ? 'VENCIDA' : (p.desde && p.desde > hoy ? 'FUTURA' : 'OK');
           var conf = 90;
@@ -4951,7 +4666,7 @@ var Cotizador = {
         if (!ce) { out.push(U.assign(base, { servicio: '', estado: 'SIN_DESTINO', total: 0, motivo: 'destino sin zona en el ERP' })); return; }
         if (!(ce.sub > 0)) { out.push(U.assign(base, { servicio: '', estado: 'SIN_DESTINO', total: 0, motivo: 'el ERP no tiene tarifa de este servicio para ' + ce.zona.nombre })); return; }
         var psE = U.assign(U.clone(ps), { factor: CotERP.FV, fOk: true, soloFis: false, real: pe.fisico, vol: pe.volumetrico, kg: pe.cobrable });
-        var re = U.assign(base, { servicio: ce.zona.nombre.toUpperCase(), fuente: 'ERP', estado: 'ERP', plazo: ce.plazo, kg: pe.cobrable, pesos: psE, p: U.assign(U.clone(p), { cobro: 'ENVIO', fv: CotERP.FV, volDesde: 0, sucFisico: false }), avisos: U.clone(base.avisos || []),
+        var re = U.assign(base, { servicio: ce.zona.nombre.toUpperCase(), fuente: 'ERP', estado: 'ERP', plazo: ce.plazo, kg: pe.cobrable, pesos: psE, p: U.assign(U.clone(p), { cobro: 'ENVIO', fv: CotERP.FV, volDesde: 0, sucFisico: false }), avisos: [],
           nota: 'base ' + U.clp(ce.base) + ' + ' + U.clp(ce.precioKg) + ' por kg × ' + U.fx(pe.cobrable, 1) + ' kg' + (eo.tipo ? ' · operador ' + eo.tipo.toLowerCase() + ' en el ERP' : '') });
         if (motivoRef) re.avisos.push('Se usó la fórmula del ERP porque ' + motivoRef + '.');
         if (mod === 'SUCURSAL') re.avisos.push('La fórmula del ERP no distingue sucursal y domicilio: el monto es el mismo.');
@@ -5458,7 +5173,10 @@ var Sync = {
     var env = U.filter(Pedidos.lista, SyncReg.pendiente);
     if (!env.length) { cb(true, { enviados: 0, conflictos: 0 }); return; }
     var copia = U.map(env, function (p) { return U.clone(p); });
-    Sync.llamar('satPedidosGuardar', { pedidos: U.map(copia, function (c) { var o = U.clone(c); o.retiro = !!c.retiro; delete o._b; return o; }), dispositivo: Sync.firma() }, function (r) {
+    var carga = { pedidos: U.map(copia, function (c) { var o = U.clone(c); o.retiro = !!c.retiro; delete o._b; return o; }), dispositivo: Sync.firma() };
+    var hayReapertura = U.find(copia, function (c) { var h = c.historial && c.historial.length ? c.historial[c.historial.length - 1] : null; return !!h && h.accion === 'REAPERTURA'; });
+    if (hayReapertura && DB.cfg.claveAdmin) carga.adminClave = DB.cfg.claveAdmin;
+    Sync.llamar('satPedidosGuardar', carga, function (r) {
       r = r || {};
       var ver = r.versiones || {}, nc = 0;
       U.each(env, function (p, i) {
@@ -5474,6 +5192,16 @@ var Sync = {
         var fp = Fusion.sync('pedido', Pedidos.lista[idx], n);
         Pedidos.lista[idx] = fp.o;
         if (fp.cambio) nc++;
+      });
+      U.each(r.rechazados || [], function (x) {
+        var n = x.nube;
+        if (n) {
+          var ix = U.findIdx(Pedidos.lista, function (q) { return q.id === n.id || q.id === x.id; });
+          delete n._idLocal;
+          if (ix >= 0) Pedidos.lista[ix] = SyncReg.sincronizado(n, n._v);
+        }
+        nc++;
+        UI.toast('El servidor rechazó el cambio del pedido ' + (x.numero || '') + ': ' + (x.motivo || '') + '. Se restauró la versión del servidor.', 'error', 9000);
       });
       Pedidos.guardar();
       Sync._conf += nc;
@@ -6713,17 +6441,6 @@ var CubPool = {
       b.factura = b.numeroDocumento;
       if (!b.estado) b.estado = b.otId ? 'ASIGNADO' : 'DISPONIBLE';
     });
-    var ultimo = null, tsUltimo = '';
-    U.each(CubPool.lista, function (b) {
-      if (!b || b.estado === 'ELIMINADO') return;
-      var ts = String(b.act || (b.fecha || '') + ' ' + (b.hora || ''));
-      if (!ultimo || ts >= tsUltimo) { ultimo = b; tsUltimo = ts; }
-    });
-    CubPool.ultimo = ultimo ? {
-      ancho: ultimo.ancho, alto: ultimo.alto, largo: ultimo.largo, peso: ultimo.peso,
-      valor: ultimo.valor != null ? ultimo.valor : '', producto: ultimo.producto || '',
-      productoDesc: ultimo.productoDesc || ''
-    } : null;
   },
   guardar: function () { U.each(CubPool.lista, SyncReg.detectar); StorageManager.guardar(CLAVES.cubicacion, CubPool.lista); CubPool.subir(); },
   subir: function () {
@@ -6742,8 +6459,7 @@ var CubPool = {
   agregar: function (d) {
     var c = OT.calcular(d.ancho, d.alto, d.largo), a = new Date(), cub = d.cubicacionId || CubPool.siguienteId();
     var mismos = U.filter(CubPool.lista, function (x) { return x.cubicacionId === cub; });
-    var pedOrigen = d.pedidoId && typeof Pedidos !== 'undefined' && Pedidos.porId(d.pedidoId) ? Pedidos.porId(d.pedidoId).origen : '';
-    var b = { id: U.uid('cub-'), pedidoId: d.pedidoId || '', origen: U.norm(d.origen || pedOrigen || 'MANUAL'), cubicacionId: cub, numero: mismos.length + 1, orden: U.norm(d.orden), tipoDocumento: U.norm(d.tipoDocumento || (U.trim(d.numeroDocumento) ? 'FACTURA' : '')), numeroDocumento: U.norm(d.numeroDocumento), factura: U.norm(d.numeroDocumento), ancho: d.ancho, alto: d.alto, largo: d.largo, peso: d.peso, volumen: c.volumen, pesoVol: c.pesoVol, fecha: U.fechaISO(a), hora: U.hora(a), estado: 'DISPONIBLE', otId: '', otNumero: '', act: a.toISOString() };
+    var b = { id: U.uid('cub-'), pedidoId: d.pedidoId || '', cubicacionId: cub, numero: mismos.length + 1, orden: U.norm(d.orden), tipoDocumento: U.norm(d.tipoDocumento || (U.trim(d.numeroDocumento) ? 'FACTURA' : '')), numeroDocumento: U.norm(d.numeroDocumento), factura: U.norm(d.numeroDocumento), ancho: d.ancho, alto: d.alto, largo: d.largo, peso: d.peso, volumen: c.volumen, pesoVol: c.pesoVol, fecha: U.fechaISO(a), hora: U.hora(a), estado: 'DISPONIBLE', otId: '', otNumero: '', act: a.toISOString() };
     if (d.producto) { b.producto = d.producto; b.productoDesc = d.productoDesc || ''; }
     if (Valores.num(d.valor) != null) b.valor = Math.round(Valores.num(d.valor));
     SyncReg.marcar(b);
@@ -6891,22 +6607,22 @@ var VoucherUI = {
   }
 };
 CubUI.elegirDocs = function (lista, modo) {
-  var docs = CubUI.docsDe(lista), esV = modo === 'voucher';
+  var docs = CubUI.docsDe(lista), esV = modo === 'voucher', esI = modo === 'ident';
   if (!docs.length) { UI.toast('No hay bultos en la lista. Use el buscador para elegir la orden.', 'warn'); return; }
-  var h = '<div class="muted">' + (esV ? 'Marque los pedidos o documentos: se genera un voucher con todos sus bultos.' : 'Marque los pedidos o documentos: se imprime una etiqueta por cada uno de sus bultos.') + '</div>' +
+  var h = '<div class="muted">' + (esV ? 'Marque los pedidos o documentos: se genera un voucher con todos sus bultos.' : esI ? 'Marque los pedidos o documentos: se imprime una etiqueta de identificación por cada uno.' : 'Marque los pedidos o documentos: se imprime una etiqueta por cada uno de sus bultos.') + '</div>' +
     '<input id="edQ" class="inp sm" placeholder="Filtrar por orden o documento…" style="margin:6px 0">' +
     '<div class="btns" style="margin:0 0 6px"><button type="button" class="btn btn-sec btn-sm" id="edTodos">MARCAR VISIBLES</button><button type="button" class="btn btn-sec btn-sm" id="edNada">NINGUNO</button></div><div id="edLista" style="max-height:52vh;overflow:auto">' +
     U.map(docs, function (d, i) { return '<label class="chk" data-ed="' + i + '" style="display:block;padding:10px 6px;border-bottom:1px solid #eee;font-size:16px"><input type="checkbox" data-edk="' + U.esc(d.key) + '"' + (CubUI.selDocs[d.key] || docs.length === 1 ? ' checked' : '') + '> <b>' + CubUI.etDoc(d) + '</b><br><span class="muted" style="margin-left:28px">' + d.bultos.length + ' bulto(s) · ' + U.esc(U.fechaCL(d.fecha)) + '</span></label>'; }).join('') +
     '</div><div id="edRes" class="msg" style="margin-top:6px"></div>';
   var marcados = function () { return U.filter(U.qa(U.$('modalHost'), 'input[data-edk]'), function (c) { return c.checked; }); };
-  var resumen = function () { var n = 0, ks = marcados(); U.each(ks, function (c) { n += CubUI.bultosDoc(c.getAttribute('data-edk')).length; }); U.$('edRes').innerHTML = ks.length + ' documento(s) · <b>' + n + (esV ? ' bulto(s)' : ' etiqueta(s)') + '</b>'; };
-  UI.modal({ titulo: esV ? 'Voucher por documento' : 'Etiquetas por documento', html: h, botones: [
+  var resumen = function () { var n = 0, ks = marcados(); U.each(ks, function (c) { n += CubUI.bultosDoc(c.getAttribute('data-edk')).length; }); U.$('edRes').innerHTML = esI ? '<b>' + ks.length + ' etiqueta(s) de identificación</b>' : ks.length + ' documento(s) · <b>' + n + (esV ? ' bulto(s)' : ' etiqueta(s)') + '</b>'; };
+  UI.modal({ titulo: esV ? 'Voucher por documento' : esI ? 'Identificación por documento' : 'Etiquetas por documento', html: h, botones: [
     { txt: 'CANCELAR', cls: 'btn-sec' },
     { txt: 'CONTINUAR', cls: 'btn-ok', fn: function () {
       var ks = U.map(marcados(), function (c) { return c.getAttribute('data-edk'); });
       if (!ks.length) { UI.toast('Marque al menos un documento', 'error'); return false; }
       CubUI.selDocs = {}; U.each(ks, function (k) { CubUI.selDocs[k] = true; });
-      UI.cerrarModal(); if (esV) CubUI.voucherDocs(ks); else CubUI.imprimirDocs(ks); return false;
+      UI.cerrarModal(); if (esV) CubUI.voucherDocs(ks); else if (esI) CubUI.identDocs(ks); else CubUI.imprimirDocs(ks); return false;
     } }
   ], alAbrir: function (host) {
     resumen();
@@ -6915,6 +6631,70 @@ CubUI.elegirDocs = function (lista, modo) {
     U.$('edTodos').onclick = function () { U.each(U.qa(host, 'label[data-ed]'), function (l) { if (l.style.display !== 'none') U.qa(l, 'input')[0].checked = true; }); resumen(); };
     U.$('edNada').onclick = function () { U.each(U.qa(host, 'input[data-edk]'), function (c) { c.checked = false; }); resumen(); };
   } });
+};
+
+Plantillas.datosIdent = function (key) {
+  var bs = CubUI.bultosDoc(key), b0 = bs[0];
+  if (!b0) return null;
+  var d = RotuloDir.datos(null, { orden: b0.orden, tipoDocumento: b0.tipoDocumento, numeroDocumento: b0.numeroDocumento, pedidoId: b0.pedidoId }, bs);
+  var pe = EnvioDatos.pedidoDe(EnvioDatos.ref(b0.orden, b0.tipoDocumento, b0.numeroDocumento, bs, b0.pedidoId));
+  var cli = d.dest && d.dest.nombre ? d.dest.nombre : (pe && pe.cliente ? pe.cliente : '');
+  return { key: key, orden: U.trim(b0.orden) || (pe ? U.trim(pe.numero) : ''), doc: U.trim(d.num) ? U.trim(d.tipo + ' ' + d.num) : '', cliente: U.trim(cli), bultos: bs.length, fecha: b0.fecha || '' };
+};
+Plantillas.etiquetaIdent = function (g, fmtId) {
+  var f = Plantillas.formatoBulto(fmtId || DB.cfg.formatoIdent || DB.cfg.formatoBulto), dm = Plantillas.dims(f), mg = Plantillas.margen(f), util = dm.w - 4 - 2 * mg;
+  var co = U.find(f.campos, function (c) { return c.k === 'orden'; }), big = Math.max(16, (co && co.pt) || 18), sm = f.tipo === 'troquel' && dm.h < 35 ? 8 : 9;
+  var orden = g.orden || 'SIN ORDEN', doc = g.doc || 'SIN DOCUMENTO', ls = [], total = 0;
+  ls.push({ v: orden, pt: Plantillas._ptAjustado(orden, big, util, 0.62), b: true, n: 1 });
+  ls.push({ v: doc, pt: Plantillas._ptAjustado(doc, big, util, 0.62), b: true, n: 1 });
+  if (g.cliente) ls.push({ v: g.cliente, pt: sm, b: false, n: 2 });
+  if (f.tipo !== 'troquel' || dm.h >= 40) ls.push({ v: g.bultos + ' BULTO(S)' + (g.fecha ? ' · ' + U.fechaCL(g.fecha) : ''), pt: 8, b: false, n: 1 });
+  U.each(ls, function (x) { total += x.pt * 0.3528 * 1.16 * x.n; });
+  var bar = f.barra && g.orden ? g.orden : '', altoBar = bar ? (f.altoBarra || 8) + (f.textoBarra ? 4 : 0) + 1 : 0;
+  if (f.tipo === 'troquel') {
+    var disp = dm.h - 2.6 - 2 * mg - altoBar - 0.4 * (ls.length - 1);
+    if (total > disp && total > 0) { var k2 = disp / total; U.each(ls, function (x) { x.pt = Math.max(6, Math.floor(x.pt * k2 * 2) / 2); }); }
+  }
+  var h = '';
+  U.each(ls, function (x, j) {
+    h += '<div class="ln" style="font-size:' + x.pt + 'pt;line-height:1.12;font-weight:' + (x.b ? 'bold' : 'normal') + ';' + (x.n === 2 ? 'white-space:normal;word-break:break-word;max-height:2.3em;overflow:hidden' : 'white-space:nowrap;overflow:hidden') + (j === 1 ? ';border-top:0.3mm solid #000' : '') + '">' + U.esc(x.v) + '</div>';
+  });
+  if (bar) h += Code128.svg(bar, f.altoBarra || 8, !!f.textoBarra);
+  var st = f.tipo === 'troquel' ? 'width:' + dm.w + 'mm;height:' + dm.h + 'mm;padding:' + (1.2 + mg) + 'mm ' + (2 + mg) + 'mm;box-sizing:border-box;overflow:hidden;' : 'width:' + (util + 2 * mg) + 'mm;max-width:' + (util + 2 * mg) + 'mm;padding:' + (1 + mg) + 'mm ' + mg + 'mm ' + (3 + mg) + 'mm;';
+  return '<div class="hoja ep' + (dm.girar ? ' girar' : '') + '" style="' + st + 'text-align:center;font-family:Arial,Helvetica,sans-serif">' + h + '</div>';
+};
+CubUI.identDocs = function (keys) {
+  var gs = U.filter(U.map(keys, function (k) { return Plantillas.datosIdent(k); }), function (g) { return !!g; });
+  if (!gs.length) { UI.toast('Los documentos elegidos no tienen bultos', 'warn'); return; }
+  var sel = Plantillas.formatoBulto(DB.cfg.formatoIdent || DB.cfg.formatoBulto).id, ops = '';
+  U.each(DB.formatosDe('bulto'), function (f) {
+    ops += '<label class="fmt-op' + (f.id === sel ? ' on' : '') + '"><input type="radio" name="fmtId" value="' + f.id + '"' + (f.id === sel ? ' checked' : '') + '><b>' + U.esc(f.nombre) + '</b><small>' + (f.tipo === 'troquel' ? f.ancho + '×' + f.alto + ' mm' : 'Rollo ' + f.ancho + ' mm') + '</small></label>';
+  });
+  ops += '<div class="muted" style="margin:4px 0 8px">Usa los mismos formatos de ROTULADO › FORMATOS.</div><label class="lbl" for="idCop">COPIAS POR DOCUMENTO</label><input id="idCop" class="inp sm" type="number" min="1" max="20" value="1">';
+  var elegido = function () { var r = U.qa(U.$('modalHost'), 'input[name=fmtId]'), id = sel, i; for (i = 0; i < r.length; i++) if (r[i].checked) id = r[i].value; return id; };
+  var copias = function () { return Math.max(1, Math.min(20, parseInt(U.$('idCop').value, 10) || 1)); };
+  var prev = function () { var p = U.$('fmtPrev'); if (p) p.innerHTML = Plantillas.etiquetaIdent(gs[0], elegido()); };
+  UI.modal({ titulo: 'Identificación · ' + gs.length + ' documento(s)', html: ops + '<label class="lbl">VISTA PREVIA</label>' + ZoomImp.html() + '<div class="fmt-prev zprev" id="fmtPrev"></div>',
+    botones: [
+      { txt: 'IMPRIMIR', cls: 'btn-ok', fn: function () {
+        var id = elegido(), n = copias(), f = Plantillas.formatoBulto(id), h = '';
+        DB.cfg.formatoIdent = id; DB.guardarCfg();
+        U.each(gs, function (g) { var e = Plantillas.etiquetaIdent(g, id), i; for (i = 0; i < n; i++) h += e; });
+        UI.cerrarModal();
+        Impresion.imprimir(h, Plantillas.opcionesFormato(f));
+        return false;
+      } },
+      { txt: 'CANCELAR', cls: 'btn-sec' }
+    ],
+    alAbrir: function (host) {
+      prev();
+      host.onchange = function (e) {
+        if (!e.target || e.target.name !== 'fmtId') return;
+        var ls = U.qa(host, '.fmt-op'), i;
+        for (i = 0; i < ls.length; i++) ls[i].className = 'fmt-op' + (U.qa(ls[i], 'input')[0].checked ? ' on' : '');
+        prev();
+      };
+    } });
 };
 
 CubUI.nuevoBulto = function (ref, op) {
@@ -7222,7 +7002,7 @@ Dash.dias = function (iso) {
   var t = Date.parse(String(iso).length === 10 ? iso + 'T00:00:00' : iso);
   return isNaN(t) ? 0 : Math.floor((Date.now() - t) / 86400000);
 };
-Dash.canalDe = function (d) { return Pedidos.canalGrupo(d.pedido ? d.pedido.origen : (d.origen || 'MANUAL')); };
+Dash.canalDe = function (d) { return d.pedido ? Pedidos.canalGrupo(d.pedido.origen) : Pedidos.CANAL_PEND; };
 Dash.responsable = function (d) { return d.pedido ? U.trim(d.pedido.responsable || '') : ''; };
 Dash.ultimo = function (d) {
   var m = d.pedido && d.pedido.actualizado ? String(d.pedido.actualizado) : '';
@@ -7320,7 +7100,7 @@ Dash.fila = function (d) {
   var estado = (p ? U.esc(p.estado) + '<br>' : '') + '<span class="est ' + (Seguimiento.clases[d.etapa] || 'PENDIENTE') + '">' + U.esc(d.etapa) + '</span>';
   return '<div class="dsh-row" data-a="dshAbrir" data-x="' + U.esc(d.key) + '" role="button" tabindex="0">' +
     c('Pedido', U.esc(d.orden || '—') + (p && p.tipo && p.tipo !== 'PEDIDO' ? '<span class="dsh-canal">' + U.esc(p.tipo) + '</span>' : '')) +
-    c('Canal', '<span class="dsh-canal' + (canal === Pedidos.CANAL_PEND ? ' pend' : '') + '">' + U.esc(p ? (canal === Pedidos.CANAL_PEND ? canal : (p.origen || canal)) : (d.origen || canal)) + '</span>') +
+    c('Canal', '<span class="dsh-canal' + (canal === Pedidos.CANAL_PEND ? ' pend' : '') + '">' + U.esc(p ? (canal === Pedidos.CANAL_PEND ? canal : (p.origen || canal)) : 'SIN PEDIDO') + '</span>') +
     c('Ingreso', d.fecha ? U.fechaCL(d.fecha) : '—') +
     c('Documento', d.numeroDocumento ? U.esc(d.tipoDocumento + ' ' + d.numeroDocumento) : '—') +
     c('Estado', estado) + c('Cubicación', cub) + c('Preparación', prep) + c('Despacho', desp) + c('OT', ots) +
@@ -7380,9 +7160,7 @@ Dash.umbrales = function () {
     html: '<label class="lbl">DÍAS PARA CONSIDERAR UN PEDIDO ANTIGUO</label><input id="umA" class="inp sm" type="number" min="1" max="365" value="' + u.antig + '"><label class="lbl">DÍAS SIN MOVIMIENTO PARA CONSIDERARLO DETENIDO</label><input id="umD" class="inp sm" type="number" min="1" max="365" value="' + u.detenido + '">',
     botones: [{ txt: 'CANCELAR', cls: 'btn-sec' }, { txt: 'GUARDAR', cls: 'btn-ok', fn: function () {
       DB.cfg.dashUmbral = { antig: Math.max(1, parseInt(U.$('umA').value, 10) || 5), detenido: Math.max(1, parseInt(U.$('umD').value, 10) || 3) };
-      DB.guardarCfg();
-      if (typeof Compartida !== 'undefined' && Compartida.activo()) Compartida.subir(function (ok, msg) { if (!ok) UI.toast('Umbrales guardados en este equipo; no se pudieron compartir: ' + (msg || ''), 'warn', 4000); });
-      UI.cerrarModal(); App.ir('dashboard'); return false;
+      DB.guardarCfg(); if (typeof Compartida !== 'undefined' && Compartida.activo()) Compartida.subir(function () {}); UI.cerrarModal(); App.ir('dashboard'); return false;
     } }] });
 };
 
@@ -7463,21 +7241,14 @@ var Portal = {
     if (!v.ok) { UI.toast(v.error, 'error'); return; }
     if (l.nueva !== false) window.open(v.url, '_blank', 'noopener,noreferrer'); else window.location.href = v.url;
   },
-  guardar: function () {
-    DB.guardarCfg();
-    if (typeof Compartida !== 'undefined' && Compartida.activo()) {
-      Compartida.subir(function (ok, msg) {
-        if (!ok) UI.toast('Acceso guardado en este equipo; no se pudo compartir: ' + (msg || 'revise la conexión'), 'warn', 4500);
-      });
-    }
-  },
+  guardar: function () { DB.guardarCfg(); if (typeof Compartida !== 'undefined' && Compartida.activo()) Compartida.subir(function () {}); },
   buscar: function () {
     var q = U.trim(U.$('ptQ') ? U.$('ptQ').value : '');
     Dash.f = { q: q, estado: 'TODAS', desde: '', hasta: '', resp: '', ot: 'TODAS' }; Dash.canal = 'TODOS'; Dash.kpi = ''; Dash.lim = 50;
     App.ir('dashboard');
   },
   editor: function () {
-    var h = '<div class="muted">' + (Compartida.activo() ? 'Los accesos se comparten con los demás equipos al guardar.' : 'Los accesos se guardan en este equipo. Active la sincronización para compartirlos.') + '</div>';
+    var h = '<div class="muted">' + (typeof Compartida !== 'undefined' && Compartida.activo() ? 'Los accesos se comparten con los equipos sincronizados.' : 'Sin sincronización: los accesos se guardan solo en este equipo.') + '</div>';
     var ls = Portal.ordenadas(false);
     h += U.map(ls, function (x) {
       return '<div class="pt-adm"><div class="n' + (x.activo === false ? ' off' : '') + '"><b>' + U.esc(x.icono || '') + ' ' + U.esc(x.nombre) + '</b><br><span class="muted">' + U.esc(x.url) + '</span></div>' +
@@ -7905,13 +7676,13 @@ Pantallas.cubicacion = function (m) {
     '<div class="cf cf-tipo"><label class="lbl">TIPO DOCUMENTO <span class="unidad">opcional · se exige al pasar a Packing</span></label><select id="cuTipo" class="inp sm" data-next="cuDoc"><option value=""' + ((pedSel ? !pedSel.tipoDocumento : CubUI.tipo === '') ? ' selected' : '') + '>(SIN DOCUMENTO AÚN)</option>' + CubUI.tipos(pedSel ? pedSel.tipoDocumento : CubUI.tipo) + '</select></div>' +
     '<div class="cf cf-num"><label class="lbl">N° DOCUMENTO</label><input id="cuDoc" class="inp" autocomplete="off" enterkeyhint="next" placeholder="Puede quedar vacío si aún no existe" value="'+U.esc(pedSel?pedSel.numeroDocumento:'')+'" data-next="cuProd"></div>' +
     '<div class="cf cf-env"><div class="btns"><button class="btn btn-sec btn-sm" data-a="cuEnvio">'+(function(){var pe=pedSel||null;return pe&&pe.envio?'✓ DATOS DE ENVÍO':'DATOS DE ENVÍO';})()+'</button></div></div><div id="cuEnvioRes" class="muted cf-envres"></div></div>' +
-    '<div class="cf-tit">BULTO</div><div class="cf-sec cf-med"><div class="cf cf-prod"><label class="lbl">CÓDIGO / PRODUCTO <span class="unidad">opcional · trae medidas y ubicación</span></label><input id="cuProd" class="inp sm" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Código, barra, nombre o marca" data-enter="prodEnter"><div id="cuProdRes"></div><div id="cuProdSel"></div></div>' +
+    '<div class="cf-tit">BULTO</div><div class="cf-sec cf-med"><div class="cf cf-prod"><label class="lbl">PRODUCTO <span class="unidad">opcional · trae medidas y ubicación</span></label><input id="cuProd" class="inp sm" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Código, barra, nombre o marca" data-enter="prodEnter"><div id="cuProdRes"></div><div id="cuProdSel"></div><div id="cuEnvRef" class="cf-envref"></div></div>' +
     '<div class="cf cf-dims fila num"><div class="c"><label class="lbl">ANCHO cm</label><input id="cuAncho" class="inp" type="number" step="any" inputmode="decimal" enterkeyhint="next" data-next="cuAlto"></div><div class="c"><label class="lbl">ALTO cm</label><input id="cuAlto" class="inp" type="number" step="any" inputmode="decimal" enterkeyhint="next" data-next="cuLargo"></div><div class="c"><label class="lbl">LARGO cm</label><input id="cuLargo" class="inp" type="number" step="any" inputmode="decimal" enterkeyhint="next" data-next="cuPeso"></div></div>' +
     '<div class="cf cf-peso num"><label class="lbl">PESO kg</label><input id="cuPeso" class="inp" type="number" step="any" inputmode="decimal" enterkeyhint="done" data-enter="agregar"></div>' +
     '<div class="cf cf-valor num"><label class="lbl" for="cuValor">VALOR REF. $ <span class="unidad">opcional</span></label><input id="cuValor" class="inp" inputmode="numeric" autocomplete="off" enterkeyhint="done" data-enter="agregar"></div>' +
-    '<div class="cf cf-add"><button class="btn btn-ok btn-xl" data-a="agregar">+ AGREGAR BULTO</button></div><div id="cuCalc" class="calc cf-calc"></div><div id="cuEnvRef" class="cf-envref"></div></div>' +
+    '<div class="cf cf-add"><button class="btn btn-ok btn-xl" data-a="agregar">+ AGREGAR BULTO</button></div><div id="cuCalc" class="calc cf-calc"></div></div>' +
     '<div class="btns cf-acc"><button class="btn btn-sec" data-a="repetir">REPETIR MEDIDAS</button><button class="btn btn-sec" data-a="igual">OTRO IGUAL</button><button class="btn btn-sec" data-a="cotForm">COTIZAR</button><button class="btn btn-warn" data-a="limpiarDoc">LIMPIAR DOCUMENTO</button><button class="btn btn-sec" data-a="nuevo">NUEVO ID CUBICACIÓN</button></div></div>' +
-    '<div class="card cub-lista"><div class="cl-head"><div class="btns"><button class="btn btn-ok" data-a="cuPend">PENDIENTES</button><button class="btn btn-sec" data-a="cuHist">HISTÓRICO</button></div><h2 id="cuTitulo">BULTOS PENDIENTES DE PACKING</h2><input id="cuBuscar" class="inp" placeholder="Buscar orden, ticket o documento…"></div><div id="cuPag"></div><div id="cuLista" class="lista-int"></div><div class="accbar"><div class="btns"><button class="btn btn-ok" data-a="etiqCub" id="cuEtq">ETIQUETAS DE VARIOS</button><button class="btn btn-sec" data-a="vouCub" id="cuVou">VOUCHER DE VARIOS</button><button class="btn btn-ok" data-a="compartir">COMPARTIR</button></div><div class="btns"><button class="btn btn-sec" data-a="pdfA4">PDF A4</button><button class="btn btn-sec" data-a="pdf80">PDF 80</button><button class="btn btn-sec" data-a="pdf58">PDF 58</button><button class="btn" data-a="packing">PACKING →</button></div></div></div>';
+    '<div class="card cub-lista"><div class="cl-head"><div class="btns"><button class="btn btn-ok" data-a="cuPend">PENDIENTES</button><button class="btn btn-sec" data-a="cuHist">HISTÓRICO</button></div><h2 id="cuTitulo">BULTOS PENDIENTES DE PACKING</h2><input id="cuBuscar" class="inp" placeholder="Buscar orden, ticket o documento…"></div><div id="cuPag"></div><div id="cuLista" class="lista-int"></div><div class="accbar"><div class="btns"><button class="btn btn-ok" data-a="etiqCub" id="cuEtq">ETIQUETAS DE VARIOS</button><button class="btn btn-sec" data-a="vouCub" id="cuVou">VOUCHER DE VARIOS</button><button class="btn btn-sec" data-a="idCub" id="cuId">IDENTIFICACIÓN DE VARIOS</button><button class="btn btn-ok" data-a="compartir">COMPARTIR</button></div><div class="btns"><button class="btn btn-sec" data-a="pdfA4">PDF A4</button><button class="btn btn-sec" data-a="pdf80">PDF 80</button><button class="btn btn-sec" data-a="pdf58">PDF 58</button><button class="btn" data-a="packing">PACKING →</button></div></div></div>';
   m.innerHTML = h;
   var envRef = function () {
     var el = U.$('cuEnvRef'); if (!el) return;
@@ -7941,7 +7712,7 @@ Pantallas.cubicacion = function (m) {
       hh += '<div class="dochead"><div style="font-size:16px"><b>' + CubUI.etDoc({ orden: b0.orden, tipo: b0.tipoDocumento, num: b0.numeroDocumento }) + '</b> · ' + tot + ' bulto(s)' + (gv.rep.suma != null ? ' · valor ' + Valores.txt(gv.rep.sinTotal ? gv.rep.suma : gv.rep.total) : '') + '</div>' +
         (gv.rep.exceso ? '<div class="aviso amar" style="font-size:13px;margin:4px 0">Los valores de los bultos (' + Valores.txt(gv.rep.explicito) + ') superan el valor del pedido (' + Valores.txt(gv.rep.total) + ').</div>' : '') +
         EnvioDatos.linea(EnvioDatos.ref(b0.orden, b0.tipoDocumento, b0.numeroDocumento, g)) +
-        '<div class="btns"><span class="ord-tag" title="Las acciones de esta fila son de la orden ' + U.esc(b0.orden) + '">' + U.esc(b0.orden || 'SIN ORDEN') + '</span><button class="btn btn-sec btn-sm" data-a="vouDoc" data-x="' + U.esc(k) + '">VOUCHER</button><button class="btn btn-ok btn-sm" data-a="etqDoc" data-x="' + U.esc(k) + '">ETIQUETAS</button><button class="btn btn-sec btn-sm" data-a="cotDoc" data-x="' + U.esc(k) + '">COTIZAR</button>' + EnvioDatos.boton('envDoc', k, EnvioDatos.ref(b0.orden, b0.tipoDocumento, b0.numeroDocumento, g)) + '<button class="btn btn-sec btn-sm" data-a="rotDoc" data-x="' + U.esc(k) + '">RÓTULO</button><button class="btn btn-sec btn-sm" data-a="evDoc" data-x="' + U.esc(k) + '" title="PDF con las fotos de cada bulto del documento">EVIDENCIA PDF</button>' + CubUI.botonEntrega(k, g) + '</div></div>';
+        '<div class="btns"><span class="ord-tag" title="Las acciones de esta fila son de la orden ' + U.esc(b0.orden) + '">' + U.esc(b0.orden || 'SIN ORDEN') + '</span><button class="btn btn-sec btn-sm" data-a="vouDoc" data-x="' + U.esc(k) + '">VOUCHER</button><button class="btn btn-ok btn-sm" data-a="etqDoc" data-x="' + U.esc(k) + '">ETIQUETAS</button><button class="btn btn-sec btn-sm" data-a="idDoc" data-x="' + U.esc(k) + '" title="Etiqueta de identificación del pedido y su documento">IDENTIFICACIÓN</button><button class="btn btn-sec btn-sm" data-a="cotDoc" data-x="' + U.esc(k) + '">COTIZAR</button>' + EnvioDatos.boton('envDoc', k, EnvioDatos.ref(b0.orden, b0.tipoDocumento, b0.numeroDocumento, g)) + '<button class="btn btn-sec btn-sm" data-a="rotDoc" data-x="' + U.esc(k) + '">RÓTULO</button><button class="btn btn-sec btn-sm" data-a="evDoc" data-x="' + U.esc(k) + '" title="PDF con las fotos de cada bulto del documento">EVIDENCIA PDF</button>' + CubUI.botonEntrega(k, g) + '</div></div>';
       U.each(g, function (b) { hh += CubUI.filaBulto(b); });
       hh += '</div>';
     });
@@ -8150,6 +7921,12 @@ Pantallas.cubicacion = function (m) {
     },
     vouDoc: function (k) { CubUI.voucherDocs([k]); },
     etqDoc: function (k) { CubUI.imprimirDocs([k]); },
+    idDoc: function (k) { CubUI.identDocs([k]); },
+    idCub: function () {
+      var vis = (CubUI.visibles || []).slice(0), dd = CubUI.docsDe(vis);
+      if (dd.length === 1) { CubUI.identDocs([dd[0].key]); return; }
+      CubUI.elegirDocs(vis, 'ident');
+    },
     rotDoc: function (k) { var l = CubUI.bultosDoc(k), b0 = l[0]; if (b0) RotuloDir.abrir([{ ot: null, d: { orden: b0.orden, tipoDocumento: b0.tipoDocumento, numeroDocumento: b0.numeroDocumento, pedidoId: b0.pedidoId }, bultos: l }]); },
     entDoc: function (k) { CubUI.entrega(k, function () { if (U.$('cuLista')) { pintar(); envioRes(); } }); },
     envDoc: function (k) {
@@ -9381,7 +9158,6 @@ var Seguimiento = {
       U.each(ot.bultos || [], function (b) {
         var d = reg(b.orden, b.tipoDocumento, b.numeroDocumento);
         d.bultos.push({ b: b, ot: ot });
-        if (!d.origen && b.origen) d.origen = U.norm(b.origen);
         if (d.ots.indexOf(ot) < 0) d.ots.push(ot);
         Seguimiento._add(d.couriers, U.norm(b.courier));
         Seguimiento._add(d.ordenesCourier, U.norm(b.ordenCourierEscaneada || b.ordenCourier));
@@ -9392,7 +9168,6 @@ var Seguimiento = {
       if (c.estado === 'ELIMINADO') return;
       var d = reg(c.orden, c.tipoDocumento, c.numeroDocumento);
       d.cub.push(c);
-      if (!d.origen && c.origen) d.origen = U.norm(c.origen);
       if (c.pedidoId && pedPorId[c.pedidoId] && !d.pedido) { d.pedido = pedPorId[c.pedidoId]; usados[c.pedidoId] = 1; }
     });
     U.each(Pedidos.vigentes(), function (p) {
@@ -9403,7 +9178,6 @@ var Seguimiento = {
     U.each(lista, function (d) {
       var fs = [];
       if (d.pedido) { d.origen = U.norm(d.pedido.origen); if (d.pedido.fecha) fs.push(Seguimiento._f(d.pedido.fecha)); }
-      else if (!d.origen) d.origen = 'MANUAL';
       U.each(d.cub, function (c) { if (c.fecha) fs.push(Seguimiento._f(c.fecha)); });
       U.each(d.bultos, function (x) { if (x.b.fecha) fs.push(Seguimiento._f(x.b.fecha)); });
       U.each(d.ots, function (o) { if (o.fecha) fs.push(Seguimiento._f(o.fecha)); });
@@ -9510,10 +9284,7 @@ var Seguimiento = {
     var ev = [], p = d.pedido, cubs = {}, k;
     if (p) {
       ev.push({ ts: Seguimiento._ts(p.creado, p.fecha), t: 'Pedido registrado', s: (p.origen || '') + ' · ' + (p.tipo || 'PEDIDO') + ' ' + (p.numero || '') });
-      if (p.estado === 'ENTREGADO' || p.estado === 'CANCELADO') {
-        var hayCierreEstado = U.find(p.historial || [], function (x) { return x.estadoNuevo === p.estado || (p.estado === 'CANCELADO' && x.accion === 'ELIMINADO'); });
-        if (!hayCierreEstado) ev.push({ ts: Seguimiento._ts(p.actualizado, p.fecha), t: p.estado === 'ENTREGADO' ? 'Entregado' : 'Cancelado', s: p.observacion || '' });
-      }
+      if (p.estado === 'ENTREGADO' || p.estado === 'CANCELADO') ev.push({ ts: Seguimiento._ts(p.actualizado, p.fecha), t: p.estado === 'ENTREGADO' ? 'Entregado' : 'Cancelado', s: p.observacion || '' });
     }
     U.each(d.cub, function (c) { var id = c.cubicacionId || 'CUBICACIÓN'; if (!cubs[id]) cubs[id] = { ts: Seguimiento._ts('', c.fecha, c.hora), n: 0 }; cubs[id].n++; });
     for (k in cubs) ev.push({ ts: cubs[k].ts, t: 'Cubicación ' + k, s: cubs[k].n + ' bulto(s) medido(s)' });
@@ -9534,17 +9305,7 @@ var Seguimiento = {
       if (e.seguimiento) ev.push({ ts: Seguimiento._ts(e.actualizado), t: 'En historial de Correos (etiqueta emitida; pago en sucursal sin verificar)', s: 'Seguimiento ' + e.seguimiento + (e.usuario ? ' · ' + e.usuario : '') });
     });
     if (p) {
-      U.each(p.historial || [], function (h) {
-        var ac = h.accion || '', titulo = ac, detalle = h.motivo || '';
-        if (ac === 'REAPERTURA') titulo = 'Cierre administrativo reabierto';
-        else if (ac === 'CIERRE ADMINISTRATIVO') titulo = 'Cierre administrativo ' + (h.ref || '');
-        else if (ac === 'CAMBIO_ESTADO') {
-          titulo = 'Cambio de estado: ' + (h.estadoNuevo || p.estado || '—');
-          detalle = (h.estadoAnterior ? h.estadoAnterior + ' → ' : '') + (h.estadoNuevo || '') + (detalle ? ' · ' + detalle : '');
-        } else if (ac === 'ELIMINADO') titulo = 'Registro eliminado';
-        else if (ac === 'RESTAURADO') titulo = 'Registro restaurado';
-        ev.push({ ts: Seguimiento._ts(h.fecha), t: titulo, s: detalle + (h.usuario ? ' · ' + h.usuario : '') });
-      });
+      U.each(p.historial || [], function (h) { ev.push({ ts: Seguimiento._ts(h.fecha), t: h.accion === 'REAPERTURA' ? 'Cierre administrativo reabierto' : 'Cierre administrativo ' + (h.ref || ''), s: (h.motivo || '') + (h.usuario ? ' · ' + h.usuario : '') }); });
       if (p.responsable) ev.push({ ts: Seguimiento._ts(p.actualizado, p.fecha), t: 'Responsable', s: p.responsable });
       if (['ENTREGADO', 'CANCELADO', 'CIERRE ADMINISTRATIVO', 'ENVIADO'].indexOf(p.estado) < 0 && p.actualizado) ev.push({ ts: Seguimiento._ts(p.actualizado, p.fecha), t: 'Estado del pedido: ' + p.estado, s: 'última actualización registrada' });
     }
