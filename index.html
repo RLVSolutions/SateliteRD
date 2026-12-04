@@ -553,7 +553,9 @@ html.dv-escritorio .cub-form .cf-med{grid-template-columns:minmax(210px,1.5fr) m
 html.dv-escritorio .cub-form .cf-valor .inp{font-size:16px}
 .cub-form .cf-valor .inp::placeholder{font-size:13px}
 html.dv-tablet .cub-form .cf-med{grid-template-columns:1fr 1fr}
-html.dv-escritorio .cub-form .cf-prod{position:relative;-webkit-align-self:start;align-self:start}
+html.dv-escritorio .cub-form .cf-prod{position:relative;-webkit-align-self:end;align-self:end}
+.cub-form .cf-sub{grid-column:1/-1}
+.cub-form .cf-sub .cf-envref{margin:6px 0 2px}
 html.dv-escritorio .cub-form .cf-prod #cuProdRes .prs{position:absolute;left:0;right:0;z-index:30;box-shadow:0 8px 20px rgba(0,0,0,.18)}
 html.dv-escritorio .cub-form .cf-dims{margin:0}
 html.dv-escritorio .cub-form .num .inp{height:40px;font-size:20px}
@@ -725,7 +727,7 @@ html.dv-tablet .pk-a2>.btn,html.dv-escritorio .pk-a2>.btn{min-width:0;white-spac
 <div id="printArea"></div>
 
 <script>
-var APP = { nombre: 'RDMusico Packing', version: '2.52.0-beta', build: '2026-11-30', formatoRespaldo: 4 };
+var APP = { nombre: 'RDMusico Packing', version: '2.54.0-beta', build: '2026-12-04', formatoRespaldo: 4 };
 var CLAVES = { config: 'rdm_config', catalogo: 'rdm_catalogo', ordenes: 'rdm_ordenes_transporte', cubicacion: 'rdm_cubicaciones', formatos: 'rdm_formatos_etiqueta', pedidos: 'rdm_pedidos', medidas: 'rdm_medidas', correos: 'rdm_correos', ubicaciones: 'rdm_ubicaciones', archivados: 'rdm_archivados', cotizador: 'rdm_cotizador', conflictos: 'rdm_conflictos', operaciones: 'rdm_operaciones' };
 var CLAVE_LEGACY_DESPACHOS = 'rdm_despachos';
 var CLAVE_LEGACY_RESPALDADA = 'rdm_despachos_respaldado_v150';
@@ -1044,7 +1046,9 @@ var FORMATOS_DEFECTO = [
   { id: 'prod-57x40', nombre: 'Troquelada 57×40', tipo: 'troquel', ancho: 57, alto: 40, barra: true, campoBarra: 'auto', altoBarra: 10, textoBarra: true,
     campos: [{ k: 'descripcion', pt: 9, b: true }, { k: 'codigo', pt: 10, b: true }] },
   { id: 'prod-50x30', nombre: 'Troquelada 50×30', tipo: 'troquel', ancho: 50, alto: 30, barra: true, campoBarra: 'auto', altoBarra: 8, textoBarra: false,
-    campos: [{ k: 'descripcion', pt: 9, b: false }, { k: 'precio', pt: 12, b: true }] }
+    campos: [{ k: 'descripcion', pt: 9, b: false }, { k: 'precio', pt: 12, b: true }] },
+  { id: 'prod-60x100', nombre: 'Troquelada 60×100', tipo: 'troquel', ancho: 60, alto: 100, barra: false, campoBarra: 'auto', altoBarra: 10, textoBarra: false,
+    campos: [{ k: 'descripcion', pt: 14, b: true }, { k: 'codigo', pt: 16, b: true }, { k: 'precio', pt: 24, b: true }] }
 ];
 var CAMPOS_BULTO = { bulto: 'Bulto N/T', orden: 'Orden / Ticket', documento: 'Documento', seguimiento: 'Correos (seguimiento o ID)', courier: 'Courier y OT courier', ot: 'OT interna',
   medidas: 'Medidas', peso: 'Peso', producto: 'Producto', fecha: 'Fecha', empresa: 'Empresa', canal: 'Canal de venta', idBulto: 'ID interno del bulto', textoFijo: 'Texto fijo' };
@@ -1061,7 +1065,7 @@ var FORMATOS_BULTO_DEFECTO = [
   { id: 'bul-60x100h', uso: 'bulto', nombre: 'Bulto troquelada 60×100 (horizontal)', tipo: 'troquel', ancho: 60, alto: 100, horizontal: true, barra: true, campoBarra: 'orden', altoBarra: 10, textoBarra: true, act: '2026-11-05T00:00:00.000Z',
     campos: [{ k: 'empresa', pt: 12, b: true }, { k: 'bulto', pt: 34, b: true }, { k: 'orden', pt: 22, b: true }, { k: 'documento', pt: 12, b: true }, { k: 'courier', pt: 11, b: true }, { k: 'seguimiento', pt: 11, b: true }] }
 ];
-var ROTULO_LIBRE_DEFECTO = { cantidad: 1, prefijo: '', orden: '', cliente: '',
+var ROTULO_LIBRE_DEFECTO = { cantidad: 1, prefijo: '', orden: '', cliente: '', orientacion: 'v',
   lineas: [{ t: '{bulto}', pt: 26, b: true }, { t: '{orden}', pt: 16, b: true }, { t: '{cliente}', pt: 12, b: false }, { t: '{fecha}', pt: 10, b: false }] };
 
 var DB = {
@@ -1077,7 +1081,7 @@ var DB = {
     DB.formatos = (U.esArray(f) && f.length) ? f : U.clone(FORMATOS_DEFECTO);
     if (!U.find(DB.formatos, function (x) { return x.uso === 'bulto'; })) { DB.formatos = DB.formatos.concat(U.clone(FORMATOS_BULTO_DEFECTO)); DB.guardarFormatos(); }
     var agr = U.esArray(DB.cfg.fmtAgregados) ? DB.cfg.fmtAgregados : [], elimF = DB.cfg.formatosElim || {}, nuevosF = false;
-    U.each(['bul-60x100', 'bul-60x100h'], function (id) { if (agr.indexOf(id) >= 0) return; agr.push(id); nuevosF = true; var fd = U.find(FORMATOS_BULTO_DEFECTO, function (x) { return x.id === id; }); if (fd && !elimF[id] && !U.find(DB.formatos, function (x) { return x.id === id; })) DB.formatos.push(U.clone(fd)); });
+    U.each(['bul-60x100', 'bul-60x100h', 'prod-60x100'], function (id) { if (agr.indexOf(id) >= 0) return; agr.push(id); nuevosF = true; var fd = U.find(FORMATOS_BULTO_DEFECTO.concat(FORMATOS_DEFECTO), function (x) { return x.id === id; }); if (fd && !elimF[id] && !U.find(DB.formatos, function (x) { return x.id === id; })) DB.formatos.push(U.clone(fd)); });
     if (nuevosF) { DB.cfg.fmtAgregados = agr; DB.guardarFormatos(); }
     if (!U.esArray(f) || !f.length) DB.guardarFormatos();
     if (StorageManager.leer(CLAVES.config, null) == null) DB.guardarCfg();
@@ -2450,9 +2454,12 @@ var Pedidos = {
   CANAL_PEND: 'PENDIENTE DE CLASIFICACIÓN',
   CIERRE_ADM: 'CIERRE ADMINISTRATIVO',
   esCierreAdm: function (p) { return !!p && p.estado === 'CIERRE ADMINISTRATIVO'; },
+  GRUPOS: ['WEB', 'MERCADO PÚBLICO', 'REQUISICIONES', 'OTROS'],
   canalGrupo: function (origen) {
-    var o = U.sinAcentos(U.norm(origen || ''));
+    var o = U.sinAcentos(U.norm(origen || '')), mapa = DB.cfg && DB.cfg.canalMapa;
+    if (mapa && Pedidos.GRUPOS.indexOf(mapa[o || 'SIN CANAL']) >= 0) return mapa[o || 'SIN CANAL'];
     if (!o || o === 'PENDIENTE DE CLASIFICACION') return 'PENDIENTE DE CLASIFICACIÓN';
+    if (o === 'SIN PEDIDO') return 'OTROS';
     if (o === 'WEB') return 'WEB';
     if (/^(MERCADO ?PUBLICO|MP)$/.test(o)) return 'MERCADO PÚBLICO';
     if (/^REQUISICION(ES)?$/.test(o)) return 'REQUISICIONES';
@@ -2470,8 +2477,13 @@ var Pedidos = {
     if (!p) return 'Pedido no encontrado';
     if (Pedidos.esCierreAdm(p)) return 'El pedido ya tiene cierre administrativo';
     if (['ELIMINADO', 'CANCELADO', 'ENTREGADO', 'ENVIADO'].indexOf(p.estado) >= 0) return 'Un pedido ' + p.estado + ' no admite cierre administrativo';
-    if (Pedidos.evidencia(p)) return 'El pedido ya tiene cubicación u OT. Para cerrarlo use CANCELADO o libere primero sus bultos';
+    var ev = Pedidos.evidencia(p);
+    if (ev && ev !== 'CUBICADO') return 'El requerimiento ya está en una OT o despachado: su flujo se cierra con el manifiesto o la entrega/retiro';
     return '';
+  },
+  bultosCierre: function (p) {
+    var k = OT.docKey(p.numero, p.tipoDocumento, p.numeroDocumento);
+    return U.filter(CubPool.lista, function (b) { return b.estado !== 'ELIMINADO' && (b.pedidoId === p.id || (!b.pedidoId && OT.docKey(b.orden, b.tipoDocumento, b.numeroDocumento) === k)); });
   },
   cerrarAdm: function (p, motivo) {
     var mot = U.trim(motivo || '');
@@ -2483,6 +2495,9 @@ var Pedidos = {
     if (!U.esArray(p.historial)) p.historial = [];
     p.historial.push({ fecha: ahora, usuario: usu, accion: 'CIERRE ADMINISTRATIVO', estadoAnterior: p.estado, motivo: mot, ref: id });
     p.estado = 'CIERRE ADMINISTRATIVO'; p.actualizado = ahora;
+    var nb = 0;
+    U.each(Pedidos.bultosCierre(p), function (b) { if (b.estado === 'DISPONIBLE') { b.estadoAntesCierre = 'DISPONIBLE'; b.estado = 'CIERRE ADM'; b.act = ahora; SyncReg.marcar(b); nb++; } });
+    if (nb) StorageManager.guardar(CLAVES.cubicacion, CubPool.lista);
     SyncReg.marcar(p); Pedidos.guardar();
     if (typeof Sync !== 'undefined') Sync.programar(1500);
     return { ok: true, id: id };
@@ -2494,6 +2509,9 @@ var Pedidos = {
     p.historial.push({ fecha: ahora, usuario: aut ? aut.usuario : '', accion: 'REAPERTURA', estadoAnterior: 'CIERRE ADMINISTRATIVO', motivo: aut ? aut.motivo : '', ref: p.cierreAdm ? p.cierreAdm.id : '' });
     if (p.cierreAdm) p.cierreAdm.reabierto = { fecha: ahora, usuario: aut ? aut.usuario : '', motivo: aut ? aut.motivo : '' };
     p.estado = dest; p.actualizado = ahora;
+    var nr = 0;
+    U.each(Pedidos.bultosCierre(p), function (b) { if (b.estado === 'CIERRE ADM') { b.estado = b.estadoAntesCierre || 'DISPONIBLE'; delete b.estadoAntesCierre; b.act = ahora; SyncReg.marcar(b); nr++; } });
+    if (nr) StorageManager.guardar(CLAVES.cubicacion, CubPool.lista);
     SyncReg.marcar(p); Pedidos.guardar();
     if (typeof Sync !== 'undefined') Sync.programar(1500);
     return { ok: true, estado: dest };
@@ -2544,6 +2562,7 @@ var Pedidos = {
   bloqueoEliminar: function (p) {
     if (!p) return 'Pedido no encontrado.';
     if (p.estado === 'ELIMINADO') return 'El pedido ya está eliminado.';
+    if (p.estado === 'ENVIADO' || p.estado === 'ENTREGADO') return 'El pedido está ' + p.estado + ': no se puede eliminar. Si corresponde, use el cierre administrativo.';
     var key = OT.docKey(p.numero, p.tipoDocumento, p.numeroDocumento), enOT = 0;
     U.each(OT.lista, function (ot) { enOT += OT.bultosDoc(ot, key).length; });
     if (enOT) return 'Tiene ' + enOT + ' bulto(s) en una OT de Packing. Quítelos o anule la OT antes de eliminar el pedido.';
@@ -2559,7 +2578,9 @@ var Pedidos = {
     var p = Pedidos.porId(id), bloqueo = Pedidos.bloqueoEliminar(p);
     if (bloqueo) return { ok: false, error: bloqueo };
     var bs = Pedidos.bultosDe(p), ahora = new Date().toISOString();
-    U.each(bs, function (b) { b.estado = 'ELIMINADO'; b.act = ahora; SyncReg.marcar(b); });
+    U.each(bs, function (b) { b.estado = 'ELIMINADO'; b.act = ahora; b.eliminado = { fecha: ahora, usuario: aut && aut.usuario || '', motivo: 'Pedido ' + p.numero + ' eliminado', estadoPrevio: 'DISPONIBLE' }; SyncReg.marcar(b); });
+    if (!U.esArray(p.historial)) p.historial = [];
+    p.historial.push({ fecha: ahora, usuario: aut && aut.usuario || DB.cfg.operador || '', accion: 'ELIMINADO', estadoAnterior: p.estado, motivo: aut && aut.motivo || '', bultos: bs.length });
     if (bs.length) CubPool.guardar();
     var nota = 'ELIMINADO ' + U.fechaCL(ahora.slice(0, 10)) + ' por ' + (aut && aut.usuario || DB.cfg.operador || 'usuario') + ': ' + (aut && aut.motivo || '(sin motivo)') + ' [estado previo ' + p.estado + ']';
     p.eliminado = { fecha: ahora, usuario: aut && aut.usuario || '', motivo: aut && aut.motivo || '', estadoPrevio: p.estado, bultos: bs.length };
@@ -2572,6 +2593,8 @@ var Pedidos = {
     var p = Pedidos.porId(id);
     if (!p || p.estado !== 'ELIMINADO') return { ok: false, error: 'El pedido no está eliminado.' };
     p.estado = 'RECIBIDO'; p.eliminado = null; p.actualizado = new Date().toISOString();
+    if (!U.esArray(p.historial)) p.historial = [];
+    p.historial.push({ fecha: p.actualizado, usuario: DB.cfg.operador || '', accion: 'RESTAURADO', estadoAnterior: 'ELIMINADO' });
     p.observacion = U.trim(p.observacion + ' · RESTAURADO ' + U.fechaCL(p.actualizado.slice(0, 10))).substr(0, 480);
     SyncReg.marcar(p); Pedidos.guardar(); Pedidos.reconciliarEstados();
     return { ok: true, pedido: p };
@@ -3317,9 +3340,7 @@ var OT = {
   activa: function () { return DB.cfg.otActivaId ? OT.porId(DB.cfg.otActivaId) : null; },
   enHistorico: function (o) {
     if (!o || !o.manifiesto || !o.manifiesto.generado || o.manifiesto.desactualizado) return false;
-    if (o.archivada === true) return true;
-    if (o.archivada === false) return !!(o.despacho && o.despacho.estado === 'COMPLETO');
-    return true;
+    return o.archivada !== false;
   },
   archivar: function (ot, archivar) {
     var ahora = new Date().toISOString(), antes = ot.archivada;
@@ -3491,6 +3512,25 @@ var OT = {
     if (bs.length) { OT.modificada(ot); OT.guardar(ot); }
     return bs.length;
   },
+  cambiarCourier: function (ot, keys, courier, aut) {
+    var cour = U.norm(courier), ahora = new Date().toISOString(), antes = {}, n = 0, bloq = 0;
+    U.each(keys, function (k) {
+      U.each(OT.bultosDoc(ot, k), function (b) {
+        if (b.verificadoCourier || b.despachoId || b.despachado) { bloq++; return; }
+        var prev = b.courier || '';
+        if (prev === cour) return;
+        antes[prev || 'SIN COURIER'] = (antes[prev || 'SIN COURIER'] || 0) + 1;
+        b.courier = cour; if (prev) b.ordenCourier = ''; b.act = ahora; n++;
+      });
+    });
+    if (!n) return { ok: false, error: bloq ? 'Los bultos ya fueron verificados o despachados por el courier' : 'No hay cambios: los bultos ya tienen ese courier' };
+    if (!U.esArray(ot.correcciones)) ot.correcciones = [];
+    ot.correcciones.push({ fecha: ahora, usuario: aut ? aut.usuario : (DB.cfg.operador || ''), operador: DB.cfg.operador || '', equipo: DB.cfg.equipo || '', motivo: aut ? aut.motivo : 'Asignación de courier', accion: 'CAMBIO_COURIER', antes: antes, despues: { courier: cour, bultos: n } });
+    if (ot.manifiesto && ot.manifiesto.generado) ot.manifiesto.desactualizado = true;
+    ot.actualizado = ahora;
+    OT.guardar(ot);
+    return { ok: true, n: n, bloq: bloq, desactualizado: !!(ot.manifiesto && ot.manifiesto.generado) };
+  },
   marcarDespacho: function (ot) { ot.actualizado = new Date().toISOString(); OT.recalcularDespacho(ot); OT.guardar(ot); },
   couriersDoc: function (ot, key) {
     var r = { couriers: [], ordenes: [], sinOrden: 0, porBulto: [] };
@@ -3515,7 +3555,7 @@ var OT = {
     var m = ot.manifiesto, d = new Date();
     if (!m.generado || m.desactualizado) { m.version = (m.version || 0) + 1; m.fecha = U.fechaISO(d); m.hora = U.hora(d); OT.recalcPV(ot); }
     m.generado = true; m.desactualizado = false;
-    ot.archivada = false;
+    ot.archivada = true;
     ot.estado = 'CERRADA';
     OT.recalcular(ot); ot.actualizado = d.toISOString();
     OT.guardar(ot);
@@ -3752,7 +3792,8 @@ var Productos = {
     var t = q ? q.split(' ') : [], exactos = [], pri = [], res = [], vistos = {};
     var pasa = function (s) { for (var i = 0; i < t.length; i++) if (s.indexOf(t[i]) < 0) return false; return true; };
     var ok = function (f) {
-      if (filtro === 'sinubi') return f.cat && !U.trim(f.ubicacion) && !Ubicaciones.distintas(f.codigo).length;
+      if (filtro === 'sinubi') return !U.trim(f.ubicacion) && !Ubicaciones.distintas(f.codigo).length;
+      if (filtro === 'conubi') return !!(U.trim(f.ubicacion) || Ubicaciones.distintas(f.codigo).length);
       if (filtro === 'coning') return Ubicaciones.de(f.codigo).length > 0;
       if (filtro === 'sinmed') return !Medidas.tiene(f.med);
       if (filtro === 'estim') return Medidas.tiene(f.med) && Medidas.estimado(f.med);
@@ -6536,17 +6577,147 @@ var CubPool = {
     if (!b || b.estado !== 'ASIGNADO') return false;
     b.estado = 'DISPONIBLE'; b.otId = ''; b.otNumero = ''; b.act = new Date().toISOString(); SyncReg.marcar(b);
     CubPool.guardar(); return true;
+  },
+  bloqueoGestion: function (ob) { return !!(ob && (ob.ordenCourierEscaneada || ob.verificadoCourier || ob.despachoId || ob.despachado || ob.ordenCourier)); },
+  bitacoraAdd: function (b, accion, aut, extra) {
+    if (!U.esArray(b.bitacora)) b.bitacora = [];
+    b.bitacora.push(U.assign({ fecha: new Date().toISOString(), accion: accion, usuario: (aut && aut.usuario) || DB.cfg.operador || '', motivo: (aut && aut.motivo) || '' }, extra || {}));
+    if (b.bitacora.length > 25) b.bitacora = b.bitacora.slice(-25);
+  },
+  gestionar: function (op) {
+    var aut = op.aut || null, acc = op.accion;
+    if (acc !== 'liberar' && acc !== 'eliminar' && acc !== 'reasignar') return { ok: false, msg: 'Acción no válida' };
+    var b = op.id ? U.find(CubPool.lista, function (x) { return x.id === op.id; }) : null, ot = op.otId ? OT.porId(op.otId) : null, ob = ot ? U.find(ot.bultos, function (x) { return x.id === op.obId; }) : null;
+    if (op.otId && !ob) return { ok: false, msg: 'Bulto no encontrado en la OT' };
+    if (!b && ob && ob.origenCubicacionId) b = U.find(CubPool.lista, function (x) { return x.id === ob.origenCubicacionId; }) || null;
+    if (b && !ob && b.otId && b.estado !== 'DISPONIBLE') { ot = OT.porId(b.otId); ob = ot ? U.find(ot.bultos, function (x) { return x.origenCubicacionId === b.id || x.id === b.id; }) || null : null; }
+    var src = b || ob;
+    if (!src) return { ok: false, msg: 'Bulto no encontrado' };
+    if (b && b.estado === 'ENTREGADO') return { ok: false, msg: 'El bulto está ENTREGADO: no se puede modificar.' };
+    if (b && b.estado === 'ELIMINADO') return { ok: false, msg: 'El bulto ya está eliminado.' };
+    if (ob && CubPool.bloqueoGestion(ob)) return { ok: false, msg: 'El bulto tiene gestión de courier o despacho: no se puede modificar.' };
+    var dest = null;
+    if (acc === 'reasignar') {
+      dest = op.dest || {};
+      if (!U.trim(dest.orden)) return { ok: false, msg: 'Indique la orden o pedido de destino' };
+      var kd = OT.docKey(dest.orden, dest.tipoDocumento, dest.numeroDocumento), ks = OT.docKey(src.orden, src.tipoDocumento, src.numeroDocumento || src.factura);
+      if (kd === ks) return { ok: false, msg: 'El destino es el mismo documento del bulto' };
+      var pdd = dest.pedidoId ? Pedidos.porId(dest.pedidoId) : null;
+      if (pdd && (pdd.estado === 'CIERRE ADMINISTRATIVO' || pdd.estado === 'CANCELADO' || pdd.estado === 'ELIMINADO' || pdd.estado === 'ENTREGADO' || pdd.estado === 'ENVIADO')) return { ok: false, msg: 'El pedido de destino está ' + pdd.estado + ': no admite bultos.' };
+    }
+    var antes = { orden: src.orden, tipoDocumento: src.tipoDocumento, numeroDocumento: src.numeroDocumento || src.factura, ot: ot ? ot.numero : '' };
+    if (ob) {
+      var okk = false;
+      OT.forzar(ot, function () { okk = OT.eliminarBulto(ot, ob.id, aut) !== false; }, aut, { accion: 'BULTO_' + acc.toUpperCase(), bultoId: ob.id, orden: ob.orden, documento: ob.numeroDocumento || ob.factura, destino: dest ? dest.orden + ' ' + (dest.numeroDocumento || '') : '', medidas: ob.ancho + 'x' + ob.alto + 'x' + ob.largo, peso: ob.peso });
+      if (!okk) return { ok: false, msg: 'No se pudo sacar el bulto de la OT' };
+    }
+    if (!b) b = CubPool.agregar({ pedidoId: ob.pedidoId || '', orden: ob.orden, tipoDocumento: ob.tipoDocumento, numeroDocumento: ob.numeroDocumento || ob.factura, ancho: ob.ancho, alto: ob.alto, largo: ob.largo, peso: ob.peso, valor: ob.valor, producto: ob.producto, productoDesc: ob.productoDesc });
+    b.otId = ''; b.otNumero = ''; b.cerradoCub = ''; b.act = new Date().toISOString();
+    if (acc === 'liberar') { b.estado = 'DISPONIBLE'; }
+    else if (acc === 'eliminar') { b.estado = 'ELIMINADO'; b.eliminado = { fecha: b.act, usuario: (aut && aut.usuario) || DB.cfg.operador || '', motivo: (aut && aut.motivo) || '', estadoPrevio: ob ? 'ASIGNADO' : 'DISPONIBLE', origen: antes }; }
+    else {
+      b.estado = 'DISPONIBLE';
+      b.orden = U.norm(dest.orden); b.tipoDocumento = U.norm(dest.tipoDocumento || (U.trim(dest.numeroDocumento) ? 'FACTURA' : '')); b.numeroDocumento = U.norm(dest.numeroDocumento); b.factura = b.numeroDocumento; b.pedidoId = dest.pedidoId || '';
+      var kn = OT.docKey(b.orden, b.tipoDocumento, b.numeroDocumento), nn = 0;
+      U.each(CubPool.lista, function (x) { if (x.id !== b.id && x.estado !== 'ELIMINADO' && OT.docKey(x.orden, x.tipoDocumento, x.numeroDocumento) === kn) nn++; });
+      b.numero = nn + 1;
+    }
+    CubPool.bitacoraAdd(b, acc.toUpperCase(), aut, { desde: antes.orden + ' ' + (antes.numeroDocumento || ''), ot: antes.ot, hacia: dest ? dest.orden + ' ' + (dest.numeroDocumento || '') : '' });
+    SyncReg.marcar(b); CubPool.guardar();
+    if (acc === 'reasignar' && b.pedidoId) Pedidos.marcarCubicado(b.pedidoId);
+    return { ok: true, b: b, accion: acc };
   }
 };
 
+OT.eliminarCompleta = function (ot, aut, mot) {
+  var ahora = new Date().toISOString(), n = 0, ids = {};
+  U.each(ot.bultos || [], function (b) { ids[b.origenCubicacionId || b.id] = 1; });
+  U.each(CubPool.lista, function (cb) {
+    if ((ids[cb.id] || cb.otId === ot.id) && cb.estado !== 'DISPONIBLE' && cb.estado !== 'ELIMINADO' && cb.estado !== 'ENTREGADO') {
+      cb.estado = 'DISPONIBLE'; cb.otId = ''; cb.otNumero = ''; cb.cerradoCub = ''; cb.act = ahora;
+      CubPool.bitacoraAdd(cb, 'OT_ELIMINADA', aut || { motivo: mot }, { ot: ot.numero }); SyncReg.marcar(cb); n++;
+    }
+  });
+  CubPool.guardar();
+  if (!U.esArray(DB.cfg.otEliminadas)) DB.cfg.otEliminadas = [];
+  DB.cfg.otEliminadas.push({ fecha: ahora, usuario: (aut && aut.usuario) || DB.cfg.operador || '', motivo: mot || (aut && aut.motivo) || '', ot: ot.numero, otId: ot.id, estado: ot.estado, documentos: (ot.documentos || []).length, bultos: (ot.bultos || []).length, manifiesto: !!(ot.manifiesto && ot.manifiesto.generado), liberados: n });
+  if (DB.cfg.otEliminadas.length > 100) DB.cfg.otEliminadas = DB.cfg.otEliminadas.slice(-100);
+  OT.eliminar(ot, aut);
+  return { ok: true, liberados: n };
+};
+
 var CubUI = {
-  pedidoId: null, cubId: '', tipo: 'FACTURA', ultimoClick: 0, vista: 'pendientes', selDocs: {} };
+  pedidoId: null, cubId: '', tipo: 'FACTURA', ultimoClick: 0, vista: 'activo', selDocs: {} };
+
+CubUI.eliminarOT = function (ot, alFin) {
+  var usados = false, conMan = !!(ot.manifiesto && ot.manifiesto.generado);
+  U.each(ot.bultos || [], function (b) { if (CubPool.bloqueoGestion(b)) usados = true; });
+  var pesada = usados || conMan || ot.estado !== 'ABIERTA';
+  var txt = ot.numero + ': ' + (ot.documentos || []).length + ' documento(s) y ' + (ot.bultos || []).length + ' bulto(s)' + (conMan ? ', con manifiesto generado' : '') + (usados ? ', con gestión de courier o despacho' : '') + '.\nLos bultos vuelven a Cubicación como disponibles y los pedidos no se modifican.\nEsta acción no se puede deshacer.';
+  UI.confirmarConMotivo(txt, 'Eliminar ' + ot.numero, function (mot) {
+    var run = function (aut) { var r = OT.eliminarCompleta(ot, aut, mot); UI.toast('OT eliminada; ' + r.liberados + ' bulto(s) liberado(s)', 'ok', 4000); if (alFin) alFin(r); };
+    if (pesada) Seguridad.admin('Eliminar ' + ot.numero + (conMan ? ' (tiene manifiesto)' : '') + (usados ? ' (con gestión courier)' : ''), function (aut) { aut.motivo = mot; run(aut); });
+    else run(null);
+  }, { si: 'ELIMINAR' });
+};
+
+CubUI.gestion = function (op) {
+  var b = op.id ? U.find(CubPool.lista, function (x) { return x.id === op.id; }) : null, ot = op.otId ? OT.porId(op.otId) : null, ob = ot ? U.find(ot.bultos, function (x) { return x.id === op.obId; }) : null;
+  if (!b && ob && ob.origenCubicacionId) b = U.find(CubPool.lista, function (x) { return x.id === ob.origenCubicacionId; }) || null;
+  if (b && !ob && b.otId && b.estado !== 'DISPONIBLE') { ot = OT.porId(b.otId); ob = ot ? U.find(ot.bultos, function (x) { return x.origenCubicacionId === b.id || x.id === b.id; }) || null : null; }
+  var src = b || ob;
+  if (!src) { UI.toast('Bulto no encontrado', 'error'); return; }
+  if (b && b.estado === 'ENTREGADO') { UI.toast('El bulto está ENTREGADO: no se puede modificar.', 'error'); return; }
+  if (ob && CubPool.bloqueoGestion(ob)) { UI.toast('El bulto tiene gestión de courier o despacho: no se puede modificar.', 'error', 4500); return; }
+  var enOT = !!ob, cerrada = !!(ot && ot.estado !== 'ABIERTA');
+  var peds = U.filter(Pedidos.vigentes(), function (p) { return ['CANCELADO', 'ENTREGADO', 'ENVIADO', 'CIERRE ADMINISTRATIVO'].indexOf(p.estado) < 0; });
+  peds.sort(function (x, y) { return String(x.fecha || '') < String(y.fecha || '') ? 1 : -1; });
+  var ops = '<option value="">— ELEGIR PEDIDO / ORDEN DE DESTINO —</option>' + U.map(peds, function (p) { return '<option value="' + p.id + '">' + U.esc(p.numero) + (p.numeroDocumento ? ' · ' + U.esc(p.tipoDocumento + ' ' + p.numeroDocumento) : ' · sin documento') + ' · ' + U.esc(p.estado) + '</option>'; }).join('');
+  var num = src.numeroDocumento || src.factura || '';
+  var h = '<div class="msg">Bulto <b>' + U.esc(Plantillas.nTxt(src)) + '</b> de <b>' + U.esc(src.orden) + '</b>' + (num ? ' · ' + U.esc(src.tipoDocumento) + ' ' + U.esc(num) : '') + ' · ' + src.ancho + '×' + src.alto + '×' + src.largo + ' cm · ' + U.fx(src.peso, 2) + ' kg' + (enOT ? '<br>Está en la <b>' + U.esc(ot.numero) + '</b> (' + U.esc(ot.estado) + ')' : '') + '</div>' +
+    (cerrada ? '<div class="aviso amar" style="font-size:13px">La OT está ' + U.esc(ot.estado) + ': pide autorización de administrador y deja el manifiesto desactualizado.</div>' : '') +
+    '<div class="muted">Ninguna de estas acciones modifica el pedido u orden de origen.</div>' +
+    '<label class="lbl">MOTIVO <span class="unidad">obligatorio para eliminar o reasignar</span></label><input id="gsMot" class="inp sm" maxlength="120" autocomplete="off">' +
+    '<div class="cf-tit" style="margin-top:10px">REASIGNAR A OTRO PEDIDO U ORDEN</div>' +
+    '<select id="gsPed" class="inp sm">' + ops + '</select>' +
+    '<label class="lbl">ORDEN / TICKET DESTINO</label><input id="gsOrden" class="inp" autocomplete="off">' +
+    '<div class="fila"><div class="c"><label class="lbl">TIPO DOCUMENTO</label><select id="gsTipo" class="inp sm"><option value="">(SIN DOCUMENTO AÚN)</option>' + CubUI.tipos('') + '</select></div><div class="c"><label class="lbl">N° DOCUMENTO</label><input id="gsDoc" class="inp" autocomplete="off"></div></div>';
+  var fin = function () { if (op.alFin) op.alFin(); else App.ir(App.pantalla || 'cubicacion'); };
+  var ejecutar = function (acc, dest, mot) {
+    var okMsg = { liberar: 'Bulto liberado: vuelve a Cubicación como disponible', eliminar: 'Bulto eliminado', reasignar: 'Bulto reasignado' };
+    var run = function (aut) {
+      var r = CubPool.gestionar({ accion: acc, id: b ? b.id : '', otId: ot ? ot.id : '', obId: ob ? ob.id : '', dest: dest, aut: aut });
+      if (!r.ok) { UI.toast(r.msg, 'error', 5000); return; }
+      if (Sync.modo() !== 'local') Sync.programar(500);
+      UI.toast(okMsg[acc], 'ok', 4000); fin();
+    };
+    if (enOT) Seguridad.admin('Bulto ' + Plantillas.nTxt(src) + ' de ' + src.orden + ' · ' + acc.toUpperCase() + ' · ' + ot.numero, function (aut) { if (mot) aut.motivo = mot; run(aut); });
+    else run({ usuario: DB.cfg.operador || '', motivo: mot, fecha: new Date().toISOString() });
+  };
+  var motivo = function (obl) { var m = U.trim(U.$('gsMot').value); if (obl && m.length < 4) { UI.toast('Indique el motivo (mínimo 4 caracteres)', 'error'); return null; } return m; };
+  var botones = [{ txt: 'CANCELAR', cls: 'btn-sec' }];
+  if (enOT) botones.push({ txt: 'LIBERAR', cls: 'btn-warn', fn: function () { var m = motivo(false); if (m === null) return false; UI.cerrarModal(); ejecutar('liberar', null, m); return false; } });
+  botones.push({ txt: 'ELIMINAR', cls: 'btn-dan', fn: function () { var m = motivo(true); if (m === null) return false; UI.cerrarModal(); UI.confirmar('¿Eliminar este bulto? No existe o no corresponde, y no se puede deshacer.', function () { ejecutar('eliminar', null, m); }, { si: 'ELIMINAR', peligro: true }); return false; } });
+  botones.push({ txt: 'REASIGNAR', cls: 'btn-ok', fn: function () {
+    var m = motivo(true); if (m === null) return false;
+    var orden = U.trim(U.$('gsOrden').value), tipo = U.$('gsTipo').value, nd = U.trim(U.$('gsDoc').value), pid = U.$('gsPed').value, p = pid ? Pedidos.porId(pid) : null;
+    if (!orden) { UI.toast('Elija un pedido o escriba la orden de destino', 'error'); return false; }
+    if (!p || U.norm(p.numero) !== U.norm(orden)) { var pe0 = EnvioDatos.buscarPedido(orden, tipo, nd); p = pe0 || null; }
+    UI.cerrarModal(); ejecutar('reasignar', { pedidoId: p ? p.id : '', orden: orden, tipoDocumento: tipo, numeroDocumento: nd }, m); return false;
+  } });
+  UI.modal({ titulo: 'Gestionar bulto', html: h, botones: botones, alAbrir: function (host) {
+    var sel = host.querySelector('#gsPed');
+    sel.onchange = function () { var p = Pedidos.porId(sel.value); if (p) { U.$('gsOrden').value = p.numero; U.$('gsTipo').value = p.tipoDocumento || ''; U.$('gsDoc').value = p.numeroDocumento || ''; } };
+    setTimeout(function () { if (U.$('gsMot')) U.$('gsMot').focus(); }, 50);
+  } });
+};
 
 CubUI.pedidoCA = function (d) {
   var pe = d.pedidoId ? Pedidos.porId(d.pedidoId) : EnvioDatos.buscarPedido(d.orden, d.tipoDocumento, d.numeroDocumento);
   return pe && Pedidos.esCierreAdm(pe) ? pe : null;
 };
 CubUI.keyDe = function (b) { return OT.docKey(b.orden, b.tipoDocumento, b.numeroDocumento); };
+CubUI.esActivo = function (b, oAct, dAct) { return !!oAct && U.norm(b.orden) === oAct && U.norm(b.numeroDocumento) === dAct; };
 CubUI.botonEntrega = function (k, g) {
   var b0 = g[0], p = CubPool.pedidoDe(b0) || EnvioDatos.buscarPedido(b0.orden, b0.tipoDocumento, b0.numeroDocumento), ok = p && p.estado === 'ENTREGADO' && p.retiroDatos && p.retiroDatos.fecha;
   return '<button class="btn btn-sm ' + (ok ? 'btn-sec' : 'btn-ent') + '" data-a="entDoc" data-x="' + U.esc(k) + '">' + (ok ? '✓ ENTREGADO' : 'ENTREGA / RETIRO') + '</button>';
@@ -6773,30 +6944,11 @@ CubUI.editarBulto = function (id, op) {
   if (b.estado === 'ENTREGADO') {
     botones.push({ txt: 'VER ENTREGA', cls: 'btn-sec', fn: function () { UI.cerrarModal(); CubUI.entrega(CubUI.keyDe(b)); return false; } });
   } else if (b.estado === 'DISPONIBLE') {
-    botones.push({ txt: 'ELIMINAR', cls: 'btn-dan', fn: function () {
-      UI.confirmar('¿Eliminar definitivamente este bulto?', function () {
-        var r = CubPool.borrar(id);
-        if (!r.ok) { UI.toast(r.msg, 'error'); return; }
-        UI.cerrarModal(); fin();
-      });
-      return false;
-    } });
+    botones.push({ txt: 'REASIGNAR / ELIMINAR', cls: 'btn-dan', fn: function () { UI.cerrarModal(); CubUI.gestion({ id: b.id, alFin: fin }); return false; } });
   } else if (ot && ob) {
-    botones.push({ txt: 'LIBERAR DE OT', cls: 'btn-warn', fn: function () {
-      if (gestion || ob.ordenCourier) { UI.toast('El bulto tiene gestión de courier. No se puede liberar.', 'error'); return false; }
-      Seguridad.admin('Liberar el bulto ' + ob.numero + ' de ' + U.esc(ob.orden) + ' de la ' + ot.numero + (cerrada ? ' (OT ' + ot.estado + ': el manifiesto quedará desactualizado)' : ''), function (aut) {
-        var ok = false;
-        OT.forzar(ot, function () { ok = OT.eliminarBulto(ot, ob.id, aut) !== false; }, aut, { accion: 'LIBERAR_BULTO', bultoId: ob.id, orden: ob.orden, documento: ob.numeroDocumento || ob.factura, medidas: ob.ancho + 'x' + ob.alto + 'x' + ob.largo, peso: ob.peso });
-        if (!ok) { UI.toast('No se pudo liberar el bulto', 'error'); return; }
-        if (virtual) CubPool.agregar({ pedidoId: b.pedidoId, orden: ob.orden, tipoDocumento: ob.tipoDocumento, numeroDocumento: ob.numeroDocumento || ob.factura, ancho: ob.ancho, alto: ob.alto, largo: ob.largo, peso: ob.peso, valor: ob.valor, producto: ob.producto, productoDesc: ob.productoDesc });
-        else CubPool.liberar(b.id);
-        if (Sync.modo() !== 'local') Sync.programar(500);
-        UI.cerrarModal(); UI.toast('Bulto liberado: vuelve a cubicación como disponible', 'ok'); fin();
-      });
-      return false;
-    } });
+    botones.push({ txt: 'LIBERAR / REASIGNAR / ELIMINAR', cls: 'btn-warn', fn: function () { UI.cerrarModal(); CubUI.gestion({ id: virtual ? '' : b.id, otId: ot.id, obId: ob.id, alFin: fin }); return false; } });
   } else if (!virtual && b.estado === 'ASIGNADO') {
-    botones.push({ txt: 'LIBERAR', cls: 'btn-warn', fn: function () { Seguridad.admin('Liberar bulto: la OT ' + (b.otNumero || '') + ' ya no existe en este equipo', function () { CubPool.liberar(b.id); if (Sync.modo() !== 'local') Sync.programar(500); UI.cerrarModal(); UI.toast('Bulto liberado', 'ok'); fin(); }); return false; } });
+    botones.push({ txt: 'LIBERAR / REASIGNAR / ELIMINAR', cls: 'btn-warn', fn: function () { UI.cerrarModal(); CubUI.gestion({ id: b.id, alFin: fin }); return false; } });
   }
   botones.push({ txt: 'CANCELAR', cls: 'btn-sec' });
   botones.push({ txt: 'GUARDAR', cls: 'btn-ok', fn: function () {
@@ -6879,6 +7031,23 @@ CubUI.editarBulto = function (id, op) {
 
 var PorPreparar = {
   CERRADOS: ['CANCELADO', 'ENTREGADO', 'ELIMINADO', 'ENVIADO', 'CIERRE ADMINISTRATIVO'],
+  CANALES: ['WEB', 'MERCADO PÚBLICO', 'REQUISICIONES', 'OTROS', 'PENDIENTE DE CLASIFICACIÓN'],
+  canal: function (p) { return Pedidos.canalGrupo(p.origen); },
+  entrega: function (p) { var m = Modos.de(p); return m === 'RETIRO' ? 'RETIRO' : m === 'TIENDA' ? 'EN TIENDA' : m === 'MELI' ? 'MERCADO LIBRE' : 'DESPACHO'; },
+  filas: function (l) {
+    var out = [], ult = '';
+    U.each(l, function (p) { var c = PorPreparar.canal(p); if (c !== ult) { out.push({ canal: c }); ult = c; } out.push({ p: p }); });
+    return out;
+  },
+  cuenta: function (l) { var r = {}; U.each(l, function (p) { var c = PorPreparar.canal(p); r[c] = (r[c] || 0) + 1; }); return r; },
+  tabla: function (l, varios) {
+    var cu = PorPreparar.cuenta(l), cols = varios ? 5 : 4;
+    return '<table class="tbl"><tr><th style="width:34px">✓</th><th>Pedido / orden</th><th>Documento mandante</th><th>Entrega</th>' + (varios ? '<th>Fecha</th>' : '') + '</tr>' + U.map(PorPreparar.filas(l), function (f) {
+      if (f.canal) return '<tr><td colspan="' + cols + '" style="background:#ece5f0;font-weight:700">' + U.esc(f.canal) + ' · ' + cu[f.canal] + '</td></tr>';
+      var p = f.p, dc = PorPreparar.doc(p);
+      return '<tr><td><span class="pp-box"></span></td><td><b>' + U.esc(p.numero) + '</b></td><td>' + (dc ? U.esc(dc) : '<span class="muted">—</span>') + '</td><td>' + U.esc(PorPreparar.entrega(p)) + '</td>' + (varios ? '<td>' + U.esc(U.fechaCL(Pedidos.fechaCanon(p.fecha))) + '</td>' : '') + '</tr>';
+    }).join('') + '</table>';
+  },
   lista: function (desde, hasta) {
     var out = [];
     U.each(Pedidos.vigentes(), function (p) {
@@ -6889,7 +7058,14 @@ var PorPreparar = {
       if (Pedidos.evidencia(p)) return;
       out.push(p);
     });
-    out.sort(function (a, b) { var fa = Pedidos.fechaCanon(a.fecha) || '', fb = Pedidos.fechaCanon(b.fecha) || ''; if (fa !== fb) return fa < fb ? -1 : 1; return String(a.numero).localeCompare(String(b.numero), 'es', { numeric: true }); });
+    out.sort(function (a, b) {
+      var ca = PorPreparar.CANALES.indexOf(PorPreparar.canal(a)), cb = PorPreparar.CANALES.indexOf(PorPreparar.canal(b));
+      if (ca !== cb) return ca - cb;
+      var r = String(a.numero).localeCompare(String(b.numero), 'es', { numeric: true });
+      if (r) return r;
+      var fa = Pedidos.fechaCanon(a.fecha) || '', fb = Pedidos.fechaCanon(b.fecha) || '';
+      return fa < fb ? -1 : (fa > fb ? 1 : 0);
+    });
     return out;
   },
   hoy: function () { return PorPreparar.lista(U.fechaISO(), U.fechaISO()).length; },
@@ -6904,8 +7080,7 @@ var PorPreparar = {
       var varios = st.d !== st.h;
       U.each(U.qa(U.$('modalHost'), '[data-pp]'), function (b) { var k = b.getAttribute('data-pp'), on = (k === 'hoy' && st.d === hoy && st.h === hoy) || (k === 'ayer' && st.d === ay() && st.h === ay()) || (k === 'sem' && st.h === hoy && st.d === PorPreparar.menos(6)); b.className = 'btn btn-sm ' + (on ? 'btn-ok' : 'btn-sec'); });
       U.$('ppRes').innerHTML = '<b>' + l.length + '</b> pedido(s) sin cubicar · ' + U.esc(PorPreparar.rangoTxt(st.d, st.h));
-      U.$('ppLista').innerHTML = l.length ? '<table class="tbl"><tr><th style="width:34px">✓</th><th>Pedido / orden</th><th>Documento mandante</th>' + (varios ? '<th>Fecha</th>' : '') + '</tr>' +
-        U.map(l, function (p) { var dc = PorPreparar.doc(p), m = Modos.de(p); return '<tr><td><span class="pp-box"></span></td><td><b>' + U.esc(p.numero) + '</b>' + (m ? ' ' + Modos.tag(p) : '') + '</td><td>' + (dc ? U.esc(dc) : '<span class="muted">—</span>') + '</td>' + (varios ? '<td>' + U.esc(U.fechaCL(Pedidos.fechaCanon(p.fecha))) + '</td>' : '') + '</tr>'; }).join('') + '</table>'
+      U.$('ppLista').innerHTML = l.length ? PorPreparar.tabla(l, varios)
         : '<div class="muted" style="padding:10px">No hay pedidos pendientes de preparar en este rango.</div>';
     };
     var h = '<div class="muted">Pedidos activos: no cubicados, no cancelados ni entregados, con fecha dentro del rango.</div>' +
@@ -6929,21 +7104,30 @@ var PorPreparar = {
   },
   menos: function (n) { var x = new Date(); x.setDate(x.getDate() - n); return U.fechaISO(x); },
   html: function (l, d, h) {
-    var varios = d !== h, ahora = new Date(), POR = 24, out = '', tp = Math.max(1, Math.ceil(l.length / POR)), td = 'border:1px solid #555;padding:5px 4px';
-    for (var pg = 0; pg < tp; pg++) {
-      var trozo = l.slice(pg * POR, (pg + 1) * POR);
-      out += '<div class="hoja" style="width:210mm;padding:12mm 14mm;box-sizing:border-box;font-family:Arial,sans-serif;color:#000">' +
+    var varios = d !== h, ahora = new Date(), POR = 26, td = 'border:1px solid #555;padding:5px 4px;overflow:hidden;word-break:break-word', pags = [], cur = [], n = 0, out = '', cu = PorPreparar.cuenta(l), cols = varios ? 7 : 6;
+    U.each(PorPreparar.filas(l), function (f) {
+      if (cur.length >= POR) { pags.push(cur); cur = []; if (f.p) cur.push({ canal: PorPreparar.canal(f.p), cont: true }); }
+      cur.push(f);
+    });
+    if (cur.length) pags.push(cur);
+    var tp = Math.max(1, pags.length);
+    U.each(pags.length ? pags : [[]], function (trozo, pg) {
+      out += '<div class="hoja" style="width:186mm;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;color:#000">' +
         '<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000;padding-bottom:4px"><div><div style="font-size:18pt;font-weight:bold">PEDIDOS POR PREPARAR</div><div style="font-size:11pt">' + U.esc(PorPreparar.rangoTxt(d, h)) + ' · ' + l.length + ' pedido(s)</div></div><div style="font-size:8.5pt;text-align:right">' + U.esc(DB.cfg.empresa || 'RDMusico') + '<br>Generado ' + U.esc(U.fechaCL(U.fechaISO(ahora)) + ' ' + U.hora(ahora)) + '</div></div>' +
-        '<table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:11pt"><thead><tr style="background:#eee"><th style="' + td + ';width:8mm">N°</th><th style="' + td + ';text-align:left">PEDIDO / ORDEN</th><th style="' + td + ';text-align:left">DOCUMENTO MANDANTE</th>' + (varios ? '<th style="' + td + ';width:22mm">FECHA</th>' : '') + '<th style="' + td + ';width:20mm">PREPARADO</th><th style="' + td + ';width:22mm">INICIALES</th></tr></thead><tbody>' +
-        U.map(trozo, function (p, k) { var dc = PorPreparar.doc(p); return '<tr><td style="' + td + ';text-align:center">' + (pg * POR + k + 1) + '</td><td style="' + td + ';font-weight:bold;font-size:13pt">' + U.esc(p.numero) + '</td><td style="' + td + '">' + (dc ? U.esc(dc) : '—') + '</td>' + (varios ? '<td style="' + td + ';text-align:center">' + U.esc(U.fechaCL(Pedidos.fechaCanon(p.fecha))) + '</td>' : '') + '<td style="' + td + ';text-align:center"><span style="display:inline-block;width:5mm;height:5mm;border:1.5px solid #000"></span></td><td style="' + td + '"></td></tr>'; }).join('') +
+        '<table style="width:100%;table-layout:fixed;border-collapse:collapse;margin-top:6px;font-size:11pt"><thead><tr style="background:#eee"><th style="' + td + ';width:8mm">N°</th><th style="' + td + ';text-align:left">PEDIDO / ORDEN</th><th style="' + td + ';text-align:left">DOCUMENTO MANDANTE</th><th style="' + td + ';width:28mm">ENTREGA</th>' + (varios ? '<th style="' + td + ';width:20mm">FECHA</th>' : '') + '<th style="' + td + ';width:20mm">PREPARADO</th><th style="' + td + ';width:20mm">INICIALES</th></tr></thead><tbody>' +
+        U.map(trozo, function (f) {
+          if (f.canal) return '<tr><td colspan="' + cols + '" style="' + td + ';background:#ddd;font-weight:bold">' + U.esc(f.canal) + ' · ' + cu[f.canal] + ' pedido(s)' + (f.cont ? ' (continuación)' : '') + '</td></tr>';
+          var p = f.p, dc = PorPreparar.doc(p);
+          return '<tr><td style="' + td + ';text-align:center">' + (++n) + '</td><td style="' + td + ';font-weight:bold;font-size:13pt">' + U.esc(p.numero) + '</td><td style="' + td + '">' + (dc ? U.esc(dc) : '—') + '</td><td style="' + td + ';text-align:center;font-weight:bold;font-size:9pt">' + U.esc(PorPreparar.entrega(p)) + '</td>' + (varios ? '<td style="' + td + ';text-align:center">' + U.esc(U.fechaCL(Pedidos.fechaCanon(p.fecha))) + '</td>' : '') + '<td style="' + td + ';text-align:center"><span style="display:inline-block;width:5mm;height:5mm;border:1.5px solid #000"></span></td><td style="' + td + '"></td></tr>';
+        }).join('') +
         '</tbody></table><div style="margin-top:6px;font-size:8pt;color:#555;text-align:center">Página ' + (pg + 1) + ' de ' + tp + ' · Satélite · RDMusico Packing</div></div>';
-    }
+    });
     return out;
   },
   pdf: function (l, d, h) {
     PdfLib.cargar(function () {
-      var J = window.jspdf.jsPDF, doc = new J({ unit: 'mm', format: 'a4' }), varios = d !== h, ahora = new Date(), M = 14, W = 182, y = 0, pag = 0;
-      var cols = varios ? [['N°', 10], ['PEDIDO / ORDEN', 52], ['DOCUMENTO MANDANTE', 56], ['FECHA', 22], ['PREPARADO', 22], ['INICIALES', 20]] : [['N°', 10], ['PEDIDO / ORDEN', 64], ['DOCUMENTO MANDANTE', 66], ['PREPARADO', 22], ['INICIALES', 20]];
+      var J = window.jspdf.jsPDF, doc = new J({ unit: 'mm', format: 'a4' }), varios = d !== h, ahora = new Date(), M = 14, W = 182, y = 0, pag = 0, n = 0, cu = PorPreparar.cuenta(l), ult = '';
+      var cols = varios ? [['N°', 10], ['PEDIDO / ORDEN', 34], ['DOCUMENTO MANDANTE', 40], ['ENTREGA', 30], ['FECHA', 20], ['PREPARADO', 26], ['INICIALES', 22]] : [['N°', 10], ['PEDIDO / ORDEN', 40], ['DOCUMENTO MANDANTE', 48], ['ENTREGA', 32], ['PREPARADO', 28], ['INICIALES', 24]];
       var cab = function () {
         if (pag++) doc.addPage();
         doc.setFont('helvetica', 'bold'); doc.setFontSize(17); doc.text('PEDIDOS POR PREPARAR', M, 18);
@@ -6954,22 +7138,30 @@ var PorPreparar = {
         var x = M; doc.setFont('helvetica', 'bold'); doc.setFontSize(8); U.each(cols, function (c) { doc.text(c[0], x + 1.5, y + 4.8); x += c[1]; doc.line(x, y, x, y + 7); });
         y += 7;
       };
+      var canalFila = function (c, cont) {
+        doc.setFillColor(221, 221, 221); doc.setLineWidth(0.25); doc.rect(M, y, W, 7, 'FD');
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5); doc.text(c + '  ·  ' + cu[c] + ' pedido(s)' + (cont ? ' (continuación)' : ''), M + 1.5, y + 4.8);
+        y += 7;
+      };
       cab();
-      U.each(l, function (p, i) {
-        if (y + 10 > 284) cab();
-        var x = M, dc = PorPreparar.doc(p), vals = [String(i + 1), String(p.numero), dc || '—'].concat(varios ? [U.fechaCL(Pedidos.fechaCanon(p.fecha))] : []).concat(['', '']);
+      U.each(l, function (p) {
+        var c = PorPreparar.canal(p);
+        if (y + 10 + (c !== ult ? 7 : 0) > 284) { cab(); canalFila(c, c === ult); ult = c; }
+        else if (c !== ult) { canalFila(c, false); ult = c; }
+        n++;
+        var x = M, dc = PorPreparar.doc(p), vals = [String(n), String(p.numero), dc || '—', PorPreparar.entrega(p)].concat(varios ? [U.fechaCL(Pedidos.fechaCanon(p.fecha))] : []).concat(['', '']);
         doc.rect(M, y, W, 10);
-        U.each(cols, function (c, j) {
-          var v = vals[j];
-          if (j === 1) { doc.setFont('helvetica', 'bold'); doc.setFontSize(12.5); } else { doc.setFont('helvetica', 'normal'); doc.setFontSize(10); }
-          if (c[0] === 'PREPARADO') { doc.setLineWidth(0.45); doc.rect(x + c[1] / 2 - 2.7, y + 2.3, 5.4, 5.4); doc.setLineWidth(0.25); }
-          else if (v) doc.text(doc.splitTextToSize(v, c[1] - 3)[0], j === 0 || c[0] === 'FECHA' ? x + c[1] / 2 : x + 1.5, y + 6.5, j === 0 || c[0] === 'FECHA' ? { align: 'center' } : undefined);
-          x += c[1]; if (j < cols.length - 1) doc.line(x, y, x, y + 10);
+        U.each(cols, function (c2, j) {
+          var v = vals[j], centro = j === 0 || c2[0] === 'FECHA' || c2[0] === 'ENTREGA';
+          if (j === 1) { doc.setFont('helvetica', 'bold'); doc.setFontSize(12.5); } else if (c2[0] === 'ENTREGA') { doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); } else { doc.setFont('helvetica', 'normal'); doc.setFontSize(10); }
+          if (c2[0] === 'PREPARADO') { doc.setLineWidth(0.45); doc.rect(x + c2[1] / 2 - 2.7, y + 2.3, 5.4, 5.4); doc.setLineWidth(0.25); }
+          else if (v) doc.text(doc.splitTextToSize(v, c2[1] - 3)[0], centro ? x + c2[1] / 2 : x + 1.5, y + 6.5, centro ? { align: 'center' } : undefined);
+          x += c2[1]; if (j < cols.length - 1) doc.line(x, y, x, y + 10);
         });
         y += 10;
       });
-      var n = doc.getNumberOfPages();
-      for (var i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(110); doc.text('Página ' + i + ' de ' + n + '  ·  Satélite · RDMusico Packing', 105, 292, { align: 'center' }); doc.setTextColor(0); }
+      var np = doc.getNumberOfPages();
+      for (var i = 1; i <= np; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(110); doc.text('Página ' + i + ' de ' + np + '  ·  Satélite · RDMusico Packing', 105, 292, { align: 'center' }); doc.setTextColor(0); }
       doc.save('pedidos_por_preparar_' + (d === h ? d : d + '_al_' + h) + '.pdf');
       UI.toast('PDF descargado: ' + l.length + ' pedido(s)', 'ok');
     }, function () { UI.toast('Sin conexión para el generador PDF: use IMPRIMIR y «Guardar como PDF»', 'warn', 5000); });
@@ -6981,7 +7173,7 @@ var Dash = {
   ir: function (x) {
     var p = String(x || '').split(':'), pant = p[0], op = p[1] || '';
     if (pant === 'pedidos') { PedUI.filtro = op || 'VIGENTES'; App.ir('pedidos'); return; }
-    if (pant === 'cubicacion') { CubUI.vista = op || 'pendientes'; App.ir('cubicacion'); return; }
+    if (pant === 'cubicacion') { CubUI.vista = op === 'historico' || op === 'procesados' ? 'procesados' : 'activo'; App.ir('cubicacion'); return; }
     if (pant === 'seguimiento') { Seguimiento.filtro = { campo: 'TODOS', valor: '', etapa: 'TODAS', courier: 'TODOS', desde: '', hasta: '' }; Seguimiento.kpi = op; App.ir('seguimiento'); return; }
     App.ir(pant);
     if (op) setTimeout(function () { var b = document.querySelector('#main [data-a="' + op + '"]') || document.querySelector('[data-a="' + op + '"]'); if (b) b.click(); }, 0);
@@ -7002,7 +7194,7 @@ Dash.dias = function (iso) {
   var t = Date.parse(String(iso).length === 10 ? iso + 'T00:00:00' : iso);
   return isNaN(t) ? 0 : Math.floor((Date.now() - t) / 86400000);
 };
-Dash.canalDe = function (d) { return d.pedido ? Pedidos.canalGrupo(d.pedido.origen) : Pedidos.CANAL_PEND; };
+Dash.canalDe = function (d) { return Pedidos.canalGrupo(d.pedido ? d.pedido.origen : 'SIN PEDIDO'); };
 Dash.responsable = function (d) { return d.pedido ? U.trim(d.pedido.responsable || '') : ''; };
 Dash.ultimo = function (d) {
   var m = d.pedido && d.pedido.actualizado ? String(d.pedido.actualizado) : '';
@@ -7072,15 +7264,16 @@ Dash.aplicar = function () {
   return out;
 };
 Dash.otStats = function () {
-  var st = { abiertas: 0, pend: 0, mf: 0, desact: 0, desp: 0 }, mapa = {};
+  var st = { abiertas: 0, gest: 0, hist: 0, desact: 0, desp: 0 }, mapa = {};
   U.each(Dash._docs, function (d) { var c = Dash.canalDe(d); U.each(d.ots, function (o) { (mapa[o.id] = mapa[o.id] || {})[c] = 1; }); });
   U.each(OT.lista, function (o) {
     if (o.eliminado) return;
     if (Dash.canal !== 'TODOS' && !(mapa[o.id] && mapa[o.id][Dash.canal])) return;
     var mf = o.manifiesto || {};
+    if (OT.enHistorico(o)) st.hist++; else st.gest++;
     if (o.estado === 'ABIERTA') st.abiertas++;
-    if (mf.generado) { st.mf++; if (!o.despacho || o.despacho.estado !== 'COMPLETO') st.pend++; else st.desp++; }
     if (mf.generado && mf.desactualizado) st.desact++;
+    if (o.despacho && o.despacho.estado === 'COMPLETO') st.desp++;
   });
   return st;
 };
@@ -7131,7 +7324,7 @@ Dash.asignar = function (p, alFin) {
 Dash.cerrarCA = function (p, alFin) {
   var e = Pedidos.validarCierre(p); if (e) { UI.toast(e, 'error', 5000); return; }
   UI.modal({ titulo: 'Cierre administrativo',
-    html: '<div class="msg">Pedido <b>' + U.esc(p.numero) + '</b> · canal ' + U.esc(p.origen || '—') + '<br>Se cierra sin cubicación, preparación ni despacho. No quedará como pendiente logístico, no podrá ir a una OT y conserva todos sus datos con registro en el historial.</div><label class="lbl">MOTIVO (obligatorio)</label><input id="caMot" class="inp sm" type="text" maxlength="200">',
+    html: '<div class="msg">Pedido <b>' + U.esc(p.numero) + '</b> · canal ' + U.esc(p.origen || '—') + '<br>Se cierra el flujo del requerimiento sin despacho. No quedará como pendiente, sus bultos cubicados (si los hay) salen de Packing y se conservan todos los datos con registro en el historial.</div><label class="lbl">MOTIVO (obligatorio)</label><input id="caMot" class="inp sm" type="text" maxlength="200">',
     botones: [
       { txt: 'CANCELAR', cls: 'btn-sec', fn: function () { UI.cerrarModal(); if (alFin) alFin(); return false; } },
       { txt: 'CERRAR REGISTRO', cls: 'btn-warn', fn: function () {
@@ -7154,6 +7347,28 @@ Dash.reabrirCA = function (p, alFin) {
     if (alFin) alFin();
   });
 };
+Dash.revisarCanales = function () {
+  var cuenta = {}, nombres = [], mapa = DB.cfg.canalMapa || {};
+  U.each(Dash._docs, function (d) {
+    var raw = d.pedido ? U.sinAcentos(U.norm(d.pedido.origen || '')) : 'SIN PEDIDO';
+    if (!raw) raw = 'SIN CANAL';
+    if (cuenta[raw] === undefined) { cuenta[raw] = 0; nombres.push(raw); }
+    cuenta[raw]++;
+  });
+  nombres.sort(function (a, b) { return cuenta[b] - cuenta[a]; });
+  var h = '<div class="muted">Asigne cada origen a un canal. No modifica los pedidos: solo define cómo se agrupan en el dashboard. «Automático» usa la regla estándar.</div><table class="tbl"><tr><th>Origen registrado</th><th>Registros</th><th>Se muestra en</th><th>Asignar a</th></tr>';
+  U.each(nombres, function (raw) {
+    var actual = Pedidos.canalGrupo(raw === 'SIN CANAL' ? '' : raw);
+    h += '<tr><td><b>' + U.esc(raw) + '</b></td><td>' + cuenta[raw] + '</td><td>' + U.esc(actual) + '</td><td><select class="inp sm" data-cm="' + U.esc(raw) + '"><option value="">Automático</option>' + U.map(Pedidos.GRUPOS, function (g) { return '<option value="' + U.esc(g) + '"' + (mapa[raw] === g ? ' selected' : '') + '>' + U.esc(g) + '</option>'; }).join('') + '</select></td></tr>';
+  });
+  UI.modal({ titulo: 'Revisar canales', html: h + '</table>', botones: [{ txt: 'CANCELAR', cls: 'btn-sec' }, { txt: 'GUARDAR', cls: 'btn-ok', fn: function () {
+    var nuevo = {};
+    U.each(U.qa(U.$('modalHost'), 'select[data-cm]'), function (sel) { if (sel.value) nuevo[sel.getAttribute('data-cm')] = sel.value; });
+    DB.cfg.canalMapa = nuevo; DB.guardarCfg();
+    if (typeof Compartida !== 'undefined' && Compartida.activo()) Compartida.subir(function () {});
+    UI.cerrarModal(); App.ir('dashboard'); return false;
+  } }] });
+};
 Dash.umbrales = function () {
   var u = Dash.umbral();
   UI.modal({ titulo: 'Umbrales de alerta',
@@ -7175,7 +7390,7 @@ Pantallas.dashboard = function (m) {
   var kpi = function (k, t, n, tono, accion, x) { return '<button type="button" class="dsh-k ' + (tono || '') + (Dash.kpi === k ? ' on' : '') + '" data-a="' + accion + '" data-x="' + x + '"><div class="v">' + n + '</div><div class="t">' + U.esc(t) + '</div></button>'; };
   var kh = U.map(Dash.KPIS, function (q) { return kpi(q[0], q[1], U.filter(docs, q[2]).length, q[3], 'dshKpi', q[0]); }).join('');
   var ah = U.map(Dash.ALERTAS, function (q) { var n = U.filter(docs, q[2]).length; return kpi(q[0], q[1], n, n ? 'al' : '', 'dshKpi', q[0]); }).join('');
-  var oh = kpi('o1', 'OT ABIERTAS', ot.abiertas, ot.abiertas ? '' : '', 'dshOt', 'abiertas') + kpi('o2', 'ORDENES PEND. DE DESPACHO', ot.pend, ot.pend ? 'al' : '', 'dshOt', 'pend') + kpi('o3', 'MANIFIESTOS GENERADOS', ot.mf, '', 'dshOt', 'mf') + kpi('o4', 'MANIFIESTOS DESACTUALIZADOS', ot.desact, ot.desact ? 'al' : '', 'dshOt', 'desact') + kpi('o5', 'DESPACHOS REALIZADOS', ot.desp, 'ok', 'dshOt', 'desp') + kpi('o6', 'ERRORES DE SINCRONIZACIÓN', sy.err, sy.err ? 'al' : '', 'dshOt', 'sync');
+  var oh = kpi('o1', 'OT EN PREPARACIÓN (ABIERTAS)', ot.abiertas, '', 'dshOt', 'abiertas') + kpi('o2', 'OT VIGENTES / EN GESTIÓN', ot.gest, '', 'dshOt', 'gest') + kpi('o3', 'MANIFIESTOS GENERADOS (HISTÓRICO)', ot.hist, '', 'dshOt', 'hist') + kpi('o4', 'MANIFIESTOS DESACTUALIZADOS', ot.desact, ot.desact ? 'al' : '', 'dshOt', 'desact') + kpi('o5', 'DESPACHO VERIFICADO POR COURIER', ot.desp, 'ok', 'dshOt', 'desp') + kpi('o6', 'ERRORES DE SINCRONIZACIÓN', sy.err, sy.err ? 'al' : '', 'dshOt', 'sync');
   var f = Dash.f, sel = function (id, op, v) { return '<select id="' + id + '" class="inp sm">' + U.map(op, function (o) { return '<option value="' + U.esc(o) + '"' + (o === v ? ' selected' : '') + '>' + U.esc(o) + '</option>'; }).join('') + '</select>'; };
   m.innerHTML = '<div class="dash-h"><div class="t">Dashboard</div><div class="s">Centro de operaciones · ' + U.esc(Dash.canal === 'TODOS' ? 'todos los canales' : Dash.canal) + (sy.n ? ' · ' + sy.n + ' cambio(s) por sincronizar' : '') + '</div></div>' +
     '<div class="dsh-tabs">' + tab('TODOS') + U.map(Dash.CANALES, tab).join('') + '</div>' +
@@ -7190,7 +7405,7 @@ Pantallas.dashboard = function (m) {
       '<div><label class="lbl" for="dsH">HASTA</label><input id="dsH" class="inp sm" type="date" value="' + U.esc(f.hasta) + '"></div>' +
       '<div><label class="lbl" for="dsR">RESPONSABLE</label><input id="dsR" class="inp sm" type="text" value="' + U.esc(f.resp) + '"></div>' +
       '<div><label class="lbl" for="dsO">ORDEN DE TRANSPORTE</label>' + sel('dsO', ['TODAS', 'CON OT', 'SIN OT'], f.ot) + '</div>' +
-    '</div><div class="btns"><button type="button" class="btn btn-sec" data-a="dshLimpiar">LIMPIAR FILTROS</button><button type="button" class="btn btn-sec" data-a="dshUmbral">UMBRALES</button></div></div>' +
+    '</div><div class="btns"><button type="button" class="btn btn-sec" data-a="dshLimpiar">LIMPIAR FILTROS</button><button type="button" class="btn btn-sec" data-a="dshCanales">REVISAR CANALES</button><button type="button" class="btn btn-sec" data-a="dshUmbral">UMBRALES</button></div></div>' +
     '<div id="dshLista"></div>';
   UI.delegar(m, {
     dshCanal: function (x) { Dash.canal = x; Dash.kpi = ''; Dash.lim = 50; App.ir('dashboard'); },
@@ -7201,11 +7416,12 @@ Pantallas.dashboard = function (m) {
     dshUmbral: function () { Dash.umbrales(); },
     iniPrep: function () { PorPreparar.abrir(); },
     dshAbrir: function (x) { var d = U.find(Dash._docs, function (q) { return q.key === x; }); if (d) Seguimiento.detalle(d); },
+    dshCanales: function () { Dash.revisarCanales(); },
     dshOt: function (x) {
       if (x === 'abiertas') { App.ir('packing'); return; }
       if (x === 'sync') { App.ir('datos'); return; }
-      if (x === 'pend') { App.ir('despacho'); return; }
-      Manif.vista = 'vigentes'; Manif.otId = null; App.ir('manifiesto');
+      if (x === 'desp') { App.ir('despacho'); return; }
+      Manif.vista = x === 'hist' ? 'historico' : 'vigentes'; Manif.otId = null; App.ir('manifiesto');
     }
   });
   var lee = function () { f.q = U.$('dsQ').value; f.estado = U.$('dsE').value; f.desde = U.$('dsD').value; f.hasta = U.$('dsH').value; f.resp = U.$('dsR').value; f.ot = U.$('dsO').value; Dash.lim = 50; Dash.pintarLista(); };
@@ -7676,13 +7892,13 @@ Pantallas.cubicacion = function (m) {
     '<div class="cf cf-tipo"><label class="lbl">TIPO DOCUMENTO <span class="unidad">opcional · se exige al pasar a Packing</span></label><select id="cuTipo" class="inp sm" data-next="cuDoc"><option value=""' + ((pedSel ? !pedSel.tipoDocumento : CubUI.tipo === '') ? ' selected' : '') + '>(SIN DOCUMENTO AÚN)</option>' + CubUI.tipos(pedSel ? pedSel.tipoDocumento : CubUI.tipo) + '</select></div>' +
     '<div class="cf cf-num"><label class="lbl">N° DOCUMENTO</label><input id="cuDoc" class="inp" autocomplete="off" enterkeyhint="next" placeholder="Puede quedar vacío si aún no existe" value="'+U.esc(pedSel?pedSel.numeroDocumento:'')+'" data-next="cuProd"></div>' +
     '<div class="cf cf-env"><div class="btns"><button class="btn btn-sec btn-sm" data-a="cuEnvio">'+(function(){var pe=pedSel||null;return pe&&pe.envio?'✓ DATOS DE ENVÍO':'DATOS DE ENVÍO';})()+'</button></div></div><div id="cuEnvioRes" class="muted cf-envres"></div></div>' +
-    '<div class="cf-tit">BULTO</div><div class="cf-sec cf-med"><div class="cf cf-prod"><label class="lbl">PRODUCTO <span class="unidad">opcional · trae medidas y ubicación</span></label><input id="cuProd" class="inp sm" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Código, barra, nombre o marca" data-enter="prodEnter"><div id="cuProdRes"></div><div id="cuProdSel"></div><div id="cuEnvRef" class="cf-envref"></div></div>' +
+    '<div class="cf-tit">BULTO</div><div class="cf-sec cf-med"><div class="cf cf-prod"><label class="lbl">PRODUCTO <span class="unidad">opcional · trae medidas y ubicación</span></label><input id="cuProd" class="inp sm" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Código, barra, nombre o marca" data-enter="prodEnter"><div id="cuProdRes"></div><div id="cuProdSel"></div></div>' +
     '<div class="cf cf-dims fila num"><div class="c"><label class="lbl">ANCHO cm</label><input id="cuAncho" class="inp" type="number" step="any" inputmode="decimal" enterkeyhint="next" data-next="cuAlto"></div><div class="c"><label class="lbl">ALTO cm</label><input id="cuAlto" class="inp" type="number" step="any" inputmode="decimal" enterkeyhint="next" data-next="cuLargo"></div><div class="c"><label class="lbl">LARGO cm</label><input id="cuLargo" class="inp" type="number" step="any" inputmode="decimal" enterkeyhint="next" data-next="cuPeso"></div></div>' +
     '<div class="cf cf-peso num"><label class="lbl">PESO kg</label><input id="cuPeso" class="inp" type="number" step="any" inputmode="decimal" enterkeyhint="done" data-enter="agregar"></div>' +
     '<div class="cf cf-valor num"><label class="lbl" for="cuValor">VALOR REF. $ <span class="unidad">opcional</span></label><input id="cuValor" class="inp" inputmode="numeric" autocomplete="off" enterkeyhint="done" data-enter="agregar"></div>' +
-    '<div class="cf cf-add"><button class="btn btn-ok btn-xl" data-a="agregar">+ AGREGAR BULTO</button></div><div id="cuCalc" class="calc cf-calc"></div></div>' +
+    '<div class="cf cf-add"><button class="btn btn-ok btn-xl" data-a="agregar">+ AGREGAR BULTO</button></div><div class="cf-sub"><div id="cuEnvRef" class="cf-envref"></div></div><div id="cuCalc" class="calc cf-calc"></div></div>' +
     '<div class="btns cf-acc"><button class="btn btn-sec" data-a="repetir">REPETIR MEDIDAS</button><button class="btn btn-sec" data-a="igual">OTRO IGUAL</button><button class="btn btn-sec" data-a="cotForm">COTIZAR</button><button class="btn btn-warn" data-a="limpiarDoc">LIMPIAR DOCUMENTO</button><button class="btn btn-sec" data-a="nuevo">NUEVO ID CUBICACIÓN</button></div></div>' +
-    '<div class="card cub-lista"><div class="cl-head"><div class="btns"><button class="btn btn-ok" data-a="cuPend">PENDIENTES</button><button class="btn btn-sec" data-a="cuHist">HISTÓRICO</button></div><h2 id="cuTitulo">BULTOS PENDIENTES DE PACKING</h2><input id="cuBuscar" class="inp" placeholder="Buscar orden, ticket o documento…"></div><div id="cuPag"></div><div id="cuLista" class="lista-int"></div><div class="accbar"><div class="btns"><button class="btn btn-ok" data-a="etiqCub" id="cuEtq">ETIQUETAS DE VARIOS</button><button class="btn btn-sec" data-a="vouCub" id="cuVou">VOUCHER DE VARIOS</button><button class="btn btn-sec" data-a="idCub" id="cuId">IDENTIFICACIÓN DE VARIOS</button><button class="btn btn-ok" data-a="compartir">COMPARTIR</button></div><div class="btns"><button class="btn btn-sec" data-a="pdfA4">PDF A4</button><button class="btn btn-sec" data-a="pdf80">PDF 80</button><button class="btn btn-sec" data-a="pdf58">PDF 58</button><button class="btn" data-a="packing">PACKING →</button></div></div></div>';
+    '<div class="card cub-lista"><div class="cl-head"><div class="btns"><button class="btn btn-ok" id="cuTabA" data-a="cuPend">REGISTRO ACTIVO</button><button class="btn btn-sec" id="cuTabS" data-a="cuSin" style="display:none">SIN CERRAR</button><button class="btn btn-sec" id="cuTabP" data-a="cuHist">PROCESADOS</button><button class="btn btn-warn" id="cuCerrar" data-a="cerrarReg" style="display:none">CERRAR REGISTRO ACTIVO</button></div><h2 id="cuTitulo">REGISTRO ACTIVO</h2><input id="cuBuscar" class="inp" placeholder="Buscar orden, ticket o documento…"></div><div id="cuPag"></div><div id="cuLista" class="lista-int"></div><div class="accbar"><div class="btns"><button class="btn btn-ok" data-a="etiqCub" id="cuEtq">ETIQUETAS DE VARIOS</button><button class="btn btn-sec" data-a="vouCub" id="cuVou">VOUCHER DE VARIOS</button><button class="btn btn-sec" data-a="idCub" id="cuId">IDENTIFICACIÓN DE VARIOS</button><button class="btn btn-ok" data-a="compartir">COMPARTIR</button></div><div class="btns"><button class="btn btn-sec" data-a="pdfA4">PDF A4</button><button class="btn btn-sec" data-a="pdf80">PDF 80</button><button class="btn btn-sec" data-a="pdf58">PDF 58</button><button class="btn" data-a="packing">PACKING →</button></div></div></div>';
   m.innerHTML = h;
   var envRef = function () {
     var el = U.$('cuEnvRef'); if (!el) return;
@@ -7691,16 +7907,24 @@ Pantallas.cubicacion = function (m) {
   };
   var calc = function () { envRef(); var a = U.num(U.$('cuAncho').value), al = U.num(U.$('cuAlto').value), l = U.num(U.$('cuLargo').value); if (a && al && l) { var c = OT.calcular(a, al, l); U.$('cuCalc').innerHTML = 'Volumen <b>' + U.fx(c.volumen, 3) + ' m³</b> · Peso vol. <b>' + U.fx(c.pesoVol, 2) + ' kg</b>'; } else U.$('cuCalc').innerHTML = ''; };
   var pintar = function () {
-    var q = U.norm(U.$('cuBuscar').value), l = U.filter(CubPool.lista, function (b) {
-      var pend = b.estado === 'DISPONIBLE' && !b.otId;
-      if (CubUI.vista === 'pendientes' && !pend) return false;
-      if (CubUI.vista === 'historico' && pend) return false;
-      return b.estado !== 'ELIMINADO' && (!q || U.norm(b.orden).indexOf(q) >= 0 || U.norm(b.numeroDocumento).indexOf(q) >= 0 || U.norm(b.tipoDocumento).indexOf(q) >= 0 || U.norm(b.cubicacionId).indexOf(q) >= 0);
-    }), hh = '';
+    var q = U.norm(U.$('cuBuscar').value), oAct = U.norm(U.$('cuOrden').value), dAct = U.norm(U.$('cuDoc').value), vista = CubUI.vista, cnt = { a: 0, s: 0, p: 0 }, hh = '';
+    var l = U.filter(CubPool.lista, function (b) {
+      if (b.estado === 'ELIMINADO') return false;
+      var abierto = b.estado === 'DISPONIBLE' && !b.otId && !b.cerradoCub, t = abierto ? (CubUI.esActivo(b, oAct, dAct) ? 'a' : 's') : 'p';
+      cnt[t]++;
+      if (t !== (vista === 'activo' ? 'a' : (vista === 'sinCerrar' ? 's' : 'p'))) return false;
+      return !q || U.norm(b.orden).indexOf(q) >= 0 || U.norm(b.numeroDocumento).indexOf(q) >= 0 || U.norm(b.tipoDocumento).indexOf(q) >= 0 || U.norm(b.cubicacionId).indexOf(q) >= 0;
+    });
+    CubUI.cnt = cnt;
+    var tA = U.$('cuTabA'), tS = U.$('cuTabS'), tP = U.$('cuTabP'), bc = U.$('cuCerrar');
+    if (tA) { tA.className = 'btn ' + (vista === 'activo' ? 'btn-ok' : 'btn-sec'); tA.innerHTML = 'REGISTRO ACTIVO (' + cnt.a + ')'; }
+    if (tS) { tS.style.display = cnt.s || vista === 'sinCerrar' ? '' : 'none'; tS.className = 'btn ' + (vista === 'sinCerrar' ? 'btn-ok' : 'btn-sec'); tS.innerHTML = 'SIN CERRAR (' + cnt.s + ')'; }
+    if (tP) { tP.className = 'btn ' + (vista === 'procesados' ? 'btn-ok' : 'btn-sec'); tP.innerHTML = 'PROCESADOS (' + cnt.p + ')'; }
+    if (bc) bc.style.display = vista === 'activo' && cnt.a ? '' : 'none';
     l.sort(function (a, b) { var ad=(a.fecha===U.fechaISO()?1:0),bd=(b.fecha===U.fechaISO()?1:0); if(ad!==bd)return bd-ad;return (a.act||'')<(b.act||'')?1:-1; });
     CubUI.visibles = l;
-    if (U.$('cuTitulo')) U.$('cuTitulo').innerHTML = CubUI.vista === 'pendientes' ? 'BULTOS PENDIENTES DE PACKING' : 'HISTÓRICO DE BULTOS';
-    if (!l.length) hh = '<div class="muted" style="padding:12px">Sin bultos.</div>';
+    if (U.$('cuTitulo')) U.$('cuTitulo').innerHTML = vista === 'activo' ? 'REGISTRO ACTIVO' : (vista === 'sinCerrar' ? 'REGISTROS SIN CERRAR' : 'REGISTROS PROCESADOS');
+    if (!l.length) hh = '<div class="muted" style="padding:12px">' + (vista === 'activo' ? (oAct ? 'El registro activo aún no tiene bultos. Mida y agregue el primero.' : 'Elija un pedido o escriba una orden: ese será el registro activo.') : (vista === 'sinCerrar' ? 'No hay registros sin cerrar.' : 'Aún no hay registros procesados.')) + '</div>';
     var grupos = {}, ordenG = [];
     U.each(l, function (b) { var k = CubUI.keyDe(b); if (!grupos[k]) { grupos[k] = []; ordenG.push(k); } grupos[k].push(b); });
     CubUI.selDocs = {}; CubUI._val = {};
@@ -7712,7 +7936,7 @@ Pantallas.cubicacion = function (m) {
       hh += '<div class="dochead"><div style="font-size:16px"><b>' + CubUI.etDoc({ orden: b0.orden, tipo: b0.tipoDocumento, num: b0.numeroDocumento }) + '</b> · ' + tot + ' bulto(s)' + (gv.rep.suma != null ? ' · valor ' + Valores.txt(gv.rep.sinTotal ? gv.rep.suma : gv.rep.total) : '') + '</div>' +
         (gv.rep.exceso ? '<div class="aviso amar" style="font-size:13px;margin:4px 0">Los valores de los bultos (' + Valores.txt(gv.rep.explicito) + ') superan el valor del pedido (' + Valores.txt(gv.rep.total) + ').</div>' : '') +
         EnvioDatos.linea(EnvioDatos.ref(b0.orden, b0.tipoDocumento, b0.numeroDocumento, g)) +
-        '<div class="btns"><span class="ord-tag" title="Las acciones de esta fila son de la orden ' + U.esc(b0.orden) + '">' + U.esc(b0.orden || 'SIN ORDEN') + '</span><button class="btn btn-sec btn-sm" data-a="vouDoc" data-x="' + U.esc(k) + '">VOUCHER</button><button class="btn btn-ok btn-sm" data-a="etqDoc" data-x="' + U.esc(k) + '">ETIQUETAS</button><button class="btn btn-sec btn-sm" data-a="idDoc" data-x="' + U.esc(k) + '" title="Etiqueta de identificación del pedido y su documento">IDENTIFICACIÓN</button><button class="btn btn-sec btn-sm" data-a="cotDoc" data-x="' + U.esc(k) + '">COTIZAR</button>' + EnvioDatos.boton('envDoc', k, EnvioDatos.ref(b0.orden, b0.tipoDocumento, b0.numeroDocumento, g)) + '<button class="btn btn-sec btn-sm" data-a="rotDoc" data-x="' + U.esc(k) + '">RÓTULO</button><button class="btn btn-sec btn-sm" data-a="evDoc" data-x="' + U.esc(k) + '" title="PDF con las fotos de cada bulto del documento">EVIDENCIA PDF</button>' + CubUI.botonEntrega(k, g) + '</div></div>';
+        '<div class="btns"><span class="ord-tag" title="Las acciones de esta fila son de la orden ' + U.esc(b0.orden) + '">' + U.esc(b0.orden || 'SIN ORDEN') + '</span>' + (vista === 'activo' ? '<button class="btn btn-warn btn-sm" data-a="cerrarReg" data-x="' + U.esc(k) + '">CERRAR REGISTRO</button>' : '') + (vista === 'sinCerrar' ? '<button class="btn btn-ok btn-sm" data-a="actDoc" data-x="' + U.esc(k) + '">ACTIVAR</button><button class="btn btn-warn btn-sm" data-a="cerrarReg" data-x="' + U.esc(k) + '">CERRAR REGISTRO</button>' : '') + (vista === 'procesados' && g.some(function (z) { return z.estado === 'DISPONIBLE' && !z.otId && z.cerradoCub; }) ? '<button class="btn btn-sec btn-sm" data-a="reabrirReg" data-x="' + U.esc(k) + '">REABRIR</button>' : '') + '<button class="btn btn-sec btn-sm" data-a="vouDoc" data-x="' + U.esc(k) + '">VOUCHER</button><button class="btn btn-ok btn-sm" data-a="etqDoc" data-x="' + U.esc(k) + '">ETIQUETAS</button><button class="btn btn-sec btn-sm" data-a="idDoc" data-x="' + U.esc(k) + '" title="Etiqueta de identificación del pedido y su documento">IDENTIFICACIÓN</button><button class="btn btn-sec btn-sm" data-a="cotDoc" data-x="' + U.esc(k) + '">COTIZAR</button>' + EnvioDatos.boton('envDoc', k, EnvioDatos.ref(b0.orden, b0.tipoDocumento, b0.numeroDocumento, g)) + '<button class="btn btn-sec btn-sm" data-a="rotDoc" data-x="' + U.esc(k) + '">RÓTULO</button><button class="btn btn-sec btn-sm" data-a="evDoc" data-x="' + U.esc(k) + '" title="PDF con las fotos de cada bulto del documento">EVIDENCIA PDF</button>' + CubUI.botonEntrega(k, g) + '</div></div>';
       U.each(g, function (b) { hh += CubUI.filaBulto(b); });
       hh += '</div>';
     });
@@ -7723,7 +7947,7 @@ Pantallas.cubicacion = function (m) {
   CubUI.filaBulto = function (b) {
     var hh = '';
 
-      hh += '<div class="doc" data-a="editarCub" data-x="' + b.id + '" style="cursor:pointer"><div class="dh"><div><b style="font-size:19px">' + U.esc(b.orden) + '</b> · ' + U.esc(b.tipoDocumento) + ' ' + U.esc(b.numeroDocumento) + '</div><span class="est ' + (b.estado === 'DISPONIBLE' ? 'ABIERTA' : 'CERRADA') + '">' + U.esc(b.estado) + '</span></div><div class="s">' + U.esc(b.cubicacionId) + ' · Bulto ' + Plantillas.nTxt(b) + ' · ' + b.ancho + '×' + b.alto + '×' + b.largo + ' cm · ' + U.fx(b.peso, 2) + ' kg' + (function () { var vv = (CubUI._val && CubUI._val[b.id]) || Valores.deCub(b); return vv && vv.v != null ? ' · <b>' + Valores.txt(vv.v) + '</b>' + (vv.auto ? ' <span class="muted">(reparto)</span>' : '') : ''; })() + (b.otNumero ? ' · ' + U.esc(b.otNumero) : '') + (b.productoDesc ? '<br>' + U.esc(b.productoDesc) : '') + (CorreosSat.deBulto(b) ? '<br><span class="est COMPLETO">CORREOS ' + U.esc(CorreosSat.deBulto(b).seguimiento || CorreosSat.deBulto(b).numeroEnvio) + '</span>' : '') + '</div><div class="btns"><button class="btn btn-sec btn-sm" data-a="editarCub" data-x="' + b.id + '">EDITAR</button>' + Evid.boton(b, 'data-a="evBul" data-x="' + b.id + '"') + (b.estado === 'DISPONIBLE' ? '<button class="btn btn-dan btn-sm" data-a="del" data-x="' + b.id + '">ELIMINAR</button>' : '') + '</div></div>';
+      hh += '<div class="doc" data-a="editarCub" data-x="' + b.id + '" style="cursor:pointer"><div class="dh"><div><b style="font-size:19px">' + U.esc(b.orden) + '</b> · ' + U.esc(b.tipoDocumento) + ' ' + U.esc(b.numeroDocumento) + '</div><span class="est ' + (b.estado === 'DISPONIBLE' ? 'ABIERTA' : 'CERRADA') + '">' + U.esc(b.estado) + '</span></div><div class="s">' + U.esc(b.cubicacionId) + ' · Bulto ' + Plantillas.nTxt(b) + ' · ' + b.ancho + '×' + b.alto + '×' + b.largo + ' cm · ' + U.fx(b.peso, 2) + ' kg' + (function () { var vv = (CubUI._val && CubUI._val[b.id]) || Valores.deCub(b); return vv && vv.v != null ? ' · <b>' + Valores.txt(vv.v) + '</b>' + (vv.auto ? ' <span class="muted">(reparto)</span>' : '') : ''; })() + (b.otNumero ? ' · ' + U.esc(b.otNumero) : '') + (b.productoDesc ? '<br>' + U.esc(b.productoDesc) : '') + (CorreosSat.deBulto(b) ? '<br><span class="est COMPLETO">CORREOS ' + U.esc(CorreosSat.deBulto(b).seguimiento || CorreosSat.deBulto(b).numeroEnvio) + '</span>' : '') + '</div><div class="btns"><button class="btn btn-sec btn-sm" data-a="editarCub" data-x="' + b.id + '">EDITAR</button>' + Evid.boton(b, 'data-a="evBul" data-x="' + b.id + '"') + (b.estado === 'DISPONIBLE' ? '<button class="btn btn-sec btn-sm" data-a="gesCub" data-x="' + b.id + '">REASIGNAR</button><button class="btn btn-dan btn-sm" data-a="del" data-x="' + b.id + '">ELIMINAR</button>' : (b.estado === 'ASIGNADO' ? '<button class="btn btn-warn btn-sm" data-a="gesCub" data-x="' + b.id + '">LIBERAR / REASIGNAR / ELIMINAR</button>' : '')) + '</div></div>';
 
     return hh;
   };
@@ -7784,7 +8008,7 @@ Pantallas.cubicacion = function (m) {
       } }
     ] });
   };
-  m.oninput = function (e) { if (e.target.id === 'cuOrden' || e.target.id === 'cuDoc') envioRes(); if (e.target.id === 'cuAncho' || e.target.id === 'cuAlto' || e.target.id === 'cuLargo' || e.target.id === 'cuPeso') calc(); if (e.target.id === 'cuBuscar') { Pag.reiniciar('cub'); pintar(); } if (e.target.id === 'cuProd') { clearTimeout(tp); tp = setTimeout(prodBuscar, 120); } };
+  m.oninput = function (e) { if (e.target.id === 'cuOrden' || e.target.id === 'cuDoc') { envioRes(); Pag.reiniciar('cub'); pintar(); } if (e.target.id === 'cuAncho' || e.target.id === 'cuAlto' || e.target.id === 'cuLargo' || e.target.id === 'cuPeso') calc(); if (e.target.id === 'cuBuscar') { Pag.reiniciar('cub'); pintar(); } if (e.target.id === 'cuProd') { clearTimeout(tp); tp = setTimeout(prodBuscar, 120); } };
   m.onchange = function (e) {
     if (e.target.id === 'cuTipo') { CubUI.tipo = e.target.value; envioRes(); }
     if (e.target.id === 'cuPedido') { CubUI.pedidoId = e.target.value || null; App.ir('cubicacion'); }
@@ -7875,8 +8099,37 @@ Pantallas.cubicacion = function (m) {
       U.each(['cuAncho', 'cuAlto', 'cuLargo', 'cuPeso'], function (id) { U.$(id).value = ''; });
       App.ir('cubicacion');
     },
-    cuPend: function () { CubUI.vista = 'pendientes'; Pag.reiniciar('cub'); pintar(); },
-    cuHist: function () { CubUI.vista = 'historico'; Pag.reiniciar('cub'); pintar(); },
+    cuPend: function () { CubUI.vista = 'activo'; Pag.reiniciar('cub'); pintar(); },
+    cuSin: function () { CubUI.vista = 'sinCerrar'; Pag.reiniciar('cub'); pintar(); },
+    cuHist: function () { CubUI.vista = 'procesados'; Pag.reiniciar('cub'); pintar(); },
+    gesCub: function (id, el, e) { if (e && e.stopPropagation) e.stopPropagation(); CubUI.gestion({ id: id }); },
+    cerrarReg: function (k) {
+      var oAct = U.norm(U.$('cuOrden').value), dAct = U.norm(U.$('cuDoc').value);
+      var l = U.filter(CubPool.lista, function (b) { return b.estado === 'DISPONIBLE' && !b.otId && !b.cerradoCub && (k ? CubUI.keyDe(b) === k : CubUI.esActivo(b, oAct, dAct)); });
+      if (!l.length) { UI.toast('El registro activo no tiene bultos para cerrar', 'warn'); return; }
+      var ahora = new Date().toISOString(), act = !k || CubUI.esActivo(l[0], oAct, dAct), nom = l[0].orden;
+      U.each(l, function (b) { b.cerradoCub = ahora; b.act = ahora; CubPool.bitacoraAdd(b, 'CIERRE_CUBICACION', null, {}); SyncReg.marcar(b); });
+      CubPool.guardar();
+      UI.toast('Registro ' + nom + ' cerrado (' + l.length + ' bulto(s)): pasó a PROCESADOS', 'ok', 3500);
+      if (act) { CubUI.pedidoId = null; CubUI.prod = null; CubUI.cubId = CubPool.siguienteId(); CubUI.vista = 'activo'; U.$('cuOrden').value = ''; U.$('cuTipo').value = 'FACTURA'; CubUI.tipo = 'FACTURA'; U.$('cuDoc').value = ''; U.each(['cuAncho', 'cuAlto', 'cuLargo', 'cuPeso', 'cuValor'], function (id) { if (U.$(id)) U.$(id).value = ''; }); App.ir('cubicacion'); }
+      else pintar();
+    },
+    reabrirReg: function (k) {
+      var l = U.filter(CubPool.lista, function (b) { return b.estado === 'DISPONIBLE' && !b.otId && b.cerradoCub && CubUI.keyDe(b) === k; });
+      if (!l.length) return;
+      var ahora = new Date().toISOString();
+      U.each(l, function (b) { b.cerradoCub = ''; b.act = ahora; CubPool.bitacoraAdd(b, 'REAPERTURA_CUBICACION', null, {}); SyncReg.marcar(b); });
+      CubPool.guardar();
+      acciones.actDoc(k);
+    },
+    actDoc: function (k) {
+      var b0 = CubUI.bultosDoc(k)[0]; if (!b0) return;
+      var p = b0.pedidoId ? Pedidos.porId(b0.pedidoId) : null;
+      CubUI.pedidoId = p && Pedidos.PREVIOS.indexOf(p.estado) >= 0 ? p.id : null;
+      if (U.$('cuPedido')) U.$('cuPedido').value = CubUI.pedidoId || '';
+      U.$('cuOrden').value = b0.orden; U.$('cuTipo').value = b0.tipoDocumento || ''; CubUI.tipo = b0.tipoDocumento || ''; U.$('cuDoc').value = b0.numeroDocumento;
+      CubUI.vista = 'activo'; Pag.reiniciar('cub'); envioRes(); pintar();
+    },
     editarCub: function (id) { CubUI.editarBulto(id); },
     evBul: function (id) { var b = U.find(CubPool.lista, function (x) { return x.id === id; }); if (b) Evid.abrir(b, { alFin: function () { if (U.$('cuLista')) pintar(); } }); },
     evDoc: function (k) { var l = CubUI.bultosDoc(k), b0 = l[0]; if (!b0) return; var bs = Evid.bultosDoc(b0.orden, b0.tipoDocumento, b0.numeroDocumento); if (!bs.length) return; Evid.pdf(bs, DB.cfg.evidFormato); },
@@ -7975,7 +8228,7 @@ var CubicacionPDF = {
     var bMarc = []; U.each(marc, function (k) { bMarc = bMarc.concat(CubUI.bultosDoc(k)); });
     var h = '<div class="muted">Elija qué bultos van en el documento. Los históricos solo se incluyen si los pide por fecha.</div>' +
       (marc.length ? '<label class="chk"><input type="radio" name="cpdM" value="marc" checked> Documentos marcados (' + marc.length + ' doc. · ' + bMarc.length + ' bultos)</label>' : '') +
-      '<label class="chk"><input type="radio" name="cpdM" value="vis"' + (marc.length ? '' : ' checked') + '> Lo que está en pantalla: ' + (CubUI.vista === 'historico' ? 'histórico' : 'pendientes') + ' (' + vis.length + ' bultos)</label>' +
+      '<label class="chk"><input type="radio" name="cpdM" value="vis"' + (marc.length ? '' : ' checked') + '> Lo que está en pantalla: ' + (CubUI.vista === 'procesados' ? 'procesados' : (CubUI.vista === 'sinCerrar' ? 'sin cerrar' : 'registro activo')) + ' (' + vis.length + ' bultos)</label>' +
       '<label class="chk"><input type="radio" name="cpdM" value="rango"> Por rango de fechas de cubicación (pendientes e históricos)</label>' +
       '<div class="fila"><div class="c"><label class="lbl">DESDE</label><input id="cpdD" class="inp sm" type="date" value="' + hoy + '"></div><div class="c"><label class="lbl">HASTA</label><input id="cpdH" class="inp sm" type="date" value="' + hoy + '"></div></div><div id="cpdN" class="muted"></div>';
     var leer = function () {
@@ -8052,14 +8305,6 @@ PackUI.origenDoc = function (bs) {
   var p = null;
   U.each(bs || [], function (b) { if (!p) p = CubPool.pedidoDe(b); });
   return { canal: (p && U.norm(p.origen)) || 'SIN ORIGEN', tipo: (p && U.norm(p.tipo)) || 'PEDIDO' };
-};
-PackUI.cmpDoc = function (a, b) {
-  var na = U.trim(a.num), nb = U.trim(b.num);
-  if (!na !== !nb) return na ? -1 : 1;
-  return Plantillas._natural(na, nb) || (Plantillas._rangoTipo(a.tipo) - Plantillas._rangoTipo(b.tipo)) || Plantillas._natural(a.orden, b.orden);
-};
-PackUI.ordenDocs = function (l) {
-  return l.slice(0).sort(function (a, b) { return PackUI.cmpDoc({ num: OT.numeroDoc(a), tipo: OT.tipoDoc(a), orden: a.orden }, { num: OT.numeroDoc(b), tipo: OT.tipoDoc(b), orden: b.orden }); });
 };
 PackUI.masSeleccion = function () {
   var claves = {}, ids = [], ori = [], docs = 0, info = PackUI.masInfo || {};
@@ -8209,7 +8454,7 @@ var PackingUI = {
     });
   },
   voucherVarios: function (ot, modo) {
-    var esE = modo === 'etiquetas', docs = PackUI.ordenDocs(U.filter(ot.documentos, function (d) { return OT.bultosDoc(ot, d.key).length > 0; }));
+    var esE = modo === 'etiquetas', docs = U.filter(ot.documentos, function (d) { return OT.bultosDoc(ot, d.key).length > 0; });
     var h = '<div class="muted">' + (esE ? 'Marque los documentos de ' + U.esc(ot.numero) + ': se imprime una etiqueta por cada uno de sus bultos.' : 'Marque los documentos de ' + U.esc(ot.numero) + ' que van en un solo voucher.') + '</div>' +
       U.map(docs, function (d) { return '<label class="chk" style="padding:10px 4px;border-bottom:1px solid #eee"><input type="checkbox" class="vvDoc" value="' + U.esc(d.key) + '" checked> <b>' + U.esc(d.orden + ' · ' + OT.etiquetaDoc(d)) + '</b> <span class="muted">(' + OT.bultosDoc(ot, d.key).length + ' bulto/s)</span></label>'; }).join('');
     UI.modal({ titulo: esE ? 'Etiquetas de varios documentos' : 'Voucher de varios documentos', html: h, botones: [
@@ -8244,24 +8489,7 @@ var PackingUI = {
     }
     var botonesOT = [];
     if (!editable) botonesOT.push({ txt: 'REVIVIR OT', cls: 'btn-warn', fn: function () { Seguridad.admin('Reabrir ' + ot.numero, function (aut) { OT.reabrir(ot, aut); OT.setActiva(ot.id); UI.toast('OT reabierta', 'ok'); App.ir('packing'); }); return false; } });
-    botonesOT.push({ txt: 'ELIMINAR OT', cls: 'btn-dan', fn: function () {
-      var usados = false;
-      U.each(ot.bultos || [], function (b) { if (b.ordenCourier || b.verificadoCourier || b.despachoId || b.despachado) usados = true; });
-      var ejecutar = function (aut) {
-        U.each(ot.bultos, function (b) { U.each(CubPool.lista, function (cb) { if (cb.id === (b.origenCubicacionId || b.id)) { cb.estado = 'DISPONIBLE'; cb.otId = ''; cb.otNumero = ''; } }); });
-        CubPool.guardar();
-        OT.eliminar(ot, aut);
-        UI.cerrarModal(); UI.toast('OT eliminada; bultos liberados', 'ok'); App.ir('packing');
-      };
-      if (usados) {
-        UI.confirmarConMotivo('La OT tiene bultos con gestión courier/despacho.\n¿Eliminar de todas formas?', 'Eliminar OT con dependencias', function (mot) {
-          Seguridad.admin('Eliminar ' + ot.numero, function (aut) { aut.motivo = mot; ejecutar(aut); });
-        });
-      } else {
-        UI.confirmar('Los bultos volverán a pendientes. ¿Continuar?', function () { ejecutar(null); });
-      }
-      return false;
-    } });
+    botonesOT.push({ txt: 'ELIMINAR OT', cls: 'btn-dan', fn: function () { UI.cerrarModal(); CubUI.eliminarOT(ot, function () { App.ir('packing'); }); return false; } });
     botonesOT.push({ txt: 'CANCELAR', cls: 'btn-sec' });
     botonesOT.push({ txt: 'GUARDAR', cls: 'btn-ok', fn: function () { ot.observacion = U.trim(U.$('peObs').value); ot.actualizado = new Date().toISOString(); OT.recalcular(ot); OT.guardar(ot); UI.toast('OT actualizada', 'ok'); App.ir('packing'); } });
     var host = UI.modal({ titulo: 'Editar ' + ot.numero, html: h, botones: botonesOT });
@@ -8285,7 +8513,7 @@ var PackingUI = {
       var lib = U.cerca(e.target, 'data-pe-lib', host);
       if (lib) {
         var b = U.find(ot.bultos, function (x) { return x.id === lib.getAttribute('data-pe-lib'); });
-        if (b) UI.confirmar('¿Quitar este bulto de ' + ot.numero + '?', function () { if (Flujo.liberar(ot, b, null)) { OT._limpiarDocsVacios(ot); OT.recalcular(ot); OT.recalcularDespacho(ot); OT.guardar(ot); UI.cerrarModal(); PackingUI.editarOT(ot); } }, { si: 'LIBERAR' });
+        if (b) CubUI.gestion({ otId: ot.id, obId: b.id, alFin: function () { UI.cerrarModal(); PackingUI.editarOT(ot); } });
       }
     };
   },
@@ -8324,7 +8552,7 @@ var PackingUI = {
       var x = U.cerca(e.target, 'data-lib', host);
       if (x) {
         var b = U.find(bs, function (z) { return z.id === x.getAttribute('data-lib'); });
-        if (b) UI.confirmar('¿Liberar bulto?', function () { if (Flujo.liberar(ot, b, null)) { UI.cerrarModal(); App.ir('packing'); } }, { si: 'LIBERAR' });
+        if (b) CubUI.gestion({ otId: ot.id, obId: b.id, alFin: function () { UI.cerrarModal(); App.ir('packing'); } });
       }
     };
   },
@@ -8332,7 +8560,7 @@ var PackingUI = {
     var h = '<div class="muted">Seleccione el courier; no es necesario volver a escribir Orden/Ticket o documento.</div>';
     if (!key) {
       h += '<label class="lbl">APLICAR A</label><select id="pcDoc" class="inp sm"><option value="__ALL__">TODA LA OT INTERNA</option>';
-      U.each(PackUI.ordenDocs(ot.documentos || []), function (x) { h += '<option value="' + U.esc(x.key) + '">' + U.esc(x.orden + ' · ' + OT.etiquetaDoc(x)) + '</option>'; });
+      U.each(ot.documentos || [], function (x) { h += '<option value="' + U.esc(x.key) + '">' + U.esc(x.orden + ' · ' + OT.etiquetaDoc(x)) + '</option>'; });
       h += '</select>';
     }
     h += '<label class="lbl">COURIER</label><select id="pcCou" class="inp sm">' + opcionesCourier(DB.cfg.courierActual) + '</select>';
@@ -8387,7 +8615,7 @@ Pantallas.packing = function (m) {
     if (vistos[k]) return;
     vistos[k] = 1; docs.push({ key: k, orden: b.orden, tipo: b.tipoDocumento, num: b.numeroDocumento, canal: PackUI.origenDoc([b]).canal });
   });
-  docs.sort(PackUI.cmpDoc);
+  docs.sort(function (a, b) { return String(a.orden).localeCompare(String(b.orden), 'es', { numeric: true }) || String(a.num).localeCompare(String(b.num), 'es', { numeric: true }); });
   var actual = PackUI.orden ? OT.docKey(PackUI.orden, PackUI.tipoDocumento, PackUI.numeroDocumento) : '';
   var h = '<div class="otbar"><div class="n">PACKING' + (ot ? ' · ' + U.esc(ot.numero) : '') + '</div><div class="muted">Seleccione un documento mandante ya cubicado. Aquí no se vuelven a digitar Orden/Ticket ni documento.</div></div>' +
     '<div class="card pk-top"><div class="pk-f"><div class="pk-c pk-ot"><label class="lbl">OT ABIERTA DE DESTINO</label><select id="paOTDestino" class="inp sm">'+U.map(U.filter(OT.ordenadas(),function(o){return o.estado==='ABIERTA';}),function(o){return '<option value="'+U.esc(o.id)+'"'+(ot&&o.id===ot.id?' selected':'')+'>'+U.esc(o.numero)+' · '+o.bultos.length+' bultos</option>';}).join('')+'</select></div><div class="pk-c pk-doc"><label class="lbl">DOCUMENTO MANDANTE DISPONIBLE</label><select id="paMand" class="inp" style="font-size:18px"><option value="">— SELECCIONE ORDEN/TICKET + DOCUMENTO —</option>';
@@ -8406,10 +8634,10 @@ Pantallas.packing = function (m) {
     var info={};
     U.each(orden,function(k){var o=PackUI.origenDoc(todos[k]);info[k]=o;if(!cn[o.canal]){cn[o.canal]=0;cnL.push(o.canal);}cn[o.canal]++;if(!tp[o.tipo]){tp[o.tipo]=0;tpL.push(o.tipo);}tp[o.tipo]++;});
     cnL.sort();tpL.sort();
-    orden.sort(function(x,y){var a=todos[x][0],b=todos[y][0];return PackUI.cmpDoc({num:a.numeroDocumento,tipo:a.tipoDocumento,orden:a.orden},{num:b.numeroDocumento,tipo:b.tipoDocumento,orden:b.orden});});
     if(PackUI.masOri&&!cn[PackUI.masOri])PackUI.masOri='';
     if(PackUI.masTipo&&!tp[PackUI.masTipo])PackUI.masTipo='';
     var vis=U.filter(orden,function(k){return (!PackUI.masOri||info[k].canal===PackUI.masOri)&&(!PackUI.masTipo||info[k].tipo===PackUI.masTipo);});
+    vis.sort(function(x,y){var bx=todos[x][0],by=todos[y][0];return String(bx.orden).localeCompare(String(by.orden),'es',{numeric:true})||String(bx.numeroDocumento||'').localeCompare(String(by.numeroDocumento||''),'es',{numeric:true});});
     PackUI.masOrden=vis;PackUI.masInfo=info;
     var pm=Pag.cortar('packMas',vis);
     U.each(pm.items,function(k){var bs=todos[k],b=bs[0],o=info[k];z+='<label style="display:block;padding:9px;border-bottom:1px solid #ccc"><input type="checkbox" data-pdoc="'+U.esc(k)+'"'+(PackUI.masSel[k]===false?'':' checked')+'> <span class="ord-tag">'+U.esc(o.canal)+(o.tipo!=='PEDIDO'?' · '+U.esc(o.tipo):'')+'</span> '+U.esc(b.orden)+' · '+(U.trim(b.numeroDocumento)?U.esc(b.tipoDocumento)+' '+U.esc(b.numeroDocumento):'<b style="color:#b02a37">SIN DOCUMENTO</b>')+' · '+bs.length+' bultos</label>';});
@@ -8555,7 +8783,7 @@ Pantallas.packing = function (m) {
     var avP = Plantillas.avisosCourier(ot);
     if (avP.sinCourier.length) sh += '<div class="aviso rojo" style="font-size:14px">⚠ ' + avP.sinCourier.length + ' documento(s) sin courier asociado: ' + U.esc(U.map(avP.sinCourier, function (x) { return x.doc.orden; }).join(', ')) + '. El manifiesto se imprime uno por courier: asígnelo con COURIER.</div>';
     if (avP.sinDireccion.length) sh += '<div class="aviso amar" style="font-size:14px">⚠ Sin dirección de envío: ' + U.esc(U.map(avP.sinDireccion, function (x) { return x.orden; }).join(', ')) + '. Ingrésela con DATOS DE ENVÍO en cada documento.</div>';
-    var docsOT = PackUI.ordenDocs(U.filter(ot.documentos, function (d) { return OT.bultosDoc(ot, d.key).length > 0; }));
+    var docsOT = U.filter(ot.documentos, function (d) { return OT.bultosDoc(ot, d.key).length > 0; });
     var pk = Pag.cortar('packOT', docsOT);
     sh += '<div id="pkPag">' + Pag.html('packOT', pk, 'documento(s)') + '</div><div class="lista-int">';
     U.each(pk.items, function (d) {
@@ -8977,7 +9205,7 @@ var DespachoGrupo = {
 Pantallas.despacho = function (m) { DespachoGrupo.pantalla(m); };
 
 var Compartida = {
-  CAMPOS: ['empresa', 'subtitulo', 'factorVol', 'whatsapp', 'claveAdmin', 'nombreAdmin', 'formatoBulto', 'barraBulto', 'remitente', 'urlSeguimiento', 'rotuloFmt', 'manifCfg', 'correosTab', 'courierRef', 'portalLinks', 'dashUmbral'],
+  CAMPOS: ['empresa', 'subtitulo', 'factorVol', 'whatsapp', 'claveAdmin', 'nombreAdmin', 'formatoBulto', 'barraBulto', 'remitente', 'urlSeguimiento', 'rotuloFmt', 'manifCfg', 'correosTab', 'courierRef', 'portalLinks', 'dashUmbral', 'canalMapa'],
   datos: function () { var o = {}; U.each(Compartida.CAMPOS, function (k) { if (DB.cfg[k] != null) o[k] = DB.cfg[k]; }); return o; },
   activo: function () { return Sync.modo() !== 'local' && !!DB.cfg.sync.token; },
   subir: function (cb) {
@@ -9203,6 +9431,7 @@ var Seguimiento = {
     if (pe === 'CANCELADO') return 'CANCELADO';
     if (pe === 'CIERRE ADMINISTRATIVO') return 'CIERRE ADMINISTRATIVO';
     if (pe === 'ENTREGADO') return 'ENTREGADO';
+    if (pe === 'ENVIADO' && !d.bultos.length) return 'DESPACHADO';
     if (d.bultos.length) {
       var cerradas = true;
       U.each(d.ots, function (o) { if (!(o.estado === 'CERRADA' && o.manifiesto && o.manifiesto.generado)) cerradas = false; });
@@ -9377,9 +9606,9 @@ var Seguimiento = {
     if (d.bultos.length || d.cub.length) bt.push({ txt: 'EVIDENCIA PDF', cls: 'btn-sec', fn: function () { Evid.pdf(Evid.bultosDoc(d.orden, d.tipoDocumento, d.numeroDocumento), DB.cfg.evidFormato); return false; } });
     if (U.trim(d.orden) && d.etapa !== 'CANCELADO' && d.etapa !== 'CIERRE ADMINISTRATIVO') bt.push({ txt: '+ AGREGAR BULTO', cls: 'btn-sec', fn: function () { CubUI.nuevoBulto({ orden: d.orden, tipoDocumento: d.tipoDocumento, numeroDocumento: d.numeroDocumento, pedidoId: d.pedido ? d.pedido.id : '' }, { ots: U.filter(d.ots, function (o) { return !Flujo.otFinal(o); }), alFin: volver }); return false; } });
     if (d.pedido && Pedidos.esCierreAdm(d.pedido)) bt.push({ txt: 'REABRIR REGISTRO', cls: 'btn-warn', fn: function () { Dash.reabrirCA(d.pedido, volver); return false; } });
-    else if (d.pedido && !Pedidos.validarCierre(d.pedido)) bt.push({ txt: 'CIERRE ADMINISTRATIVO', cls: 'btn-warn', fn: function () { Dash.cerrarCA(d.pedido, volver); return false; } });
+    else if (d.pedido && !Pedidos.validarCierre(d.pedido)) bt.push({ txt: 'CERRAR REQUERIMIENTO', cls: 'btn-warn', fn: function () { Dash.cerrarCA(d.pedido, volver); return false; } });
     if (d.pedido && !Pedidos.esCierreAdm(d.pedido)) bt.push({ txt: d.pedido.responsable ? 'RESPONSABLE: ' + d.pedido.responsable : 'ASIGNAR RESPONSABLE', cls: 'btn-sec', fn: function () { Dash.asignar(d.pedido, volver); return false; } });
-    bt.push({ txt: 'CERRAR', cls: 'btn-sec' });
+    bt.push({ txt: 'VOLVER', cls: 'btn-sec' });
     UI.modal({ titulo: 'Seguimiento de documento', html: h, botones: bt, alAbrir: function (host) {
       var abrir = function (tr) { var sb = tr.getAttribute('data-sb'), sc = tr.getAttribute('data-sc'); if (sb) { var p = sb.split('|'); CubUI.editarBulto(null, { otId: p[0], bultoId: p[1], alFin: volver }); } else if (sc) CubUI.editarBulto(sc, { alFin: volver }); };
       host.onclick = function (e) {
@@ -10360,6 +10589,27 @@ Manif.corregir = function (ot) {
   });
 };
 
+Manif.courierModal = function (ot) {
+  var keys = Manif.sel && Manif.sel.keys ? Manif.sel.keys.slice(0) : [], todas = U.map(ot.documentos || [], function (d) { return d.key; });
+  var h = '<div class="msg">OT <b>' + U.esc(ot.numero) + '</b> · ' + todas.length + ' documento(s)</div><label class="lbl" for="mcCour">COURIER</label><select id="mcCour" class="inp sm">' + opcionesCourier('', '— ELIJA COURIER —') + '</select><label class="lbl" for="mcAmb">APLICAR A</label><select id="mcAmb" class="inp sm"><option value="sel"' + (keys.length ? '' : ' disabled') + '>DOCUMENTOS MARCADOS (' + keys.length + ')</option><option value="todos"' + (keys.length ? '' : ' selected') + '>TODA LA OT (' + todas.length + ')</option></select><div class="muted" style="margin-top:6px">Los bultos ya verificados o despachados no se modifican. Al cambiar un courier ya asignado se limpia su N° de orden courier, se pide la clave de administrador y el manifiesto queda desactualizado: hay que regenerarlo.</div>';
+  UI.modal({ titulo: 'Cambiar / asignar courier', html: h, botones: [{ txt: 'CANCELAR', cls: 'btn-sec' }, { txt: 'APLICAR', cls: 'btn-ok', fn: function () {
+    var c = U.$('mcCour').value, ks = U.$('mcAmb').value === 'todos' ? todas : keys;
+    if (!c) { UI.toast('Elija un courier', 'error'); return false; }
+    if (!ks.length) { UI.toast('No hay documentos para aplicar', 'error'); return false; }
+    var cambia = false;
+    U.each(ks, function (k) { U.each(OT.bultosDoc(ot, k), function (b) { if (b.courier && b.courier !== U.norm(c) && !(b.verificadoCourier || b.despachoId || b.despachado)) cambia = true; }); });
+    var aplicar = function (aut) {
+      var r = OT.cambiarCourier(ot, ks, c, aut);
+      if (!r.ok) { UI.toast(r.error, 'error', 5000); return; }
+      Sync.programar(200);
+      UI.toast('Courier aplicado a ' + r.n + ' bulto(s)' + (r.desactualizado ? ' · regenere el manifiesto' : '') + (r.bloq ? ' · ' + r.bloq + ' bulto(s) ya despachado(s) no se modificaron' : ''), 'ok', 6000);
+      Manif.otId = ot.id; Manif.vista = OT.enHistorico(ot) ? 'historico' : 'vigentes'; App.ir('manifiesto');
+    };
+    UI.cerrarModal();
+    if (cambia) Seguridad.admin('Cambiar courier en ' + ot.numero, aplicar); else aplicar(null);
+    return false;
+  } }] });
+};
 Pantallas.manifiesto = function (m) {
   var todas = OT.ordenadas(), l = U.filter(todas, function (o) {
     var hist = OT.enHistorico(o);
@@ -10414,7 +10664,7 @@ Pantallas.manifiesto = function (m) {
       '<button class="btn btn-warn" data-a="reabrir">REABRIR OT</button>';
   }
   h += '<button class="btn btn-sec" data-a="todas"' + (t.bultos ? '' : ' disabled') + '>IMPRIMIR TODAS LAS ETIQUETAS</button>' +
-    '<div class="btns"><button class="btn btn-sec" data-a="activar">USAR EN PACKING</button><button class="btn btn-sec" data-a="corregir">CORREGIR DATOS (ADMIN)</button><button class="btn btn-dan" data-a="eliminar">ELIMINAR OT</button></div></div>';
+    '<div class="btns"><button class="btn btn-sec" data-a="activar">USAR EN PACKING</button><button class="btn btn-sec" data-a="mfCourier">CAMBIAR / ASIGNAR COURIER</button><button class="btn btn-sec" data-a="corregir">CORREGIR DATOS (ADMIN)</button><button class="btn btn-dan" data-a="eliminar">ELIMINAR OT</button></div></div>';
   m.innerHTML = h;
   var tb = U.$('mfBul');
   if (tb) { var abrirB = function (t) { while (t && t !== tb && !(t.getAttribute && t.getAttribute('data-mb'))) t = t.parentNode; if (t && t !== tb) CubUI.editarBulto(null, { otId: ot.id, bultoId: t.getAttribute('data-mb'), alFin: function () { var o = OT.porId(ot.id) || ot; Manif.vista = OT.enHistorico(o) ? 'historico' : 'vigentes'; Manif.otId = o.id; App.ir('manifiesto'); } }); };
@@ -10448,7 +10698,7 @@ Pantallas.manifiesto = function (m) {
       var err = OT.generarManifiesto(ot);
       if (err) { UI.toast(err, 'error'); return; }
       Manif.vista = OT.enHistorico(ot) ? 'historico' : 'vigentes'; Manif.otId = ot.id;
-      UI.toast('Manifiesto v' + ot.manifiesto.version + ' generado · la OT sigue en gestión', 'ok', 2500);
+      UI.toast('Manifiesto v' + ot.manifiesto.version + ' generado · la OT pasó al histórico', 'ok', 2500);
       Sync.programar(200);
       App.ir('manifiesto');
     },
@@ -10458,6 +10708,7 @@ Pantallas.manifiesto = function (m) {
     imp80: function () { if (!Manif.puedeImprimir(ot) || !Manif.sel.keys.length) { if (!Manif.sel.keys.length) UI.toast('Marque al menos un documento', 'error'); return; } Impresion.imprimir(Plantillas.manifiesto58(ot, keysImp(), { courier: Manif.opCourier(Manif.cour) }), { tipo: 'rollo', ancho: 80, margen: 3 }); },
     mfCfg: function () { ManifCfg.editar(); },
     impA4: function () { if (!Manif.puedeImprimir(ot) || !Manif.sel.keys.length) { if (!Manif.sel.keys.length) UI.toast('Marque al menos un documento', 'error'); return; } Impresion.imprimir(Plantillas.manifiestoA4(ot, keysImp(), { courier: Manif.opCourier(Manif.cour) }), { tipo: 'a4' }); },
+    mfCourier: function () { Manif.courierModal(ot); },
     mfArchivar: function () {
       UI.confirmar('¿Archivar la ' + ot.numero + ' en el histórico?\nDejará de aparecer en VIGENTES / EN GESTIÓN. Podrá devolverla a vigentes cuando quiera.', function () {
         OT.archivar(ot, true); Sync.programar(200); Manif.vista = 'vigentes'; Manif.otId = null; UI.toast('OT archivada en el histórico', 'ok'); App.ir('manifiesto');
@@ -10465,23 +10716,14 @@ Pantallas.manifiesto = function (m) {
     },
     mfVolver: function () {
       OT.archivar(ot, false); Sync.programar(200);
-      if (OT.enHistorico(ot)) UI.toast('El despacho de esta OT está completo, por eso sigue en el histórico. Para gestionarla use REABRIR OT.', 'warn', 5000);
-      else UI.toast('OT devuelta a vigentes', 'ok');
+      UI.toast('OT devuelta a vigentes', 'ok');
       Manif.vista = OT.enHistorico(ot) ? 'historico' : 'vigentes'; Manif.otId = ot.id; App.ir('manifiesto');
     },
     reabrir: function () { Seguridad.admin('Reabrir ' + ot.numero, function (aut) { OT.reabrir(ot, aut); OT.setActiva(ot.id); App.ir('packing'); }); },
     todas: function () { Packing.imprimirTodas(ot); },
     activar: function () { OT.setActiva(ot.id); App.ir('packing'); },
     corregir: function () { Manif.corregir(ot); },
-    eliminar: function () {
-      var usados = false;
-      U.each(ot.bultos, function (b) { if (b.ordenCourier || b.verificadoCourier || b.despachoId || b.despachado) usados = true; });
-      var ejecutar = function (aut) {
-        OT.eliminar(ot, aut); Manif.otId = null; UI.toast('OT eliminada', 'warn'); App.ir('manifiesto');
-      };
-      if (usados) UI.confirmarConMotivo('La OT tiene bultos con gestión courier/despacho.\n¿Eliminar de todas formas?', 'Eliminar OT con dependencias', function (mot) { Seguridad.admin('Eliminar ' + ot.numero, function (aut) { aut.motivo = mot; ejecutar(aut); }); });
-      else UI.confirmar('¿Eliminar la ' + ot.numero + ' con ' + ot.documentos.length + ' documento(s) y ' + ot.bultos.length + ' bulto(s)?\n\nEsta acción no se puede deshacer.', function () { ejecutar(null); }, { titulo: 'Eliminar OT', si: 'ELIMINAR', peligro: true });
-    }
+    eliminar: function () { CubUI.eliminarOT(ot, function () { Manif.otId = null; App.ir('manifiesto'); }); }
   });
 };
 
@@ -10559,7 +10801,6 @@ Pantallas.rotulado = function (m) {
     '<button data-a="sub" data-x="libre"' + (Rotulado.sub === 'libre' ? ' class="on"' : '') + '>RÓTULO LIBRE</button>' +
     '<button data-a="sub" data-x="direccion"' + (Rotulado.sub === 'direccion' ? ' class="on"' : '') + '>DIRECCIÓN</button>' +
     '<button data-a="sub" data-x="pareo"' + (Rotulado.sub === 'pareo' ? ' class="on"' : '') + '>PAREO CORREOS</button>' +
-    '<button data-a="sub" data-x="cruce"' + (Rotulado.sub === 'cruce' ? ' class="on"' : '') + '>CRUCE ERP</button>' +
     '<button data-a="sub" data-x="fmt"' + (Rotulado.sub === 'fmt' ? ' class="on"' : '') + '>FORMATOS</button></div><div id="rtBody"></div>';
   m.innerHTML = h;
   var acciones = { sub: function (s) { Rotulado.sub = s; App.ir('rotulado'); } };
@@ -10567,7 +10808,6 @@ Pantallas.rotulado = function (m) {
   else if (Rotulado.sub === 'libre') Rotulado.libre(U.$('rtBody'), acciones, m);
   else if (Rotulado.sub === 'direccion') Rotulado.direccion(U.$('rtBody'), acciones, m);
   else if (Rotulado.sub === 'pareo') Rotulado.pareo(U.$('rtBody'), acciones, m);
-  else if (Rotulado.sub === 'cruce') Rotulado.cruce(U.$('rtBody'), acciones, m);
   else Rotulado.formatos(U.$('rtBody'), acciones, m);
   UI.delegar(m, acciones);
 };
@@ -10654,311 +10894,11 @@ Rotulado.disponibles = function () {
   return out;
 };
 
-/* ===== CRUCE ERP (Excel de ventas × pedidos) ===== */
-var Cruce = {
-  CLAVE: 'rdm_cruce_erp', datos: null, cargado: false, vista: 'doc', cerrados: false, envio: false, sinPed: false, q: '', sel: {},
-  CERRADOS: ['ENVIADO', 'ENTREGADO', 'CANCELADO', 'CIERRE ADMINISTRATIVO', 'ELIMINADO'],
-  cargar: function () {
-    Cruce.cargado = true;
-    try { var s = window.localStorage.getItem(Cruce.CLAVE); Cruce.datos = s ? JSON.parse(s) : null; } catch (e) { Cruce.datos = null; }
-    if (Cruce.datos && !U.esArray(Cruce.datos.filas)) Cruce.datos = null;
-  },
-  guardar: function () {
-    try { if (Cruce.datos) window.localStorage.setItem(Cruce.CLAVE, JSON.stringify(Cruce.datos)); else window.localStorage.removeItem(Cruce.CLAVE); return true; } catch (e) { return false; }
-  },
-  /* número de documento comparable: sin ceros a la izquierda ni símbolos */
-  nn: function (v) {
-    var s = String(v == null ? '' : v).replace(/\s+/g, '').toUpperCase();
-    if (/^\d+$/.test(s)) return s.replace(/^0+/, '') || '0';
-    s = s.replace(/[^A-Z0-9]/g, '');
-    return /^\d+$/.test(s) ? (s.replace(/^0+/, '') || '0') : s;
-  },
-  clase: function (t) {
-    var k = U.sinAcentos(U.norm(t || ''));
-    if (!k) return '';
-    if (/^(BL|BOL|BOLETA)/.test(k)) return 'B';
-    if (/^(FL|FC|FV|FA|FE|FAC)/.test(k)) return 'F';
-    if (/^(GD|GU|GI|GUIA)/.test(k)) return 'G';
-    if (/^(NC|NOTA.*CRED)/.test(k)) return 'N';
-    if (/^(ND|NOTA.*DEB)/.test(k)) return 'D';
-    return '';
-  },
-  tipoOk: function (a, b) { var x = Cruce.clase(a), y = Cruce.clase(b); return !x || !y || x === y; },
-  sz: function (v) { var t = U.trim(v); return /^\d+$/.test(t) ? (t.replace(/^0+/, '') || '0') : t; },
-  /* "BOL 5, 9, 12 · FAC 3" agrupado por tipo, en el orden recibido */
-  resumenDocs: function (lista) {
-    var tipos = [], por = {};
-    U.each(lista, function (x) { var p = String(x.doc).split(' '), t = p[0], n = p.slice(1).join(' '); if (!por[t]) { por[t] = []; tipos.push(t); } if (por[t].indexOf(n) < 0) por[t].push(n); });
-    return U.map(tipos, function (t) { return t + ' ' + por[t].join(', '); }).join(' · ');
-  },
-  cant: function (v) { var n = Number(String(v == null ? '' : v).replace(',', '.')); return isFinite(n) ? n : 0; },
-  fq: function (n) { n = Number(n) || 0; return Math.round(n) === n ? String(n) : String(Math.round(n * 100) / 100).replace('.', ','); },
-  fechaXls: function (v) {
-    var s = U.trim(v);
-    if (/^\d{5}$/.test(s)) { var d = new Date(Math.round((Number(s) - 25569) * 86400000)); return d.getUTCFullYear() + '-' + U.pad(d.getUTCMonth() + 1, 2) + '-' + U.pad(d.getUTCDate(), 2); }
-    return s;
-  },
-  analizar: function (txt) {
-    var r = { filas: [], error: '', omitidas: 0 }, p = CSV.parse(txt, '\t'), f = p.filas;
-    if (f.length < 2) { r.error = 'El archivo no tiene datos.'; return r; }
-    var cab = U.map(f[0], function (h) { return U.sinAcentos(U.norm(h)).replace(/[\s\.\-\/]+/g, '_'); });
-    var ix = function (a) { for (var i = 0; i < a.length; i++) { var k = cab.indexOf(a[i]); if (k >= 0) return k; } return -1; };
-    var m = { tipo: ix(['TIPO_DOC', 'TIPO']), num: ix(['NUMERO', 'NRO', 'N_DOCUMENTO', 'FOLIO']), cod: ix(['COD_PROD', 'CODIGO', 'COD']), desc: ix(['DESCRIP', 'DESCRIPCION', 'PRODUCTO']), cant: ix(['CANTIDAD', 'CANT']), cli: ix(['NOM_CLIE', 'CLIENTE']), fec: ix(['FECHA']) };
-    if (m.num < 0 && cab.length > 2) m.num = 2; /* columna C */
-    var falta = [];
-    if (m.num < 0) falta.push('NUMERO');
-    if (m.cod < 0) falta.push('COD_PROD');
-    if (m.desc < 0) falta.push('DESCRIP');
-    if (m.cant < 0) falta.push('CANTIDAD');
-    if (falta.length) { r.error = 'Faltan columnas: ' + falta.join(', ') + '. Use el Excel de ventas del ERP.'; return r; }
-    var g = function (fila, k) { return k >= 0 && k < fila.length ? U.trim(fila[k]) : ''; };
-    for (var i = 1; i < f.length; i++) {
-      var fi = f[i], num = g(fi, m.num);
-      if (!num || !g(fi, m.cod)) { r.omitidas++; continue; }
-      var desc = g(fi, m.desc);
-      r.filas.push({ tipo: g(fi, m.tipo), num: num, cod: g(fi, m.cod), desc: desc, cant: Cruce.cant(g(fi, m.cant)), cli: g(fi, m.cli), fecha: Cruce.fechaXls(g(fi, m.fec)), env: U.norm(desc) === 'ENVIO' });
-    }
-    if (!r.filas.length) r.error = 'No se encontraron líneas con número de documento y código de producto.';
-    return r;
-  },
-  ubic: function (cod) {
-    try {
-      var p = Catalogo.porCodigo(cod), u = p ? U.trim(p.ubicacion) : '';
-      if (!u) { var d = Ubicaciones.distintas(cod); if (d.length) u = d[0].ubicacion; }
-      return u || '';
-    } catch (e) { return ''; }
-  },
-  cliente: function (p, g) {
-    var n = '';
-    try { var de = EnvioDatos.destDe(EnvioDatos.ref(p.numero, p.tipoDocumento, p.numeroDocumento, [], p.id)); if (de) n = U.trim(de.nombre || ''); } catch (e) {}
-    if (!n && p.cliente) n = U.trim(p.cliente);
-    if (!n && p.envio && p.envio.destinatario) n = U.trim(p.envio.destinatario.nombre || '');
-    if (!n && g && g.cli && !/^(VENTA BOLETA|CLIENTE GENERICO)$/.test(U.sinAcentos(U.norm(g.cli)))) n = g.cli;
-    return n;
-  },
-  /* cruza el Excel con los pedidos; devuelve documentos, sin pedido y consolidado */
-  armar: function () {
-    var out = { docs: [], sinPed: [], totalDocs: 0 }, d = Cruce.datos;
-    if (!d) return out;
-    var porDoc = {}, orden = [];
-    U.each(d.filas, function (f) {
-      if (f.env && !Cruce.envio) return;
-      var k = f.tipo + '|' + f.num, g = porDoc[k];
-      if (!g) { g = porDoc[k] = { tipo: f.tipo, num: f.num, nn: Cruce.nn(f.num), lineas: [], cli: f.cli, fecha: f.fecha, usado: false }; orden.push(g); }
-      var l = U.find(g.lineas, function (x) { return x.cod === f.cod; });
-      if (l) l.cant += f.cant; else g.lineas.push({ cod: f.cod, desc: f.desc, cant: f.cant });
-    });
-    out.totalDocs = orden.length;
-    U.each(Pedidos.vigentes(), function (p) {
-      if (!U.trim(p.numeroDocumento)) return;
-      var n = Cruce.nn(p.numeroDocumento);
-      U.each(orden, function (g) {
-        if (g.nn !== n || !Cruce.tipoOk(g.tipo, p.tipoDocumento)) return;
-        g.usado = true;
-        if (!Cruce.cerrados && Cruce.CERRADOS.indexOf(p.estado) >= 0) return;
-        var u = 0; U.each(g.lineas, function (l) { u += l.cant; });
-        out.docs.push({ id: p.id, orden: p.numero || '', doc: (p.tipoDocumento ? TiposDoc.abrev(p.tipoDocumento) + ' ' : '') + Cruce.sz(p.numeroDocumento), cliente: Cruce.cliente(p, g), estado: p.estado, fecha: g.fecha,
-          lineas: U.map(g.lineas, function (l) { return { cod: l.cod, desc: l.desc, cant: l.cant, ubic: Cruce.ubic(l.cod) }; }), unidades: u });
-      });
-    });
-    U.each(orden, function (g) {
-      if (g.usado) return;
-      out.sinPed.push(g);
-      if (!Cruce.sinPed) return;
-      var u = 0; U.each(g.lineas, function (l) { u += l.cant; });
-      out.docs.push({ id: 'x:' + g.tipo + '|' + g.num, orden: '', doc: (g.tipo || 'DOC') + ' ' + Cruce.sz(g.num), cliente: Cruce.cliente({}, g), estado: 'SIN PEDIDO', fecha: g.fecha,
-        lineas: U.map(g.lineas, function (l) { return { cod: l.cod, desc: l.desc, cant: l.cant, ubic: Cruce.ubic(l.cod) }; }), unidades: u });
-    });
-    out.docs.sort(function (a, b) { return String(a.doc).localeCompare(String(b.doc), 'es', { numeric: true }); });
-    return out;
-  },
-  filtrar: function (docs) {
-    var q = Geo.norm(U.trim(Cruce.q));
-    if (!q) return docs;
-    return U.filter(docs, function (d) { return Geo.norm([d.orden, d.doc, d.cliente, U.map(d.lineas, function (l) { return l.cod + ' ' + l.desc; }).join(' ')].join(' ')).indexOf(q) >= 0; });
-  },
-  base: function (vis) {
-    var s = U.filter(vis, function (d) { return Cruce.sel[d.id]; });
-    return s.length ? s : vis;
-  },
-  consolidar: function (docs) {
-    var m = {}, l = [];
-    U.each(docs, function (d) {
-      U.each(d.lineas, function (x) {
-        var k = x.cod, o = m[k];
-        if (!o) { o = m[k] = { cod: x.cod, desc: x.desc, ubic: x.ubic, total: 0, docs: [] }; l.push(o); }
-        o.total += x.cant; o.docs.push({ doc: d.doc, orden: d.orden, cliente: d.cliente, cant: x.cant });
-      });
-    });
-    l.sort(function (a, b) { return String(a.cod).localeCompare(String(b.cod), 'es', { numeric: true }); });
-    return l;
-  },
-  rec: function (s, n) { s = U.trim(s); return s.length > n ? s.substr(0, n - 1) + '…' : s; },
-  /* ---- impresión ---- */
-  FORMATOS: { e100: { n: 'Etiqueta 60 × 100 mm', tipo: 'etiqueta', alto: 100, cap: 6 }, e120: { n: 'Etiqueta 60 × 120 mm', tipo: 'etiqueta', alto: 120, cap: 8 }, v80: { n: 'Voucher térmico 80 mm', tipo: 'voucher' } },
-  fecha: function () { return U.fechaCL(U.fechaISO()); },
-  htmlVoucher: function (docs, consolidado) {
-    var emp = U.esc(DB.cfg.empresa || ''), sep = '<div style="border-top:1px dashed #000;margin:4px 0"></div>', h = '';
-    var cab = function (t) { return '<div style="text-align:center;font-weight:bold;font-size:13px">' + emp + '</div><div style="text-align:center;font-weight:bold;font-size:15px">' + t + '</div><div style="text-align:center;font-size:11px">' + Cruce.fecha() + '</div>' + sep; };
-    var ini = '<div class="hoja" style="width:100%;padding:0;font-size:12px;line-height:1.3;color:#000;text-align:left;font-family:Arial,Helvetica,sans-serif">';
-    if (consolidado) {
-      var cons = Cruce.consolidar(docs), tot = 0;
-      h += ini + cab('PICKING CONSOLIDADO') + '<div style="font-size:11px">' + docs.length + ' documento(s)</div>' + sep;
-      U.each(cons, function (c) {
-        tot += c.total;
-        h += '<div style="font-weight:bold;font-size:14px">' + Cruce.fq(c.total) + ' x ' + U.esc(Cruce.rec(c.desc, 60)) + '</div><div style="font-size:11px">' + U.esc(c.cod) + (c.ubic ? ' · UBIC: <b>' + U.esc(c.ubic) + '</b>' : '') + '</div>';
-        U.each(c.docs, function (x) { h += '<div style="font-size:11px;padding-left:6px">› ' + U.esc(x.doc) + ' · Ord ' + U.esc(x.orden) + ' · ' + U.esc(Cruce.rec(x.cliente || 'sin cliente', 28)) + ' <b>x' + Cruce.fq(x.cant) + '</b></div>'; });
-        h += sep;
-      });
-      h += '<div style="font-weight:bold;text-align:right">TOTAL: ' + Cruce.fq(tot) + ' unidades</div></div>';
-      return h;
-    }
-    U.each(docs, function (d) {
-      h += ini + cab('DESPACHO') + '<div style="font-size:11px">ORDEN / PEDIDO</div><div style="font-weight:bold;font-size:20px">' + U.esc(d.orden || '-') + '</div>' +
-        '<div style="font-size:11px">DOCUMENTO</div><div style="font-weight:bold;font-size:16px">' + U.esc(d.doc) + '</div>' +
-        '<div style="font-size:11px">CLIENTE</div><div style="font-weight:bold;font-size:14px">' + U.esc(Cruce.rec(d.cliente || 'SIN CLIENTE', 50)) + '</div>' + sep;
-      U.each(d.lineas, function (l) { h += '<div style="margin-bottom:3px"><b style="font-size:14px">' + Cruce.fq(l.cant) + ' x</b> ' + U.esc(Cruce.rec(l.desc, 70)) + '<div style="font-size:10px">' + U.esc(l.cod) + (l.ubic ? ' · UBIC: <b>' + U.esc(l.ubic) + '</b>' : '') + '</div></div>'; });
-      h += sep + '<div style="font-weight:bold;text-align:right">' + Cruce.fq(d.unidades) + ' unidad(es)</div></div>';
-    });
-    return h;
-  },
-  htmlEtiqueta: function (docs, consolidado, fm) {
-    var h = '', cap = fm.cap, ini = '<div class="hoja" style="width:100%;height:100%;box-sizing:border-box;padding:2mm;font-size:8pt;line-height:1.15;color:#000;text-align:left;font-family:Arial,Helvetica,sans-serif;overflow:hidden">';
-    var partir = function (items, peso) { var out = [], cur = [], w = 0; U.each(items, function (it) { var p = peso(it); if (cur.length && w + p > cap) { out.push(cur); cur = []; w = 0; } cur.push(it); w += p; }); if (cur.length) out.push(cur); return out.length ? out : [[]]; };
-    if (consolidado) {
-      var cons = Cruce.consolidar(docs), tot = 0; U.each(cons, function (c) { tot += c.total; });
-      var pags = partir(cons, function () { return 1.6; });
-      U.each(pags, function (pg, i) {
-        h += ini + '<div style="display:flex;justify-content:space-between;border-bottom:.4mm solid #000;margin-bottom:1mm"><b style="font-size:11pt">PICKING</b><b>' + (i + 1) + '/' + pags.length + ' · ' + Cruce.fecha() + '</b></div>';
-        U.each(pg, function (c) {
-          var as = U.map(c.docs, function (x) { return x.doc + ' ' + Cruce.rec(x.cliente || '-', 14) + ' x' + Cruce.fq(x.cant); }).join(' | ');
-          h += '<div style="margin-bottom:1.2mm"><b style="font-size:10pt">' + Cruce.fq(c.total) + ' x</b> <b>' + U.esc(Cruce.rec(c.desc, 40)) + '</b><div style="font-size:6.5pt">' + U.esc(c.cod) + (c.ubic ? ' · UBIC ' + U.esc(c.ubic) : '') + '</div><div style="font-size:6.5pt">' + U.esc(Cruce.rec(as, 95)) + '</div></div>';
-        });
-        if (i === pags.length - 1) h += '<div style="text-align:right;font-weight:bold;border-top:.3mm solid #000">TOTAL ' + Cruce.fq(tot) + ' un.</div>';
-        h += '</div>';
-      });
-      return h;
-    }
-    U.each(docs, function (d) {
-      var pags = partir(d.lineas, function () { return 1; });
-      U.each(pags, function (pg, i) {
-        h += ini + '<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:.4mm solid #000"><b style="font-size:14pt">' + U.esc(d.orden || '-') + '</b><b style="font-size:10pt">' + U.esc(d.doc) + '</b></div>' +
-          '<div style="font-weight:bold;font-size:9.5pt;margin:.8mm 0">' + U.esc(Cruce.rec(d.cliente || 'SIN CLIENTE', 38)) + '</div><div style="border-top:.3mm dashed #000;margin-bottom:1mm"></div>';
-        U.each(pg, function (l) { h += '<div style="margin-bottom:1.2mm"><b style="font-size:10pt">' + Cruce.fq(l.cant) + ' x</b> ' + U.esc(Cruce.rec(l.desc, 56)) + '<div style="font-size:6.5pt">' + U.esc(l.cod) + (l.ubic ? ' · UBIC ' + U.esc(l.ubic) : '') + '</div></div>'; });
-        h += '<div style="text-align:right;font-size:7pt;border-top:.3mm solid #000">' + Cruce.fq(d.unidades) + ' un. · ' + Cruce.fecha() + (pags.length > 1 ? ' · hoja ' + (i + 1) + '/' + pags.length : '') + '</div></div>';
-      });
-    });
-    return h;
-  },
-  html: function (docs, consolidado, fid) {
-    var fm = Cruce.FORMATOS[fid] || Cruce.FORMATOS.v80;
-    return fm.tipo === 'voucher' ? Cruce.htmlVoucher(docs, consolidado) : Cruce.htmlEtiqueta(docs, consolidado, fm);
-  },
-  opciones: function (fid) {
-    var fm = Cruce.FORMATOS[fid] || Cruce.FORMATOS.v80;
-    return fm.tipo === 'voucher' ? { tipo: 'rollo', ancho: 80, margen: 3 } : { tipo: 'troquel', ancho: 60, alto: fm.alto };
-  },
-  imprimirDlg: function (docs, consolidado) {
-    if (!docs.length) { UI.toast('No hay documentos para imprimir', 'warn'); return; }
-    var fid = Cruce.FORMATOS[DB.cfg.cruceFormato] ? DB.cfg.cruceFormato : 'v80';
-    var h = '<div class="muted">' + docs.length + ' documento(s) · ' + (consolidado ? 'consolidado por producto (para sacar de una vez y asignar)' : 'una hoja por documento') + '.</div>' +
-      '<label class="lbl" for="crFmt">IMPRIMIR EN</label><select id="crFmt" class="inp sm">' + U.map(['e100', 'e120', 'v80'], function (k) { return '<option value="' + k + '"' + (k === fid ? ' selected' : '') + '>' + U.esc(Cruce.FORMATOS[k].n) + '</option>'; }).join('') + '</select>' +
-      ZoomImp.html() + '<div class="zprev" style="background:#f1f3f5;padding:10px;border-radius:8px;margin-top:6px;max-height:50vh;overflow:auto"><div id="crPrev" style="margin:auto"></div></div>';
-    var pintar = function () {
-      var f = U.$('crFmt').value, fm = Cruce.FORMATOS[f], pv = U.$('crPrev');
-      pv.style.width = fm.tipo === 'voucher' ? '80mm' : '60mm';
-      pv.style.background = '#fff'; pv.style.border = '1px solid #bbb';
-      pv.innerHTML = Cruce.html(docs.length > 20 ? docs.slice(0, 20) : docs, consolidado, f);
-      if (fm.tipo !== 'voucher') U.each(U.qa(pv, '.hoja'), function (x) { x.style.height = fm.alto + 'mm'; x.style.width = '60mm'; x.style.borderBottom = '1px dashed #999'; });
-      else U.each(U.qa(pv, '.hoja'), function (x) { x.style.padding = '3mm'; });
-    };
-    UI.modal({ titulo: 'Imprimir cruce ERP', html: h, botones: [
-      { txt: 'CERRAR', cls: 'btn-sec' },
-      { txt: 'IMPRIMIR', cls: 'btn-ok', fn: function () {
-        var f = U.$('crFmt').value; DB.cfg.cruceFormato = f; DB.guardarCfg();
-        Impresion.imprimir(Cruce.html(docs, consolidado, f), Cruce.opciones(f));
-        return false;
-      } }
-    ], alAbrir: function (host) { U.$('crFmt').onchange = pintar; pintar(); } });
-  },
-  csv: function (docs) {
-    var sep = ';', l = ['ORDEN;TIPO_DOCUMENTO;NUMERO_DOCUMENTO;CLIENTE;CODIGO;DESCRIPCION;CANTIDAD;UBICACION'];
-    U.each(docs, function (d) { U.each(d.lineas, function (x) { l.push(U.map([d.orden, d.doc.split(' ')[0], d.doc.split(' ').slice(1).join(' '), d.cliente, x.cod, x.desc, Cruce.fq(x.cant), x.ubic], function (v) { return CSV.campo(v, sep); }).join(sep)); }); });
-    UI.descargar('cruce_erp_' + U.sello() + '.csv', '﻿' + l.join('\r\n'), 'text/csv');
-  }
+Rotulado.fmtLibre = function (conf) {
+  var f = DB.formato(DB.cfg.formatoRotulo);
+  if (f.tipo === 'troquel') { f = U.clone(f); f.horizontal = conf.orientacion === 'h'; }
+  return f;
 };
-
-Rotulado.cruce = function (c, acc, m) {
-  if (!Cruce.cargado) Cruce.cargar();
-  var d = Cruce.datos;
-  c.innerHTML = '<div class="card"><h2>Cruce con Excel del ERP</h2>' +
-    '<div class="muted">Cargue el Excel de ventas del ERP. La columna <b>NUMERO</b> se cruza con el <b>N° de documento</b> de cada pedido; el reporte trae orden, documento y cliente desde Satélite, y código, descripción y cantidad desde el Excel.</div>' +
-    '<label class="lbl" for="crFile">ARCHIVO EXCEL (.xls / .xlsx / .csv)</label><input id="crFile" type="file" accept=".xls,.xlsx,.csv,.tsv,.txt" class="inp sm" style="padding:8px">' +
-    '<div id="crInfo" style="margin-top:6px"></div></div><div id="crRep"></div>';
-  var info = function () {
-    var dd = Cruce.datos;
-    U.$('crInfo').innerHTML = dd ? '<div class="aviso verde" style="font-size:13px">Cargado: <b>' + U.esc(dd.archivo || 'archivo') + '</b> · ' + U.esc(dd.cargado || '') + ' · ' + dd.filas.length + ' líneas <button class="btn btn-sec btn-sm" data-a="crQuitar" style="margin-left:8px">QUITAR</button></div>' : '<div class="muted">Aún no hay Excel cargado.</div>';
-  };
-  var pintar = function () {
-    var cont = U.$('crRep'); if (!cont) return;
-    if (!Cruce.datos) { cont.innerHTML = ''; return; }
-    var r = Cruce.armar(), vis = Cruce.filtrar(r.docs), b = Cruce.base(vis), nSel = 0, k, uni = 0;
-    for (k in Cruce.sel) if (Cruce.sel[k]) nSel++;
-    U.each(vis, function (x) { uni += x.unidades; });
-    var h = '<div class="card"><div class="fila"><div class="c2"><label class="lbl" for="crQ">FILTRAR</label><input id="crQ" class="inp sm" type="text" autocomplete="off" spellcheck="false" placeholder="Orden, documento, cliente o producto" value="' + U.esc(Cruce.q) + '"></div></div>' +
-      '<label class="chk"><input type="checkbox" id="crCer"' + (Cruce.cerrados ? ' checked' : '') + '> Incluir pedidos ya enviados / entregados / cerrados</label>' +
-      '<label class="chk"><input type="checkbox" id="crSp"' + (Cruce.sinPed ? ' checked' : '') + '> Incluir ventas del Excel que no tienen pedido en Satélite</label>' +
-      '<label class="chk"><input type="checkbox" id="crEnv"' + (Cruce.envio ? ' checked' : '') + '> Incluir líneas «ENVIO» del Excel</label>' +
-      '<div class="subtabs" style="margin-top:8px"><button data-a="crVista" data-x="doc"' + (Cruce.vista === 'doc' ? ' class="on"' : '') + '>POR DOCUMENTO</button><button data-a="crVista" data-x="prod"' + (Cruce.vista === 'prod' ? ' class="on"' : '') + '>CONSOLIDADO POR PRODUCTO</button></div>' +
-      '<div class="muted" style="margin:6px 0"><b>' + vis.length + '</b> documento(s) cruzado(s) de ' + r.totalDocs + ' en el Excel · ' + Cruce.fq(uni) + ' unidades' + (nSel ? ' · <b>' + nSel + '</b> marcado(s)' : '') + '. Se imprime ' + (nSel ? 'lo marcado' : 'todo lo visible') + '.</div>' +
-      '<div class="btns"><button class="btn btn-ok" data-a="crImp">IMPRIMIR (ETIQUETA / VOUCHER 80 mm)</button><button class="btn btn-sec" data-a="crTodos">MARCAR VISIBLES</button><button class="btn btn-sec" data-a="crNing">QUITAR MARCAS</button><button class="btn btn-sec" data-a="crCsv">DESCARGAR CSV</button></div></div>';
-    if (!vis.length) h += '<div class="card"><div class="muted">' + (r.docs.length ? 'Sin coincidencias con el filtro.' : 'Ningún documento del Excel coincide con el N° de documento de pedidos abiertos. Revise que los pedidos tengan registrado el número de boleta/factura/guía.') + '</div></div>';
-    else if (Cruce.vista === 'doc') {
-      h += '<div class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>Orden</th><th>Documento</th><th>Cliente</th><th>Qué despachar</th></tr></thead><tbody>' +
-        U.map(vis, function (x) { return '<tr><td><input type="checkbox" class="crChk" value="' + U.esc(x.id) + '"' + (Cruce.sel[x.id] ? ' checked' : '') + '></td><td><b>' + U.esc(x.orden) + '</b><div class="muted" style="font-size:11px">' + U.esc(x.estado || '') + '</div></td><td>' + U.esc(x.doc) + '</td><td>' + (x.cliente ? '<b>' + U.esc(x.cliente) + '</b>' : '<span class="muted">sin cliente</span>') + '</td><td>' +
-          U.map(x.lineas, function (l) { return '<div><b>' + Cruce.fq(l.cant) + ' x</b> ' + U.esc(l.desc) + ' <span class="muted" style="font-size:11px">' + U.esc(l.cod) + (l.ubic ? ' · ' + U.esc(l.ubic) : '') + '</span></div>'; }).join('') + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
-    } else {
-      var cons = Cruce.consolidar(Cruce.base(vis));
-      h += '<div class="card"><div class="muted" style="margin-bottom:6px">Una fila por ID de producto: cuántas unidades recolectar y en qué documentos y para qué cliente va cada una.</div><div class="tbl-wrap"><table class="tbl"><thead><tr><th class="n">Cant.</th><th>ID · Producto</th><th>Ubicación</th><th>Documentos y clientes</th></tr></thead><tbody>' +
-        U.map(cons, function (p) {
-          var cl = U.map(p.docs, function (x) { return (x.cliente || 'sin cliente') + (x.cant !== 1 ? ' (x' + Cruce.fq(x.cant) + ')' : ''); }).join(', ');
-          return '<tr><td class="n"><b style="font-size:20px">' + Cruce.fq(p.total) + '</b></td><td><b>' + U.esc(p.cod) + '</b><div>' + U.esc(p.desc) + '</div></td><td>' + (p.ubic ? U.esc(p.ubic) : '<span class="muted">—</span>') + '</td><td><div><b>' + U.esc(Cruce.resumenDocs(p.docs)) + '</b></div><div class="muted" style="font-size:12px">' + U.esc(cl) + '</div></td></tr>';
-        }).join('') + '</tbody></table></div></div>';
-    }
-    if (r.sinPed.length) h += '<div class="card"><details><summary><b>' + r.sinPed.length + '</b> documento(s) del Excel sin pedido en Satélite</summary><div class="muted" style="margin:6px 0">Número no registrado en ningún pedido (o el tipo de documento no coincide).</div>' +
-      U.map(r.sinPed.slice(0, 200), function (g) { return '<div style="font-size:13px">' + U.esc((g.tipo || '') + ' ' + g.num) + ' · ' + U.esc(g.cli || '') + ' · ' + g.lineas.length + ' línea(s)</div>'; }).join('') + '</details></div>';
-    cont.innerHTML = h;
-    cont._vis = vis; cont._base = b;
-  };
-  var cargarTxt = function (txt, nombre) {
-    var r = Cruce.analizar(txt);
-    if (r.error) { UI.toast(r.error, 'error', 6000); return; }
-    Cruce.datos = { archivo: nombre, cargado: U.fechaCL(U.fechaISO()) + ' ' + U.hora(new Date()), filas: r.filas };
-    Cruce.sel = {};
-    if (!Cruce.guardar()) UI.toast('Cargado, pero no se pudo guardar en este equipo (se pierde al cerrar).', 'warn', 5000);
-    else UI.toast(r.filas.length + ' líneas cargadas', 'ok');
-    info(); pintar();
-  };
-  m.onchange = function (e) {
-    var t = e.target;
-    if (t.id === 'crFile') {
-      var f = t.files && t.files[0]; if (!f) return;
-      CSV.leerArchivo(f, function (txt) { cargarTxt(txt, f.name); }, function (tipo) { UI.toast(Excel.mensaje(tipo), 'error', 7000); });
-    } else if (t.id === 'crCer') { Cruce.cerrados = t.checked; pintar(); }
-    else if (t.id === 'crEnv') { Cruce.envio = t.checked; pintar(); }
-    else if (t.id === 'crSp') { Cruce.sinPed = t.checked; Cruce.sel = {}; pintar(); }
-    else if (t.className === 'crChk') { Cruce.sel[t.value] = t.checked; pintar(); }
-  };
-  m.oninput = function (e) { if (e.target.id === 'crQ') { Cruce.q = e.target.value; var p = e.target.selectionStart; pintar(); var q = U.$('crQ'); if (q) { q.focus(); try { q.setSelectionRange(p, p); } catch (x) {} } } };
-  acc.crQuitar = function () { UI.confirmar('¿Quitar el Excel cargado de este equipo?', function () { Cruce.datos = null; Cruce.sel = {}; Cruce.guardar(); info(); pintar(); }); };
-  acc.crVista = function (v) { Cruce.vista = v; pintar(); };
-  acc.crTodos = function () { var cont = U.$('crRep'); U.each(cont._vis || [], function (x) { Cruce.sel[x.id] = true; }); pintar(); };
-  acc.crNing = function () { Cruce.sel = {}; pintar(); };
-  acc.crImp = function () { var cont = U.$('crRep'); Cruce.imprimirDlg(cont._base || [], Cruce.vista === 'prod'); };
-  acc.crCsv = function () { var cont = U.$('crRep'); if (!(cont._base || []).length) { UI.toast('No hay datos para exportar', 'warn'); return; } Cruce.csv(cont._base); };
-  info(); pintar();
-};
-
 Rotulado.libre = function (c, acc, m) {
   var conf = DB.cfg.rotuloLibre, libre = conf.modo === 'libre';
   var peds = U.filter(Pedidos.lista, function (p) { return p.estado !== 'ELIMINADO' && p.estado !== 'CANCELADO' && p.estado !== 'CIERRE ADMINISTRATIVO'; });
@@ -10967,7 +10907,7 @@ Rotulado.libre = function (c, acc, m) {
     (libre ? '<div class="muted">Se imprime exactamente lo que escriba en cada cuadro: sin datos de la base, sin fecha ni número de bulto.</div>' :
       '<div class="muted">Marcadores que se reemplazan al imprimir: {bulto} (1/N … N/N) {orden} {prefijo} {cliente} {fecha} {empresa} y, si elige un pedido, {documento} {destinatario} {rut} {direccion} {comuna} {telefono}. También puede escribir texto fijo.</div>') +
     '<div class="fila"><div class="c num"><label class="lbl" for="rlCant">' + (libre ? 'COPIAS' : 'CANTIDAD (N° de bultos)') + '</label><input id="rlCant" class="inp sm" type="number" min="1" step="1" inputmode="numeric" value="' + conf.cantidad + '"></div>' +
-    '<div class="c2"><label class="lbl" for="rlFmt">FORMATO</label><select id="rlFmt" class="inp sm">' + Rotulado.opcionesFormato(DB.formato(DB.cfg.formatoRotulo).id) + '</select></div></div>' +
+    '<div class="c2"><label class="lbl" for="rlFmt">FORMATO</label><select id="rlFmt" class="inp sm">' + Rotulado.opcionesFormato(DB.formato(DB.cfg.formatoRotulo).id) + '</select></div><div class="c2"><label class="lbl" for="rlOri">ORIENTACIÓN <span class="unidad">solo etiquetas troqueladas</span></label><select id="rlOri" class="inp sm"><option value="v"' + (conf.orientacion === 'h' ? '' : ' selected') + '>VERTICAL</option><option value="h"' + (conf.orientacion === 'h' ? ' selected' : '') + '>HORIZONTAL</option></select></div></div>' +
     (libre ? '' : '<label class="lbl" for="rlPed">TRAER DATOS DE UN PEDIDO <span class="unidad">opcional</span></label><select id="rlPed" class="inp sm"><option value="">— Sin pedido —</option>' + U.map(peds.slice(0, 300), function (p) { return '<option value="' + p.id + '"' + (conf.pedidoId === p.id ? ' selected' : '') + '>' + U.esc(p.numero + (p.numeroDocumento ? ' · ' + p.tipoDocumento + ' ' + p.numeroDocumento : '') + (p.envio && p.envio.destinatario && p.envio.destinatario.nombre ? ' · ' + p.envio.destinatario.nombre : '')) + '</option>'; }).join('') + '</select>' +
       '<div class="fila"><div class="c2"><label class="lbl" for="rlPre">PREFIJO / N° DOC.</label><input id="rlPre" class="inp sm" value="' + U.esc(conf.prefijo) + '"></div><div class="c2"><label class="lbl" for="rlOrd">ORDEN</label><input id="rlOrd" class="inp sm" value="' + U.esc(conf.orden) + '"></div></div>' +
       '<label class="lbl" for="rlCli">CLIENTE</label><input id="rlCli" class="inp sm" value="' + U.esc(conf.cliente) + '">') + '</div>' +
@@ -10989,8 +10929,10 @@ Rotulado.libre = function (c, acc, m) {
     var t = U.qa(c, '.rlT'), p = U.qa(c, '.rlP'), b = U.qa(c, '.rlB'), a = U.qa(c, '.rlA');
     for (var i = 0; i < t.length; i++) conf.lineas[i] = { t: t[i].value, pt: Pt.leer(p[i], 12), b: b[i].checked, al: a[i].value === 'c' ? '' : a[i].value };
     if (U.$('rlFmt')) DB.cfg.formatoRotulo = U.$('rlFmt').value;
+    if (U.$('rlOri')) conf.orientacion = U.$('rlOri').value === 'h' ? 'h' : 'v';
     DB.guardarCfg();
-    var fmt = DB.formato(DB.cfg.formatoRotulo);
+    var fmt = Rotulado.fmtLibre(conf);
+    if (U.$('rlOri')) U.$('rlOri').disabled = fmt.tipo !== 'troquel';
     U.$('rlPrev').innerHTML = Plantillas.rotuloLibre(conf, 1, conf.cantidad, fmt);
     var hj = U.$('rlPrev').querySelector('.hoja'), av = U.$('rlAviso');
     av.innerHTML = fmt.tipo === 'troquel' && hj && hj.scrollHeight > hj.clientHeight + 2 ? '<div class="aviso amar" style="margin-top:8px">El texto no cabe en la etiqueta ' + Plantillas.dims(fmt).w + '×' + Plantillas.dims(fmt).h + ' mm: reduzca el tamaño de las líneas o quite alguna.</div>' : '';
@@ -11011,7 +10953,7 @@ Rotulado.libre = function (c, acc, m) {
     leer();
     if (!U.find(conf.lineas, function (l) { return U.trim(l.t); })) { UI.toast('Escriba al menos un texto', 'error'); return; }
     var h2 = '';
-    var fmt = DB.formato(DB.cfg.formatoRotulo);
+    var fmt = Rotulado.fmtLibre(conf);
     for (var i = 1; i <= conf.cantidad; i++) h2 += Plantillas.rotuloLibre(conf, i, conf.cantidad, fmt);
     Impresion.imprimir(h2, Plantillas.opcionesFormato(fmt));
     UI.toast(conf.cantidad + ' rótulo(s) enviados', 'ok');
@@ -11174,30 +11116,41 @@ Rotulado.editarFormato = function (idx, usoNuevo) {
   };
 };
 
-var CatUI = { q: '', max: 50, filtro: '' };
+var CatUI = { q: '', max: 50, filtro: '', orden: '' };
 
 Pantallas.catalogo = function (m) {
   m.innerHTML = '<div class="card"><label class="lbl">BUSCAR PRODUCTO</label><input id="ctQ" class="inp" type="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Código, barra, nombre, ubicación o ING 255" value="' + U.esc(CatUI.q) + '">' +
-    '<div class="fila" style="margin-top:6px"><div class="c"><select id="ctF" class="inp sm"><option value="">TODOS</option><option value="sinubi">SIN UBICACIÓN</option><option value="coning">CON INGRESOS ERP</option><option value="sinmed">SIN MEDIDAS</option><option value="estim">MEDIDAS ESTIMADAS</option><option value="bodega">MEDIDO EN BODEGA</option></select></div></div>' +
+    '<div class="fila" style="margin-top:6px"><div class="c"><select id="ctF" class="inp sm"><option value="">TODOS</option><option value="conubi">CON UBICACIÓN</option><option value="sinubi">SIN UBICACIÓN</option><option value="coning">CON INGRESOS ERP</option><option value="sinmed">SIN MEDIDAS</option><option value="estim">MEDIDAS ESTIMADAS</option><option value="bodega">MEDIDO EN BODEGA</option></select></div><div class="c"><select id="ctO" class="inp sm"><option value="">ORDEN: RELEVANCIA</option><option value="codigo">ORDEN: CÓDIGO</option><option value="desc">ORDEN: DESCRIPCIÓN</option><option value="ubi">ORDEN: UBICACIÓN</option></select></div></div>' +
     '<div class="muted" id="ctCnt" style="margin-top:4px"></div>' +
     '<div class="btns"><button class="btn btn-ok btn-sm" data-a="nuevo">+ AGREGAR</button><button class="btn btn-sec btn-sm" data-a="imp">IMPORTAR</button><button class="btn btn-sec btn-sm" data-a="impMed">MEDIDAS</button><button class="btn btn-sec btn-sm" data-a="exp">EXPORTAR</button></div>' +
     '<div class="btns"><button class="btn btn-sec btn-sm" data-a="impUbi">IMPORTAR UBICACIONES POR INGRESO (ERP)</button></div>' +
     (Sync.modo() !== 'local' ? '<div class="btns"><button class="btn btn-sm" data-a="bajarCat">DESCARGAR CATÁLOGO</button><button class="btn btn-sm" data-a="bajarMed">ACTUALIZAR MEDIDAS Y UBICACIONES</button><button class="btn btn-sm btn-sec" data-a="subirCat">SUBIR CATÁLOGO DE ESTE EQUIPO A LA NUBE</button></div>' : '') + '</div>' +
     '<div id="ctPag"></div><div id="ctRes" class="lista lista-int"></div>';
-  U.$('ctF').value = CatUI.filtro || '';
+  U.$('ctF').value = CatUI.filtro || ''; U.$('ctO').value = CatUI.orden || '';
   var pintar = function () {
     var r = Productos.buscar(CatUI.q, CatUI.filtro), h = '', nUbi = 0, nMed = 0;
     U.each(Catalogo.lista, function (p) { if (U.trim(p.ubicacion) || Ubicaciones.distintas(p.codigo).length) nUbi++; });
     U.each(Medidas.lista, function (x) { if (Medidas.tiene(x)) nMed++; });
     var nub = DB.cfg.nube, difNube = nub && nub.cat != null && (nub.cat > Catalogo.lista.length || (nub.med || 0) > Medidas.lista.length);
     U.$('ctCnt').innerHTML = (nub && nub.cat != null ? '<div class="' + (difNube ? 'aviso amar' : 'muted') + '" style="margin:0 0 4px">Nube: ' + nub.cat + ' productos · ' + (nub.med || 0) + ' fichas de medidas' + (difNube ? ' — este equipo tiene menos: pulse <b>ACTUALIZAR MEDIDAS Y UBICACIONES</b> o <b>DESCARGAR CATÁLOGO</b>' : '') + '</div>' : '') + Catalogo.lista.length + ' en catálogo · ' + nUbi + ' con ubicación · ' + nMed + ' con medidas' + (Ubicaciones.lista.length ? ' · ' + Ubicaciones.lista.length + ' líneas de ingreso' : '') + (U.trim(CatUI.q) || CatUI.filtro ? ' · <b>' + r.length + ' coinciden</b>' : '');
+    var ubiTxt = function (f) { return U.trim([U.trim(f.ubicacion), Ubicaciones.resumen(f.codigo, 2)].filter(function (x) { return !!x; }).join(' · ')); };
+    if (CatUI.orden) {
+      var cl = function (f) { return CatUI.orden === 'codigo' ? U.norm(f.codigo) : (CatUI.orden === 'desc' ? U.norm(f.descripcion) : (ubiTxt(f) ? '0' + U.norm(ubiTxt(f)) : '1')); };
+      r = r.slice(0).sort(function (a, b) { var x = cl(a), y = cl(b); return x < y ? -1 : (x > y ? 1 : 0); });
+    }
+    var todos = (CatUI.q || CatUI.filtro) ? Productos.buscar('', '') : r, nCon = 0, nSin = 0, nSinMed = 0;
+    U.each(todos, function (f) { if (U.trim(f.ubicacion) || Ubicaciones.distintas(f.codigo).length) nCon++; else nSin++; if (!Medidas.tiene(f.med)) nSinMed++; });
     var pcat = Pag.cortar('cat', r, 50);
+    h += '<div class="muted" style="margin:2px 0 6px"><b>' + todos.length + '</b> registros · <b>' + nCon + '</b> con ubicación · <b>' + nSin + '</b> sin ubicación · <b>' + nSinMed + '</b> sin medidas' + ((CatUI.q || CatUI.filtro) ? ' · mostrando <b>' + r.length + '</b>' : '') + '</div>';
+    h += '<div style="overflow-x:auto"><table class="tbl tbl-clic cat-tbl"><thead><tr><th>CÓDIGO</th><th>DESCRIPCIÓN</th><th>MARCA</th><th>UBICACIÓN</th><th>MEDIDAS</th><th>PRECIO</th></tr></thead><tbody>';
     U.each(pcat.items, function (f) {
-      h += '<div class="it" data-a="ficha" data-x="' + U.esc(f.codigo) + '" style="cursor:pointer"><div class="c1">' + U.esc(f.codigo) + (f.precio ? ' · ' + U.clp(f.precio) : '') + (!f.cat ? ' <span class="tag rev">NO ESTÁ EN CATÁLOGO</span>' : '') + '</div>' +
-        '<div class="c2" style="font-size:14px;color:#000">' + U.esc(f.descripcion) + '</div>' +
-        '<div class="c2">' + U.esc([f.marca, f.familia, f.codigoBarra].join(' · ').replace(/^( · )+|( · )+$/g, '').replace(/( · )+/g, ' · ')) + '</div>' +
-        '<div style="margin-top:4px">' + Productos.linea(f) + '</div></div>';
+      var u = ubiTxt(f), med = Medidas.texto(f.med);
+      h += '<tr data-a="ficha" data-x="' + U.esc(f.codigo) + '" style="cursor:pointer"><td><b>' + U.esc(f.codigo) + '</b>' + (!f.cat ? ' <span class="tag rev">SIN CATÁLOGO</span>' : '') + '</td><td>' + U.esc(f.descripcion) + '</td><td>' + U.esc(f.marca || '') + '</td>' +
+        '<td>' + (u ? '<span class="ubi">' + U.esc(u) + '</span>' : '<span class="ubi nada">SIN UBICACIÓN</span>') + '</td>' +
+        '<td>' + (med ? '<b>' + U.esc(med) + '</b>' + Medidas.etiqueta(f.med) : '<span class="muted">sin medidas</span>') + '</td>' +
+        '<td style="text-align:right">' + (f.precio ? U.clp(f.precio) : '') + '</td></tr>';
     });
+    h += '</tbody></table></div>';
     if (!Catalogo.lista.length && !Medidas.lista.length) h = '<div class="card muted">Catálogo vacío. Use IMPORTAR, MEDIDAS o AGREGAR.</div>';
     else if (!r.length) h = '<div class="card muted">Sin coincidencias.</div>';
     U.$('ctPag').innerHTML = Pag.html('cat', pcat, 'producto(s)', 50);
@@ -11206,7 +11159,7 @@ Pantallas.catalogo = function (m) {
   var tq = null;
   Pag.registrar('cat', function () { if (U.$('ctRes')) pintar(); });
   m.oninput = function (e) { if (e.target.id === 'ctQ') { CatUI.q = e.target.value; Pag.reiniciar('cat'); clearTimeout(tq); tq = setTimeout(pintar, 120); } };
-  m.onchange = function (e) { if (e.target.id === 'ctF') { CatUI.filtro = e.target.value; Pag.reiniciar('cat'); pintar(); } };
+  m.onchange = function (e) { if (e.target.id === 'ctF') { CatUI.filtro = e.target.value; Pag.reiniciar('cat'); pintar(); } if (e.target.id === 'ctO') { CatUI.orden = e.target.value; Pag.reiniciar('cat'); pintar(); } };
   UI.delegar(m, {
     nuevo: function () { CatUI.editar(null, pintar); },
     ficha: function (cod) { CatUI.ficha(cod, pintar); },
