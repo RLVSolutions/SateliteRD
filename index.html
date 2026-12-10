@@ -307,6 +307,7 @@ textarea.inp{font-size:13px;border-radius:8px}
 .dochead{margin:12px 0 4px;padding:8px;background:#f6f0f7;border-radius:8px}
 .ordblk{position:relative;margin:12px 0;padding:6px 8px 4px;border-radius:12px;border:1px solid transparent;border-left:7px solid #8a5aa8;background:#f8f4fb;-webkit-transition:box-shadow .12s,border-color .12s;transition:box-shadow .12s,border-color .12s}
 .ordblk.z1{border-left-color:#2f8a6c;background:#eef7f3}
+.cu-tabs .btn{position:relative}.cu-n{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:10px;background:rgba(0,0,0,.18);font-size:12px}
 .tag-cou{display:inline-block;background:#e8f0fe;color:#123c7a;border:1px solid #9bb7e8;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700;vertical-align:middle}
 .tag.pp{display:inline-block;background:#111;color:#fff;border:2px solid #111;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:800;letter-spacing:.4px;vertical-align:middle}
 .ed-pp{margin:8px 0;padding:8px 10px;border:2px dashed #111;border-radius:8px;background:#f4f4f4}
@@ -423,6 +424,21 @@ textarea.inp{font-size:13px;border-radius:8px}
 .tile .tt{display:block;font-size:14px;font-weight:600;line-height:18px;overflow:hidden}
 .tile .ts{display:block;font-size:12px;color:var(--txt2);line-height:16px;overflow:hidden}
 .res-l{font-size:14px;line-height:1.9;color:var(--txt3)}
+.dash-tabs{display:-webkit-flex;display:flex;gap:6px;overflow-x:auto;margin:10px 0 8px;padding-bottom:2px}
+.dtab{-webkit-flex:0 0 auto;flex:0 0 auto;border:1.5px solid var(--borde);background:#fff;border-radius:20px;padding:8px 14px;font-weight:700;font-size:13px;min-height:40px;cursor:pointer}
+.dtab.on{background:#1f3864;border-color:#1f3864;color:#fff}.dtab .dn{display:inline-block;min-width:20px;margin-left:4px;padding:0 6px;border-radius:10px;background:rgba(0,0,0,.12);font-size:12px}.dtab.on .dn{background:rgba(255,255,255,.25)}
+.pipe{display:-webkit-flex;display:flex;-webkit-align-items:stretch;align-items:stretch;gap:4px;overflow-x:auto;padding:4px 0}
+.pst{-webkit-flex:1 1 0;flex:1 1 0;min-width:96px;border:1.5px solid var(--borde);background:#fff;border-radius:10px;padding:8px;text-align:left;cursor:pointer;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.pst.on{border-color:#1f3864;box-shadow:0 0 0 2px #1f3864 inset}.pst.cerr{background:#f6f6f6}
+.pst .pv{font-size:26px;font-weight:700;line-height:1.1}.pst .pt{font-size:12px;font-weight:800;letter-spacing:.3px}.pst .ps{font-size:11px;color:var(--txt3)}
+.parr{-webkit-align-self:center;align-self:center;color:#9a949e;font-size:20px}
+.dash-per{display:-webkit-flex;display:flex;gap:6px;-webkit-align-items:center;align-items:center;flex-wrap:wrap;margin:6px 0}
+.dash-bt{font-size:15px;margin:12px 0 6px}
+.dash-per .btn{-webkit-flex:0 0 auto!important;flex:0 0 auto!important;width:auto!important;min-height:36px;padding:6px 12px}
+@media (max-width:560px){.pipe{-webkit-flex-wrap:wrap;flex-wrap:wrap;overflow:visible}.pst{-webkit-flex:1 1 30%;flex:1 1 30%;min-width:0;padding:6px}.pst .pv{font-size:22px}.pst .ps{display:none}.parr{display:none}.dash-tab{font-size:12px}}
+.dash-tab tbody tr{cursor:pointer}.dash-tab tbody tr:active{background:#f3ecf4}.dash-tab td{vertical-align:top}
+.et{display:inline-block;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:800;border:1px solid #999;white-space:nowrap}
+.et-PEDIDO{background:#fff4d6;border-color:#d9a400}.et-CUBICADO{background:#e5f0ff;border-color:#5b8fd9}.et-OT{background:#efe5ff;border-color:#8a63d2}.et-DESPACHADO{background:#e3f6ea;border-color:#2f9e5b}.et-ENTREGADO{background:#eee;border-color:#777}
 .res-l b{float:right;color:var(--txt)}
 .kpi[data-a]{cursor:pointer;-webkit-tap-highlight-color:rgba(107,42,114,.15)}
 .kpi[data-a]:after{content:"\203A";position:absolute;right:10px;top:6px;font-size:20px;color:#9a949e}
@@ -687,7 +703,7 @@ html.dv-escritorio #modalHost .mp.mp-ancho{max-width:1180px}
 <div id="printArea"></div>
 
 <script>
-var APP = { nombre: 'RDMusico Packing', version: '2.49.0-beta', build: '2026-10-27', formatoRespaldo: 4 };
+var APP = { nombre: 'RDMusico Packing', version: '2.50.0-beta', build: '2026-10-27', formatoRespaldo: 4 };
 var CLAVES = { config: 'rdm_config', catalogo: 'rdm_catalogo', ordenes: 'rdm_ordenes_transporte', cubicacion: 'rdm_cubicaciones', formatos: 'rdm_formatos_etiqueta', pedidos: 'rdm_pedidos', medidas: 'rdm_medidas', correos: 'rdm_correos', ubicaciones: 'rdm_ubicaciones', archivados: 'rdm_archivados', cotizador: 'rdm_cotizador', conflictos: 'rdm_conflictos', operaciones: 'rdm_operaciones' };
 var CLAVE_LEGACY_DESPACHOS = 'rdm_despachos';
 var CLAVE_LEGACY_RESPALDADA = 'rdm_despachos_respaldado_v150';
@@ -6231,6 +6247,8 @@ var App = {
       return;
     }
     if (App.pantalla) Borrador.guardar(App.pantalla);
+    if (p === 'cubicacion' && App.pantalla !== 'cubicacion' && !CubUI._fija) CubUI.vista = 'activa';
+    CubUI._fija = false;
     App.pantalla = p;
     var bs = U.qa(U.$('nav'), 'button');
     for (var i = 0; i < bs.length; i++) {
@@ -6502,7 +6520,13 @@ var CubPool = {
 };
 
 var CubUI = {
-  pedidoId: null, cubId: '', tipo: 'FACTURA', ultimoClick: 0, vista: 'pendientes', selDocs: {} };
+  pedidoId: null, cubId: '', tipo: 'FACTURA', ultimoClick: 0, vista: 'activa', selDocs: {} };
+CubUI.activa = function () {
+  var o = U.$('cuOrden'), t = U.$('cuTipo'), d = U.$('cuDoc'), ord = o ? U.trim(o.value) : '';
+  return { pedidoId: CubUI.pedidoId || '', key: ord ? OT.docKey(o.value, t ? t.value : '', d ? d.value : '') : '' };
+};
+CubUI.esActiva = function (b, a) { a = a || CubUI.activa(); return (!!a.pedidoId && b.pedidoId === a.pedidoId) || (!!a.key && CubUI.keyDe(b) === a.key); };
+CubUI.clase = function (b, a) { if (b.estado === 'ELIMINADO') return ''; if (!(b.estado === 'DISPONIBLE' && !b.otId)) return 'historico'; return CubUI.esActiva(b, a) ? 'activa' : 'procesada'; };
 
 CubUI.keyDe = function (b) { return OT.docKey(b.orden, b.tipoDocumento, b.numeroDocumento); };
 CubUI.botonEntrega = function (k, g) {
@@ -6770,55 +6794,85 @@ CubUI.editarBulto = function (id, op) {
 
 
 
+var Canal = {
+  ORDEN: ['WEB', 'MERCADO PÚBLICO', 'REQUISICIÓN'],
+  de: function (p) {
+    if (!p) return 'SIN PEDIDO';
+    var t = U.sinAcentos(U.norm(p.tipo || ''));
+    if (!t || t === 'PEDIDO' || t.indexOf('PEDIDO') === 0) return 'WEB';
+    if (t.indexOf('ORDEN') >= 0 || t === 'OC') return 'MERCADO PÚBLICO';
+    if (t.indexOf('REQUISIC') === 0) return 'REQUISICIÓN';
+    return U.norm(p.tipo);
+  },
+  G: [['PEDIDO', 'POR PREPARAR', 'Ingresados, sin cubicar'], ['CUBICADO', 'CUBICADOS', 'Medidos, todavía sin OT'], ['OT', 'EN OT', 'En packing o despacho'], ['DESPACHADO', 'DESPACHADOS', 'Con manifiesto emitido'], ['ENTREGADO', 'ENTREGADOS', 'Retiro o entrega registrada']],
+  grupo: function (e) { if (e === 'EN PACKING' || e === 'VERIFICADO' || e === 'DESPACHO PARCIAL') return 'OT'; return e; },
+  ACTIVOS: { PEDIDO: 1, CUBICADO: 1, OT: 1 }
+};
+var DashUI = { canal: '', etapa: '', dias: '30' };
+
 Pantallas.inicio = function (m) {
   Pedidos.reconciliarEstados();
-  var pedAct=0, pedCub=0, otAb=0, otDesp=0, otCer=0, bultos=0, cubPend=0, porPrep=PorPreparar.hoy();
-  U.each(Pedidos.vigentes(),function(p){
-    if(['ENVIADO','ENTREGADO','CANCELADO'].indexOf(p.estado)<0) pedAct++;
-    if(p.estado==='CUBICADO') pedCub++;
+  try { if (!DashUI.canal) DashUI.canal = localStorage.getItem('rdm_dash_canal') || 'TODOS'; } catch (e) { DashUI.canal = DashUI.canal || 'TODOS'; }
+  var porPrep = PorPreparar.hoy(), idx = Seguimiento.indice(), hoy = U.fechaISO();
+  var desde = DashUI.dias === 'TODO' ? '' : (function () { var d = new Date(); d.setDate(d.getDate() - Number(DashUI.dias) + 1); return U.fechaISO(d); })();
+  var canales = {}, lista = [];
+  U.each(idx, function (d) {
+    if (!d.pedido && !d.cub.length && !d.bultos.length) return;
+    d.canal = Canal.de(d.pedido); d.g = Canal.grupo(d.etapa);
+    if (d.g === 'CANCELADO') return;
+    var enPer = Canal.ACTIVOS[d.g] || !desde || (d.fecha || '') >= desde;
+    if (!enPer) return;
+    canales[d.canal] = (canales[d.canal] || 0) + (Canal.ACTIVOS[d.g] ? 1 : 0);
+    lista.push(d);
   });
-  U.each(OT.lista,function(o){
-    bultos += (o.bultos||[]).length;
-    if(o.estado==='CERRADA') otCer++; else otAb++;
-    if(o.despacho && o.despacho.estado && o.despacho.estado!=='PENDIENTE') otDesp++;
-  });
-  try {
-    U.each(CubPool.lista||[],function(c){ if(c.estado==='DISPONIBLE' && !c.otId) cubPend++; });
-  } catch(e) {}
-
-  var k=function(n,t,s,c,dest){return '<div class="kpi '+(c||'')+'" role="button" tabindex="0" data-a="iniKpi" data-x="'+dest+'"><div class="v">'+n+'</div><div class="t">'+U.esc(t)+'</div><div class="s">'+U.esc(s||'')+'</div></div>';};
-  var acceso=function(p,ic,t,sub,pri){return '<button class="tile'+(pri?' pri':'')+'" data-a="iniIr" data-x="'+p+'"><span class="ic">'+ic+'</span><span class="tt">'+U.esc(t)+'</span><span class="ts">'+U.esc(sub)+'</span></button>';};
-  var fila=function(t,v,dest){return '<button type="button" class="rl" data-a="iniKpi" data-x="'+dest+'">'+U.esc(t)+'<b>'+v+'</b></button>';};
-
+  var cl = Canal.ORDEN.slice(0); U.each(Object.keys(canales).sort(), function (c) { if (cl.indexOf(c) < 0) cl.push(c); });
+  if (DashUI.canal !== 'TODOS' && cl.indexOf(DashUI.canal) < 0) DashUI.canal = 'TODOS';
+  var delCanal = U.filter(lista, function (d) { return DashUI.canal === 'TODOS' || d.canal === DashUI.canal; });
+  var cnt = {}; U.each(Canal.G, function (g) { cnt[g[0]] = 0; }); U.each(delCanal, function (d) { if (cnt[d.g] != null) cnt[d.g]++; });
+  var bandeja = U.filter(delCanal, function (d) { return DashUI.etapa ? d.g === DashUI.etapa : !!Canal.ACTIVOS[d.g]; });
+  var rank = { PEDIDO: 0, CUBICADO: 1, OT: 2, DESPACHADO: 3, ENTREGADO: 4 };
+  bandeja.sort(function (a, b) { if (rank[a.g] !== rank[b.g]) return rank[a.g] - rank[b.g]; return (a.fecha || '') < (b.fecha || '') ? -1 : ((a.fecha || '') > (b.fecha || '') ? 1 : 0); });
+  DashUI.vis = bandeja;
+  var tabs = '<div class="dash-tabs" role="tablist">' + U.map(['TODOS'].concat(cl), function (c) { var n = c === 'TODOS' ? U.filter(lista, function (d) { return Canal.ACTIVOS[d.g]; }).length : (canales[c] || 0); return '<button type="button" role="tab" class="dtab' + (c === DashUI.canal ? ' on' : '') + '" data-a="dashCanal" data-x="' + U.esc(c) + '">' + U.esc(c) + ' <span class="dn">' + n + '</span></button>'; }).join('') + '</div>';
+  var pipe = '<div class="pipe">' + U.map(Canal.G, function (g, i) { return '<button type="button" class="pst' + (DashUI.etapa === g[0] ? ' on' : '') + (Canal.ACTIVOS[g[0]] ? '' : ' cerr') + '" data-a="dashEtapa" data-x="' + g[0] + '"><span class="pv">' + cnt[g[0]] + '</span><span class="pt">' + g[1] + '</span><span class="ps">' + g[2] + (Canal.ACTIVOS[g[0]] ? '' : ' · ' + (DashUI.dias === 'TODO' ? 'todo' : 'últ. ' + DashUI.dias + ' días')) + '</span></button>' + (i < Canal.G.length - 1 ? '<span class="parr">›</span>' : ''); }).join('') + '</div>';
+  var per = '<div class="dash-per"><span class="muted">Despachados y entregados:</span>' + U.map([['1', 'Hoy'], ['7', '7 días'], ['30', '30 días'], ['TODO', 'Todo']], function (o) { return '<button type="button" class="btn btn-sm ' + (DashUI.dias === o[0] ? 'btn-ok' : 'btn-sec') + '" data-a="dashDias" data-x="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
+  var tit = DashUI.etapa ? U.find(Canal.G, function (g) { return g[0] === DashUI.etapa; })[1] : 'PENDIENTES (por preparar, cubicados y en OT)';
+  var pb = Pag.cortar('dashB', bandeja);
+  var filas = U.map(pb.items, function (d, k) {
+    var p = d.pedido, dest = p && p.envio && p.envio.destinatario ? p.envio.destinatario : null, ots = U.map(d.ots, function (o) { return o.numero; }).join(', '), nb = d.bultos.length || d.cub.length;
+    return '<tr data-a="dashDoc" data-x="' + (pb.ini + k) + '"><td>' + U.esc(d.fecha ? U.fechaCL(d.fecha) : '') + '</td><td><b>' + U.esc(d.orden) + '</b>' + (DashUI.canal === 'TODOS' ? '<div class="muted">' + U.esc(d.canal) + '</div>' : '') + '</td><td>' + U.esc(U.trim(d.numeroDocumento) ? d.tipoDocumento + ' ' + d.numeroDocumento : '—') + '</td><td>' + U.esc(dest ? (dest.nombre || '') + (dest.comuna ? ' · ' + dest.comuna : '') : '') + (p && p.porPagar ? ' <span class="tag pp">POR PAGAR</span>' : '') + '</td><td><span class="et et-' + d.g + '">' + U.esc(d.etapa === 'PEDIDO' ? 'POR PREPARAR' : d.etapa) + '</span></td><td class="n">' + (nb || '') + '</td><td>' + U.esc(ots) + '</td><td>' + U.esc(d.couriers.join(', ') || (p && p.courier) || '') + '</td></tr>';
+  }).join('');
+  var k = function (n, t, s, c, dest) { return '<button type="button" class="rl" data-a="iniKpi" data-x="' + dest + '">' + U.esc(t) + '<b>' + n + '</b></button>'; };
+  var acceso = function (p, ic, t, sub, pri) { return '<button class="tile' + (pri ? ' pri' : '') + '" data-a="iniIr" data-x="' + p + '"><span class="ic">' + ic + '</span><span class="tt">' + U.esc(t) + '</span><span class="ts">' + U.esc(sub) + '</span></button>'; };
+  var otAb = 0, cubProc = 0; U.each(OT.lista, function (o) { if (o.estado !== 'CERRADA') otAb++; }); U.each(CubPool.lista, function (c) { if (c.estado === 'DISPONIBLE' && !c.otId) cubProc++; });
   m.innerHTML =
-    '<div class="dash-h"><div class="t">Dashboard</div><div class="s">Centro de operación · RDMusico Packing '+U.esc(APP.version)+'</div></div>'+
-    '<div class="kpis">'+
-      k(pedAct,'PEDIDOS ACTIVOS','Pendientes de completar','','pedidos:ACTIVOS')+
-      k(cubPend,'CUBICACIONES','Disponibles / pendientes','k2','cubicacion:pendientes')+
-      k(otAb,'OT ABIERTAS','En preparación','k3','packing:ots')+
-      k(bultos,'BULTOS','Registrados en OT','k4','seguimiento:bultos')+
-    '</div>'+
-    '<button type="button" class="pp-dash" data-a="iniPrep"><span class="pp-n">'+porPrep+'</span><span class="pp-t"><b>POR PREPARAR HOY</b><span>Pedidos del día sin cubicar · consultar por fechas e imprimir lista de control</span></span><span class="pp-go">VER / IMPRIMIR ›</span></button>'+
-    '<div class="card"><h2>OPERACIÓN</h2><div class="tiles">'+
-      acceso('pedidos','PE','Pedidos','Pedidos y órdenes de compra',true)+
-      acceso('cubicacion','CU','Cubicación','Medidas y peso de bultos')+
-      acceso('packing','PK','Packing','Preparación de OT')+
-      acceso('despacho','DE','Despacho','Courier y verificación')+
-      acceso('manifiesto','MA','Manifiesto','Cierre y documentos')+
-      acceso('seguimiento','SG','Seguimiento','Consulta de documentos')+
-    '</div></div>'+
-    '<div class="card"><h2>RESUMEN</h2><div class="res-l">'+
-      fila('Pedidos cubicados',pedCub,'pedidos:CUBICADO')+
-      fila('OT despachadas / en proceso',otDesp,'despacho:')+
-      fila('OT cerradas',otCer,'packing:historico')+
-    '</div></div>'+
-    '<div class="card"><h2>HERRAMIENTAS</h2><div class="tiles">'+
-      acceso('rotulado','RO','Rotulado','Etiquetas de producto')+
-      acceso('catalogo','CA','Catálogo','Productos y códigos')+
-      acceso('datos','DA','Datos','Sincronización y respaldo')+
+    '<div class="dash-h"><div class="t">Dashboard</div><div class="s">Centro de operación · RDMusico Packing ' + U.esc(APP.version) + '</div></div>' +
+    '<div class="card dash-canal"><h2>BANDEJA POR CANAL</h2><div class="muted">Canal según el tipo de pedido: PEDIDO = Web · ORDEN DE COMPRA = Mercado Público · REQUISICIÓN = Requisición. El número de cada pestaña son sus pendientes.</div>' + tabs + pipe + per +
+    '<h3 class="dash-bt">' + U.esc((DashUI.canal === 'TODOS' ? 'TODOS LOS CANALES' : DashUI.canal) + ' · ' + tit) + ' <span class="muted">(' + bandeja.length + ')</span>' + (DashUI.etapa ? ' <button type="button" class="btn btn-sm btn-sec" data-a="dashEtapa" data-x="">VER PENDIENTES</button>' : '') + '</h3>' +
+    (bandeja.length ? Pag.html('dashB', pb, 'requerimiento(s)') + '<div style="overflow-x:auto"><table class="tbl dash-tab"><thead><tr><th>Fecha</th><th>Pedido / OC</th><th>Documento</th><th>Destinatario</th><th>Etapa</th><th>Bultos</th><th>OT</th><th>Courier</th></tr></thead><tbody>' + filas + '</tbody></table></div>' : '<div class="muted" style="padding:10px">Sin requerimientos en esta vista.</div>') + '</div>' +
+    '<button type="button" class="pp-dash" data-a="iniPrep"><span class="pp-n">' + porPrep + '</span><span class="pp-t"><b>POR PREPARAR HOY</b><span>Pedidos del día sin cubicar · consultar por fechas e imprimir lista de control</span></span><span class="pp-go">VER / IMPRIMIR ›</span></button>' +
+    '<div class="card"><h2>OPERACIÓN</h2><div class="tiles">' +
+      acceso('pedidos', 'PE', 'Pedidos', 'Pedidos y órdenes de compra', true) +
+      acceso('cubicacion', 'CU', 'Cubicación', 'Medidas y peso de bultos') +
+      acceso('packing', 'PK', 'Packing', 'Preparación de OT') +
+      acceso('despacho', 'DE', 'Despacho', 'Courier y verificación') +
+      acceso('manifiesto', 'MA', 'Manifiesto', 'Cierre y documentos') +
+      acceso('seguimiento', 'SG', 'Seguimiento', 'Consulta de documentos') +
+    '</div><div class="res-l" style="margin-top:8px">' + k(cubProc, 'Bultos en cubicación procesada (sin OT)', '', '', 'cubicacion:procesada') + k(otAb, 'OT abiertas en Packing', '', '', 'packing:ots') + '</div></div>' +
+    '<div class="card"><h2>HERRAMIENTAS</h2><div class="tiles">' +
+      acceso('rotulado', 'RO', 'Rotulado', 'Etiquetas de producto') +
+      acceso('catalogo', 'CA', 'Catálogo', 'Productos y códigos') +
+      acceso('datos', 'DA', 'Datos', 'Sincronización y respaldo') +
     '</div></div>';
-  UI.delegar(m,{iniIr:function(p){App.ir(p);},iniKpi:function(x){Dash.ir(x);},iniPrep:function(){PorPreparar.abrir();}});
-  m.onkeydown=function(e){if((e.keyCode===13||e.keyCode===32)&&e.target&&e.target.getAttribute&&e.target.getAttribute('data-a')==='iniKpi'){e.preventDefault();Dash.ir(e.target.getAttribute('data-x'));}};
+  UI.delegar(m, {
+    iniIr: function (p) { App.ir(p); }, iniKpi: function (x) { Dash.ir(x); }, iniPrep: function () { PorPreparar.abrir(); },
+    dashCanal: function (c) { DashUI.canal = c; try { localStorage.setItem('rdm_dash_canal', c); } catch (e) {} Pag.reiniciar('dashB'); App.ir('inicio'); },
+    dashEtapa: function (e) { DashUI.etapa = DashUI.etapa === e ? '' : e; Pag.reiniciar('dashB'); App.ir('inicio'); },
+    dashDias: function (d) { DashUI.dias = d; Pag.reiniciar('dashB'); App.ir('inicio'); },
+    dashDoc: function (i) { var d = DashUI.vis[Number(i)]; if (d) Seguimiento.detalle(d); }
+  });
+  Pag.registrar('dashB', function () { App.ir('inicio'); });
+  m.onkeydown = function (e) { if ((e.keyCode === 13 || e.keyCode === 32) && e.target && e.target.getAttribute && e.target.getAttribute('data-a') === 'iniKpi') { e.preventDefault(); Dash.ir(e.target.getAttribute('data-x')); } };
 };
 
 var PorPreparar = {
@@ -6925,7 +6979,7 @@ var Dash = {
   ir: function (x) {
     var p = String(x || '').split(':'), pant = p[0], op = p[1] || '';
     if (pant === 'pedidos') { PedUI.filtro = op || 'VIGENTES'; App.ir('pedidos'); return; }
-    if (pant === 'cubicacion') { CubUI.vista = op || 'pendientes'; App.ir('cubicacion'); return; }
+    if (pant === 'cubicacion') { CubUI.vista = op === 'pendientes' ? 'procesada' : (op || 'activa'); CubUI._fija = true; App.ir('cubicacion'); return; }
     if (pant === 'seguimiento') { Seguimiento.filtro = { campo: 'TODOS', valor: '', etapa: 'TODAS', courier: 'TODOS', desde: '', hasta: '' }; Seguimiento.kpi = op; App.ir('seguimiento'); return; }
     App.ir(pant);
     if (op) setTimeout(function () { var b = document.querySelector('#main [data-a="' + op + '"]') || document.querySelector('[data-a="' + op + '"]'); if (b) b.click(); }, 0);
@@ -7313,7 +7367,7 @@ Pantallas.cubicacion = function (m) {
     '<div class="cf cf-valor num"><label class="lbl" for="cuValor">VALOR REF. $ <span class="unidad">opcional</span></label><input id="cuValor" class="inp" inputmode="numeric" autocomplete="off" enterkeyhint="done" data-enter="agregar"></div>' +
     '<div class="cf cf-add"><button class="btn btn-ok btn-xl" data-a="agregar">+ AGREGAR BULTO</button></div><div id="cuCalc" class="calc cf-calc"></div></div>' +
     '<div class="btns cf-acc"><button class="btn btn-sec" data-a="repetir">REPETIR MEDIDAS</button><button class="btn btn-sec" data-a="igual">OTRO IGUAL</button><button class="btn btn-sec" data-a="cotForm">COTIZAR</button><button class="btn btn-warn" data-a="limpiarDoc">LIMPIAR DOCUMENTO</button><button class="btn btn-sec" data-a="nuevo">NUEVO ID CUBICACIÓN</button></div></div>' +
-    '<div class="card cub-lista"><div class="cl-head"><div class="btns"><button class="btn btn-ok" data-a="cuPend">PENDIENTES</button><button class="btn btn-sec" data-a="cuHist">HISTÓRICO</button></div><h2 id="cuTitulo">BULTOS PENDIENTES DE PACKING</h2><input id="cuBuscar" class="inp" placeholder="Buscar orden, ticket o documento…"></div><div id="cuPag"></div><div id="cuLista" class="lista-int"></div><div class="accbar"><div class="btns"><button class="btn btn-ok" data-a="etiqCub" id="cuEtq">ETIQUETAS DE VARIOS</button><button class="btn btn-sec" data-a="vouCub" id="cuVou">VOUCHER DE VARIOS</button><button class="btn btn-ok" data-a="compartir">COMPARTIR</button></div><div class="btns"><button class="btn btn-sec" data-a="pdfA4">PDF A4</button><button class="btn btn-sec" data-a="pdf80">PDF 80</button><button class="btn btn-sec" data-a="pdf58">PDF 58</button><button class="btn" data-a="packing">PACKING →</button></div></div></div>';
+    '<div class="card cub-lista"><div class="cl-head"><div class="btns cu-tabs" id="cuTabs"><button class="btn btn-ok" data-a="cuAct">CUBICACIÓN ACTIVA</button><button class="btn btn-sec" data-a="cuPend">CUBICACIÓN PROCESADA</button><button class="btn btn-sec" data-a="cuHist">HISTÓRICO</button></div><h2 id="cuTitulo">CUBICACIÓN ACTIVA</h2><input id="cuBuscar" class="inp" placeholder="Buscar orden, ticket o documento…"></div><div id="cuPag"></div><div id="cuLista" class="lista-int"></div><div class="accbar"><div class="btns"><button class="btn btn-ok" data-a="etiqCub" id="cuEtq">ETIQUETAS DE VARIOS</button><button class="btn btn-sec" data-a="vouCub" id="cuVou">VOUCHER DE VARIOS</button><button class="btn btn-ok" data-a="compartir">COMPARTIR</button></div><div class="btns"><button class="btn btn-sec" data-a="pdfA4">PDF A4</button><button class="btn btn-sec" data-a="pdf80">PDF 80</button><button class="btn btn-sec" data-a="pdf58">PDF 58</button><button class="btn" data-a="packing">PACKING →</button></div></div></div>';
   m.innerHTML = h;
   var envRef = function () {
     var el = U.$('cuEnvRef'); if (!el) return;
@@ -7322,16 +7376,19 @@ Pantallas.cubicacion = function (m) {
   };
   var calc = function () { envRef(); var a = U.num(U.$('cuAncho').value), al = U.num(U.$('cuAlto').value), l = U.num(U.$('cuLargo').value); if (a && al && l) { var c = OT.calcular(a, al, l); U.$('cuCalc').innerHTML = 'Volumen <b>' + U.fx(c.volumen, 3) + ' m³</b> · Peso vol. <b>' + U.fx(c.pesoVol, 2) + ' kg</b>'; } else U.$('cuCalc').innerHTML = ''; };
   var pintar = function () {
+    if (CubUI.vista === 'pendientes') CubUI.vista = 'procesada';
+    var act = CubUI.activa(), cnt = { activa: 0, procesada: 0, historico: 0 };
+    U.each(CubPool.lista, function (b) { var c = CubUI.clase(b, act); if (c) cnt[c]++; });
     var q = U.norm(U.$('cuBuscar').value), l = U.filter(CubPool.lista, function (b) {
-      var pend = b.estado === 'DISPONIBLE' && !b.otId;
-      if (CubUI.vista === 'pendientes' && !pend) return false;
-      if (CubUI.vista === 'historico' && pend) return false;
+      if (CubUI.clase(b, act) !== CubUI.vista) return false;
       return b.estado !== 'ELIMINADO' && (!q || U.norm(b.orden).indexOf(q) >= 0 || U.norm(b.numeroDocumento).indexOf(q) >= 0 || U.norm(b.tipoDocumento).indexOf(q) >= 0 || U.norm(b.cubicacionId).indexOf(q) >= 0);
     }), hh = '';
     l.sort(function (a, b) { var ad=(a.fecha===U.fechaISO()?1:0),bd=(b.fecha===U.fechaISO()?1:0); if(ad!==bd)return bd-ad;return (a.act||'')<(b.act||'')?1:-1; });
     CubUI.visibles = l;
-    if (U.$('cuTitulo')) U.$('cuTitulo').innerHTML = CubUI.vista === 'pendientes' ? 'BULTOS PENDIENTES DE PACKING' : 'HISTÓRICO DE BULTOS';
-    if (!l.length) hh = '<div class="muted" style="padding:12px">Sin bultos.</div>';
+    var TIT = { activa: 'CUBICACIÓN ACTIVA', procesada: 'CUBICACIÓN PROCESADA', historico: 'HISTÓRICO' }, SUB = { activa: 'Documento que está cubicando ahora. Las etiquetas de esta pestaña son solo de este documento.', procesada: 'Ya cubicados, todavía sin OT ni manifiesto.', historico: 'Con OT o manifiesto emitido.' };
+    if (U.$('cuTitulo')) U.$('cuTitulo').innerHTML = TIT[CubUI.vista] + ' <span class="muted" style="font-size:13px;font-weight:normal">· ' + SUB[CubUI.vista] + '</span>';
+    if (U.$('cuTabs')) U.each(U.qa(U.$('cuTabs'), 'button'), function (bt) { var v = { cuAct: 'activa', cuPend: 'procesada', cuHist: 'historico' }[bt.getAttribute('data-a')]; bt.className = 'btn ' + (v === CubUI.vista ? 'btn-ok' : 'btn-sec'); bt.innerHTML = TIT[v] + (v !== 'historico' ? ' <span class="cu-n">' + cnt[v] + '</span>' : ''); });
+    if (!l.length) hh = '<div class="muted" style="padding:12px">' + (CubUI.vista === 'activa' ? (act.key || act.pedidoId ? 'Aún no hay bultos para este documento. Agregue el primero.' : 'Elija un pedido o escriba la orden para empezar a cubicar.') : 'Sin bultos.') + '</div>';
     var grupos = {}, ordenG = [];
     U.each(l, function (b) { var k = CubUI.keyDe(b); if (!grupos[k]) { grupos[k] = []; ordenG.push(k); } grupos[k].push(b); });
     CubUI.selDocs = {}; CubUI._val = {};
@@ -7340,7 +7397,7 @@ Pantallas.cubicacion = function (m) {
       var g = grupos[k], b0 = g[0], tot = CubUI.bultosDoc(k).length, gv = Valores.grupoCub(b0);
       hh += '<div class="ordblk z' + (zi % 2) + '" data-ord="' + U.esc(b0.orden) + '">';
       U.each(gv.bultos, function (x) { CubUI._val[x.id] = gv.rep.mapa[x.id]; });
-      hh += '<div class="dochead"><div style="font-size:16px"><b>' + CubUI.etDoc({ orden: b0.orden, tipo: b0.tipoDocumento, num: b0.numeroDocumento }) + '</b> · ' + tot + ' bulto(s)' + (gv.rep.suma != null ? ' · valor ' + Valores.txt(gv.rep.sinTotal ? gv.rep.suma : gv.rep.total) : '') + '</div>' +
+      hh += '<div class="dochead"><div style="font-size:16px">' + (CubUI.vista === 'procesada' ? '<button class="btn btn-sec btn-sm" style="float:right" data-a="cuRetomar" data-x="' + U.esc(b0.id) + '">RETOMAR</button>' : '') + '<b>' + CubUI.etDoc({ orden: b0.orden, tipo: b0.tipoDocumento, num: b0.numeroDocumento }) + '</b> · ' + tot + ' bulto(s)' + (gv.rep.suma != null ? ' · valor ' + Valores.txt(gv.rep.sinTotal ? gv.rep.suma : gv.rep.total) : '') + '</div>' +
         (gv.rep.exceso ? '<div class="aviso amar" style="font-size:13px;margin:4px 0">Los valores de los bultos (' + Valores.txt(gv.rep.explicito) + ') superan el valor del pedido (' + Valores.txt(gv.rep.total) + ').</div>' : '') +
         EnvioDatos.linea(EnvioDatos.ref(b0.orden, b0.tipoDocumento, b0.numeroDocumento, g)) +
         '<div class="btns"><span class="ord-tag" title="Las acciones de esta fila son de la orden ' + U.esc(b0.orden) + '">' + U.esc(b0.orden || 'SIN ORDEN') + '</span><button class="btn btn-sec btn-sm" data-a="vouDoc" data-x="' + U.esc(k) + '">VOUCHER</button><button class="btn btn-ok btn-sm" data-a="etqDoc" data-x="' + U.esc(k) + '">ETIQUETAS</button><button class="btn btn-sec btn-sm" data-a="cotDoc" data-x="' + U.esc(k) + '">COTIZAR</button>' + EnvioDatos.boton('envDoc', k, EnvioDatos.ref(b0.orden, b0.tipoDocumento, b0.numeroDocumento, g)) + '<button class="btn btn-sec btn-sm" data-a="rotDoc" data-x="' + U.esc(k) + '">RÓTULO</button><button class="btn btn-sec btn-sm" data-a="evDoc" data-x="' + U.esc(k) + '" title="PDF con las fotos de cada bulto del documento">EVIDENCIA PDF</button>' + CubUI.botonEntrega(k, g) + '</div></div>';
@@ -7415,9 +7472,10 @@ Pantallas.cubicacion = function (m) {
       } }
     ] });
   };
-  m.oninput = function (e) { if (e.target.id === 'cuOrden' || e.target.id === 'cuDoc') envioRes(); if (e.target.id === 'cuAncho' || e.target.id === 'cuAlto' || e.target.id === 'cuLargo' || e.target.id === 'cuPeso') calc(); if (e.target.id === 'cuBuscar') { Pag.reiniciar('cub'); pintar(); } if (e.target.id === 'cuProd') { clearTimeout(tp); tp = setTimeout(prodBuscar, 120); } };
+  m.oninput = function (e) { if (e.target.id === 'cuOrden' || e.target.id === 'cuDoc') { envioRes(); if (CubUI.vista === 'activa') pintar(); } if (e.target.id === 'cuAncho' || e.target.id === 'cuAlto' || e.target.id === 'cuLargo' || e.target.id === 'cuPeso') calc(); if (e.target.id === 'cuBuscar') { Pag.reiniciar('cub'); pintar(); } if (e.target.id === 'cuProd') { clearTimeout(tp); tp = setTimeout(prodBuscar, 120); } };
   m.onchange = function (e) {
-    if (e.target.id === 'cuTipo') { CubUI.tipo = e.target.value; envioRes(); }
+    if (e.target.id === 'cuTipo') { CubUI.tipo = e.target.value; envioRes(); pintar(); }
+    if (e.target.id === 'cuOrden' || e.target.id === 'cuDoc') pintar();
     if (e.target.id === 'cuPedido') { CubUI.pedidoId = e.target.value || null; App.ir('cubicacion'); }
   };
   var leer = function () { return { pedidoId: CubUI.pedidoId || '', cubicacionId: CubUI.cubId, orden: U.$('cuOrden').value, tipoDocumento: U.$('cuTipo').value, numeroDocumento: U.$('cuDoc').value, ancho: U.num(U.$('cuAncho').value), alto: U.num(U.$('cuAlto').value), largo: U.num(U.$('cuLargo').value), peso: U.num(U.$('cuPeso').value), valor: U.$('cuValor') ? U.trim(U.$('cuValor').value) : '', producto: CubUI.prod ? CubUI.prod.codigo : '', productoDesc: CubUI.prod ? CubUI.prod.descripcion : '' }; };
@@ -7449,10 +7507,10 @@ Pantallas.cubicacion = function (m) {
       var d = leer(), er = CubPool.validar(d);
       if (er) { UI.toast(er.msg, 'error'); return; }
       if (d.valor && Valores.num(d.valor) == null) { UI.toast('Valor referencial inválido: use solo números (ej. 45.990)', 'error'); U.$('cuValor').focus(); return; }
-      if (!U.trim(d.numeroDocumento) && !d.pedidoId) { var pe0 = EnvioDatos.buscarPedido(d.orden, d.tipoDocumento, ''); if (pe0) d.pedidoId = pe0.id; }
+      if (!d.pedidoId) { var pe0 = EnvioDatos.buscarPedido(d.orden, d.tipoDocumento, U.trim(d.numeroDocumento) ? d.numeroDocumento : ''); if (pe0) d.pedidoId = pe0.id; }
       var b = CubPool.agregar(d); if (d.pedidoId) Pedidos.marcarCubicado(d.pedidoId);
       U.each(['cuAncho', 'cuAlto', 'cuLargo', 'cuPeso', 'cuValor'], function (id) { if (U.$(id)) U.$(id).value = ''; });
-      calc(); pintar(); valorAyuda(); U.$('cuAncho').focus(); UI.toast('Bulto ' + Plantillas.nTxt(b) + ' del documento cubicado', 'ok');
+      CubUI.vista = 'activa'; calc(); pintar(); valorAyuda(); U.$('cuAncho').focus(); UI.toast('Bulto ' + Plantillas.nTxt(b) + ' del documento cubicado', 'ok');
       if (CubUI.prod && !CubUI.prod.repetido) CubUI.ofrecerFicha(d);
       CubUI.prod = null; prodPintarSel();
       if (U.$('cuProd')) U.$('cuProd').value = '';
@@ -7478,6 +7536,8 @@ Pantallas.cubicacion = function (m) {
       CubUI.tipo = 'FACTURA';
       CubUI.prod = null; prodPintarSel();
       U.each(['cuOrden', 'cuTipo', 'cuDoc'], function (id) { U.$(id).className = id === 'cuTipo' ? 'inp sm' : 'inp'; });
+      if (CubUI.pedidoId) { CubUI.pedidoId = null; if (U.$('cuPedido')) U.$('cuPedido').value = ''; envioRes(); }
+      CubUI.vista = 'activa'; pintar();
       U.$('cuOrden').focus();
       UI.toast('Documento limpiado', 'ok', 1200);
     },
@@ -7488,7 +7548,16 @@ Pantallas.cubicacion = function (m) {
       U.each(['cuAncho', 'cuAlto', 'cuLargo', 'cuPeso'], function (id) { U.$(id).value = ''; });
       App.ir('cubicacion');
     },
-    cuPend: function () { CubUI.vista = 'pendientes'; Pag.reiniciar('cub'); pintar(); },
+    cuAct: function () { CubUI.vista = 'activa'; Pag.reiniciar('cub'); pintar(); },
+    cuPend: function () { CubUI.vista = 'procesada'; Pag.reiniciar('cub'); pintar(); },
+    cuRetomar: function (id) {
+      var b = U.find(CubPool.lista, function (x) { return x.id === id; }); if (!b) return;
+      var pe = b.pedidoId ? Pedidos.porId(b.pedidoId) : null;
+      CubUI.pedidoId = pe && Pedidos.PREVIOS.indexOf(pe.estado) >= 0 ? pe.id : null; CubUI.vista = 'activa'; CubUI._fija = true;
+      App.ir('cubicacion');
+      if (!CubUI.pedidoId) { U.$('cuOrden').value = b.orden || ''; U.$('cuTipo').value = b.tipoDocumento || ''; U.$('cuDoc').value = b.numeroDocumento || ''; CubUI.tipo = b.tipoDocumento || ''; }
+      CubUI.vista = 'activa'; Pag.reiniciar('cub'); pintar(); UI.toast('Cubicación activa: ' + b.orden, 'ok');
+    },
     cuHist: function () { CubUI.vista = 'historico'; Pag.reiniciar('cub'); pintar(); },
     editarCub: function (id) { CubUI.editarBulto(id); },
     evBul: function (id) { var b = U.find(CubPool.lista, function (x) { return x.id === id; }); if (b) Evid.abrir(b, { alFin: function () { if (U.$('cuLista')) pintar(); } }); },
@@ -7582,7 +7651,7 @@ var CubicacionPDF = {
     var bMarc = []; U.each(marc, function (k) { bMarc = bMarc.concat(CubUI.bultosDoc(k)); });
     var h = '<div class="muted">Elija qué bultos van en el documento. Los históricos solo se incluyen si los pide por fecha.</div>' +
       (marc.length ? '<label class="chk"><input type="radio" name="cpdM" value="marc" checked> Documentos marcados (' + marc.length + ' doc. · ' + bMarc.length + ' bultos)</label>' : '') +
-      '<label class="chk"><input type="radio" name="cpdM" value="vis"' + (marc.length ? '' : ' checked') + '> Lo que está en pantalla: ' + (CubUI.vista === 'historico' ? 'histórico' : 'pendientes') + ' (' + vis.length + ' bultos)</label>' +
+      '<label class="chk"><input type="radio" name="cpdM" value="vis"' + (marc.length ? '' : ' checked') + '> Lo que está en pantalla: ' + ({ activa: 'cubicación activa', procesada: 'cubicación procesada', historico: 'histórico' }[CubUI.vista] || 'pendientes') + ' (' + vis.length + ' bultos)</label>' +
       '<label class="chk"><input type="radio" name="cpdM" value="rango"> Por rango de fechas de cubicación (pendientes e históricos)</label>' +
       '<div class="fila"><div class="c"><label class="lbl">DESDE</label><input id="cpdD" class="inp sm" type="date" value="' + hoy + '"></div><div class="c"><label class="lbl">HASTA</label><input id="cpdH" class="inp sm" type="date" value="' + hoy + '"></div></div><div id="cpdN" class="muted"></div>';
     var leer = function () {
