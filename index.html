@@ -770,7 +770,7 @@ html.dv-tablet .pk-a2>.btn,html.dv-escritorio .pk-a2>.btn{min-width:0;white-spac
 <div id="printArea"></div>
 
 <script>
-var APP = { nombre: 'RDMusico Packing', version: '2.59.0', build: '2026-12-15', formatoRespaldo: 4 };
+var APP = { nombre: 'RDMusico Packing', version: '2.60.0', build: '2026-12-15', formatoRespaldo: 4 };
 var CLAVES = { config: 'rdm_config', catalogo: 'rdm_catalogo', ordenes: 'rdm_ordenes_transporte', cubicacion: 'rdm_cubicaciones', formatos: 'rdm_formatos_etiqueta', pedidos: 'rdm_pedidos', medidas: 'rdm_medidas', correos: 'rdm_correos', ubicaciones: 'rdm_ubicaciones', archivados: 'rdm_archivados', cotizador: 'rdm_cotizador', conflictos: 'rdm_conflictos', operaciones: 'rdm_operaciones' };
 var CLAVE_LEGACY_DESPACHOS = 'rdm_despachos';
 var CLAVE_LEGACY_RESPALDADA = 'rdm_despachos_respaldado_v150';
@@ -4553,11 +4553,11 @@ var CotCorreos = {
   COURIER: 'CORREOS DE CHILE',
   FUENTE: 'Resolución Exenta N° 66/2025 de Correos de Chile (Diario Oficial, 01-10-2025)',
   ZONAS: ['INTRA', 'CERCA', 'LEJOS'],
-  SERV: { PAQUETE: 'Paquete', EXPRESS: 'Express' },
+  SERV: { PAQUETE: 'Paquete', EXPRESS: 'Express', AM: 'Express AM' },
   CANAL: { WEB: 'Web / contrato empresa', SUCURSAL: 'Mostrador en sucursal' },
   RED: { ARRIBA: 'Kilo adicional completo (hacia arriba)', MEDIO: 'Medio kilo hacia arriba', EXACTO: 'Proporcional, sin redondeo' },
   DEF: {
-    activo: true, canal: 'WEB', servicio: 'EXPRESS', fv: 4000, red: 'ARRIBA', maxKg: 50, maxLado: 200, maxSuma: 300, aereoLado: 100, volLado: 70,
+    activo: true, canal: 'WEB', servicio: 'EXPRESS', amPct: 50, fv: 4000, red: 'ARRIBA', maxKg: 50, maxLado: 200, maxSuma: 300, aereoLado: 100, volLado: 70,
     recargos: [['PAINE', 20], ['MELIPILLA', 20], ['PENCO', 10], ['CORONEL', 10], ['VILLARRICA', 10], ['NAVIDAD', 10], ['TREHUACO', 10], ['TREGUACO', 10]],
     lejos: ['ARICA Y PARINACOTA', 'TARAPACÁ', 'ANTOFAGASTA', 'AYSÉN', 'MAGALLANES'], intra: [],
     t: [
@@ -4578,6 +4578,7 @@ var CotCorreos = {
     if (!U.esArray(o.lejos)) o.lejos = U.clone(d.lejos);
     if (!U.esArray(o.intra)) o.intra = [];
     o.volLado = Number(o.volLado) >= 0 ? Number(o.volLado) : 70;
+    o.amPct = Number(o.amPct) >= 0 ? Number(o.amPct) : 50;
     if (!U.esArray(o.recargos)) o.recargos = U.clone(d.recargos);
     return o;
   },
@@ -4607,7 +4608,19 @@ var CotCorreos = {
     if (c.intra.length ? c.intra.indexOf(r) >= 0 : r === o) return 'INTRA';
     return 'CERCA';
   },
-  fila: function (c, s, m, z) { return U.find(c.t, function (x) { return x[0] === s && x[1] === m && x[2] === z; }) || null; },
+  filaBase: function (c, s, m, z) { return U.find(c.t, function (x) { return x[0] === s && x[1] === m && x[2] === z; }) || null; },
+  fila: function (c, s, m, z) {
+    var f = CotCorreos.filaBase(c, s, m, z);
+    if (!f || f[7] || s !== 'PAQUETE' || z === 'LEJOS') return f;
+    var lj = CotCorreos.filaBase(c, 'PAQUETE', m, 'LEJOS'), e = CotCorreos.filaBase(c, 'EXPRESS', m, z), el = CotCorreos.filaBase(c, 'EXPRESS', m, 'LEJOS');
+    if (!lj || !e || !el) return f;
+    var igual = true; U.each([3, 4, 5, 6], function (j) { if (Number(f[j]) !== Number(lj[j])) igual = false; });
+    if (!igual) return f;
+    var g = f.slice(0, 8);
+    U.each([3, 4, 5, 6], function (j) { var q = Number(el[j]) > 0 ? Number(lj[j]) / Number(el[j]) : 0.6; g[j] = Math.round(Number(e[j]) * q / 10) * 10; });
+    g[8] = 'EST';
+    return g;
+  },
   extra: function (kg, red) {
     var e = 1e-9, x = Math.max(0, kg - 6);
     if (red === 'EXACTO') return Math.round(x * 100) / 100;
@@ -4646,19 +4659,21 @@ var CotCorreos = {
     if (noAd) return [U.assign(b0, { servicio: '', estado: 'NO_ADMITE', total: 0, motivo: 'Bulto ' + (ps.indexOf(noAd) + 1) + ': ' + noAd.no })];
     if (!z) return [U.assign(b0, { servicio: '', estado: 'SIN_DESTINO', total: 0, motivo: 'indique la comuna o región de destino' })];
     var out = [];
-    U.each(['PAQUETE', 'EXPRESS'], function (s) {
-      var f = CotCorreos.fila(c, s, mod, z);
+    U.each(['PAQUETE', 'EXPRESS'].concat(mod === 'DOMICILIO' && c.amPct > 0 ? ['AM'] : []), function (s) {
+      var f = CotCorreos.fila(c, s === 'AM' ? 'EXPRESS' : s, mod, z);
       if (!f) return;
       var total = 0, trs = [];
       var tb = 0;
-      U.each(ps, function (x) { var t = CotCorreos.tramo(f, x.kg, c.red), mo = rcg ? Math.round(t.monto * (1 + rcg / 100) / 10) * 10 : t.monto; tb += t.monto; total += mo; trs.push(t.txt); });
+      U.each(ps, function (x) { var t = CotCorreos.tramo(f, x.kg, c.red), b1 = s === 'AM' ? Math.round(t.monto * (1 + c.amPct / 100) / 10) * 10 : t.monto, mo = rcg ? Math.round(b1 * (1 + rcg / 100) / 10) * 10 : b1; tb += b1; total += mo; trs.push(t.txt); });
       var dd = rcg ? { flete: tb, zona: total - tb } : { flete: total };
-      var r = U.assign(U.clone(b0), { serv: s, servicio: (s + ' ' + mod).toUpperCase(), fuente: 'CORREOS', estado: 'CORREOS', total: total, sub: total, d: dd, recargoComuna: rcg, plazo: null, avisos: [], tramos: trs, publicada: !!f[7] });
+      var r = U.assign(U.clone(b0), { serv: s, servicio: s === 'AM' ? 'EXPRESS AM' : (s + ' ' + mod).toUpperCase(), fuente: 'CORREOS', estado: 'CORREOS', total: total, sub: total, d: dd, recargoComuna: rcg, plazo: null, avisos: [], tramos: trs, publicada: !!f[7] });
       r.p = p; r.pesos = pesos;
       r.nota = CotCorreos.SERV[s] + ' ' + mod.toLowerCase() + ' · zona ' + z.toLowerCase() + ' · canal ' + CotCorreos.CANAL[canal].toLowerCase() + ' · tramo ' + trs.join(' / ') + (rcg ? ' · recargo de comuna ' + CotCorreos.n(rcg, rcg % 1 ? 1 : 0) + ' %' : '') + (canal !== 'SUCURSAL' && c.volLado > 0 ? ' · volumétrico solo si el lado mayor ≥ ' + c.volLado + ' cm' : '') + ' · valores exentos de IVA';
-      r.conf = f[7] ? 88 : 62;
+      r.conf = f[7] ? (s === 'AM' ? 78 : 88) : 62;
+      if (s === 'AM') r.avisos.push('Express AM: Express domicilio + ' + CotCorreos.n(c.amPct, c.amPct % 1 ? 1 : 0) + ' % (relación observada en el sitio de Correos). Sujeto a cobertura del destino.');
       if (s === 'EXPRESS' && aerNo) { r.avisos.push('Express a zona lejos va por avión: el bulto ' + (ps.indexOf(aerNo) + 1) + ' tiene un lado de ' + aerNo.lado + ' cm (estándar máx. ' + c.aereoLado + ' cm). Confirme el acuerdo con Correos o use Paquete.'); r.conf = Math.max(35, r.conf - 20); }
-      if (!f[7]) r.avisos.push('Tarifa de zona ' + z.toLowerCase() + ' no publicada en la resolución: se usa la cargada en Datos → Cotizador (precargada con la zona lejos). Confírmela con un cobro real.');
+      if (f[8] === 'EST') r.avisos.push('Paquete normal en zona ' + z.toLowerCase() + ' no está publicado en la resolución: se estima en proporción al Express de la misma zona (misma relación Paquete/Express de la zona lejos). Confírmelo con un cobro real y cárguelo en Datos → Cotizador.');
+      else if (!f[7]) r.avisos.push('Tarifa de zona ' + z.toLowerCase() + ' no publicada en la resolución: se usa la cargada en Datos → Cotizador. Confírmela con un cobro real.');
       if (op.porPagar) r.avisos.push('Por pagar: la tabla de Correos no lo incluye.');
       if (op.retiro) r.avisos.push('Retiro en bodega: la tabla de Correos no lo incluye.');
       if (op.valor > 0) r.avisos.push('Seguro / valor declarado: la tabla de Correos no lo incluye.');
@@ -4692,20 +4707,21 @@ var CotCorreos = {
       '<label class="lbl" for="ccoRecargos">RECARGO POR COMUNA DE DESTINO <span class="unidad">comuna y %, separados por coma</span></label><input id="ccoRecargos" class="inp sm" value="' + U.esc(CotCorreos.recargosTxt(c.recargos)) + '" placeholder="PAINE 20%, PENCO 10%">' +
       '<div class="muted">Se suma al valor de cada bulto y se redondea a la decena. Los precargados salen de los cobros reales del 09-12-2026; agregue o corrija comunas con nuevos comprobantes.</div>' +
       '<div class="fila"><div class="c"><label class="lbl" for="ccoRed">REDONDEO DEL KILO ADICIONAL</label>' + sel('ccoRed', CotCorreos.RED, c.red) + '</div><div class="c"><label class="lbl" for="ccoServ">SERVICIO DEL VALOR REFERENCIAL</label>' + sel('ccoServ', CotCorreos.SERV, c.servicio) + '</div></div>' +
+      '<div class="fila"><div class="c"><label class="lbl" for="ccoAm">EXPRESS AM: % SOBRE EXPRESS DOMICILIO <span class="unidad">0 = no ofrecer</span></label><input id="ccoAm" class="inp sm" type="number" min="0" max="300" step="1" value="' + c.amPct + '"></div></div>' +
       '<label class="lbl" for="ccoLejos">REGIONES ZONA LEJOS / DESTINO AÉREO</label><input id="ccoLejos" class="inp sm" value="' + U.esc(c.lejos.join(', ')) + '">' +
       '<label class="lbl" for="ccoIntra">REGIONES ZONA INTRA <span class="unidad">vacío = la región del remitente</span></label><input id="ccoIntra" class="inp sm" value="' + U.esc(c.intra.join(', ')) + '">' +
       '<div class="muted">El resto de las regiones es zona Cerca. En destino aéreo ningún lado puede superar el máximo indicado.</div>' +
       '<div class="fila"><div class="c"><label class="lbl" for="ccoKg">MÁX. kg FÍSICOS</label><input id="ccoKg" class="inp sm" type="number" min="0" step="any" value="' + c.maxKg + '"></div><div class="c"><label class="lbl" for="ccoLado">MÁX. LADO cm</label><input id="ccoLado" class="inp sm" type="number" min="0" step="any" value="' + c.maxLado + '"></div></div>' +
       '<div class="fila"><div class="c"><label class="lbl" for="ccoSuma">MÁX. SUMA LADOS cm</label><input id="ccoSuma" class="inp sm" type="number" min="0" step="any" value="' + c.maxSuma + '"></div><div class="c"><label class="lbl" for="ccoAereo">MÁX. LADO AÉREO cm</label><input id="ccoAereo" class="inp sm" type="number" min="0" step="any" value="' + c.aereoLado + '"></div></div>' +
       '<div style="overflow-x:auto"><table class="tbl" id="ccoTab" style="font-size:13px"><tr><th>Servicio</th><th>Entrega</th><th>Zona</th><th>0–0,5 kg</th><th>0,51–3 kg</th><th>3,1–6 kg</th><th>+ kg</th></tr>' + U.map(c.t, fila).join('') + '</table></div>' +
-      '<div class="muted">* Zona no publicada en la resolución: precargada con los valores de la zona Lejos. Corríjala con cobros reales.</div>' +
+      '<div class="muted">* Zona no publicada en la resolución. Mientras Paquete conserve los valores precargados (iguales a la zona Lejos), el cotizador lo estima en proporción al Express de la misma zona. Al escribir aquí un valor real, se usa ese valor.</div>' +
       '<div class="btns"><button class="btn btn-ok btn-sm" data-a="ccoGuardar">GUARDAR TABLA CORREOS</button><button class="btn btn-sec btn-sm" data-a="ccoReset">RESTABLECER VALORES OFICIALES</button></div><div id="ccoMsg"></div>';
   },
   leerPanel: function () {
     var c = CotCorreos.cfg(), n = function (id, d) { var v = Number(U.$(id).value); return v >= 0 && U.trim(U.$(id).value) !== '' ? v : d; };
     var regs = function (t) { var r = []; U.each(String(t || '').split(/[,;\n]+/), function (x) { var g = Geo.region(x); if (g && r.indexOf(g) < 0) r.push(g); }); return r; };
     var o = { activo: U.$('ccoAct').checked, canal: U.$('ccoCanal').value, servicio: U.$('ccoServ').value, fv: n('ccoFv', 4000) || 4000, red: U.$('ccoRed').value, lejos: regs(U.$('ccoLejos').value), intra: regs(U.$('ccoIntra').value),
-      maxKg: n('ccoKg', 50), maxLado: n('ccoLado', 200), maxSuma: n('ccoSuma', 300), aereoLado: n('ccoAereo', 100), volLado: n('ccoVolLado', 70), recargos: CotCorreos.recargosLeer(U.$('ccoRecargos') ? U.$('ccoRecargos').value : CotCorreos.recargosTxt(c.recargos)).l, t: U.clone(c.t) };
+      amPct: n('ccoAm', 50), maxKg: n('ccoKg', 50), maxLado: n('ccoLado', 200), maxSuma: n('ccoSuma', 300), aereoLado: n('ccoAereo', 100), volLado: n('ccoVolLado', 70), recargos: CotCorreos.recargosLeer(U.$('ccoRecargos') ? U.$('ccoRecargos').value : CotCorreos.recargosTxt(c.recargos)).l, t: U.clone(c.t) };
     U.each(U.qa(U.$('ccoTab'), 'tr[data-i]'), function (tr) { var i = Number(tr.getAttribute('data-i')); U.each(U.qa(tr, '.cco-n'), function (inp) { o.t[i][Number(inp.getAttribute('data-j'))] = Math.max(0, Math.round(Number(inp.value) || 0)); }); });
     return o;
   },
@@ -7015,7 +7031,7 @@ var Valoriza = {
         if (!g.cou || bs.length !== g.bultos.length || !bs.length) return;
         var falta = op.recalcular || U.find(bs, function (b) { return !b.val || U.norm(b.val.c) !== g.cou; });
         if (!falta) return;
-        var prev = bs[0].val && U.norm(bs[0].val.c) === g.cou ? bs[0].val.s : '';
+        var prev = bs[0].val && U.norm(bs[0].val.c) === g.cou && bs[0].val.mo === 'MANUAL' ? (bs[0].val.sv || bs[0].val.s) : '';
         var q = Valoriza.cotizarGrupo(bs, Plantillas.pedidoDoc(ot, g.doc), g.cou, prev);
         if (!q.r) { n.sin++; n.motivos[q.falta] = (n.motivos[q.falta] || 0) + 1; return; }
         var reg = Valoriza.aplicar(bs, q.r, 'MASIVO');
