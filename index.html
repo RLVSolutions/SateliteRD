@@ -686,6 +686,13 @@ html.dv-escritorio #modalHost .mp.mp-ancho{max-width:1180px}
 .dsh-mas{margin:6px 0 14px;border:1px solid var(--borde);border-radius:12px;background:#fff;padding:0 12px}
 .dsh-mas>summary{cursor:pointer;padding:12px 0;font-weight:800;font-size:13px;letter-spacing:.3px;color:#4a2a5a}
 .dsh-mas[open]>summary{border-bottom:1px solid var(--borde);margin-bottom:8px}
+.cu-serv{margin:6px 0 2px;padding:8px 10px;border:1px solid #b9d9ea;border-radius:10px;background:#f6fbfe}
+.cu-serv-t{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:6px 10px;-webkit-align-items:center;align-items:center;font-size:12px;color:#0a4f6e}
+.cu-serv-t select{width:auto;min-width:150px;min-height:32px;padding:2px 8px;font-size:12px}
+.cu-serv-b{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.cu-serv-b .btn{-webkit-flex:0 0 auto!important;flex:0 0 auto!important;width:auto!important;min-height:34px;padding:5px 12px;font-size:12px}
+.cu-serv-b .btn-ok .envdesc{color:#d6ffe0}
+.va-fila{cursor:pointer}.va-fila:hover td{background:#f6f0f8}.va-fila:focus{outline:2px solid #6a2a7a;outline-offset:-2px}
 </style>
 <style id="pageRule">@page { size: 58mm auto; margin: 2mm; }
 #nav{white-space:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
@@ -763,7 +770,7 @@ html.dv-tablet .pk-a2>.btn,html.dv-escritorio .pk-a2>.btn{min-width:0;white-spac
 <div id="printArea"></div>
 
 <script>
-var APP = { nombre: 'RDMusico Packing', version: '2.58.0', build: '2026-12-15', formatoRespaldo: 4 };
+var APP = { nombre: 'RDMusico Packing', version: '2.59.0', build: '2026-12-15', formatoRespaldo: 4 };
 var CLAVES = { config: 'rdm_config', catalogo: 'rdm_catalogo', ordenes: 'rdm_ordenes_transporte', cubicacion: 'rdm_cubicaciones', formatos: 'rdm_formatos_etiqueta', pedidos: 'rdm_pedidos', medidas: 'rdm_medidas', correos: 'rdm_correos', ubicaciones: 'rdm_ubicaciones', archivados: 'rdm_archivados', cotizador: 'rdm_cotizador', conflictos: 'rdm_conflictos', operaciones: 'rdm_operaciones' };
 var CLAVE_LEGACY_DESPACHOS = 'rdm_despachos';
 var CLAVE_LEGACY_RESPALDADA = 'rdm_despachos_respaldado_v150';
@@ -3467,7 +3474,9 @@ var OT = {
   activa: function () { return DB.cfg.otActivaId ? OT.porId(DB.cfg.otActivaId) : null; },
   enHistorico: function (o) {
     if (!o || !o.manifiesto || !o.manifiesto.generado || o.manifiesto.desactualizado) return false;
-    return o.archivada !== false;
+    if (o.archivada !== false) return true;
+    var ult = ''; U.each(o.correcciones || [], function (c) { if (c && (c.accion === 'ARCHIVAR_OT' || c.accion === 'VOLVER_A_VIGENTES')) ult = c.accion; });
+    return ult !== 'VOLVER_A_VIGENTES';
   },
   archivar: function (ot, archivar) {
     var ahora = new Date().toISOString(), antes = ot.archivada;
@@ -4658,12 +4667,12 @@ var CotCorreos = {
     });
     return out;
   },
-  referencia: function (b, dest, courier) {
+  referencia: function (b, dest, courier, serv) {
     courier = courier || DB.cfg.courierRef || CotCorreos.COURIER;
     if (!b || !(Number(b.peso) > 0) || !(Number(b.ancho) > 0 && Number(b.alto) > 0 && Number(b.largo) > 0)) return { falta: 'Faltan medidas/peso' };
     if (!dest || (!dest.comuna && !dest.region)) return { falta: 'Falta destino' };
     var res = Cotizador.calcular({ bultos: [b], comuna: dest.comuna || '', region: dest.region || '', valor: 0, modalidad: DB.cfg.cotModalidad === 'SUCURSAL' ? 'SUCURSAL' : 'DOMICILIO' });
-    var sv = CotCorreos.cfg().servicio, mios = U.filter(res, function (r) { return r.courier === courier; }), r = U.find(mios, function (x) { return x.total > 0 && (!x.serv || x.serv === sv); }) || U.find(mios, function (x) { return x.total > 0; }) || mios[0];
+    var sv = serv || CotCorreos.cfg().servicio, mios = U.filter(res, function (r) { return r.courier === courier; }), r = U.find(mios, function (x) { return x.total > 0 && (x.serv === sv || U.norm(x.servicio || '') === U.norm(sv)); }) || U.find(mios, function (x) { return x.total > 0 && !x.serv; }) || U.find(mios, function (x) { return x.total > 0; }) || mios[0];
     if (!r) return { falta: 'Courier ' + courier + ' no habilitado en el cotizador' };
     if (!(r.total > 0)) return { falta: r.motivo || 'Sin tarifa', r: r };
     return { r: r };
@@ -4700,8 +4709,8 @@ var CotCorreos = {
     U.each(U.qa(U.$('ccoTab'), 'tr[data-i]'), function (tr) { var i = Number(tr.getAttribute('data-i')); U.each(U.qa(tr, '.cco-n'), function (inp) { o.t[i][Number(inp.getAttribute('data-j'))] = Math.max(0, Math.round(Number(inp.value) || 0)); }); });
     return o;
   },
-  chip: function (b, dest) {
-    var x = CotCorreos.referencia(b, dest), nom = (Listas.etq('COURIER', DB.cfg.courierRef || CotCorreos.COURIER) || '').replace(/ DE CHILE$/i, '');
+  chip: function (b, dest, courier, serv) {
+    var x = CotCorreos.referencia(b, dest, courier, serv), nom = (Listas.etq('COURIER', courier || DB.cfg.courierRef || CotCorreos.COURIER) || '').replace(/ DE CHILE$/i, '');
     nom = nom ? nom.charAt(0) + nom.slice(1).toLowerCase() : 'Courier';
     if (!x.r || !(x.r.total > 0)) return '<span class="envref falta" title="' + U.esc(x.falta) + '">Envío ref. ' + U.esc(nom) + ' · ' + U.esc(x.falta) + '</span>';
     var r = x.r, bb = r.pesos.bultos[0] || {}, vol = bb.dom === 'vol' && !r.pesos.soloFis;
@@ -4712,7 +4721,7 @@ var CotCorreos = {
     if (dp) det.push('Valor normal: ' + U.clp(r.total), 'Con descuento de convenio ' + Desc.pctTxt(r.courier || DB.cfg.courierRef || CotCorreos.COURIER) + ': ' + U.clp(Desc.neto(r.courier || DB.cfg.courierRef || CotCorreos.COURIER, r.total)));
     if (r.recargoComuna) det.push('Recargo de comuna: ' + CotCorreos.n(r.recargoComuna, r.recargoComuna % 1 ? 1 : 0) + ' %');
     det.push('Valor referencial: el precio final lo fija la medición de Correos.');
-    var mod = r.fuente === 'CORREOS' ? (r.modalidad === 'SUCURSAL' ? 'Sucursal' : 'Domicilio') : (r.servicio || '');
+    var mod = r.servicio ? r.servicio.charAt(0) + r.servicio.slice(1).toLowerCase() : '';
     return '<span class="envref" tabindex="0" role="button" data-envref="1" title="' + U.esc(det.join('\n')) + '">Envío ref. ' + U.esc(nom) + ' · ' + U.esc(mod) + ' · ' + N(vol ? bb.vol : bb.real, 1) + ' kg ' + (vol ? 'vol.' : 'reales') + ' · ≈ ' + U.clp(r.total) + (dp ? ' <b class="envdesc">· ' + U.clp(Desc.neto(r.courier || DB.cfg.courierRef || CotCorreos.COURIER, r.total)) + ' c/desc.</b>' : '') + '<span class="envdet">' + U.map(det, function (x) { return U.esc(x); }).join('<br>') + '</span></span>';
   }
 };
@@ -5116,6 +5125,7 @@ var CotUI = {
       ctAgregar: agregar,
       ctUsar: function (x) {
         var r = st.res[+x]; if (!r || !(r.total > 0) || !st.docKey) return;
+        Valoriza.fijarSel(st.docKey, r.courier, r.serv || r.servicio);
         var q = Valoriza.elegirCub(st.docKey, r);
         if (!q.ok) { UI.toast(q.msg, 'warn', 6000); return; }
         UI.toast('Envío valorizado: ' + U.clp(q.reg.t) + ' · ' + r.nombre + (r.servicio ? ' · ' + r.servicio : ''), 'ok', 4000);
@@ -5537,6 +5547,9 @@ var Sync = {
       if (r && r.rechazados && r.rechazados.length) UI.toast(r.rechazados.length + ' eliminación(es) de OT rechazadas: ' + r.rechazados[0].motivo, 'warn', 7000);
       U.each(paquete.ots, function (o) { var act = OT.porId(o.id); if (!act || act.actualizado === enviados['o' + o.id]) delete s.pendOT[o.id]; });
       U.each(paquete.eliminadas, function (id) { delete s.elimOT[id]; });
+      var nElS = 0;
+      U.each((r && r.eliminadasSrv) || [], function (id) { var ix = U.findIdx(OT.lista, function (o) { return o.id === id; }); delete s.pendOT[id]; if (ix >= 0) { OT.lista.splice(ix, 1); nElS++; if (DB.cfg.otActivaId === id) DB.cfg.otActivaId = null; } });
+      if (nElS) { OT.guardar(); App.refrescarDatos(); UI.toast(nElS + ' OT ya estaba(n) eliminada(s) en la nube: se quitaron de este equipo', 'warn', 5000); }
       var nc = 0;
       U.each((r && r.conflictos) || [], function (c) { if (Sync.fusionarOT(c)) nc++; });
       if (nc) { OT.guardar(); App.refrescarDatos(); UI.toast(nc + ' OT cambiaron en otro equipo: se combinaron', 'warn', 4500); }
@@ -6879,8 +6892,21 @@ var AdminUs = {
 };
 
 var Valoriza = {
-  cfg: function () { var c = DB.cfg.valorCfg || {}; return { desc: Desc.mapa(), serv: c.serv || {}, tol: Number(c.tol) > 0 ? Number(c.tol) : 10 }; },
-  guardarCfg: function (c) { if (!Sesion.puede('USUARIOS')) return false; if (c.desc) DB.cfg.descCourier = c.desc; DB.cfg.valorCfg = { serv: c.serv || {}, tol: c.tol }; DB.guardarCfg(); if (typeof Compartida !== 'undefined' && Compartida.activo()) Compartida.subir(function () {}); },
+  SERV_CANAL: { 'VENTA WEB': 'EXPRESS', 'MERCADO PÚBLICO': 'PAQUETE' },
+  cfg: function () { var c = DB.cfg.valorCfg || {}; return { desc: Desc.mapa(), serv: c.serv || {}, servCanal: c.servCanal && typeof c.servCanal === 'object' ? c.servCanal : U.clone(Valoriza.SERV_CANAL), tol: Number(c.tol) > 0 ? Number(c.tol) : 10 }; },
+  servDef: function (pe, cou) {
+    cou = U.norm(cou || ''); var c = Valoriza.cfg(), can = pe ? U.norm(pe.origen || '') : '';
+    if (cou === CotCorreos.COURIER && can && c.servCanal[can]) return c.servCanal[can];
+    return c.serv[cou] || (cou === CotCorreos.COURIER ? CotCorreos.cfg().servicio : '');
+  },
+  selDoc: function (k) { var m = DB.cfg.servDoc; return m && m[k] ? m[k] : null; },
+  fijarSel: function (k, c, sv) {
+    var m = DB.cfg.servDoc && typeof DB.cfg.servDoc === 'object' ? DB.cfg.servDoc : (DB.cfg.servDoc = {}), ks;
+    m[k] = { c: U.norm(c || ''), s: sv || '', f: new Date().toISOString() };
+    ks = Object.keys(m); if (ks.length > 400) { ks.sort(function (a, b) { return (m[a].f || '') < (m[b].f || '') ? -1 : 1; }); U.each(ks.slice(0, ks.length - 400), function (x) { delete m[x]; }); }
+    DB.guardarCfg();
+  },
+  guardarCfg: function (c) { if (!Sesion.puede('USUARIOS')) return false; if (c.desc) DB.cfg.descCourier = c.desc; DB.cfg.valorCfg = { serv: c.serv || {}, servCanal: c.servCanal || Valoriza.cfg().servCanal, tol: c.tol }; DB.guardarCfg(); if (typeof Compartida !== 'undefined' && Compartida.activo()) Compartida.subir(function () {}); },
   desc: function (cou) { return Desc.pct(cou); },
   conDesc: function (r) { return Desc.neto(r.courier, Math.round(Number(r.total) || 0)); },
   destDe: function (pe) {
@@ -6910,7 +6936,7 @@ var Valoriza = {
     if (!bultos.length || U.find(bultos, function (b) { return !Valoriza.medidasOk(b); })) return { falta: 'faltan medidas o peso' };
     var bs = U.map(bultos, function (b) { return { ancho: Number(b.ancho), alto: Number(b.alto), largo: Number(b.largo), peso: Number(b.peso) }; });
     var res = Cotizador.calcular({ bultos: bs, comuna: dest.comuna, region: dest.region, valor: 0, porPagar: pp, modalidad: DB.cfg.cotModalidad === 'SUCURSAL' ? 'SUCURSAL' : 'DOMICILIO' });
-    var r = Valoriza.elegir(res, cou, serv);
+    var r = Valoriza.elegir(res, cou, serv || Valoriza.servDef(pe, cou));
     if (!r) { var x = U.find(res, function (q) { return q.courier === cou; }); return { falta: x && x.motivo ? x.motivo : 'sin tarifa para ' + cou }; }
     if (pp) r = U.assign(U.clone(r), { pp: true });
     return { r: r };
@@ -6961,18 +6987,18 @@ var Valoriza = {
   kgCobroDoc: function (bs) { return Valoriza.suma(bs, function (b) { return b.cobro ? b.cobro.k : null; }); },
   despachado: function (ot, b) { return !!(b.despachado || b.despachoId || ot.estado === 'CERRADA'); },
   guardarOT: function (ot) { ot.actualizado = new Date().toISOString(); OT.guardar(ot); },
-  elegirCub: function (docKey, r) {
+  elegirCub: function (docKey, r, auto) {
     var bs = U.filter(CubUI.bultosDoc(docKey), function (b) { return b.estado !== 'ELIMINADO'; });
     if (!bs.length) return { ok: false, msg: 'Guarde primero los bultos de la cubicación y vuelva a cotizar.' };
     if (r.pesos && U.esArray(r.pesos.bultos) && r.pesos.bultos.length !== bs.length) return { ok: false, msg: 'La cotización incluye ' + r.pesos.bultos.length + ' bulto(s) y el documento tiene ' + bs.length + ' guardado(s). Guarde la cubicación y vuelva a cotizar.' };
-    var reg = Valoriza.aplicar(bs, r, 'MANUAL');
+    var reg = Valoriza.aplicar(bs, r, auto ? 'CUBICACIÓN' : 'MANUAL');
     U.each(bs, function (b) {
       SyncReg.marcar(b);
       if (b.otId) { var ot = OT.porId(b.otId), nb = ot ? U.find(ot.bultos, function (x) { return x.origenCubicacionId === b.id; }) : null; if (nb) { nb.val = U.clone(b.val); Valoriza.guardarOT(ot); } }
     });
     CubPool.guardar(); if (CubPool.subir) CubPool.subir();
     var pe = CubPool.pedidoDe(bs[0]);
-    if (pe && !Modos.de(pe) && !pe.courier) { Pedidos.marcarCourier(pe.id, r.courier); if (Sync.modo() !== 'local') Sync.programar(300); }
+    if (!auto && pe && !Modos.de(pe) && !pe.courier) { Pedidos.marcarCourier(pe.id, r.courier); if (Sync.modo() !== 'local') Sync.programar(300); }
     return { ok: true, reg: reg };
   },
   seleccionCub: function (docKey) { var b = U.find(CubUI.bultosDoc(docKey) || [], function (x) { return x.estado !== 'ELIMINADO' && x.val; }); return b ? b.val : null; },
@@ -7093,7 +7119,7 @@ var Valoriza = {
         });
         if (f.soloAlertas && !al.length) return;
         var seg = U.filter(U.map(g.bultos, function (b) { return b.ordenCourierEscaneada || b.ordenCourier || ''; }), function (x) { return !!x; });
-        out.push({ fecha: ot.fecha || '', ot: ot.numero, otId: ot.id, orden: g.doc.orden || '', doc: OT.etiquetaDoc(g.doc), courier: g.cou, servicio: v.servicio || '', bultos: g.bultos.length, seg: seg.join(' '), est: v.total, estado: v.estado, cobro: cob, kgCalc: v.kg || null, kgCob: kgc, dif: cob != null && base != null ? cob - base : null, alertas: al });
+        out.push({ key: g.doc.key, fecha: ot.fecha || '', ot: ot.numero, otId: ot.id, orden: g.doc.orden || '', doc: OT.etiquetaDoc(g.doc), courier: g.cou, servicio: v.servicio || '', bultos: g.bultos.length, seg: seg.join(' '), est: v.total, estado: v.estado, cobro: cob, kgCalc: v.kg || null, kgCob: kgc, dif: cob != null && base != null ? cob - base : null, alertas: al });
       });
     });
     out.sort(function (a, b) { return a.fecha < b.fecha ? 1 : (a.fecha > b.fecha ? -1 : 0); });
@@ -7113,6 +7139,7 @@ var ValorUI = {
       alAbrir: function () {
         U.$('vaTabs').onclick = function (e) { var t = U.cerca(e.target, 'data-t', this); if (t) ValorUI.ver(t.getAttribute('data-t')); };
         U.$('vaCuerpo').onclick = ValorUI.clic;
+        U.$('vaCuerpo').onkeydown = function (e) { var t = e.target; if ((e.keyCode === 13 || e.keyCode === 32) && t && t.getAttribute && t.getAttribute('data-a') === 'vaDet') { e.preventDefault(); ValorUI.clic.call(this, e); } };
         U.$('vaCuerpo').onchange = function (e) { if (e.target && /^vaF/.test(e.target.id)) { ValorUI.leerFiltro(); ValorUI.ver('control'); } };
         ValorUI.ver(ValorUI.tab);
       } });
@@ -7137,13 +7164,42 @@ var ValorUI = {
       '<div class="tot">Envíos: <b>' + l.length + '</b> · Estimado: <b>' + U.clp(tE) + '</b>' + (nSin ? ' (' + nSin + ' sin tarifa)' : '') + ' · Cobrado: <b>' + U.clp(tC) + '</b> en ' + nC + ' envío(s) · Con alertas: <b style="color:' + (nA ? '#c00000' : 'inherit') + '">' + nA + '</b></div>' +
       '<div class="btns"><button type="button" class="btn btn-sec btn-sm" data-a="vaCsv">EXPORTAR CSV</button></div>' +
       '<div style="overflow:auto;max-height:55vh"><table class="tbl"><tr><th>Fecha</th><th>OT</th><th>Orden · documento</th><th>Courier · servicio</th><th>Bultos</th><th>Estimado</th><th>Cobrado</th><th>Diferencia</th><th>Alertas</th></tr>' +
-      U.map(l, function (x) {
+      U.map(l, function (x, i) {
         var dc = x.dif == null ? '' : (x.dif > 0 ? 'color:#c00000' : (x.dif < 0 ? 'color:#0b4fb3' : ''));
-        return '<tr><td style="white-space:nowrap">' + U.esc(U.fechaCL(x.fecha)) + '</td><td>' + U.esc(x.ot) + '</td><td>' + U.esc(x.orden) + '<br><span class="muted">' + U.esc(x.doc) + '</span></td><td>' + U.esc(x.courier) + (x.servicio ? '<br><span class="muted">' + U.esc(x.servicio) + '</span>' : '') + '</td><td class="n">' + x.bultos + '</td>' +
+        return '<tr class="va-fila" data-a="vaDet" data-x="' + i + '" tabindex="0" title="Ver detalle del envío"><td style="white-space:nowrap">' + U.esc(U.fechaCL(x.fecha)) + '</td><td>' + U.esc(x.ot) + '</td><td>' + U.esc(x.orden) + '<br><span class="muted">' + U.esc(x.doc) + '</span></td><td>' + U.esc(x.courier) + (x.servicio ? '<br><span class="muted">' + U.esc(x.servicio) + '</span>' : '') + '</td><td class="n">' + x.bultos + '</td>' +
           '<td class="n">' + (x.est != null ? U.clp(x.est) + (x.estado === 'ESTIMADO' ? '<br><span class="muted">sin registrar</span>' : '') : '—') + '</td><td class="n">' + (x.cobro != null ? U.clp(x.cobro) : '—') + '</td><td class="n" style="' + dc + '">' + (x.dif != null ? (x.dif > 0 ? '+' : '') + U.clp(x.dif) : '') + '</td>' +
           '<td style="font-size:12px;color:#9a5b00">' + U.map(x.alertas, function (a) { return '⚠ ' + U.esc(a); }).join('<br>') + '</td></tr>';
       }).join('') + '</table></div>';
     ValorUI.cuerpo(h);
+  },
+  detalle: function (x) {
+    if (!x) return;
+    var ot = OT.porId(x.otId); if (!ot) { UI.toast('La OT ya no existe en este equipo', 'warn'); return; }
+    var bs = OT.bultosDoc(ot, x.key), pe = Plantillas.pedidoDoc(ot, OT.documento(ot, x.key) || { orden: x.orden }), de = Valoriza.destDe(pe), hayCob = false;
+    U.each(bs, function (b) { if (b.cobro) hayCob = true; });
+    var filas = U.map(bs, function (b, i) {
+      var v = b.val || {}, c = b.cobro, al = Valoriza.alertasBulto(b, i + 1);
+      return '<tr><td class="n">' + (i + 1) + '</td><td>' + U.esc(U.fx(b.ancho, 0) + '×' + U.fx(b.alto, 0) + '×' + U.fx(b.largo, 0)) + '</td><td class="n">' + U.fx(b.peso, 2) + '</td><td class="n">' + U.fx(b.pesoVol, 2) + '</td><td>' + U.esc(b.ordenCourierEscaneada || b.ordenCourier || '') + '</td><td class="n">' + (v.m != null ? U.clp(v.m) : '—') + (v.kb ? '<br><span class="muted">' + U.fx(v.kb, 2) + ' kg</span>' : '') + '</td>' + (hayCob ? '<td class="n">' + (c ? U.clp(c.m) + (c.k ? '<br><span class="muted">' + U.fx(c.k, 2) + ' kg</span>' : '') : '—') + '</td>' : '') + '<td style="font-size:12px;color:#9a5b00">' + U.map(al, function (a) { return '⚠ ' + U.esc(a); }).join('<br>') + '</td></tr>';
+    }).join('');
+    var v0 = (bs[0] && bs[0].val) || null;
+    var h = '<div class="tot"><b>' + U.esc(x.orden) + '</b> · ' + U.esc(x.doc) + ' · ' + U.esc(x.ot) + ' (' + U.esc(U.fechaCL(x.fecha)) + ')</div>' +
+      '<div class="muted">Destino: ' + U.esc([de.comuna, de.region].filter(function (q) { return !!q; }).join(', ') || 'sin destino') + (pe && pe.porPagar ? ' · <span class="tag pp">POR PAGAR</span>' : '') + '</div>' +
+      '<div class="muted">Courier: <b>' + U.esc(x.courier || 'sin courier') + '</b>' + (x.servicio ? ' · ' + U.esc(x.servicio) : '') + (v0 ? ' · registrado ' + U.esc(U.fechaCL((v0.fe || '').substr(0, 10))) + (v0.u ? ' por ' + U.esc(v0.u) : '') + ' (' + U.esc(v0.mo || '') + ')' + (v0.d ? ' · descuento ' + v0.d + ' %' : '') : '') + '</div>' +
+      '<div class="tot">Estimado: <b>' + (x.est != null ? U.clp(x.est) : '—') + '</b>' + (x.estado === 'ESTIMADO' ? ' <span class="muted">(sin registrar)</span>' : '') + ' · Cobrado: <b>' + (x.cobro != null ? U.clp(x.cobro) : '—') + '</b>' + (x.dif != null ? ' · Diferencia: <b style="color:' + (x.dif > 0 ? '#c00000' : '#0b4fb3') + '">' + (x.dif > 0 ? '+' : '') + U.clp(x.dif) + '</b>' : '') + (x.kgCalc ? ' · kg calculados ' + U.fx(x.kgCalc, 2) : '') + (x.kgCob ? ' · kg cobrados ' + U.fx(x.kgCob, 2) : '') + '</div>' +
+      (x.alertas.length ? '<div class="aviso amar" style="font-size:13px">' + U.map(x.alertas, function (a) { return '⚠ ' + U.esc(a); }).join('<br>') + '</div>' : '') +
+      '<div style="overflow-x:auto"><table class="tbl"><tr><th>#</th><th>Medidas cm</th><th>kg</th><th>kg vol.</th><th>Seguimiento</th><th>Estimado</th>' + (hayCob ? '<th>Cobrado</th>' : '') + '<th>Alertas del bulto</th></tr>' + filas + '</table></div>';
+    var bt = [];
+    bt.push({ txt: 'SEGUIMIENTO', cls: 'btn-sec', fn: function () { var d = U.find(Seguimiento.indice(), function (q) { return OT.docKey(q.orden, q.tipoDocumento, q.numeroDocumento) === x.key; }); if (d) { UI.cerrarModal(); Seguimiento.detalle(d); } else UI.toast('Sin registro de seguimiento', 'warn'); return false; } });
+    bt.push({ txt: 'IMPRIMIR OT', cls: 'btn-sec', fn: function () { UI.cerrarModal(); PackingUI.imprimirOT(ot); return false; } });
+    bt.push({ txt: 'IR A LA OT', cls: 'btn-sec', fn: function () { UI.cerrarModal(); Manif.vista = OT.enHistorico(ot) ? 'historico' : 'vigentes'; Manif.otId = ot.id; App.ir('manifiesto'); return false; } });
+    if (ValorUI.admin() && x.courier) bt.push({ txt: 'RECALCULAR VALOR', cls: 'btn-warn', fn: function () {
+      var q = Valoriza.cotizarGrupo(bs, pe, x.courier, v0 && U.norm(v0.c) === U.norm(x.courier) ? (v0.sv || v0.s) : '');
+      if (!q.r) { UI.toast('No se pudo valorizar: ' + q.falta, 'warn', 5000); return false; }
+      Valoriza.aplicar(bs, q.r, 'MANUAL'); Valoriza.guardarOT(ot);
+      UI.toast('Valor recalculado: ' + U.clp(Valoriza.conDesc(q.r)), 'ok'); UI.cerrarModal(); ValorUI.abrir('control'); return false;
+    } });
+    bt.push({ txt: 'VOLVER', cls: 'btn-ok', fn: function () { UI.cerrarModal(); ValorUI.abrir('control'); return false; } });
+    UI.modal({ titulo: 'Detalle del envío', html: h, botones: bt });
   },
   pintarCobros: function () {
     if (!Sesion.puede('AUTORIZAR')) { ValorUI.cuerpo('<div class="aviso amar">Cargar cobros requiere perfil supervisor o administrador.</div>'); return; }
@@ -7166,6 +7222,8 @@ var ValorUI = {
     if (!ValorUI.admin()) { ValorUI.cuerpo('<div class="aviso amar">Los ajustes de valorización están habilitados solo para administradores.</div>'); return; }
     var c = Valoriza.cfg(), h = '<div class="muted">Descuento de convenio: porcentaje que el courier rebaja sobre su tarifa pública (por ejemplo, niveles de cliente frecuente). Servicio por defecto: el que se usa al valorizar si no se eligió otro en cubicación.</div>' +
       '<label class="lbl">TOLERANCIA PARA ALERTAR DIFERENCIAS (%)</label><input id="vjTol" class="inp sm" type="number" min="1" max="100" step="1" value="' + c.tol + '">' +
+      '<label class="lbl" style="margin-top:10px">SERVICIO DE CORREOS SEGÚN CANAL <span class="unidad">se propone en cubicación; se puede cambiar en cada envío</span></label><table class="tbl"><tr><th>Canal</th><th>Servicio de Correos</th></tr>' +
+      U.map(Listas.activos('CANAL'), function (can) { return '<tr><td><b>' + U.esc(Listas.etq('CANAL', can)) + '</b></td><td><select class="inp sm vjK" data-c="' + U.esc(can) + '"><option value="">Servicio por defecto de Correos</option>' + U.map(Object.keys(CotCorreos.SERV), function (k) { return '<option value="' + k + '"' + (c.servCanal[can] === k ? ' selected' : '') + '>' + U.esc(CotCorreos.SERV[k]) + ' DOMICILIO</option>'; }).join('') + '</select></td></tr>'; }).join('') + '</table>' +
       '<table class="tbl" style="margin-top:8px"><tr><th>Courier</th><th>Descuento convenio %</th><th>Servicio por defecto</th></tr>';
     U.each(Listas.activos('COURIER'), function (cou) {
       var sv = Valoriza.servicios(cou);
@@ -7177,6 +7235,7 @@ var ValorUI = {
   clic: function (e) {
     var el = U.cerca(e.target, 'data-a', this); if (!el || el.disabled) return;
     var a = el.getAttribute('data-a');
+    if (a === 'vaDet') { ValorUI.detalle((ValorUI._filas || [])[Number(el.getAttribute('data-x'))]); return; }
     if (a === 'vaCsv') {
       var l = ValorUI._filas || [], q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
       var t = [['FECHA', 'OT', 'ORDEN', 'DOCUMENTO', 'COURIER', 'SERVICIO', 'BULTOS', 'N_SEGUIMIENTO', 'ESTIMADO', 'ESTADO_ESTIMACION', 'COBRADO', 'DIFERENCIA', 'KG_CALCULADO', 'KG_COBRADO', 'ALERTAS']].concat(U.map(l, function (x) { return [x.fecha, x.ot, x.orden, x.doc, x.courier, x.servicio, x.bultos, x.seg, x.est, x.estado, x.cobro, x.dif, x.kgCalc, x.kgCob, x.alertas.join(' | ')]; }));
@@ -7207,9 +7266,56 @@ var ValorUI = {
       var c = Valoriza.cfg(), d = {}, sv = {};
       U.each(U.qa(U.$('vaCuerpo'), '.vjD'), function (x) { var v = Number(x.value); if (v > 0 && v < 90) d[x.getAttribute('data-c')] = v; });
       U.each(U.qa(U.$('vaCuerpo'), '.vjS'), function (x) { if (x.value) sv[x.getAttribute('data-c')] = x.value; });
-      Valoriza.guardarCfg({ desc: d, serv: sv, tol: Math.max(1, Math.min(100, Number(U.$('vjTol').value) || c.tol)) });
+      var sk = {}; U.each(U.qa(U.$('vaCuerpo'), '.vjK'), function (x) { if (x.value) sk[x.getAttribute('data-c')] = x.value; });
+      Valoriza.guardarCfg({ desc: d, serv: sv, servCanal: sk, tol: Math.max(1, Math.min(100, Number(U.$('vjTol').value) || c.tol)) });
       UI.toast('Ajustes de valorización guardados', 'ok');
     }
+  }
+};
+
+var CubServ = {
+  courier: function (k, pe) {
+    if (pe && !Modos.de(pe) && pe.courier) return U.norm(pe.courier);
+    var s = Valoriza.selDoc(k); if (s && s.c) return s.c;
+    var v = U.find(CubUI.bultosDoc(k), function (b) { return b.val && b.val.c; }); if (v) return U.norm(v.val.c);
+    return U.norm(DB.cfg.courierRef || CotCorreos.COURIER);
+  },
+  servicio: function (k, pe, cou) {
+    var s = Valoriza.selDoc(k); if (s && s.c === cou && s.s) return { v: s.s, o: 'ELEGIDO' };
+    var v = U.find(CubUI.bultosDoc(k), function (b) { return b.val && U.norm(b.val.c) === cou && b.val.mo === 'MANUAL'; }); if (v) return { v: v.val.sv || v.val.s, o: 'ELEGIDO' };
+    return { v: Valoriza.servDef(pe, cou), o: 'REGLA' };
+  },
+  es: function (o, sv) { var n = U.norm(sv || ''); return !!n && (U.norm(o.v) === n || U.norm(o.n) === n || (o.r && U.norm(o.r.serv || '') === n)); },
+  opciones: function (k, pe, cou, bTip) {
+    var dest = Valoriza.destDe(pe), bs = U.filter(CubUI.bultosDoc(k), function (b) { return Valoriza.medidasOk(b); }), lis = bs.slice(0), res = [];
+    if (bTip && Valoriza.medidasOk(bTip)) lis.push(bTip);
+    if ((dest.comuna || dest.region) && lis.length) res = Cotizador.calcular({ bultos: U.map(lis, function (b) { return { ancho: Number(b.ancho), alto: Number(b.alto), largo: Number(b.largo), peso: Number(b.peso) }; }), comuna: dest.comuna, region: dest.region, valor: 0, porPagar: !!(pe && pe.porPagar), modalidad: DB.cfg.cotModalidad === 'SUCURSAL' ? 'SUCURSAL' : 'DOMICILIO' });
+    var mios = U.filter(res, function (r) { return r.courier === cou && r.total > 0; });
+    var ops = mios.length ? U.map(mios, function (r) { return { v: r.serv || r.servicio, n: r.servicio || cou, r: r }; }) : U.map(Valoriza.servicios(cou), function (x) { return { v: x.v, n: x.n + (cou === CotCorreos.COURIER ? ' DOMICILIO' : ''), r: null }; });
+    return { ops: ops, n: lis.length, guardados: bs.length, dest: dest };
+  },
+  html: function (k, pe, bTip) {
+    if (!k || !U.trim(k.split('|')[0])) return '';
+    if (pe && Modos.de(pe)) return '<div class="cu-serv"><span class="muted">Entrega: <b>' + U.esc(Modos.texto(pe)) + '</b> · sin envío por courier</span></div>';
+    var cou = CubServ.courier(k, pe), sv = CubServ.servicio(k, pe, cou), op = CubServ.opciones(k, pe, cou, bTip), dp = Desc.pct(cou), reg = 0, nreg = 0, can = pe ? U.norm(pe.origen || '') : '';
+    U.each(CubUI.bultosDoc(k), function (b) { if (b.val && U.norm(b.val.c) === cou && b.val.m != null) { reg += b.val.m; nreg++; } });
+    var cs = Modos.couriers(cou), lc = cs.l.slice(0); if (cs.extra) lc.push(cs.extra);
+    var h = '<div class="cu-serv"><div class="cu-serv-t"><b>SERVICIO DE ENVÍO</b> <select id="cuServCou" class="inp sm" title="Courier del envío">' + U.map(lc, function (c) { return '<option value="' + U.esc(c) + '"' + (c === cou ? ' selected' : '') + '>' + U.esc(Listas.etq('COURIER', c)) + '</option>'; }).join('') + '</select>' +
+      '<span class="muted">' + (sv.o === 'REGLA' ? (can && Valoriza.cfg().servCanal[can] && cou === CotCorreos.COURIER ? 'propuesto por el canal ' + U.esc(can) : 'servicio por defecto') : 'elegido para este documento') + (op.n ? ' · valores para ' + op.n + ' bulto(s)' + (op.n > op.guardados ? ' (incluye el que está midiendo)' : '') : ' · mida un bulto para ver valores') + (!op.dest.comuna && !op.dest.region ? ' · falta destino' : '') + '</span></div><div class="cu-serv-b">';
+    h += U.map(op.ops, function (o) { var on = CubServ.es(o, sv.v); return '<button type="button" class="btn btn-sm ' + (on ? 'btn-ok' : 'btn-sec') + '" data-a="cuServ" data-x="' + U.esc(o.v) + '" title="Usar este servicio para valorizar el envío">' + (on ? '✓ ' : '') + U.esc(o.n) + (o.r ? ' · ' + U.clp(o.r.total) + (dp ? ' <span class="envdesc">(' + U.clp(Desc.neto(cou, o.r.total)) + ')</span>' : '') : '') + '</button>'; }).join('');
+    if (!op.ops.length) h += '<span class="muted">' + U.esc(cou) + ' no tiene tarifas cargadas: cárguelas en Datos → Cotizador.</span>';
+    h += '</div>' + (nreg ? '<div class="muted">Valor registrado: <b>' + U.clp(reg) + '</b> en ' + nreg + ' bulto(s)' + (dp ? ' · con descuento ' + Desc.pctTxt(cou) : '') + '</div>' : '') + '</div>';
+    return h;
+  },
+  aplicar: function (k, pe, explicito) {
+    if (pe && Modos.de(pe)) return null;
+    var bs = U.filter(CubUI.bultosDoc(k), function (b) { return b.estado !== 'ELIMINADO'; });
+    if (!bs.length) return null;
+    var cou = CubServ.courier(k, pe), sv = CubServ.servicio(k, pe, cou), q = Valoriza.cotizarGrupo(bs, pe, cou, sv.v);
+    if (!q.r) { if (explicito) UI.toast('No se pudo valorizar: ' + q.falta, 'warn', 5000); return null; }
+    var r = Valoriza.elegirCub(k, q.r, !explicito);
+    if (explicito && r.ok) UI.toast('Envío valorizado: ' + U.clp(r.reg.t) + ' · ' + q.r.servicio, 'ok', 3500);
+    return r;
   }
 };
 
@@ -8734,14 +8840,27 @@ Pantallas.cubicacion = function (m) {
     '<div class="cf cf-dims fila num"><div class="c"><label class="lbl">ANCHO cm</label><input id="cuAncho" class="inp" type="number" step="any" inputmode="decimal" enterkeyhint="next" data-next="cuAlto"></div><div class="c"><label class="lbl">ALTO cm</label><input id="cuAlto" class="inp" type="number" step="any" inputmode="decimal" enterkeyhint="next" data-next="cuLargo"></div><div class="c"><label class="lbl">LARGO cm</label><input id="cuLargo" class="inp" type="number" step="any" inputmode="decimal" enterkeyhint="next" data-next="cuPeso"></div></div>' +
     '<div class="cf cf-peso num"><label class="lbl">PESO kg</label><input id="cuPeso" class="inp" type="number" step="any" inputmode="decimal" enterkeyhint="done" data-enter="agregar"></div>' +
     '<div class="cf cf-valor num"><label class="lbl" for="cuValor">VALOR REF. $ <span class="unidad">opcional</span></label><input id="cuValor" class="inp" inputmode="numeric" autocomplete="off" enterkeyhint="done" data-enter="agregar"></div>' +
-    '<div class="cf cf-add"><button class="btn btn-ok btn-xl" data-a="agregar">+ AGREGAR BULTO</button></div><div class="cf-sub"><div id="cuEnvRef" class="cf-envref"></div></div><div id="cuCalc" class="calc cf-calc"></div></div>' +
+    '<div class="cf cf-add"><button class="btn btn-ok btn-xl" data-a="agregar">+ AGREGAR BULTO</button></div><div class="cf-sub"><div id="cuEnvRef" class="cf-envref"></div><div id="cuServ"></div></div><div id="cuCalc" class="calc cf-calc"></div></div>' +
     '<div class="btns cf-acc"><button class="btn btn-sec" data-a="repetir">REPETIR MEDIDAS</button><button class="btn btn-sec" data-a="igual">OTRO IGUAL</button><button class="btn btn-sec" data-a="cotForm">COTIZAR</button><button class="btn btn-warn" data-a="limpiarDoc">LIMPIAR DOCUMENTO</button><button class="btn btn-sec" data-a="nuevo">NUEVO ID CUBICACIÓN</button></div></div>' +
     '<div class="card cub-lista"><div class="cl-head"><div class="btns"><button class="btn btn-ok" id="cuTabA" data-a="cuPend">REGISTRO ACTIVO</button><button class="btn btn-sec" id="cuTabS" data-a="cuSin" style="display:none">SIN CERRAR</button><button class="btn btn-sec" id="cuTabP" data-a="cuHist">PROCESADOS</button><button class="btn btn-warn" id="cuCerrar" data-a="cerrarReg" style="display:none">CERRAR REGISTRO ACTIVO</button></div><h2 id="cuTitulo">REGISTRO ACTIVO</h2><input id="cuBuscar" class="inp" placeholder="Buscar orden, ticket o documento…"></div><div id="cuPag"></div><div id="cuLista" class="lista-int"></div><div class="accbar"><div class="btns"><button class="btn btn-ok" data-a="etiqCub" id="cuEtq">ETIQUETAS DE VARIOS</button><button class="btn btn-sec" data-a="vouCub" id="cuVou">VOUCHER DE VARIOS</button><button class="btn btn-sec" data-a="idCub" id="cuId">IDENTIFICACIÓN DE VARIOS</button><button class="btn btn-ok" data-a="compartir">COMPARTIR</button></div><div class="btns"><button class="btn btn-sec" data-a="pdfA4">PDF A4</button><button class="btn btn-sec" data-a="pdf80">PDF 80</button><button class="btn btn-sec" data-a="pdf58">PDF 58</button><button class="btn" data-a="packing">PACKING →</button></div></div></div>';
   m.innerHTML = h;
   var envRef = function () {
     var el = U.$('cuEnvRef'); if (!el) return;
     var pe = CubUI.pedidoId ? Pedidos.porId(CubUI.pedidoId) : EnvioDatos.buscarPedido(U.$('cuOrden').value, U.$('cuTipo').value, U.$('cuDoc').value), d = pe && pe.envio ? pe.envio.destinatario : null;
-    el.innerHTML = CotCorreos.chip({ ancho: U.num(U.$('cuAncho').value), alto: U.num(U.$('cuAlto').value), largo: U.num(U.$('cuLargo').value), peso: U.num(U.$('cuPeso').value) }, d && (d.comuna || d.region) ? { comuna: d.comuna || '', region: d.region || '' } : null);
+    var k = OT.docKey(U.$('cuOrden').value, U.$('cuTipo').value, U.$('cuDoc').value), bt = { ancho: U.num(U.$('cuAncho').value), alto: U.num(U.$('cuAlto').value), largo: U.num(U.$('cuLargo').value), peso: U.num(U.$('cuPeso').value) };
+    var ret = pe && Modos.de(pe), cou = ret ? '' : CubServ.courier(k, pe), sv = ret ? '' : CubServ.servicio(k, pe, cou).v;
+    el.innerHTML = ret ? '' : CotCorreos.chip(bt, d && (d.comuna || d.region) ? { comuna: d.comuna || '', region: d.region || '' } : null, cou, sv);
+    var hs = U.$('cuServ');
+    if (hs) {
+      hs.innerHTML = U.trim(U.$('cuOrden').value) ? CubServ.html(k, pe, bt) : '';
+      var sc = U.$('cuServCou');
+      if (sc) sc.onchange = function () {
+        var c = sc.value;
+        if (pe) { var rr = Pedidos.marcarEntrega(pe.id, 'C:' + c); if (rr.ok && Sync.modo() !== 'local') Sync.programar(300); }
+        Valoriza.fijarSel(k, c, Valoriza.servDef(pe, c));
+        CubServ.aplicar(k, pe, true); envRef(); pintar();
+      };
+    }
   };
   var calc = function () { envRef(); var a = U.num(U.$('cuAncho').value), al = U.num(U.$('cuAlto').value), l = U.num(U.$('cuLargo').value); if (a && al && l) { var c = OT.calcular(a, al, l); U.$('cuCalc').innerHTML = 'Volumen <b>' + U.fx(c.volumen, 3) + ' m³</b> · Peso vol. <b>' + U.fx(c.pesoVol, 2) + ' kg</b>'; } else U.$('cuCalc').innerHTML = ''; };
   var pintar = function () {
@@ -8874,6 +8993,13 @@ Pantallas.cubicacion = function (m) {
     valorAyuda(); envRef();
   };
   var acciones = {
+    cuServ: function (v) {
+      var pe = CubUI.pedidoId ? Pedidos.porId(CubUI.pedidoId) : EnvioDatos.buscarPedido(U.$('cuOrden').value, U.$('cuTipo').value, U.$('cuDoc').value);
+      var k = OT.docKey(U.$('cuOrden').value, U.$('cuTipo').value, U.$('cuDoc').value), cou = CubServ.courier(k, pe);
+      Valoriza.fijarSel(k, cou, v);
+      if (!CubServ.aplicar(k, pe, true)) UI.toast('Servicio elegido: se aplicará al registrar los bultos', 'ok', 3000);
+      envRef(); pintar();
+    },
     cuEnvio: function () { EnvioDatos.abrir({ pedidoId: CubUI.pedidoId || '', orden: U.$('cuOrden').value, tipoDocumento: U.$('cuTipo').value, numeroDocumento: U.$('cuDoc').value }, function () { envioRes(); }); },
     agregar: function () {
       var now = +new Date(); if (now - CubUI.ultimoClick < 600) return; CubUI.ultimoClick = now;
@@ -8883,6 +9009,7 @@ Pantallas.cubicacion = function (m) {
       if (!U.trim(d.numeroDocumento) && !d.pedidoId) { var pe0 = EnvioDatos.buscarPedido(d.orden, d.tipoDocumento, ''); if (pe0) d.pedidoId = pe0.id; }
       var peCA = CubUI.pedidoCA(d); if (peCA) { UI.toast('El pedido ' + peCA.numero + ' tiene CIERRE ADMINISTRATIVO: no se puede cubicar. Reábralo primero.', 'error', 5000); return; }
       var b = CubPool.agregar(d); if (d.pedidoId) Pedidos.marcarCubicado(d.pedidoId);
+      CubServ.aplicar(CubUI.keyDe(b), d.pedidoId ? Pedidos.porId(d.pedidoId) : EnvioDatos.buscarPedido(b.orden, b.tipoDocumento, b.numeroDocumento), false);
       U.each(['cuAncho', 'cuAlto', 'cuLargo', 'cuPeso', 'cuValor'], function (id) { if (U.$(id)) U.$(id).value = ''; });
       calc(); pintar(); valorAyuda(); U.$('cuAncho').focus(); UI.toast('Bulto ' + Plantillas.nTxt(b) + ' del documento cubicado', 'ok');
       if (CubUI.prod && !CubUI.prod.repetido) CubUI.ofrecerFicha(d);
@@ -8917,6 +9044,7 @@ Pantallas.cubicacion = function (m) {
       if (!U.trim(d.numeroDocumento) && !d.pedidoId) { var pe0 = EnvioDatos.buscarPedido(d.orden, d.tipoDocumento, ''); if (pe0) d.pedidoId = pe0.id; }
       var peCA = CubUI.pedidoCA(d); if (peCA) { UI.toast('El pedido ' + peCA.numero + ' tiene CIERRE ADMINISTRATIVO: no se puede cubicar. Reábralo primero.', 'error', 5000); return; }
       var b = CubPool.agregar(d); if (d.pedidoId) Pedidos.marcarCubicado(d.pedidoId);
+      CubServ.aplicar(CubUI.keyDe(b), d.pedidoId ? Pedidos.porId(d.pedidoId) : EnvioDatos.buscarPedido(b.orden, b.tipoDocumento, b.numeroDocumento), false);
       calc(); pintar(); valorAyuda(); U.$('cuAncho').focus();
       UI.toast('Otro igual: bulto ' + Plantillas.nTxt(b) + ' del documento cubicado', 'ok');
     },
@@ -9326,6 +9454,7 @@ var PackingUI = {
       h += '<h3>AGREGAR BULTOS DISPONIBLES</h3><input id="peBuscar" class="inp" placeholder="Buscar Orden/Ticket o documento"><div id="peDisp" class="lista"></div>';
     }
     var botonesOT = [];
+    if ((ot.bultos || []).length) botonesOT.push({ txt: 'IMPRIMIR OT', cls: 'btn-sec', fn: function () { UI.cerrarModal(); PackingUI.imprimirOT(ot); return false; } });
     if (!editable) botonesOT.push({ txt: 'REVIVIR OT', cls: 'btn-warn', fn: function () { Seguridad.admin('Reabrir ' + ot.numero, function (aut) { OT.reabrir(ot, aut); OT.setActiva(ot.id); UI.toast('OT reabierta', 'ok'); App.ir('packing'); }); return false; } });
     botonesOT.push({ txt: 'ELIMINAR OT', cls: 'btn-dan', fn: function () { UI.cerrarModal(); CubUI.eliminarOT(ot, function () { App.ir('packing'); }); return false; } });
     botonesOT.push({ txt: 'CANCELAR', cls: 'btn-sec' });
@@ -9408,16 +9537,29 @@ var PackingUI = {
       OT.guardar(ot); DB.cfg.courierActual = c; DB.guardarCfg(); UI.toast('Courier actualizado', 'ok'); App.ir('packing');
     } }] });
   },
+  imprimirOT: function (ot) {
+    if (!ot || !(ot.bultos || []).length) { UI.toast('La OT no tiene bultos para imprimir', 'warn'); return; }
+    var av = Plantillas.avisosCourier(ot), cour = '*';
+    UI.modal({ titulo: 'Imprimir ' + ot.numero, html: '<div class="muted">Mismo formato del manifiesto de transporte: una hoja por courier, con la dirección de envío de cada documento. Es un documento interno: no reemplaza al manifiesto.</div>' +
+      (av.sinCourier.length ? '<div class="aviso rojo" style="font-size:14px">⚠ Sin courier: ' + U.esc(U.map(av.sinCourier, function (x) { return x.doc.orden; }).join(', ')) + '</div>' : '') +
+      (av.sinDireccion.length ? '<div class="aviso amar" style="font-size:14px">⚠ Sin dirección de envío: ' + U.esc(U.map(av.sinDireccion, function (d) { return d.orden; }).join(', ')) + '</div>' : '') +
+      Manif.selectorCourier(ot, 'pkOtCour', '*') + '<div class="btns" style="margin-top:6px"><button type="button" class="btn btn-sec btn-sm" data-pk-cfg="1">DATOS A IMPRIMIR</button></div>',
+      alAbrir: function (hh) { hh.addEventListener('click', function (e) { if (U.cerca(e.target, 'data-pk-cfg', hh)) ManifCfg.editar(); }); },
+      botones: [{ txt: '58 mm', cls: 'btn-sec', fn: function () { cour = U.$('pkOtCour').value; Impresion.imprimir(Plantillas.manifiesto58(ot, null, { tipo: 'OT', courier: Manif.opCourier(cour) }), { tipo: 'rollo', ancho: 58, margen: 2 }); } },
+        { txt: '80 mm', cls: 'btn-sec', fn: function () { cour = U.$('pkOtCour').value; Impresion.imprimir(Plantillas.manifiesto58(ot, null, { tipo: 'OT', courier: Manif.opCourier(cour) }), { tipo: 'rollo', ancho: 80, margen: 3 }); } },
+        { txt: 'A4', cls: 'btn-ok', fn: function () { cour = U.$('pkOtCour').value; Impresion.imprimir(Plantillas.manifiestoA4(ot, null, { tipo: 'OT', courier: Manif.opCourier(cour) }), { tipo: 'a4' }); } },
+        { txt: 'CERRAR', cls: 'btn-sec' }] });
+      },
   historico: function () {
     var h = '<div class="muted">OT cerradas o con manifiesto generado.</div><div class="lista">';
     U.each(OT.ordenadas(), function (o) {
       var hist = o.estado === 'CERRADA' || (o.manifiesto && o.manifiesto.generado && !o.manifiesto.desactualizado);
       if (!hist) return;
-      h += '<button class="it" data-hist="' + o.id + '" style="text-align:left"><b>' + U.esc(o.numero) + '</b><div class="c2">' + o.documentos.length + ' doc. · ' + o.bultos.length + ' bultos · ' + U.esc(o.estado) + '</div></button>';
+      h += '<div class="it" data-hist="' + o.id + '" style="text-align:left;cursor:pointer"><b>' + U.esc(o.numero) + '</b> <span class="muted">' + U.esc(U.fechaCL(o.fecha)) + '</span><div class="c2">' + o.documentos.length + ' doc. · ' + o.bultos.length + ' bultos · ' + U.esc(o.estado) + '</div><div class="btns"><button type="button" class="btn btn-sec btn-sm" data-hist="' + o.id + '">VER / EDITAR</button>' + (o.bultos.length ? '<button type="button" class="btn btn-ok btn-sm" data-hist-imp="' + o.id + '">IMPRIMIR OT</button>' : '') + '</div></div>';
     });
     h += '</div>';
     var host = UI.modal({ titulo: 'Histórico Packing / OT', html: h, botones: [{ txt: 'CERRAR', cls: 'btn-sec' }] });
-    host.onclick = function (e) { var x = U.cerca(e.target, 'data-hist', host); if (x) { var o = U.find(OT.lista, function (z) { return z.id === x.getAttribute('data-hist'); }); UI.cerrarModal(); PackingUI.editarOT(o); } };
+    host.onclick = function (e) { var ip = U.cerca(e.target, 'data-hist-imp', host); if (ip) { var oi = OT.porId(ip.getAttribute('data-hist-imp')); UI.cerrarModal(); PackingUI.imprimirOT(oi); return; } var x = U.cerca(e.target, 'data-hist', host); if (x) { var o = U.find(OT.lista, function (z) { return z.id === x.getAttribute('data-hist'); }); UI.cerrarModal(); PackingUI.editarOT(o); } };
   },
   elegirOT: function () {
     var l = OT.ordenadas(), h = '<div class="muted" style="margin-bottom:8px">Toque el cuadro de una OT para abrir su edición. Use TOMAR OT para dejarla activa.</div><div class="lista">';
@@ -9429,11 +9571,13 @@ var PackingUI = {
         '<div class="c1" style="font-size:20px;font-weight:900">' + U.esc(o.numero) + ' <span class="est ' + o.estado + '">' + U.esc(o.estado) + '</span> <span class="est ' + r.despachoEstado + '">' + r.despachoEstado + '</span></div>' +
         '<div class="c2" style="font-size:15px;margin-top:5px">' + U.fechaCL(o.fecha) + ' ' + U.esc(o.hora) + ' · ' + o.documentos.length + ' doc. · ' + o.bultos.length + ' bultos · ' + r.pendientes + ' pendiente(s) despacho</div>' +
         (o.manifiesto && o.manifiesto.desactualizado ? '<div class="c2"><span class="est DESACT">MANIF. DESACTUALIZADO</span></div>' : '') +
-        '<div class="btns"><button class="btn btn-sec btn-sm" data-ot-edit="' + o.id + '">EDITAR</button><button class="btn btn-ok btn-sm" data-ot-take="' + o.id + '">TOMAR OT</button></div></div>';
+        '<div class="btns"><button class="btn btn-sec btn-sm" data-ot-edit="' + o.id + '">EDITAR</button>' + (o.bultos.length ? '<button class="btn btn-sec btn-sm" data-ot-imp="' + o.id + '">IMPRIMIR OT</button>' : '') + '<button class="btn btn-ok btn-sm" data-ot-take="' + o.id + '">TOMAR OT</button></div></div>';
     });
     h += '</div>';
     var host = UI.modal({ titulo: 'Órdenes de Transporte', html: h, botones: [{ txt: 'CERRAR', cls: 'btn-sec' }] });
     host.onclick = function (e) {
+      var imp = U.cerca(e.target, 'data-ot-imp', host);
+      if (imp) { if (e.stopPropagation) e.stopPropagation(); var oi = OT.porId(imp.getAttribute('data-ot-imp')); UI.cerrarModal(); PackingUI.imprimirOT(oi); return; }
       var take = U.cerca(e.target, 'data-ot-take', host);
       if (take) { if (e.stopPropagation) e.stopPropagation(); OT.setActiva(take.getAttribute('data-ot-take')); PackUI.seleccion = {}; UI.cerrarModal(); App.ir('packing'); return; }
       var ed = U.cerca(e.target, 'data-ot-edit', host);
@@ -9649,18 +9793,7 @@ Pantallas.packing = function (m) {
     UI.delegar(sec, {
       voucher: function (k) { PackingUI.voucherPreview(ot, k); },
       vouVarios: function () { PackingUI.voucherVarios(ot); },
-      pkImpOT: function () {
-        var av = Plantillas.avisosCourier(ot), cour = '*';
-        UI.modal({ titulo: 'Imprimir ' + ot.numero, html: '<div class="muted">Mismo formato del manifiesto de transporte: una hoja por courier, con la dirección de envío de cada documento. Es un documento interno: no reemplaza al manifiesto.</div>' +
-          (av.sinCourier.length ? '<div class="aviso rojo" style="font-size:14px">⚠ Sin courier: ' + U.esc(U.map(av.sinCourier, function (x) { return x.doc.orden; }).join(', ')) + '</div>' : '') +
-          (av.sinDireccion.length ? '<div class="aviso amar" style="font-size:14px">⚠ Sin dirección de envío: ' + U.esc(U.map(av.sinDireccion, function (d) { return d.orden; }).join(', ')) + '</div>' : '') +
-          Manif.selectorCourier(ot, 'pkOtCour', '*') + '<div class="btns" style="margin-top:6px"><button type="button" class="btn btn-sec btn-sm" data-pk-cfg="1">DATOS A IMPRIMIR</button></div>',
-          alAbrir: function (hh) { hh.addEventListener('click', function (e) { if (U.cerca(e.target, 'data-pk-cfg', hh)) ManifCfg.editar(); }); },
-          botones: [{ txt: '58 mm', cls: 'btn-sec', fn: function () { cour = U.$('pkOtCour').value; Impresion.imprimir(Plantillas.manifiesto58(ot, null, { tipo: 'OT', courier: Manif.opCourier(cour) }), { tipo: 'rollo', ancho: 58, margen: 2 }); } },
-            { txt: '80 mm', cls: 'btn-sec', fn: function () { cour = U.$('pkOtCour').value; Impresion.imprimir(Plantillas.manifiesto58(ot, null, { tipo: 'OT', courier: Manif.opCourier(cour) }), { tipo: 'rollo', ancho: 80, margen: 3 }); } },
-            { txt: 'A4', cls: 'btn-ok', fn: function () { cour = U.$('pkOtCour').value; Impresion.imprimir(Plantillas.manifiestoA4(ot, null, { tipo: 'OT', courier: Manif.opCourier(cour) }), { tipo: 'a4' }); } },
-            { txt: 'CERRAR', cls: 'btn-sec' }] });
-      },
+      pkImpOT: function () { PackingUI.imprimirOT(ot); },
       pkEtq: function () { PackingUI.voucherVarios(ot, 'etiquetas'); },
       etiquetas: function(k){PackingUI.etiquetasDocumento(ot,k);},
       etiquetasRapidas: function(k){PackingUI.elegirFormatoBulto(ot,OT.bultosDoc(ot,k));},
@@ -11503,6 +11636,7 @@ Pantallas.manifiesto = function (m) {
       U.map(Plantillas.ordenarDocs(ot.documentos), function (d) { var x = OT.totalesDoc(ot, d.key); return '<label class="chk"><input type="checkbox" class="mfDoc" value="' + U.esc(d.key) + '"' + (Manif.sel.keys.indexOf(d.key) >= 0 ? ' checked' : '') + '> ' + U.esc(d.orden + ' · ' + OT.etiquetaDoc(d)) + (Plantillas.esPP(ot, d) ? ' <span class="tag pp">POR PAGAR</span>' : '') + ' <span class="muted">(' + x.bultos + ' bulto/s · ' + U.fx(x.peso, 1) + ' kg)</span></label>'; }).join('') +
       '<div class="muted" id="mfSelTxt"></div>' + Manif.selectorCourier(ot, 'mfCour', Manif.cour) +
       ZoomImp.html() + '<div class="btns"><button class="btn" data-a="imp58">IMPRIMIR 58 mm</button><button class="btn" data-a="imp80">IMPRIMIR 80 mm</button><button class="btn" data-a="impA4">IMPRIMIR A4</button></div>' +
+      '<button class="btn btn-sec" data-a="mfImpOT">IMPRIMIR OT INTERNA (con presupuesto de envío)</button>' +
       (mf.desactualizado ? '<button class="btn btn-ok btn-xl" data-a="generar">REGENERAR MANIFIESTO</button>' : '') +
       (OT.enHistorico(ot) ? '<button class="btn btn-sec" data-a="mfVolver">VOLVER A VIGENTES</button>' : (mf.generado && !mf.desactualizado ? '<button class="btn btn-sec" data-a="mfArchivar">ARCHIVAR EN HISTÓRICO</button>' : '')) +
       '<button class="btn btn-warn" data-a="reabrir">REABRIR OT</button>';
@@ -11568,6 +11702,7 @@ Pantallas.manifiesto = function (m) {
         OT.archivar(ot, true); Sync.programar(200); Manif.vista = 'vigentes'; Manif.otId = null; UI.toast('OT archivada en el histórico', 'ok'); App.ir('manifiesto');
       }, { titulo: 'Archivar OT', si: 'ARCHIVAR' });
     },
+    mfImpOT: function () { PackingUI.imprimirOT(ot); },
     mfVolver: function () {
       OT.archivar(ot, false); Sync.programar(200);
       UI.toast('OT devuelta a vigentes', 'ok');
