@@ -664,6 +664,28 @@ html.dv-escritorio #modalHost .mp.mp-ancho{max-width:1180px}
 #sesOv .ses-pie{margin-top:14px;color:var(--txt2);font-size:11px}
 .au-perms{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 10px}
 .au-cuerpo .card{margin-top:10px}
+.tag-cou{display:inline-block;background:#e8f0fe;color:#123c7a;border:1px solid #9bb7e8;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700;vertical-align:middle}
+.tag.pp{display:inline-block;background:#111;color:#fff;border:2px solid #111;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:800;letter-spacing:.4px;vertical-align:middle}
+.ed-pp{margin:8px 0;padding:8px 10px;border:2px dashed #111;border-radius:8px;background:#f4f4f4}
+.kpi.kpp{border-left:6px solid #111}
+.envdesc{color:#0a7d24}
+.tag-ret.tag-reparto{background:#1d6b3a}
+.dash-tabs{display:-webkit-flex;display:flex;gap:6px;overflow-x:auto;margin:10px 0 8px;padding-bottom:2px}
+.pipe{display:-webkit-flex;display:flex;-webkit-align-items:stretch;align-items:stretch;gap:4px;overflow-x:auto;padding:4px 0}
+.pst{-webkit-flex:1 1 0;flex:1 1 0;min-width:96px;border:1.5px solid var(--borde);background:#fff;border-radius:10px;padding:8px;text-align:left;cursor:pointer;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.pst.on{border-color:#1f3864;box-shadow:0 0 0 2px #1f3864 inset}.pst.cerr{background:#f6f6f6}
+.pst .pv{font-size:26px;font-weight:700;line-height:1.1}.pst .pt{font-size:12px;font-weight:800;letter-spacing:.3px}.pst .ps{font-size:11px;color:var(--txt3)}
+.parr{-webkit-align-self:center;align-self:center;color:#9a949e;font-size:20px}
+.dash-per{display:-webkit-flex;display:flex;gap:6px;-webkit-align-items:center;align-items:center;flex-wrap:wrap;margin:6px 0}
+.dash-bt{font-size:15px;margin:12px 0 6px}
+.dash-per .btn{-webkit-flex:0 0 auto!important;flex:0 0 auto!important;width:auto!important;min-height:36px;padding:6px 12px}
+@media (max-width:560px){.pipe{-webkit-flex-wrap:wrap;flex-wrap:wrap;overflow:visible}.pst{-webkit-flex:1 1 30%;flex:1 1 30%;min-width:0;padding:6px}.pst .pv{font-size:22px}.pst .ps{display:none}.parr{display:none}.dash-tab{font-size:12px}}
+.dash-tab tbody tr{cursor:pointer}.dash-tab tbody tr:active{background:#f3ecf4}.dash-tab td{vertical-align:top}
+.et{display:inline-block;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:800;border:1px solid #999;white-space:nowrap}
+.et-PEDIDO{background:#fff4d6;border-color:#d9a400}.et-CUBICADO{background:#e5f0ff;border-color:#5b8fd9}.et-OT{background:#efe5ff;border-color:#8a63d2}.et-DESPACHADO{background:#e3f6ea;border-color:#2f9e5b}.et-ENTREGADO{background:#eee;border-color:#777}
+.dsh-mas{margin:6px 0 14px;border:1px solid var(--borde);border-radius:12px;background:#fff;padding:0 12px}
+.dsh-mas>summary{cursor:pointer;padding:12px 0;font-weight:800;font-size:13px;letter-spacing:.3px;color:#4a2a5a}
+.dsh-mas[open]>summary{border-bottom:1px solid var(--borde);margin-bottom:8px}
 </style>
 <style id="pageRule">@page { size: 58mm auto; margin: 2mm; }
 #nav{white-space:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
@@ -741,7 +763,7 @@ html.dv-tablet .pk-a2>.btn,html.dv-escritorio .pk-a2>.btn{min-width:0;white-spac
 <div id="printArea"></div>
 
 <script>
-var APP = { nombre: 'RDMusico Packing', version: '2.56.0', build: '2026-12-14', formatoRespaldo: 4 };
+var APP = { nombre: 'RDMusico Packing', version: '2.58.0', build: '2026-12-15', formatoRespaldo: 4 };
 var CLAVES = { config: 'rdm_config', catalogo: 'rdm_catalogo', ordenes: 'rdm_ordenes_transporte', cubicacion: 'rdm_cubicaciones', formatos: 'rdm_formatos_etiqueta', pedidos: 'rdm_pedidos', medidas: 'rdm_medidas', correos: 'rdm_correos', ubicaciones: 'rdm_ubicaciones', archivados: 'rdm_archivados', cotizador: 'rdm_cotizador', conflictos: 'rdm_conflictos', operaciones: 'rdm_operaciones' };
 var CLAVE_LEGACY_DESPACHOS = 'rdm_despachos';
 var CLAVE_LEGACY_RESPALDADA = 'rdm_despachos_respaldado_v150';
@@ -2438,17 +2460,43 @@ var Conflictos = {
 };
 
 var Modos = {
-  L: [['', 'Despacho por courier'], ['RETIRO', 'Retiro del cliente'], ['TIENDA', 'Entrega en tienda']],
-  N: { RETIRO: 'RETIRO', TIENDA: 'ENTREGA EN TIENDA', MELI: 'MERCADO LIBRE' },
-  CLS: { RETIRO: 'pe-retiro', TIENDA: 'pe-tienda', MELI: 'pe-meli' },
-  OBS: { RETIRO: 'DATOS DE QUIEN RETIRA', TIENDA: 'TIENDA DE ENTREGA', MELI: 'LOCAL Y/O DIRECCIÓN DE ENTREGA' },
-  PH: { RETIRO: 'Ej. retira su hermano Juan Pérez, con carnet', TIENDA: 'Ej. Tienda Chillán, Av. Libertad 550', MELI: 'Ej. Agencia Mercado Libre, Arauco 345, Chillán' },
-  de: function (p) { return !p ? '' : (p.modo && Modos.N[p.modo] ? p.modo : (p.retiro ? 'RETIRO' : '')); },
-  valido: function (m) { return Modos.N[m] ? m : ''; },
-  select: function (id, v, dis, sinCourier) {
-    return '<select id="' + id + '" class="inp sm"' + (dis ? ' disabled' : '') + '>' + U.map(sinCourier ? Modos.L.slice(1) : Modos.L, function (o) { return '<option value="' + o[0] + '"' + (o[0] === v ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>';
+  L: [['', 'Courier por definir'], ['RETIRO', 'Retiro del cliente'], ['TIENDA', 'Entrega en tienda']],
+  N: { RETIRO: 'RETIRO', TIENDA: 'ENTREGA EN TIENDA', MELI: 'MERCADO LIBRE', REPARTO: 'REPARTO PROPIO' },
+  CLS: { RETIRO: 'pe-retiro', TIENDA: 'pe-tienda', MELI: 'pe-meli', REPARTO: 'pe-reparto' },
+  OBS: { RETIRO: 'DATOS DE QUIEN RETIRA', TIENDA: 'OBSERVACIÓN DE LA ENTREGA EN TIENDA', MELI: 'LOCAL Y/O DIRECCIÓN DE ENTREGA' },
+  PH: { RETIRO: 'Ej. retira su hermano Juan Pérez, con carnet', TIENDA: 'Ej. avisar al cliente cuando llegue a tienda', MELI: 'Ej. Agencia Mercado Libre, Arauco 345, Chillán' },
+  DET: { TIENDA: ['TIENDA', 'TIENDA DE ENTREGA'], REPARTO: ['VEHICULO', 'VEHÍCULO DEL REPARTO'] },
+  REPARTO: 'REPARTO PROPIO',
+  de: function (p) { return !p ? '' : (p.modo && Modos.valido(p.modo) ? p.modo : (p.retiro ? 'RETIRO' : '')); },
+  valido: function (m) { return m === 'RETIRO' || m === 'TIENDA' || m === 'MELI' ? m : ''; },
+  esReparto: function (p) { return !!p && !Modos.de(p) && Listas.clave(p.courier || '') === Listas.clave(Modos.REPARTO); },
+  valor: function (p) { var m = Modos.de(p); if (m) return m; if (Modos.esReparto(p)) return 'REPARTO'; return p && p.courier ? 'C:' + U.norm(p.courier) : ''; },
+  parse: function (v) { v = String(v || ''); if (v.indexOf('C:') === 0) return { modo: '', courier: U.norm(v.slice(2)), k: 'C' }; if (v === 'REPARTO') return { modo: '', courier: Modos.REPARTO, k: 'REPARTO' }; var m = Modos.valido(v); return { modo: m, courier: '', k: m }; },
+  esModo: function (c) { var k = Listas.clave(c); return k === Listas.clave(Modos.REPARTO) || k === Listas.clave('RETIRO EN TIENDA') || k === Listas.clave('ENTREGA EN TIENDA') || k === 'RETIRO'; },
+  couriers: function (actual) { var l = U.filter(Listas.activos('COURIER'), function (c) { return !Modos.esModo(c); }), a = U.norm(actual || ''); return { l: l, extra: a && !Modos.esModo(a) && l.indexOf(a) < 0 ? a : '' }; },
+  select: function (id, v, dis, cls, attrs) {
+    v = v || ''; var cs = Modos.couriers(v.indexOf('C:') === 0 ? v.slice(2) : ''), o = function (val, t) { return '<option value="' + U.esc(val) + '"' + (val === v ? ' selected' : '') + '>' + U.esc(t) + '</option>'; };
+    var h = o('', 'Por definir') + '<optgroup label="Courier">' + U.map(cs.l, function (c) { return o('C:' + c, Listas.etq('COURIER', c)); }).join('') + (cs.extra ? o('C:' + cs.extra, cs.extra + ' (fuera de la lista)') : '') + '</optgroup>' +
+      '<optgroup label="Entrega propia">' + o('REPARTO', 'Reparto propio') + o('TIENDA', 'Entrega en tienda') + o('RETIRO', 'Retiro del cliente') + (v === 'MELI' ? o('MELI', 'Mercado Libre') : '') + '</optgroup>';
+    return '<select' + (id ? ' id="' + id + '"' : '') + ' class="' + (cls || 'inp sm') + '"' + (attrs || '') + (dis ? ' disabled' : '') + '>' + h + '</select>';
   },
-  tag: function (p) { var m = Modos.de(p); return m ? '<span class="tag-ret tag-' + m.toLowerCase() + '">' + Modos.N[m] + '</span>' : ''; }
+  detTipo: function (v) { var k = Modos.parse(v).k; return Modos.DET[k] ? k : ''; },
+  detSelect: function (id, v, det, dis) {
+    var k = Modos.detTipo(v); if (!k) return '';
+    var l = Listas.activos(Modos.DET[k][0], det ? [det] : []);
+    if (!l.length) return '<input id="' + id + '" class="inp sm" maxlength="80" autocomplete="off" placeholder="Opcional · puede crear la lista en Datos → Listas" value="' + U.esc(det || '') + '"' + (dis ? ' disabled' : '') + '>';
+    return '<select id="' + id + '" class="inp sm"' + (dis ? ' disabled' : '') + '><option value="">— sin especificar —</option>' + U.map(l, function (x) { return '<option value="' + U.esc(x) + '"' + (U.norm(det || '') === x ? ' selected' : '') + '>' + U.esc(Listas.etq(Modos.DET[k][0], x)) + '</option>'; }).join('') + '</select>';
+  },
+  detCampo: function (id, v, det, dis) { var k = Modos.detTipo(v); return '<div id="' + id + 'W"' + (k ? '' : ' style="display:none"') + '><label class="lbl" for="' + id + '" id="' + id + 'L">' + (k ? Modos.DET[k][1] : '') + ' <span class="unidad">opcional</span></label><span id="' + id + 'H">' + Modos.detSelect(id, v, det, dis) + '</span></div>'; },
+  detRefrescar: function (id, v, det) { var w = U.$(id + 'W'); if (!w) return; var k = Modos.detTipo(v); w.style.display = k ? '' : 'none'; if (!k) return; U.$(id + 'L').innerHTML = Modos.DET[k][1] + ' <span class="unidad">opcional</span>'; U.$(id + 'H').innerHTML = Modos.detSelect(id, v, det || ''); },
+  detLeer: function (id) { var e = U.$(id), w = U.$(id + 'W'); return e && w && w.style.display !== 'none' ? U.trim(e.value) : ''; },
+  tag: function (p) {
+    var m = Modos.de(p), dt = p && p.modoDet ? ' · ' + U.esc(p.modoDet) : '';
+    if (m) return '<span class="tag-ret tag-' + m.toLowerCase() + '">' + Modos.N[m] + dt + '</span>';
+    if (Modos.esReparto(p)) return '<span class="tag-ret tag-reparto">REPARTO PROPIO' + dt + '</span>';
+    return p && p.courier ? '<span class="tag-cou">' + U.esc(p.courier) + '</span>' : '';
+  },
+  texto: function (p) { var m = Modos.de(p); if (m) return Modos.N[m] + (p.modoDet ? ' · ' + p.modoDet : ''); if (Modos.esReparto(p)) return 'REPARTO PROPIO' + (p.modoDet ? ' · ' + p.modoDet : ''); return p && p.courier ? p.courier : ''; }
 };
 
 var Pedidos = {
@@ -2638,6 +2686,10 @@ var Pedidos = {
     if (p.modo !== undefined) { var md = Modos.valido(p.modo); if (md) { x.modo = md; x.retiro = true; } else { delete x.modo; delete x.retiro; delete x.modoObs; } }
     else if (p.retiro !== undefined) { if (p.retiro) { x.retiro = true; if (!x.modo) x.modo = 'RETIRO'; } else { delete x.retiro; delete x.modo; delete x.modoObs; } }
     if (p.modoObs !== undefined && x.retiro) { var mo = U.trim(p.modoObs); if (mo) x.modoObs = mo; else delete x.modoObs; }
+    if (p.courier !== undefined) { var cc = U.norm(p.courier || ''); x.courier = cc ? (Listas.canon('COURIER', cc) || cc) : ''; }
+    if (p.modoDet !== undefined) x.modoDet = U.trim(p.modoDet || '');
+    if (p.porPagar !== undefined) x.porPagar = !!p.porPagar;
+    if (x.retiro) x.porPagar = false;
     x.actualizado = ahora;
     SyncReg.marcar(x);
     Pedidos.guardar();
@@ -2658,6 +2710,28 @@ var Pedidos = {
     if (Modos.de(x) === m && (!m || x.modo === m)) return { ok: true, pedido: x };
     if (m) { x.modo = m; x.retiro = true; } else { delete x.modo; delete x.retiro; delete x.modoObs; }
     x.actualizado = new Date().toISOString(); SyncReg.marcar(x); Pedidos.guardar();
+    return { ok: true, pedido: x };
+  },
+  marcarEntrega: function (id, v, det) {
+    var x = Pedidos.porId(id); if (!x || x.estado === 'ELIMINADO') return { ok: false, error: 'Pedido no encontrado' };
+    var mv = Modos.parse(v), antes = Modos.parse(Modos.valor(x)).k;
+    if (mv.modo) { x.modo = mv.modo; x.retiro = true; x.porPagar = false; } else { delete x.modo; delete x.retiro; delete x.modoObs; }
+    x.courier = mv.modo ? '' : (mv.courier ? (Listas.canon('COURIER', mv.courier) || mv.courier) : '');
+    x.modoDet = Modos.DET[mv.k] ? (det === undefined ? (antes === mv.k ? x.modoDet || '' : '') : U.trim(det || '')) : '';
+    x.actualizado = new Date().toISOString(); SyncReg.marcar(x); Pedidos.guardar();
+    return { ok: true, pedido: x, mv: mv };
+  },
+  marcarPorPagar: function (id, v) {
+    var x = Pedidos.porId(id); if (!x || x.estado === 'ELIMINADO') return { ok: false, error: 'Pedido no encontrado' };
+    if (!!x.porPagar === !!v) return { ok: true, pedido: x };
+    x.porPagar = !!v; x.actualizado = new Date().toISOString(); SyncReg.marcar(x); Pedidos.guardar();
+    return { ok: true, pedido: x };
+  },
+  marcarCourier: function (id, c) {
+    var x = Pedidos.porId(id); if (!x || x.estado === 'ELIMINADO') return { ok: false, error: 'Pedido no encontrado' };
+    c = U.norm(c || ''); c = c ? (Listas.canon('COURIER', c) || c) : '';
+    if ((x.courier || '') === c) return { ok: true, pedido: x };
+    x.courier = c; x.actualizado = new Date().toISOString(); SyncReg.marcar(x); Pedidos.guardar();
     return { ok: true, pedido: x };
   },
   identidadDoc: function (p) {
@@ -2846,8 +2920,8 @@ var Pag = {
 };
 var ESTADOS_SISTEMA = ['RECIBIDO', 'EN PREPARACIÓN', 'CUBICADO', 'ENVIADO', 'ENTREGADO', 'CANCELADO'], ESTADOS_COLA = ['EN PREPARACIÓN', 'CUBICADO', 'ENVIADO', 'ENTREGADO', 'CANCELADO'];
 var Listas = {
-  ORDEN: ['TIPO_DOC', 'CANAL', 'TIPO_PEDIDO', 'ESTADO', 'COURIER'],
-  NOMBRES: { TIPO_DOC: 'Tipos de documento', CANAL: 'Canales (origen del pedido)', TIPO_PEDIDO: 'Tipos de pedido', ESTADO: 'Etapas / estados del pedido', COURIER: 'Couriers' },
+  ORDEN: ['TIPO_DOC', 'CANAL', 'TIPO_PEDIDO', 'ESTADO', 'COURIER', 'TIENDA', 'VEHICULO'],
+  NOMBRES: { TIPO_DOC: 'Tipos de documento', CANAL: 'Canales (origen del pedido)', TIPO_PEDIDO: 'Tipos de pedido', ESTADO: 'Etapas / estados del pedido', COURIER: 'Couriers', TIENDA: 'Tiendas (entrega en tienda)', VEHICULO: 'Vehículos (reparto propio)' },
   defecto: function (l) {
     var c = DB.cfg || {}, m = function (a) { return U.map(a, function (v) { return { v: v, e: '', ab: '', on: true, sis: false }; }); };
     if (l === 'TIPO_DOC') return U.map(U.esArray(c.tiposDoc) && c.tiposDoc.length ? c.tiposDoc : TiposDoc.defecto(), function (t) { return { v: t.n, e: '', ab: t.ab, on: t.on !== false, sis: false }; });
@@ -3058,7 +3132,7 @@ var EnvioDatos = {
     var inicial = op.inicial || EnvioDatos.comparable(p && p.envio);
     var docTxt = p ? (p.tipoDocumento ? p.tipoDocumento + ' ' + (p.numeroDocumento || 'sin número') : 'sin documento') : ((ref.tipoDocumento || '') + ' ' + (ref.numeroDocumento || 'sin número'));
     var html = '<div class="muted">Orden <b>' + U.esc(orden) + '</b> · ' + U.esc(docTxt) + (p ? '' : ' · <b>se registrará como pedido</b>') + '</div>' +
-      (p ? EnvioDatos.selRetiro('', false) : '') +
+      (p ? EnvioDatos.selRetiro(Modos.valor(p), false, p.modoDet) + '<label class="chk ed-pp"><input type="checkbox" id="edPP"' + (p.porPagar ? ' checked' : '') + '> <b>ENVÍO POR PAGAR</b> <span class="muted">· el flete lo paga el destinatario al recibir</span></label>' : '') +
       (bloqueado ? '<div class="msg ed-guardado">Datos de envío guardados' + (env.act ? ' el ' + U.esc(U.fechaCL(U.fechaISO(new Date(env.act))) + ' ' + U.hora(new Date(env.act))) : '') + (env.usuario ? ' por ' + U.esc(env.usuario) : '') + '. Para modificarlos pulse <b>EDITAR</b>.</div>' : '<div class="muted">Todos los campos son opcionales. La extensión los traspasa al formulario de Correos.</div>' + Pestanas.aviso(refP, 'La orden ' + orden)) +
       (man && man.length ? '<div class="aviso amar" style="font-size:13px">Este documento ya está en el manifiesto de ' + U.esc(man.join(', ')) + '. Si cambia la dirección, reimprímalo.</div>' : '') +
       '<div class="btns" style="margin-top:8px"><button type="button" class="btn btn-ok btn-sm" data-tab="ed">DESTINATARIO</button><button type="button" class="btn btn-sec btn-sm" data-tab="er">REMITENTE</button></div>' +
@@ -3107,7 +3181,16 @@ var EnvioDatos = {
       if (bloqueado) U.each(U.qa(host, '#edPanel input, #edPanel select, #edPanel textarea, #erPanel input, #erPanel select'), function (el) { el.disabled = true; el.removeAttribute('placeholder'); });
       else Pestanas.edita(refP, 'La orden ' + orden);
       var selR = U.$('edModo');
-      if (selR) selR.onchange = function () { if (!selR.value) return; var r = Pedidos.marcarModo(p.id, selR.value); if (r.ok && Sync.modo() !== 'local') Sync.programar(300); EnvioDatos.abrirRetiro(ref, Pedidos.porId(p.id), alGuardar, man); };
+      var cpp = U.$('edPP');
+      if (cpp && p) cpp.onchange = function () { var r = Pedidos.marcarPorPagar(p.id, cpp.checked); if (r.ok) { if (Sync.modo() !== 'local') Sync.programar(300); UI.toast(cpp.checked ? 'Marcado como envío POR PAGAR' : 'Quitada la marca POR PAGAR', 'ok'); } };
+      var guardaEnt = function (det) { var r = Pedidos.marcarEntrega(p.id, selR.value, det); if (r.ok && Sync.modo() !== 'local') Sync.programar(300); return r; };
+      if (selR && p) selR.onchange = function () {
+        var mv = Modos.parse(selR.value);
+        if (mv.modo) { guardaEnt(''); EnvioDatos.abrirRetiro(ref, Pedidos.porId(p.id), alGuardar, man); return; }
+        Modos.detRefrescar('edDet', selR.value, '');
+        var r = guardaEnt(''); if (r.ok) UI.toast('Entrega: ' + (Modos.texto(r.pedido) || 'courier por definir'), 'ok');
+      };
+      if (p) host.addEventListener('change', function (e) { if (e.target && e.target.id === 'edDet' && selR) { var r = guardaEnt(Modos.detLeer('edDet')); if (r.ok) UI.toast('Entrega: ' + Modos.texto(r.pedido), 'ok'); } });
       host.onclick = function (e) {
         var t = U.cerca(e.target, 'data-tab', host);
         if (!t) return;
@@ -3118,7 +3201,7 @@ var EnvioDatos = {
       host.onchange = function (e) { if (e.target.id === 'edRemDef') U.$('edRemCampos').style.display = e.target.checked ? 'none' : ''; };
     } });
   },
-  selRetiro: function (m, dis) { return '<div class="ed-ret"><label class="lbl" for="edModo">MODALIDAD DE ENTREGA</label>' + Modos.select('edModo', m || '', dis) + '</div>'; },
+  selRetiro: function (m, dis, det) { return '<div class="ed-ret"><label class="lbl" for="edModo">MODALIDAD DE ENVÍO / COURIER</label>' + Modos.select('edModo', m || '', dis) + Modos.detCampo('edDet', m || '', det || '', dis) + '</div>'; },
   bultosEntrega: function (p, ref) {
     var ks = {}, id = p ? p.id : '';
     if (p) ks[OT.docKey(p.numero, p.tipoDocumento, p.numeroDocumento)] = 1;
@@ -3145,7 +3228,7 @@ var EnvioDatos = {
     var nom = rd.nombre || (hecho ? '' : dest.nombre || ''), rut = rd.rut || (hecho ? '' : dest.rut || ''), tel = rd.telefono || (hecho ? '' : dest.telefono || '');
     var estBul = hecho ? (bs.entregados.length ? bs.entregados.length + ' bulto(s) cerrados como ENTREGADO, en el histórico de cubicación.' : '') :
       (bs.libres.length ? '<b>' + bs.libres.length + ' bulto(s)</b> de cubicación pasan a ENTREGADO y salen de pendientes y de packing.' : 'No hay bultos pendientes en cubicación para esta orden.');
-    var html = '<div class="muted">Orden <b>' + U.esc(orden) + '</b> · ' + U.esc(docTxt) + (p ? '' : ' · <b>se registrará como pedido</b>') + '</div>' + EnvioDatos.selRetiro(modo, hecho) +
+    var html = '<div class="muted">Orden <b>' + U.esc(orden) + '</b> · ' + U.esc(docTxt) + (p ? '' : ' · <b>se registrará como pedido</b>') + '</div>' + EnvioDatos.selRetiro(modo, hecho, p && p.modoDet) +
       '<label class="lbl" for="erMod" id="erModL">' + Modos.OBS[modo] + '</label><input id="erMod" class="inp sm" maxlength="300" autocomplete="off" placeholder="' + U.esc(Modos.PH[modo]) + '" value="' + U.esc((p && p.modoObs) || '') + '">' +
       (hecho ? '<div class="msg ed-guardado">' + U.esc(Modos.N[modo]) + ': entrega registrada el ' + U.esc(fh(rd.fecha)) + (rd.usuario ? ' por ' + U.esc(rd.usuario) : '') + '. El pedido quedó <b>ENTREGADO</b> y su flujo está cerrado.</div>' : Pestanas.aviso(refP, 'La orden ' + orden)) +
       '<div class="cf-tit ed-rtit">QUIÉN RECIBE O RETIRA</div>' +
@@ -3177,7 +3260,7 @@ var EnvioDatos = {
       var x = pedido(); if (!x) return;
       var ahora = new Date().toISOString(), o = { nombre: d.nombre, rut: d.rut ? Rut.canon(d.rut) : '', telefono: d.telefono, obs: d.obs, fecha: cerrar ? ahora : '', usuario: cerrar ? (DB.cfg.operador || '') : '' };
       if (!o.nombre && !o.rut && !o.telefono && !o.obs && !o.fecha) delete x.retiroDatos; else x.retiroDatos = o;
-      x.retiro = true; x.modo = modo;
+      x.retiro = true; x.modo = modo; x.courier = ''; x.porPagar = false; x.modoDet = Modos.DET[modo] ? Modos.detLeer('edDet') : '';
       if (d.modoObs) x.modoObs = d.modoObs; else delete x.modoObs;
       var n = 0;
       if (cerrar) {
@@ -3211,8 +3294,9 @@ var EnvioDatos = {
       else Pestanas.edita(refP, 'La orden ' + orden);
       var selR = U.$('edModo');
       if (selR) selR.onchange = function () {
-        if (selR.value) { modo = selR.value; U.$('erModL').textContent = Modos.OBS[modo]; U.$('erMod').placeholder = Modos.PH[modo]; return; }
-        if (p) { var r = Pedidos.marcarModo(p.id, ''); if (r.ok && Sync.modo() !== 'local') Sync.programar(300); }
+        var mv = Modos.parse(selR.value);
+        if (mv.modo) { modo = mv.modo; U.$('erModL').textContent = Modos.OBS[modo]; U.$('erMod').placeholder = Modos.PH[modo]; Modos.detRefrescar('edDet', selR.value, ''); return; }
+        if (p) { var r = Pedidos.marcarEntrega(p.id, selR.value, ''); if (r.ok && Sync.modo() !== 'local') Sync.programar(300); }
         EnvioDatos.abrir(p ? { pedidoId: p.id } : ref, alGuardar, man, { envio: true });
       };
     } });
@@ -4448,6 +4532,14 @@ var CotERP = {
   rango: function (conf) { return conf >= 85 ? 0.05 : (conf >= 70 ? 0.12 : 0.25); }
 };
 
+var Desc = {
+  DEF: { 'CORREOS DE CHILE': 30 },
+  mapa: function () { var m = DB.cfg.descCourier; return m && typeof m === 'object' && !U.esArray(m) ? m : Desc.DEF; },
+  pct: function (c) { var v = Number(Desc.mapa()[U.norm(c || '')]); return v > 0 && v <= 90 ? v : 0; },
+  neto: function (c, total) { var p = Desc.pct(c); return p && total > 0 ? Math.round(total * (1 - p / 100)) : total; },
+  fijar: function (c, p) { var m = U.clone(Desc.mapa()); m[U.norm(c)] = Number(p) > 0 ? Number(p) : 0; DB.cfg.descCourier = m; DB.guardarCfg(); if (typeof Compartida !== 'undefined' && Compartida.activo()) Compartida.subir(function () {}); },
+  pctTxt: function (c) { var p = Desc.pct(c); return p ? U.fx(p, p % 1 ? 1 : 0).replace('.', ',') + ' %' : ''; }
+};
 var CotCorreos = {
   COURIER: 'CORREOS DE CHILE',
   FUENTE: 'Resolución Exenta N° 66/2025 de Correos de Chile (Diario Oficial, 01-10-2025)',
@@ -4456,7 +4548,8 @@ var CotCorreos = {
   CANAL: { WEB: 'Web / contrato empresa', SUCURSAL: 'Mostrador en sucursal' },
   RED: { ARRIBA: 'Kilo adicional completo (hacia arriba)', MEDIO: 'Medio kilo hacia arriba', EXACTO: 'Proporcional, sin redondeo' },
   DEF: {
-    activo: true, canal: 'WEB', servicio: 'PAQUETE', fv: 4000, red: 'ARRIBA', maxKg: 50, maxLado: 200, maxSuma: 300, aereoLado: 100,
+    activo: true, canal: 'WEB', servicio: 'EXPRESS', fv: 4000, red: 'ARRIBA', maxKg: 50, maxLado: 200, maxSuma: 300, aereoLado: 100, volLado: 70,
+    recargos: [['PAINE', 20], ['MELIPILLA', 20], ['PENCO', 10], ['CORONEL', 10], ['VILLARRICA', 10], ['NAVIDAD', 10], ['TREHUACO', 10], ['TREGUACO', 10]],
     lejos: ['ARICA Y PARINACOTA', 'TARAPACÁ', 'ANTOFAGASTA', 'AYSÉN', 'MAGALLANES'], intra: [],
     t: [
       ['PAQUETE', 'DOMICILIO', 'INTRA', 5420, 9900, 15110, 2290, 0], ['PAQUETE', 'DOMICILIO', 'CERCA', 5420, 9900, 15110, 2290, 0], ['PAQUETE', 'DOMICILIO', 'LEJOS', 5420, 9900, 15110, 2290, 1],
@@ -4475,7 +4568,26 @@ var CotCorreos = {
     if (!U.esArray(o.t) || !o.t.length) o.t = U.clone(d.t);
     if (!U.esArray(o.lejos)) o.lejos = U.clone(d.lejos);
     if (!U.esArray(o.intra)) o.intra = [];
+    o.volLado = Number(o.volLado) >= 0 ? Number(o.volLado) : 70;
+    if (!U.esArray(o.recargos)) o.recargos = U.clone(d.recargos);
     return o;
+  },
+  recargo: function (comuna, c) {
+    var k = U.sinAcentos(U.norm(comuna || '')), r = k ? U.find((c || CotCorreos.cfg()).recargos, function (x) { return U.sinAcentos(U.norm(x[0])) === k; }) : null;
+    return r ? Number(r[1]) || 0 : 0;
+  },
+  recargosTxt: function (l) { return U.map(l || [], function (x) { return x[0] + ' ' + CotCorreos.n(x[1], x[1] % 1 ? 1 : 0) + '%'; }).join(', '); },
+  recargosLeer: function (t) {
+    var out = [], err = [];
+    U.each(String(t || '').split(/[,;\n]+/), function (x) {
+      x = U.trim(x); if (!x) return;
+      var m = x.match(/^(.+?)\s*[=:]?\s*(\d+(?:[.,]\d+)?)\s*%?$/);
+      if (!m || !U.trim(m[1])) { err.push(x); return; }
+      var p = Number(m[2].replace(',', '.'));
+      if (!(p >= 0 && p <= 200)) { err.push(x); return; }
+      out.push([U.norm(m[1]), p]);
+    });
+    return { l: out, err: err };
   },
   guardar: function (c) { DB.cfg.correosTab = c; DB.guardarCfg(); if (typeof Compartida !== 'undefined' && Compartida.activo()) Compartida.subir(function () {}); },
   activo: function () { return CotCorreos.cfg().activo !== false; },
@@ -4502,21 +4614,25 @@ var CotCorreos = {
   },
   bulto: function (b, c, canal, aereo) {
     var a = Number(b.ancho) || 0, al = Number(b.alto) || 0, la = Number(b.largo) || 0, real = Number(b.peso) || 0, ls = [a, al, la].sort(function (x, y) { return x - y; });
-    var vol = a * al * la / c.fv, kg = canal === 'SUCURSAL' ? real : Math.max(real, vol), no = '';
+    var vol = a * al * la / c.fv, usaVol = canal !== 'SUCURSAL' && !(c.volLado > 0 && ls[2] < c.volLado), kg = usaVol ? Math.max(real, vol) : real, no = '';
+    var ex = '';
     if (!(real > 0) || !(ls[0] > 0)) no = 'faltan medidas o peso';
-    else if (c.maxKg && real > c.maxKg) no = 'pesa más de ' + c.maxKg + ' kg';
-    else if (c.maxLado && ls[2] > c.maxLado) no = 'un lado supera ' + c.maxLado + ' cm';
-    else if (c.maxSuma && a + al + la > c.maxSuma) no = 'la suma de lados supera ' + c.maxSuma + ' cm';
-    else if (aereo && c.aereoLado && ls[2] > c.aereoLado) no = 'destino aéreo: un lado supera ' + c.aereoLado + ' cm';
-    return { real: real, vol: Math.round(vol * 100) / 100, kg: Math.round(kg * 100) / 100, dom: vol > real ? 'vol' : 'real', usaVol: canal !== 'SUCURSAL', sd: false, no: no };
+    else if (c.maxKg && real > c.maxKg) ex = 'pesa más de ' + c.maxKg + ' kg';
+    else if (c.maxLado && ls[2] > c.maxLado) ex = 'un lado supera ' + c.maxLado + ' cm';
+    else if (c.maxSuma && a + al + la > c.maxSuma) ex = 'la suma de lados supera ' + c.maxSuma + ' cm';
+    return { real: real, vol: Math.round(vol * 100) / 100, kg: Math.round(kg * 100) / 100, dom: usaVol && vol > real ? 'vol' : 'real', usaVol: usaVol, lado: ls[2], sd: false, no: no, ex: ex };
   },
   calcular: function (op, dest, ori, base) {
     var c = CotCorreos.cfg(), canal = CotCorreos.CANAL[op.canal] ? op.canal : c.canal, mod = op.modalidad === 'SUCURSAL' ? 'SUCURSAL' : 'DOMICILIO', z = CotCorreos.zona(dest, ori, c);
-    var ps = U.map(op.bultos, function (b) { return CotCorreos.bulto(b, c, canal, z === 'LEJOS'); }), tr = 0, tv = 0, tk = 0;
+    var ps = U.map(op.bultos, function (b) { return CotCorreos.bulto(b, c, canal, false); }), tr = 0, tv = 0, tk = 0;
+    var aerNo = z === 'LEJOS' && c.aereoLado ? U.find(ps, function (x) { return !x.no && x.lado > c.aereoLado; }) : null;
     U.each(ps, function (x) { tr += x.real; tv += x.vol; tk += x.kg; });
-    var pesos = { factor: c.fv, fOk: true, soloFis: canal === 'SUCURSAL', bultos: ps, real: Math.round(tr * 100) / 100, vol: Math.round(tv * 100) / 100, kg: Math.round(tk * 100) / 100 };
-    var p = U.assign(U.clone(base.p), { cobro: 'BULTO', fv: c.fv, volDesde: 0, sucFisico: true, fuente: CotCorreos.FUENTE, desde: '2025-10-01', hasta: '' });
+    var pesos = { factor: c.fv, fOk: true, soloFis: canal === 'SUCURSAL', volLado: canal === 'SUCURSAL' ? 0 : c.volLado, bultos: ps, real: Math.round(tr * 100) / 100, vol: Math.round(tv * 100) / 100, kg: Math.round(tk * 100) / 100 };
+    var rcg = CotCorreos.recargo(dest.comuna, c);
+    var p = U.assign(U.clone(base.p), { cobro: 'BULTO', fv: c.fv, volDesde: canal === 'SUCURSAL' ? 0 : c.volLado, sucFisico: true, fuente: CotCorreos.FUENTE, desde: '2025-10-01', hasta: '' });
     var b0 = U.assign(U.clone(base), { p: p, pesos: pesos, kg: pesos.kg, avisos: [], canal: canal, zona: z, modalidad: mod });
+    var exC = U.filter(ps, function (x) { return !!x.ex; });
+    if (exC.length) b0.excede = U.map(exC, function (x) { return 'bulto ' + (ps.indexOf(x) + 1) + ': ' + x.ex; }).join('; ');
     var noAd = U.find(ps, function (x) { return !!x.no; });
     if (noAd) return [U.assign(b0, { servicio: '', estado: 'NO_ADMITE', total: 0, motivo: 'Bulto ' + (ps.indexOf(noAd) + 1) + ': ' + noAd.no })];
     if (!z) return [U.assign(b0, { servicio: '', estado: 'SIN_DESTINO', total: 0, motivo: 'indique la comuna o región de destino' })];
@@ -4525,11 +4641,14 @@ var CotCorreos = {
       var f = CotCorreos.fila(c, s, mod, z);
       if (!f) return;
       var total = 0, trs = [];
-      U.each(ps, function (x) { var t = CotCorreos.tramo(f, x.kg, c.red); total += t.monto; trs.push(t.txt); });
-      var r = U.assign(U.clone(b0), { serv: s, servicio: (s + ' ' + mod).toUpperCase(), fuente: 'CORREOS', estado: 'CORREOS', total: total, sub: total, d: { flete: total }, plazo: null, avisos: [], tramos: trs, publicada: !!f[7] });
+      var tb = 0;
+      U.each(ps, function (x) { var t = CotCorreos.tramo(f, x.kg, c.red), mo = rcg ? Math.round(t.monto * (1 + rcg / 100) / 10) * 10 : t.monto; tb += t.monto; total += mo; trs.push(t.txt); });
+      var dd = rcg ? { flete: tb, zona: total - tb } : { flete: total };
+      var r = U.assign(U.clone(b0), { serv: s, servicio: (s + ' ' + mod).toUpperCase(), fuente: 'CORREOS', estado: 'CORREOS', total: total, sub: total, d: dd, recargoComuna: rcg, plazo: null, avisos: [], tramos: trs, publicada: !!f[7] });
       r.p = p; r.pesos = pesos;
-      r.nota = CotCorreos.SERV[s] + ' ' + mod.toLowerCase() + ' · zona ' + z.toLowerCase() + ' · canal ' + CotCorreos.CANAL[canal].toLowerCase() + ' · tramo ' + trs.join(' / ') + ' · valores exentos de IVA';
+      r.nota = CotCorreos.SERV[s] + ' ' + mod.toLowerCase() + ' · zona ' + z.toLowerCase() + ' · canal ' + CotCorreos.CANAL[canal].toLowerCase() + ' · tramo ' + trs.join(' / ') + (rcg ? ' · recargo de comuna ' + CotCorreos.n(rcg, rcg % 1 ? 1 : 0) + ' %' : '') + (canal !== 'SUCURSAL' && c.volLado > 0 ? ' · volumétrico solo si el lado mayor ≥ ' + c.volLado + ' cm' : '') + ' · valores exentos de IVA';
       r.conf = f[7] ? 88 : 62;
+      if (s === 'EXPRESS' && aerNo) { r.avisos.push('Express a zona lejos va por avión: el bulto ' + (ps.indexOf(aerNo) + 1) + ' tiene un lado de ' + aerNo.lado + ' cm (estándar máx. ' + c.aereoLado + ' cm). Confirme el acuerdo con Correos o use Paquete.'); r.conf = Math.max(35, r.conf - 20); }
       if (!f[7]) r.avisos.push('Tarifa de zona ' + z.toLowerCase() + ' no publicada en la resolución: se usa la cargada en Datos → Cotizador (precargada con la zona lejos). Confírmela con un cobro real.');
       if (op.porPagar) r.avisos.push('Por pagar: la tabla de Correos no lo incluye.');
       if (op.retiro) r.avisos.push('Retiro en bodega: la tabla de Correos no lo incluye.');
@@ -4559,6 +4678,10 @@ var CotCorreos = {
       '<label class="chk"><input type="checkbox" id="ccoAct"' + (c.activo !== false ? ' checked' : '') + '> Usar la tabla oficial para Correos</label>' +
       '<div class="fila"><div class="c"><label class="lbl" for="ccoCanal">CANAL POR DEFECTO</label>' + sel('ccoCanal', CotCorreos.CANAL, c.canal) + '</div><div class="c"><label class="lbl" for="ccoFv">DIVISOR VOLUMÉTRICO</label><input id="ccoFv" class="inp sm" type="number" min="1000" max="10000" step="1" value="' + c.fv + '"></div></div>' +
       '<div class="muted">Web o contrato empresa: se cobra el mayor entre peso físico y volumétrico (largo × ancho × alto / divisor). Mostrador en sucursal: solo el peso físico.</div>' +
+      '<div class="fila"><div class="c"><label class="lbl" for="ccoVolLado">VOLUMÉTRICO SOLO SI EL LADO MAYOR ≥ cm <span class="unidad">0 = siempre</span></label><input id="ccoVolLado" class="inp sm" type="number" min="0" max="300" step="1" value="' + c.volLado + '"></div></div>' +
+      '<div class="muted">Con los cobros reales de Correos (sucursal Chillán, 09-12-2026) el volumétrico solo se aplicó a bultos con un lado de 75 cm o más; con lados de hasta 65 cm cobró el peso físico.</div>' +
+      '<label class="lbl" for="ccoRecargos">RECARGO POR COMUNA DE DESTINO <span class="unidad">comuna y %, separados por coma</span></label><input id="ccoRecargos" class="inp sm" value="' + U.esc(CotCorreos.recargosTxt(c.recargos)) + '" placeholder="PAINE 20%, PENCO 10%">' +
+      '<div class="muted">Se suma al valor de cada bulto y se redondea a la decena. Los precargados salen de los cobros reales del 09-12-2026; agregue o corrija comunas con nuevos comprobantes.</div>' +
       '<div class="fila"><div class="c"><label class="lbl" for="ccoRed">REDONDEO DEL KILO ADICIONAL</label>' + sel('ccoRed', CotCorreos.RED, c.red) + '</div><div class="c"><label class="lbl" for="ccoServ">SERVICIO DEL VALOR REFERENCIAL</label>' + sel('ccoServ', CotCorreos.SERV, c.servicio) + '</div></div>' +
       '<label class="lbl" for="ccoLejos">REGIONES ZONA LEJOS / DESTINO AÉREO</label><input id="ccoLejos" class="inp sm" value="' + U.esc(c.lejos.join(', ')) + '">' +
       '<label class="lbl" for="ccoIntra">REGIONES ZONA INTRA <span class="unidad">vacío = la región del remitente</span></label><input id="ccoIntra" class="inp sm" value="' + U.esc(c.intra.join(', ')) + '">' +
@@ -4573,7 +4696,7 @@ var CotCorreos = {
     var c = CotCorreos.cfg(), n = function (id, d) { var v = Number(U.$(id).value); return v >= 0 && U.trim(U.$(id).value) !== '' ? v : d; };
     var regs = function (t) { var r = []; U.each(String(t || '').split(/[,;\n]+/), function (x) { var g = Geo.region(x); if (g && r.indexOf(g) < 0) r.push(g); }); return r; };
     var o = { activo: U.$('ccoAct').checked, canal: U.$('ccoCanal').value, servicio: U.$('ccoServ').value, fv: n('ccoFv', 4000) || 4000, red: U.$('ccoRed').value, lejos: regs(U.$('ccoLejos').value), intra: regs(U.$('ccoIntra').value),
-      maxKg: n('ccoKg', 50), maxLado: n('ccoLado', 200), maxSuma: n('ccoSuma', 300), aereoLado: n('ccoAereo', 100), t: U.clone(c.t) };
+      maxKg: n('ccoKg', 50), maxLado: n('ccoLado', 200), maxSuma: n('ccoSuma', 300), aereoLado: n('ccoAereo', 100), volLado: n('ccoVolLado', 70), recargos: CotCorreos.recargosLeer(U.$('ccoRecargos') ? U.$('ccoRecargos').value : CotCorreos.recargosTxt(c.recargos)).l, t: U.clone(c.t) };
     U.each(U.qa(U.$('ccoTab'), 'tr[data-i]'), function (tr) { var i = Number(tr.getAttribute('data-i')); U.each(U.qa(tr, '.cco-n'), function (inp) { o.t[i][Number(inp.getAttribute('data-j'))] = Math.max(0, Math.round(Number(inp.value) || 0)); }); });
     return o;
   },
@@ -4585,9 +4708,12 @@ var CotCorreos = {
     var N = CotCorreos.n, det = ['Peso físico: ' + N(bb.real, 2) + ' kg', 'Peso volumétrico: ' + N(bb.vol, 2) + ' kg (÷' + r.pesos.factor + ')', 'Peso cobrado: ' + N(bb.kg != null ? bb.kg : r.kg, 2) + ' kg'];
     if (r.fuente === 'CORREOS') det.push('Zona: ' + r.zona.toLowerCase(), 'Canal: ' + CotCorreos.CANAL[r.canal].toLowerCase(), 'Entrega: ' + r.modalidad.toLowerCase(), 'Servicio: ' + r.servicio.toLowerCase(), 'Tramo: ' + (r.tramos || []).join(' / '));
     else det.push('Servicio: ' + (r.servicio || '-').toLowerCase(), 'Fuente: ' + (r.fuente === 'ERP' ? 'fórmula del ERP' : 'tarifa cargada'));
+    var dp = Desc.pct(r.courier || DB.cfg.courierRef || CotCorreos.COURIER);
+    if (dp) det.push('Valor normal: ' + U.clp(r.total), 'Con descuento de convenio ' + Desc.pctTxt(r.courier || DB.cfg.courierRef || CotCorreos.COURIER) + ': ' + U.clp(Desc.neto(r.courier || DB.cfg.courierRef || CotCorreos.COURIER, r.total)));
+    if (r.recargoComuna) det.push('Recargo de comuna: ' + CotCorreos.n(r.recargoComuna, r.recargoComuna % 1 ? 1 : 0) + ' %');
     det.push('Valor referencial: el precio final lo fija la medición de Correos.');
     var mod = r.fuente === 'CORREOS' ? (r.modalidad === 'SUCURSAL' ? 'Sucursal' : 'Domicilio') : (r.servicio || '');
-    return '<span class="envref" tabindex="0" role="button" data-envref="1" title="' + U.esc(det.join('\n')) + '">Envío ref. ' + U.esc(nom) + ' · ' + U.esc(mod) + ' · ' + N(vol ? bb.vol : bb.real, 1) + ' kg ' + (vol ? 'vol.' : 'reales') + ' · ≈ ' + U.clp(r.total) + '<span class="envdet">' + U.map(det, function (x) { return U.esc(x); }).join('<br>') + '</span></span>';
+    return '<span class="envref" tabindex="0" role="button" data-envref="1" title="' + U.esc(det.join('\n')) + '">Envío ref. ' + U.esc(nom) + ' · ' + U.esc(mod) + ' · ' + N(vol ? bb.vol : bb.real, 1) + ' kg ' + (vol ? 'vol.' : 'reales') + ' · ≈ ' + U.clp(r.total) + (dp ? ' <b class="envdesc">· ' + U.clp(Desc.neto(r.courier || DB.cfg.courierRef || CotCorreos.COURIER, r.total)) + ' c/desc.</b>' : '') + '<span class="envdet">' + U.map(det, function (x) { return U.esc(x); }).join('<br>') + '</span></span>';
   }
 };
 
@@ -4678,12 +4804,13 @@ var Cotizador = {
     U.each(bultos, function (b) {
       var a = Number(b.ancho) || 0, al = Number(b.alto) || 0, la = Number(b.largo) || 0, real = Number(b.peso) || 0, ls = [a, al, la].sort(function (x, y) { return x - y; }), maxL = ls[2], suma = a + al + la;
       var usa = !soloFis && (!p.volDesde || maxL > p.volDesde), vol = usa ? a * al * la / f : 0, base = Math.max(real, vol, p.min), kg = Cotizador.redondear(base, p.red), no = '';
-      if (p.maxKg && real > p.maxKg) no = 'pesa más de ' + p.maxKg + ' kg';
-      else if (p.maxLado && maxL > p.maxLado) no = 'un lado supera ' + p.maxLado + ' cm';
-      else if (p.maxSuma && suma > p.maxSuma) no = 'la suma de lados supera ' + p.maxSuma + ' cm';
+      var ex = '';
+      if (p.maxKg && real > p.maxKg) ex = 'pesa más de ' + p.maxKg + ' kg';
+      else if (p.maxLado && maxL > p.maxLado) ex = 'un lado supera ' + p.maxLado + ' cm';
+      else if (p.maxSuma && suma > p.maxSuma) ex = 'la suma de lados supera ' + p.maxSuma + ' cm';
       var sd = (p.sdKg > 0 && real > p.sdKg) || (!!sdLim && (ls[0] > sdLim[0] || ls[1] > sdLim[1] || ls[2] > sdLim[2]));
       tr += real; tv += vol; tb += Math.max(real, vol);
-      l.push({ real: real, vol: Math.round(vol * 100) / 100, kg: kg, dom: vol > real ? 'vol' : 'real', usaVol: usa, sd: sd && (p.sdCargo > 0), no: no });
+      l.push({ real: real, vol: Math.round(vol * 100) / 100, kg: kg, dom: vol > real ? 'vol' : 'real', usaVol: usa, sd: sd && (p.sdCargo > 0), no: no, ex: ex });
     });
     var kgEnv = Cotizador.redondear(Math.max(tb, p.min), p.red), kgSum = 0;
     U.each(l, function (x) { kgSum += x.kg; });
@@ -4713,6 +4840,8 @@ var Cotizador = {
     U.each(Cotizador.couriers(), function (c) {
       var p = c.p, cal = Cotizador.cal[c.v] || null, ps = Cotizador.pesos(op.bultos, p, { modalidad: mod }), ts = Cotizador.tarifas(c.v);
       var base = { courier: c.v, nombre: c.n, p: p, pesos: ps, kg: ps.kg, url: p.url || p.urlErp, avisos: [], conf: 0, fuente: '' };
+      var exG = U.filter(ps.bultos, function (x) { return !!x.ex; });
+      if (exG.length) base.excede = U.map(exG, function (x) { return 'bulto ' + (ps.bultos.indexOf(x) + 1) + ': ' + x.ex; }).join('; ');
       var noAd = U.find(ps.bultos, function (x) { return !!x.no; });
       if (noAd) { out.push(U.assign(base, { servicio: '', estado: 'NO_ADMITE', total: 0, motivo: 'Bulto ' + (U.map(ps.bultos, function (x) { return x.no; }).indexOf(noAd.no) + 1) + ': ' + noAd.no })); return; }
       var hechos = 0, motivoRef = '';
@@ -4767,6 +4896,7 @@ var Cotizador = {
       if (CotRef.INTERNO.test(c.v)) { out.push(U.assign(base, { servicio: '', estado: 'INTERNO', total: 0, motivo: 'servicio propio: cargue su costo como tarifa en Datos' })); return; }
       out.push(U.assign(base, { servicio: '', estado: 'SIN_TARIFA', total: 0, motivo: (motivoRef ? motivoRef + '; ' : '') + 'sin tarifa cargada ni tarifa en el ERP: cárguela en Datos → Cotizador o consulte en el sitio del courier' }));
     });
+    U.each(out, function (x) { if (!x.excede || !(x.total > 0) || x._ex) return; x._ex = 1; x.avisos = (x.avisos || []).concat(['Fuera de las medidas o pesos estándar (' + x.excede + '): valor referencial extrapolado de la tarifa; aplica el acuerdo especial que tenga con el courier.']); x.conf = Math.max(35, (x.conf || 60) - 25); var pq = CotRef.rango(x.conf); x.min = Math.round(x.total * (1 - pq) / 10) * 10; x.max = Math.round(x.total * (1 + pq) / 10) * 10; });
     var rango = function (x) { return x.total > 0 ? (x.estado === 'OK' || x.estado === 'ERP' || x.estado === 'CORREOS' ? 0 : 1) : 2; };
     out.sort(function (a, b) { var d = rango(a) - rango(b); if (d) return d; if (a.total && b.total) return a.total - b.total; return a.nombre < b.nombre ? -1 : 1; });
     return out;
@@ -4923,7 +5053,8 @@ var CotUI = {
         var kgTxt = r.kg + ' kg cobrables' + (p.cobro === 'ENVIO' ? ' (por envío)' : ' (suma por bulto)') + ' · real ' + U.fx(r.pesos.real, 2) + (r.pesos.soloFis ? ' · en sucursal solo cuenta el peso físico' : ' · vol. ' + U.fx(r.pesos.vol, 2) + ' (factor ' + r.pesos.factor + (r.pesos.fOk ? '' : ', no confirmado') + (p.volDesde ? ', si un lado supera ' + p.volDesde + ' cm' : '') + ')') + (U.filter(r.pesos.bultos, function (x) { return x.sd; }).length ? ' · ' + U.filter(r.pesos.bultos, function (x) { return x.sd; }).length + ' bulto(s) sobredimensionado(s)' : '');
         var h = '<div class="doc"><div class="dh"><div><b style="font-size:17px">' + U.esc(r.nombre) + '</b>' + (r.servicio ? ' · ' + U.esc(r.servicio) : '') + '</div><span class="est ' + e[0] + '">' + e[1] + '</span></div>';
         var cc = r.conf >= 85 ? '#0a7d24' : (r.conf >= 70 ? '#0b4fb3' : (r.conf >= 50 ? '#9a5b00' : '#c00000'));
-        if (r.total > 0) h += '<div style="font-size:24px;font-weight:bold;margin:4px 0">' + U.clp(r.total) + ' <span class="muted" style="font-size:13px;font-weight:normal">estimado · entre ' + U.clp(r.min) + ' y ' + U.clp(r.max) + '</span></div>' +
+        if (r.total > 0) h += '<div style="font-size:24px;font-weight:bold;margin:4px 0">' + U.clp(r.total) + ' <span class="muted" style="font-size:13px;font-weight:normal">valor normal estimado · entre ' + U.clp(r.min) + ' y ' + U.clp(r.max) + '</span></div>' +
+          (Desc.pct(r.courier) ? '<div class="cot-desc" style="font-size:19px;font-weight:bold;color:#0a7d24;margin:0 0 4px">' + U.clp(Desc.neto(r.courier, r.total)) + ' <span style="font-size:13px;font-weight:normal">con descuento de convenio ' + Desc.pctTxt(r.courier) + '</span></div>' : '') +
           '<div style="margin:2px 0 4px"><span class="est" style="background:' + cc + ';color:#fff">CONFIANZA ' + r.conf + ' %</span> <span class="muted">' + (r.fuente === 'TARIFA' ? 'tarifa cargada en Datos' : (r.fuente === 'CORREOS' ? 'tabla oficial de Correos' + (r.publicada ? '' : ' · zona no publicada') : 'sin tarifa cargada: fórmula del ERP')) + '</span></div>' +
           '<div class="s">' + U.map(U.filter(Cotizador.DESGLOSE, function (k) { return r.d[k[0]] > 0; }), function (k, n) { return (n ? '+ ' : '') + k[1] + ' ' + U.clp(r.d[k[0]]); }).join(' ') + (r.plazo != null ? ' · plazo ' + (r.fuente === 'ERP' ? '≈ ' : '') + r.plazo + ' día(s) hábil(es)' : '') + (r.fuente === 'TARIFA' ? ' · tarifa por ' + (r.nivel === 3 ? 'comuna' : (r.nivel === 2 ? 'región' : 'todo Chile')) : '') + '</div>';
         h += '<div class="s">' + U.esc(kgTxt) + '</div>';
@@ -4931,7 +5062,9 @@ var CotUI = {
         else if (r.total > 0) h += '<div class="muted">Fuente: ' + U.esc(p.fuente || 'sin registrar') + (p.desde ? ' · vigente desde ' + U.esc(U.fechaCL(p.desde)) : '') + (p.hasta ? ' hasta ' + U.esc(U.fechaCL(p.hasta)) : '') + (p.verPor ? ' · cargada por ' + U.esc(p.verPor) + (p.verFecha ? ' el ' + U.esc(U.fechaCL(p.verFecha)) : '') : '') + '</div>';
         U.each(r.avisos || [], function (a) { h += '<div class="muted" style="color:#9a5b00">⚠ ' + U.esc(a) + '</div>'; });
         if (ob) { var dif = r.total > 0 ? Math.round((ob.precio - r.total) / r.total * 100) : null; h += '<div class="s" style="color:#0a7d24"><b>Precio real registrado: ' + U.clp(ob.precio) + '</b>' + (dif != null ? ' (' + (dif > 0 ? '+' : '') + dif + '% vs. estimado)' : '') + '</div>'; }
-        h += '<div class="btns">' + (r.url ? '<button class="btn btn-sec btn-sm" data-a="ctIr" data-x="' + i + '">IR AL SITIO ↗</button>' : '') + '<button class="btn btn-sec btn-sm" data-a="ctCopiar" data-x="' + i + '">COPIAR DATOS</button></div>';
+        var selV = st.docKey ? Valoriza.seleccionCub(st.docKey) : null, esSel = !!(selV && selV.c === r.courier && selV.s === (r.servicio || ''));
+        if (esSel) h += '<div class="s" style="color:#0a7d24"><b>✓ Servicio elegido para este envío · registrado ' + U.clp(selV.t) + '</b></div>';
+        h += '<div class="btns">' + (r.total > 0 && st.docKey && !esSel ? '<button class="btn btn-ok btn-sm" data-a="ctUsar" data-x="' + i + '">USAR ESTE SERVICIO</button>' : '') + (r.url ? '<button class="btn btn-sec btn-sm" data-a="ctIr" data-x="' + i + '">IR AL SITIO ↗</button>' : '') + '<button class="btn btn-sec btn-sm" data-a="ctCopiar" data-x="' + i + '">COPIAR DATOS</button></div>';
         h += '<div class="fila"><div class="c2"><input id="ctObs' + i + '" class="inp sm" type="number" inputmode="numeric" min="1" step="1" placeholder="Precio que muestra el sitio $" data-enter="ctObs" data-x="' + i + '"></div><div class="c"><button class="btn btn-ok btn-sm" data-a="ctObs" data-x="' + i + '" style="margin:0">REGISTRAR</button></div></div>';
         return h + '</div>';
     };
@@ -4981,6 +5114,13 @@ var CotUI = {
     };
     var acc = {
       ctAgregar: agregar,
+      ctUsar: function (x) {
+        var r = st.res[+x]; if (!r || !(r.total > 0) || !st.docKey) return;
+        var q = Valoriza.elegirCub(st.docKey, r);
+        if (!q.ok) { UI.toast(q.msg, 'warn', 6000); return; }
+        UI.toast('Envío valorizado: ' + U.clp(q.reg.t) + ' · ' + r.nombre + (r.servicio ? ' · ' + r.servicio : ''), 'ok', 4000);
+        pintarRes();
+      },
       ctQuitar: function (x) { st.bultos.splice(+x, 1); st.id = ''; todo(); },
       ctLimpiar: function () { st.bultos = []; st.id = ''; st.obs = {}; U.$('ctMsg').innerHTML = ''; todo(); },
       ctProdEnter: function () { prodBuscar(); if (prodRes.length === 1) usarProd(prodRes[0]); else if (!U.trim(U.$('ctProd').value)) U.$('ctA').focus(); },
@@ -5229,7 +5369,7 @@ var Sync = {
     var env = U.filter(Pedidos.lista, SyncReg.pendiente).slice(0, 25);
     if (!env.length) { cb(true, { enviados: 0, conflictos: 0 }); return; }
     var copia = U.map(env, function (p) { return U.clone(p); });
-    var carga = { pedidos: U.map(copia, function (c) { var o = U.clone(c); o.retiro = !!c.retiro; delete o._b; return o; }), dispositivo: Sync.firma() };
+    var carga = { pedidos: U.map(copia, function (c) { var o = U.clone(c); o.retiro = !!c.retiro; o.porPagar = !!c.porPagar; o.courier = c.courier || ''; o.modoDet = c.modoDet || ''; delete o._b; return o; }), dispositivo: Sync.firma() };
     var hayReapertura = U.find(copia, function (c) { var h = c.historial && c.historial.length ? c.historial[c.historial.length - 1] : null; return !!h && h.accion === 'REAPERTURA'; });
     Sync.llamar('satPedidosGuardar', carga, function (r) {
       r = r || {};
@@ -5963,7 +6103,8 @@ var Plantillas = {
       if (!porT[t]) { porT[t] = { t: t, docs: 0, bultos: 0, peso: 0, volumen: 0 }; tipos.push(porT[t]); }
       porT[t].docs++; porT[t].bultos += g.bultos.length;
       U.each(g.bultos, function (b) { porT[t].peso += Number(b.peso) || 0; porT[t].volumen += Number(b.volumen) || 0; });
-      if (!porO[o]) { porO[o] = { o: o, docs: [], bultos: 0, canal: pe ? U.norm(pe.origen || '') : '', rut: (g.destino && g.destino.rut) || '', nombre: (g.destino && g.destino.nombre) || '', valor: null }; ords.push(porO[o]); }
+      if (!porO[o]) { porO[o] = { o: o, docs: [], bultos: 0, canal: pe ? U.norm(pe.origen || '') : '', rut: (g.destino && g.destino.rut) || '', nombre: (g.destino && g.destino.nombre) || '', valor: null, pp: false }; ords.push(porO[o]); }
+      if (pe && pe.porPagar) porO[o].pp = true;
       porO[o].docs.push(OT.etiquetaDoc(g.doc)); porO[o].bultos += g.bultos.length;
       if (!porO[o].rut && g.destino && g.destino.rut) porO[o].rut = g.destino.rut;
       if (vd.total != null) porO[o].valor = (porO[o].valor || 0) + vd.total;
@@ -5984,13 +6125,18 @@ var Plantillas = {
     docs.sort(function (a, b) { return Plantillas._natural(U.norm(a.doc.orden), U.norm(b.doc.orden)) || (Plantillas._rangoTipo(OT.tipoDoc(a.doc)) - Plantillas._rangoTipo(OT.tipoDoc(b.doc))) || Plantillas._natural(OT.numeroDoc(a.doc), OT.numeroDoc(b.doc)); });
     U.each(docs, function (g) {
       var o = U.norm(g.doc.orden), x = idx[o];
-      if (!x) { x = idx[o] = { orden: g.doc.orden, docs: [], bultos: 0, valor: null, destino: g.destino }; out.push(x); }
+      if (!x) { x = idx[o] = { orden: g.doc.orden, docs: [], bultos: 0, valor: null, destino: g.destino, pp: false }; out.push(x); }
       x.docs.push(g); x.bultos += g.bultos.length;
+      if (Plantillas.esPP(gr.ot, g.doc)) { x.pp = true; g.pp = true; }
       if (!x.destino.ok && g.destino.ok) x.destino = g.destino;
       var vd = Plantillas.valorDoc(gr.ot, g); if (vd.total != null) x.valor = (x.valor || 0) + vd.total;
     });
-    return out;
+    return U.filter(out, function (x) { return !x.pp; }).concat(U.filter(out, function (x) { return x.pp; }));
   },
+  esPP: function (ot, d) { var p = Plantillas.pedidoDoc(ot, d); return !!(p && p.porPagar); },
+  PP_SEC: '-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#000;color:#fff;font-weight:bold;letter-spacing:.5px',
+  PP_ORD: '-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#d9d9d9;font-weight:bold;border-top:2.5px solid #000;border-bottom:1.5px solid #000',
+  ppTot: function (ords) { var d = 0, b = 0, o = 0; U.each(ords, function (x) { if (!x.pp) return; o++; d += x.docs.length; b += x.bultos; }); return { o: o, d: d, b: b }; },
   destinoHtml: function (de, c, br) {
     var p = [];
     if (c.destinatario && de.nombre) p.push('<b>' + U.esc(de.nombre) + '</b>');
@@ -6003,21 +6149,38 @@ var Plantillas = {
     var pid = EnvioDatos.pedidoDeBultos(OT.bultosDoc(ot, d.key));
     return (pid && Pedidos.porId(pid)) || EnvioDatos.buscarPedido(d.orden, OT.tipoDoc(d), OT.numeroDoc(d));
   },
-  resumenA4: function (gr, c) {
+  resumenA4: function (gr, c, esOT) {
     c = c || ManifCfg.actual();
-    var r = Plantillas.resumenGrupo(gr), th = 'style="background:#ddd"', h = '';
-    if (!c.resTipos && !c.resOrdenes && !c.resCanales) return '';
+    var r = Plantillas.resumenGrupo(gr), th = 'style="background:#ddd"', h = '', est = esOT ? Plantillas.estimadoGrupo(gr) : null;
+    if (!c.resTipos && !c.resOrdenes && !c.resCanales) return est ? Plantillas.presupuestoHtml(est) : '';
     h += '<div style="margin-top:3mm;font-weight:bold;font-size:11pt">RESUMEN' + (gr.courier ? ' · ' + U.esc(gr.courier) : '') + '</div>';
     if (c.resOrdenes) {
-      h += '<table style="margin-top:1mm"><thead><tr><th ' + th + '>Orden / pedido</th>' + (c.rut ? '<th ' + th + '>RUT destinatario</th>' : '') + '<th ' + th + '>Canal</th><th ' + th + '>Documento(s)</th><th ' + th + '>Bultos</th>' + (c.valor ? '<th ' + th + '>Valor</th>' : '') + '</tr></thead><tbody>' +
-        U.map(r.ordenes, function (x) { return '<tr><td>' + U.esc(x.o) + '</td>' + (c.rut ? '<td>' + U.esc(x.rut || '—') + '</td>' : '') + '<td>' + U.esc(x.canal || '—') + '</td><td>' + U.esc(x.docs.join(', ')) + '</td><td class="n">' + x.bultos + '</td>' + (c.valor ? '<td class="n">' + (x.valor != null ? Valores.txt(x.valor) : '—') + '</td>' : '') + '</tr>'; }).join('') +
-        '<tr><td colspan="' + (c.rut ? 4 : 3) + '"><b>ÓRDENES: ' + r.ordenes.length + '</b></td><td class="n"><b>' + gr.t.bultos + '</b></td>' + (c.valor ? '<td class="n"><b>' + (r.valor != null ? Valores.txt(r.valor) : '—') + '</b></td>' : '') + '</tr></tbody></table>';
+      h += '<table style="margin-top:1mm"><thead><tr><th ' + th + '>Orden / pedido</th>' + (c.rut ? '<th ' + th + '>RUT destinatario</th>' : '') + '<th ' + th + '>Canal</th><th ' + th + '>Documento(s)</th><th ' + th + '>Bultos</th>' + (c.valor ? '<th ' + th + '>Valor</th>' : '') + (est ? '<th ' + th + '>Envío est.</th>' : '') + '</tr></thead><tbody>' +
+        U.map(r.ordenes, function (x) { return '<tr' + (x.pp ? ' style="font-weight:bold"' : '') + '><td>' + U.esc(x.o) + (x.pp ? ' <span style="border:1.5px solid #000;padding:0 2px;font-size:8pt">POR PAGAR</span>' : '') + '</td>' + (c.rut ? '<td>' + U.esc(x.rut || '—') + '</td>' : '') + '<td>' + U.esc(x.canal || '—') + '</td><td>' + U.esc(x.docs.join(', ')) + '</td><td class="n">' + x.bultos + '</td>' + (c.valor ? '<td class="n">' + (x.valor != null ? Valores.txt(x.valor) : '—') + '</td>' : '') + (est ? '<td class="n">' + Plantillas.estimadoTxt(est.porOrden[x.o]) + '</td>' : '') + '</tr>'; }).join('') +
+        '<tr><td colspan="' + (c.rut ? 4 : 3) + '"><b>ÓRDENES: ' + r.ordenes.length + '</b></td><td class="n"><b>' + gr.t.bultos + '</b></td>' + (c.valor ? '<td class="n"><b>' + (r.valor != null ? Valores.txt(r.valor) : '—') + '</b></td>' : '') + (est ? '<td class="n"><b>' + (est.total ? Valores.txt(est.total) : '—') + '</b></td>' : '') + '</tr></tbody></table>';
     }
     if (c.resTipos) h += '<table style="margin-top:2mm"><thead><tr><th ' + th + '>Tipo de documento</th><th ' + th + '>Documentos</th><th ' + th + '>Bultos</th><th ' + th + '>Peso (kg)</th><th ' + th + '>Vol. (m³)</th></tr></thead><tbody>' +
       U.map(r.tipos, function (x) { return '<tr><td>' + U.esc(x.t) + '</td><td class="n">' + x.docs + '</td><td class="n">' + x.bultos + '</td><td class="n">' + U.fx(x.peso, 2) + '</td><td class="n">' + U.fx(x.volumen, 3) + '</td></tr>'; }).join('') + '</tbody></table>';
     if (c.resCanales) h += '<table style="margin-top:2mm"><thead><tr><th ' + th + '>Pedidos por canal</th><th ' + th + '>Pedidos</th><th ' + th + '>Bultos</th></tr></thead><tbody>' +
       U.map(r.canales, function (x) { return '<tr><td>' + U.esc(x.c) + '</td><td class="n">' + x.n + '</td><td class="n">' + x.bultos + '</td></tr>'; }).join('') + '</tbody></table>';
+    if (est) h += Plantillas.presupuestoHtml(est);
     return h;
+  },
+  estimadoGrupo: function (gr) {
+    var o = { porOrden: {}, total: 0, nReg: 0, nEst: 0, nSin: 0, nPP: 0, tPP: 0 };
+    U.each(gr.docs, function (g) {
+      var b0 = (g.bultos || [])[0] || {}, cou = U.norm(gr.courier || '') || (b0.val && b0.val.c ? U.norm(b0.val.c) : '') || Valoriza.courierPedido(b0);
+      var v = Valoriza.docOT(gr.ot, { doc: g.doc, bultos: g.bultos, cou: cou }), k = U.norm(g.doc.orden), x = o.porOrden[k] || (o.porOrden[k] = { t: 0, est: 0, sin: 0, pp: 0 });
+      if (v.pp) { x.pp++; o.nPP++; if (v.total != null) { x.t += v.total; o.tPP += v.total; } return; }
+      if (v.total == null) { x.sin++; o.nSin++; return; }
+      x.t += v.total; o.total += v.total;
+      if (v.estado === 'ESTIMADO') { x.est++; o.nEst++; } else o.nReg++;
+    });
+    return o;
+  },
+  estimadoTxt: function (x) { if (!x) return '—'; if (x.pp) return 'por pagar' + (x.t ? ' (' + Valores.txt(x.t) + ')' : ''); if (!x.t && x.sin) return 'sin tarifa'; return Valores.txt(x.t) + (x.est ? '*' : '') + (x.sin ? ' +?' : ''); },
+  presupuestoHtml: function (e) {
+    return '<div style="margin-top:2mm;border:1px solid #999;padding:2mm;font-size:10pt"><b>PRESUPUESTO DE ENVÍO (estimado): ' + Valores.txt(e.total) + '</b> · ' + e.nReg + ' envío(s) con valor registrado' + (e.nEst ? ' · ' + e.nEst + ' estimado(s) al imprimir (*)' : '') + (e.nSin ? ' · ' + e.nSin + ' sin tarifa (+?)' : '') + (e.nPP ? ' · ' + e.nPP + ' por pagar' + (e.tPP ? ' (≈ ' + Valores.txt(e.tPP) + ', lo paga el destinatario y no suma)' : ' (lo paga el destinatario)') : '') + '<div style="font-size:8pt">Valores referenciales según tarifas y descuentos cargados en el Satélite; el cobro final lo fija el courier.</div></div>';
   },
   resumen58: function (gr, c) {
     c = c || ManifCfg.actual();
@@ -6026,7 +6189,7 @@ var Plantillas = {
     h += '<div class="sep"></div><div class="c"><b>RESUMEN</b></div>';
     if (c.resOrdenes) {
       h += '<div><b>Órdenes: ' + r.ordenes.length + '</b></div>';
-      U.each(r.ordenes, function (x) { h += '<div class="r"><span class="l">' + U.esc(x.o) + (c.rut && x.rut ? ' · RUT ' + U.esc(x.rut) : '') + '<br>&nbsp;' + U.esc(x.docs.join(', ')) + '</span><span class="rr">' + x.bultos + ' b.' + (c.valor && x.valor != null ? '<br>' + Valores.txt(x.valor) : '') + '</span></div>'; });
+      U.each(r.ordenes, function (x) { h += '<div class="r"><span class="l">' + U.esc(x.o) + (x.pp ? ' [POR PAGAR]' : '') + (c.rut && x.rut ? ' · RUT ' + U.esc(x.rut) : '') + '<br>&nbsp;' + U.esc(x.docs.join(', ')) + '</span><span class="rr">' + x.bultos + ' b.' + (c.valor && x.valor != null ? '<br>' + Valores.txt(x.valor) : '') + '</span></div>'; });
     }
     if (c.resTipos) { h += '<div><b>Por tipo de documento</b></div>'; U.each(r.tipos, function (x) { h += '<div class="r"><span class="l">' + U.esc(x.t) + ': ' + x.docs + ' doc.</span><span class="rr">' + x.bultos + ' bulto(s)</span></div>'; }); }
     if (c.resCanales) { h += '<div><b>Pedidos por canal</b></div>'; U.each(r.canales, function (x) { h += '<div class="r"><span class="l">' + U.esc(x.c) + ': ' + x.n + '</span><span class="rr">' + x.bultos + ' bulto(s)</span></div>'; }); }
@@ -6074,9 +6237,11 @@ var Plantillas = {
       if (sel) h += '<div><b>' + sel + '</b></div>';
       if (!gr.courier) h += '<div><b>Asigne el courier antes de despachar.</b></div>';
       h += '<div class="sep"></div>';
-      U.each(Plantillas.porOrden(gr), function (o) {
+      var ords58 = Plantillas.porOrden(gr), pp58 = Plantillas.ppTot(ords58), sec58 = false;
+      U.each(ords58, function (o) {
         if (o.valor != null) vt = (vt || 0) + o.valor;
-        h += '<div class="c" style="margin-top:2mm;border-top:1px dashed #000;border-bottom:1px dashed #000"><b>' + U.esc(o.orden) + ' · ' + o.bultos + ' bulto(s)' + (c.valor && o.valor != null ? ' · ' + Valores.txt(o.valor) : '') + '</b></div>';
+        if (o.pp && !sec58) { sec58 = true; h += '<div class="c" style="margin-top:3mm;border:2px solid #000;padding:1mm;' + Plantillas.PP_SEC + '">*** ENVÍOS POR PAGAR ***<br>' + pp58.o + ' orden(es) · ' + pp58.b + ' bulto(s)<br>el destinatario paga el flete</div>'; }
+        h += '<div class="c" style="margin-top:2mm;' + (o.pp ? 'border-top:2px solid #000;border-bottom:2px solid #000' : 'border-top:1px dashed #000;border-bottom:1px dashed #000') + '"><b>' + (o.pp ? '[POR PAGAR] ' : '') + U.esc(o.orden) + ' · ' + o.bultos + ' bulto(s)' + (c.valor && o.valor != null ? ' · ' + Valores.txt(o.valor) : '') + '</b></div>';
         var dh = Plantillas.destinoHtml(o.destino, c, ' · ');
         if (dh) h += '<div>' + dh + '</div>';
         U.each(o.docs, function (g) {
@@ -6099,12 +6264,14 @@ var Plantillas = {
       if (c.totales) {
         h += '<div class="r"><span class="l">DOCUMENTOS:</span><span class="rr">' + t.documentos + '</span></div>';
         h += '<div class="r"><span class="l">BULTOS:</span><span class="rr">' + t.bultos + '</span></div>';
+        if (pp58.o) h += '<div class="r"><span class="l"><b>POR PAGAR:</b></span><span class="rr"><b>' + pp58.d + ' doc. · ' + pp58.b + ' b.</b></span></div>';
         if (c.peso) h += '<div class="r"><span class="l">PESO REAL:</span><span class="rr">' + U.fx(t.peso, 2) + ' kg</span></div>';
         if (c.volumen) h += '<div class="r"><span class="l">VOLUMEN:</span><span class="rr">' + U.fx(t.volumen, 3) + ' m3</span></div>';
         if (c.pesoVol) h += '<div class="r"><span class="l">PESO VOL.:</span><span class="rr">' + U.fx(t.pesoVol, 2) + ' kg</span></div>';
         if (c.valor && vt != null) h += '<div class="r"><span class="l">VALOR:</span><span class="rr">' + Valores.txt(vt) + '</span></div>';
       }
       h += Plantillas.resumen58(gr, c);
+      if (esOT) { var es58 = Plantillas.estimadoGrupo(gr); h += '<div class="sep"></div><div class="r"><span class="l"><b>PRESUPUESTO ENVÍO</b>' + (es58.nEst ? '<br>' + es58.nEst + ' estimado(s)' : '') + (es58.nSin ? '<br>' + es58.nSin + ' sin tarifa' : '') + '</span><span class="rr"><b>' + Valores.txt(es58.total) + '</b></span></div>'; }
       h += (c.firmas ? '<div class="sep"></div>' + (esOT ? Plantillas._firmasOT('firma') : Plantillas._firmas(ot, 'firma')) : '') + '<div class="sep"></div></div>';
     });
     return h || '<div class="hoja vo"><div class="c">Sin bultos para imprimir.</div></div>';
@@ -6123,21 +6290,23 @@ var Plantillas = {
         '<b>' + U.esc(DB.cfg.empresa) + '</b><br>N° OT: <b>' + U.esc(ot.numero) + '</b> &nbsp; Fecha: <b>' + U.fechaCL(ot.fecha) + '</b> &nbsp; Hora: <b>' + U.esc(ot.hora) + '</b>' +
         (esOT ? '<br>Estado de la OT: <b>' + U.esc(ot.estado) + '</b> · documento interno de preparación' : (m.generado ? '<br>Manifiesto generado: ' + U.fechaCL(m.fecha) + ' ' + U.esc(m.hora) + (m.version > 1 ? ' (versión ' + m.version + ')' : '') : '')) + (sel ? '<br><b>' + sel + '</b>' : '') + '</div>';
       h += '<table><thead><tr><th>Documento</th>' + (dest ? '<th>Destinatario / envío</th>' : '') + U.map(cols, function (k) { return '<th>' + k[1] + '</th>'; }).join('') + '</tr></thead><tbody>';
-      U.each(Plantillas.porOrden(gr), function (o) {
+      var ordsA4 = Plantillas.porOrden(gr), ppA4 = Plantillas.ppTot(ordsA4), secA4 = false;
+      U.each(ordsA4, function (o) {
         if (o.valor != null) vt = (vt || 0) + o.valor;
-        h += '<tr class="tg"><td colspan="' + nCol + '" style="background:#eee;font-weight:bold">ORDEN ' + U.esc(o.orden) + (o.destino.nombre && c.destinatario ? ' · ' + U.esc(o.destino.nombre) : '') + (o.destino.rut && c.rut ? ' · RUT ' + U.esc(o.destino.rut) : '') + ' · ' + o.docs.length + ' documento(s) · ' + o.bultos + ' bulto(s)' + (c.valor && o.valor != null ? ' · ' + Valores.txt(o.valor) : '') + '</td></tr>';
+        if (o.pp && !secA4) { secA4 = true; h += '<tr class="pp-sec"><td colspan="' + nCol + '" style="' + Plantillas.PP_SEC + ';font-size:11pt;padding:2mm;border:2px solid #000">▶ ENVÍOS POR PAGAR · ' + ppA4.o + ' orden(es) · ' + ppA4.d + ' documento(s) · ' + ppA4.b + ' bulto(s) — el destinatario paga el flete al recibir</td></tr>'; }
+        h += '<tr class="tg' + (o.pp ? ' pp' : '') + '"><td colspan="' + nCol + '" style="' + (o.pp ? Plantillas.PP_ORD : 'background:#eee;font-weight:bold') + '">' + (o.pp ? '■ POR PAGAR · ' : '') + 'ORDEN ' + U.esc(o.orden) + (o.destino.nombre && c.destinatario ? ' · ' + U.esc(o.destino.nombre) : '') + (o.destino.rut && c.rut ? ' · RUT ' + U.esc(o.destino.rut) : '') + ' · ' + o.docs.length + ' documento(s) · ' + o.bultos + ' bulto(s)' + (c.valor && o.valor != null ? ' · ' + Valores.txt(o.valor) : '') + '</td></tr>';
         U.each(o.docs, function (g, di) {
           var n = g.bultos.length, vd = c.valor ? Plantillas.valorDoc(ot, g) : null, de = g.destino;
           U.each(g.bultos, function (b, i) {
             var pb = Plantillas._posBulto(ot, b), cel = { bulto: pb.pos + '/' + pb.tot, courier: U.esc(b.ordenCourier || ''), medidas: b.ancho + 'x' + b.alto + 'x' + b.largo, peso: U.fx(b.peso, 2), volumen: U.fx(b.volumen, 3), pesoVol: U.fx(b.pesoVol, 2), valor: vd && vd.mapa[b.id] != null ? Valores.txt(vd.mapa[b.id]) : '' };
-            h += '<tr>' + (i ? '' : '<td rowspan="' + n + '">' + U.esc(OT.etiquetaDoc(g.doc)) + '</td>' + (dest ? '<td rowspan="' + n + '">' + Plantillas.destinoHtml(de, c) + '</td>' : '')) +
+            h += '<tr' + (g.pp ? ' class="pp"' : '') + '>' + (i ? '' : '<td rowspan="' + n + '"' + (g.pp ? ' style="border-left:3px solid #000"' : '') + '>' + U.esc(OT.etiquetaDoc(g.doc)) + (g.pp ? '<div style="margin-top:1mm;display:inline-block;border:1.5px solid #000;padding:0 3px;font-weight:bold;font-size:8pt">POR PAGAR</div>' : '') + '</td>' + (dest ? '<td rowspan="' + n + '">' + Plantillas.destinoHtml(de, c) + '</td>' : '')) +
               U.map(cols, function (k) { return '<td' + (/peso|volumen|pesoVol|valor/.test(k[0]) ? ' class="n"' : '') + '>' + cel[k[0]] + '</td>'; }).join('') + '</tr>';
           });
         });
       });
       h += '</tbody></table>';
-      h += Plantillas.resumenA4(gr, c);
-      if (c.totales) h += '<div class="res">DOCUMENTOS: <b>' + t.documentos + '</b> &nbsp;&nbsp; BULTOS: <b>' + t.bultos + '</b>' + (c.valor && vt != null ? ' &nbsp;&nbsp; VALOR TOTAL: <b>' + Valores.txt(vt) + '</b>' : '') + ((c.peso || c.volumen || c.pesoVol) ? '<br>' : '') + (c.peso ? 'PESO REAL TOTAL: <b>' + U.fx(t.peso, 2) + ' kg</b> &nbsp;&nbsp; ' : '') + (c.volumen ? 'VOLUMEN TOTAL: <b>' + U.fx(t.volumen, 3) + ' m³</b> &nbsp;&nbsp; ' : '') + (c.pesoVol ? 'PESO VOLUMÉTRICO TOTAL: <b>' + U.fx(t.pesoVol, 2) + ' kg</b>' : '') + '</div>';
+      h += Plantillas.resumenA4(gr, c, esOT);
+      if (c.totales) h += '<div class="res">DOCUMENTOS: <b>' + t.documentos + '</b> &nbsp;&nbsp; BULTOS: <b>' + t.bultos + '</b>' + (ppA4.o ? ' &nbsp;&nbsp; <span style="border:1.5px solid #000;padding:0 3px">POR PAGAR: <b>' + ppA4.d + '</b> doc. · <b>' + ppA4.b + '</b> bultos</span>' : '') + (c.valor && vt != null ? ' &nbsp;&nbsp; VALOR TOTAL: <b>' + Valores.txt(vt) + '</b>' : '') + ((c.peso || c.volumen || c.pesoVol) ? '<br>' : '') + (c.peso ? 'PESO REAL TOTAL: <b>' + U.fx(t.peso, 2) + ' kg</b> &nbsp;&nbsp; ' : '') + (c.volumen ? 'VOLUMEN TOTAL: <b>' + U.fx(t.volumen, 3) + ' m³</b> &nbsp;&nbsp; ' : '') + (c.pesoVol ? 'PESO VOLUMÉTRICO TOTAL: <b>' + U.fx(t.pesoVol, 2) + ' kg</b>' : '') + '</div>';
       if (c.valor) h += '<div style="font-size:8pt;margin-top:1mm">Valor referencial: el ingresado por bulto en Cubicación; si un bulto no lo tiene, se reparte el saldo del valor del pedido.</div>';
       h += (c.firmas ? (esOT ? Plantillas._firmasOT('fir') : Plantillas._firmas(ot, 'fir')) : '') + '</div>';
     });
@@ -6609,6 +6778,7 @@ var Sesion = {
     if (!Sesion.valida()) { Sesion.pantalla(d.bloqueada ? 'bloqueo' : 'login'); return; }
     var b = [{ txt: 'CERRAR', cls: 'btn-sec' }, { txt: 'CAMBIAR CLAVE', cls: 'btn-sec', fn: function () { UI.cerrarModal(); Sesion.pantalla('cambiar'); return false; } }];
     if (Sesion.puede('USUARIOS')) b.push({ txt: 'USUARIOS Y PERFILES', cls: 'btn-sec', fn: function () { AdminUs.abrir('usuarios'); return false; } });
+    b.push({ txt: 'VALORIZACIÓN Y COBROS', cls: 'btn-sec', fn: function () { ValorUI.abrir('control'); return false; } });
     b.push({ txt: 'BLOQUEAR PANTALLA', cls: 'btn-sec', fn: function () { UI.cerrarModal(); Sesion.bloquear(); return false; } });
     b.push({ txt: 'CERRAR SESIÓN', cls: 'btn-ok', fn: function () { Sesion.salir(); return false; } });
     UI.modal({ titulo: 'Sesión', html: '<div class="tot"><b>' + U.esc(d.nombre || '') + '</b> (' + U.esc(d.usuario || '') + ')<br>Perfil: <b>' + U.esc(d.perfil || '') + '</b><br>Vence: ' + U.esc(Conflictos.fh(d.expira)) +
@@ -6706,6 +6876,379 @@ var AdminUs = {
     U.each(r.filas || [], function (f) { h += '<tr' + (f[6] !== 'OK' ? ' style="color:var(--err-txt)"' : '') + '><td style="white-space:nowrap">' + U.esc(AdminUs.fh(f[0])) + '</td><td>' + U.esc(f[1]) + '</td><td>' + U.esc(f[3]) + '</td><td>' + U.esc(f[5]) + '</td><td>' + U.esc(f[6]) + '</td><td>' + U.esc(f[7]) + '</td><td>' + U.esc(f[8]) + '</td></tr>'; });
     AdminUs.cuerpo(h + '</table></div>');
   }
+};
+
+var Valoriza = {
+  cfg: function () { var c = DB.cfg.valorCfg || {}; return { desc: Desc.mapa(), serv: c.serv || {}, tol: Number(c.tol) > 0 ? Number(c.tol) : 10 }; },
+  guardarCfg: function (c) { if (!Sesion.puede('USUARIOS')) return false; if (c.desc) DB.cfg.descCourier = c.desc; DB.cfg.valorCfg = { serv: c.serv || {}, tol: c.tol }; DB.guardarCfg(); if (typeof Compartida !== 'undefined' && Compartida.activo()) Compartida.subir(function () {}); },
+  desc: function (cou) { return Desc.pct(cou); },
+  conDesc: function (r) { return Desc.neto(r.courier, Math.round(Number(r.total) || 0)); },
+  destDe: function (pe) {
+    var de = (pe && pe.envio && pe.envio.destinatario) || {}, d = { comuna: U.norm(de.comuna || ''), region: de.region || '' };
+    if (d.comuna && !d.region) { var cm = Comunas.buscar(d.comuna, ''); if (cm) d.region = cm.r; }
+    return d;
+  },
+  servicios: function (cou) {
+    cou = U.norm(cou);
+    if (cou === CotCorreos.COURIER) return U.map(Object.keys(CotCorreos.SERV), function (k) { return { v: k, n: CotCorreos.SERV[k] }; });
+    var vis = {}, out = [];
+    U.each(Cotizador.tarifas(cou), function (t) { if (!vis[t.s]) { vis[t.s] = 1; out.push({ v: t.s, n: t.s }); } });
+    return out;
+  },
+  elegir: function (res, cou, serv) {
+    var mios = U.filter(res, function (r) { return r.courier === cou && r.total > 0; }), def = Valoriza.cfg().serv[cou] || (cou === CotCorreos.COURIER ? CotCorreos.cfg().servicio : '');
+    var es = function (r, s) { return !!s && (U.norm(r.servicio) === U.norm(s) || U.norm(r.serv || '') === U.norm(s)); };
+    return U.find(mios, function (r) { return es(r, serv); }) || U.find(mios, function (r) { return es(r, def); }) || mios[0] || null;
+  },
+  medidasOk: function (b) { return Number(b.peso) > 0 && Number(b.ancho) > 0 && Number(b.alto) > 0 && Number(b.largo) > 0; },
+  cotizarGrupo: function (bultos, pe, cou, serv) {
+    var pp = !!(pe && pe.porPagar);
+    cou = U.norm(cou || '');
+    if (!cou) return { falta: 'sin courier asignado' };
+    var dest = Valoriza.destDe(pe);
+    if (!dest.comuna && !dest.region) return { falta: 'sin comuna o región de destino' };
+    if (!bultos.length || U.find(bultos, function (b) { return !Valoriza.medidasOk(b); })) return { falta: 'faltan medidas o peso' };
+    var bs = U.map(bultos, function (b) { return { ancho: Number(b.ancho), alto: Number(b.alto), largo: Number(b.largo), peso: Number(b.peso) }; });
+    var res = Cotizador.calcular({ bultos: bs, comuna: dest.comuna, region: dest.region, valor: 0, porPagar: pp, modalidad: DB.cfg.cotModalidad === 'SUCURSAL' ? 'SUCURSAL' : 'DOMICILIO' });
+    var r = Valoriza.elegir(res, cou, serv);
+    if (!r) { var x = U.find(res, function (q) { return q.courier === cou; }); return { falta: x && x.motivo ? x.motivo : 'sin tarifa para ' + cou }; }
+    if (pp) r = U.assign(U.clone(r), { pp: true });
+    return { r: r };
+  },
+  registro: function (r, n, modo) {
+    var pct = Valoriza.desc(r.courier);
+    return { pp: !!r.pp, c: r.courier, s: r.servicio || '', sv: r.serv || '', t: Valoriza.conDesc(r), b: Math.round(Number(r.total) || 0), d: pct, kg: Number(r.kg) || 0, f: r.fuente || '', cf: r.conf || 0, n: n, mo: modo || 'MANUAL', fe: new Date().toISOString(), u: (Sesion.d && Sesion.d.nombre) || DB.cfg.operador || '' };
+  },
+  aplicar: function (bultos, r, modo) {
+    var reg = Valoriza.registro(r, bultos.length, modo), kgs = r.pesos && U.esArray(r.pesos.bultos) && r.pesos.bultos.length === bultos.length ? U.map(r.pesos.bultos, function (x) { return Number(x.kg) || 0; }) : [], suma = 0, asign = 0, ahora = new Date().toISOString();
+    U.each(kgs, function (k) { suma += k; });
+    U.each(bultos, function (b, i) {
+      var m = i === bultos.length - 1 ? reg.t - asign : Math.round(reg.t * (suma > 0 ? kgs[i] / suma : 1 / bultos.length));
+      asign += m;
+      b.val = U.assign(U.clone(reg), { m: m, kb: kgs.length ? kgs[i] : null });
+      b.act = ahora;
+    });
+    return reg;
+  },
+  courierPedido: function (b) {
+    var p = null;
+    try { p = EnvioDatos.buscarPedido(b.orden, b.tipoDocumento, b.numeroDocumento || b.factura); } catch (e) { p = null; }
+    var c = p && (p.courier || (p.envio && p.envio.courier)) || '';
+    if (!c) return '';
+    try { c = Listas.canon('COURIER', c) || c; } catch (e) {}
+    return U.norm(c);
+  },
+  gruposOT: function (ot) {
+    var mapa = {}, out = [];
+    U.each(ot.bultos || [], function (b) {
+      var cou = U.norm(b.courier || '') || (b.val && b.val.c ? U.norm(b.val.c) : '') || Valoriza.courierPedido(b), k = b.docKey + '|' + cou;
+      if (!mapa[k]) { mapa[k] = { ot: ot, doc: U.find(ot.documentos || [], function (d) { return d.key === b.docKey; }) || { key: b.docKey, orden: b.orden, tipoDocumento: b.tipoDocumento, numeroDocumento: b.numeroDocumento }, cou: cou, bultos: [] }; out.push(mapa[k]); }
+      mapa[k].bultos.push(b);
+    });
+    return out;
+  },
+  docOT: function (ot, g) {
+    var bs = g.bultos, cou = g.cou || '', reg = 0, n = 0, todos = bs.length > 0, pe = Plantillas.pedidoDoc(ot, g.doc), pp = !!(pe && pe.porPagar);
+    if (!cou) U.each(bs, function (b) { if (!cou && b.courier) cou = U.norm(b.courier); });
+    U.each(bs, function (b) { if (b.val && U.norm(b.val.c) === cou && b.val.m != null) { reg += Number(b.val.m) || 0; n++; } else todos = false; });
+    if (todos && n) return { pp: pp, total: reg, estado: 'REGISTRADO', courier: cou, servicio: bs[0].val.s, kg: Valoriza.suma(bs, function (b) { return b.val.kb; }) };
+    var q = Valoriza.cotizarGrupo(bs, pe, cou, '');
+    if (q.r) return { pp: pp, total: Valoriza.conDesc(q.r), estado: 'ESTIMADO', courier: cou, servicio: q.r.servicio || '', kg: Number(q.r.kg) || 0 };
+    return { pp: pp, total: null, estado: 'SIN', motivo: q.falta, courier: cou };
+  },
+  suma: function (l, f) { var t = 0, hay = false; U.each(l, function (x) { var v = f(x); if (v != null && v !== '' && isFinite(Number(v))) { t += Number(v); hay = true; } }); return hay ? Math.round(t * 100) / 100 : null; },
+  cobroDoc: function (bs) { return Valoriza.suma(bs, function (b) { return b.cobro ? b.cobro.m : null; }); },
+  kgCobroDoc: function (bs) { return Valoriza.suma(bs, function (b) { return b.cobro ? b.cobro.k : null; }); },
+  despachado: function (ot, b) { return !!(b.despachado || b.despachoId || ot.estado === 'CERRADA'); },
+  guardarOT: function (ot) { ot.actualizado = new Date().toISOString(); OT.guardar(ot); },
+  elegirCub: function (docKey, r) {
+    var bs = U.filter(CubUI.bultosDoc(docKey), function (b) { return b.estado !== 'ELIMINADO'; });
+    if (!bs.length) return { ok: false, msg: 'Guarde primero los bultos de la cubicación y vuelva a cotizar.' };
+    if (r.pesos && U.esArray(r.pesos.bultos) && r.pesos.bultos.length !== bs.length) return { ok: false, msg: 'La cotización incluye ' + r.pesos.bultos.length + ' bulto(s) y el documento tiene ' + bs.length + ' guardado(s). Guarde la cubicación y vuelva a cotizar.' };
+    var reg = Valoriza.aplicar(bs, r, 'MANUAL');
+    U.each(bs, function (b) {
+      SyncReg.marcar(b);
+      if (b.otId) { var ot = OT.porId(b.otId), nb = ot ? U.find(ot.bultos, function (x) { return x.origenCubicacionId === b.id; }) : null; if (nb) { nb.val = U.clone(b.val); Valoriza.guardarOT(ot); } }
+    });
+    CubPool.guardar(); if (CubPool.subir) CubPool.subir();
+    var pe = CubPool.pedidoDe(bs[0]);
+    if (pe && !Modos.de(pe) && !pe.courier) { Pedidos.marcarCourier(pe.id, r.courier); if (Sync.modo() !== 'local') Sync.programar(300); }
+    return { ok: true, reg: reg };
+  },
+  seleccionCub: function (docKey) { var b = U.find(CubUI.bultosDoc(docKey) || [], function (x) { return x.estado !== 'ELIMINADO' && x.val; }); return b ? b.val : null; },
+  masivo: function (op) {
+    if (!Sesion.puede('USUARIOS')) return { error: 'Solo administradores', envios: 0, bultos: 0, sin: 0, ots: 0, total: 0, motivos: {} };
+    var n = { envios: 0, bultos: 0, sin: 0, ots: 0, total: 0, motivos: {} };
+    U.each(OT.lista, function (ot) {
+      if (ot.eliminado) return;
+      if (op.desde && String(ot.fecha || '') < op.desde) return;
+      if (op.hasta && String(ot.fecha || '') > op.hasta) return;
+      var cambio = false;
+      U.each(Valoriza.gruposOT(ot), function (g) {
+        var bs = op.soloDesp ? U.filter(g.bultos, function (b) { return Valoriza.despachado(ot, b); }) : g.bultos;
+        if (!g.cou || bs.length !== g.bultos.length || !bs.length) return;
+        var falta = op.recalcular || U.find(bs, function (b) { return !b.val || U.norm(b.val.c) !== g.cou; });
+        if (!falta) return;
+        var prev = bs[0].val && U.norm(bs[0].val.c) === g.cou ? bs[0].val.s : '';
+        var q = Valoriza.cotizarGrupo(bs, Plantillas.pedidoDoc(ot, g.doc), g.cou, prev);
+        if (!q.r) { n.sin++; n.motivos[q.falta] = (n.motivos[q.falta] || 0) + 1; return; }
+        var reg = Valoriza.aplicar(bs, q.r, 'MASIVO');
+        n.envios++; n.bultos += bs.length; n.total += reg.t; cambio = true;
+      });
+      if (cambio) { ot.actualizado = new Date().toISOString(); Sync.marcarOT(ot.id); n.ots++; }
+    });
+    StorageManager.guardar(CLAVES.ordenes, OT.lista);
+    return n;
+  },
+  claveSeg: function (v) { return String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, ''); },
+  leerCobros: function (txt) {
+    var lineas = U.filter(String(txt || '').split(/\r?\n/), function (l) { return !!U.trim(l); });
+    if (!lineas.length) return { filas: [], error: 'No hay datos.' };
+    var sep = lineas[0].indexOf('\t') >= 0 ? '\t' : ((lineas[0].split(';').length > lineas[0].split(',').length) ? ';' : ',');
+    var cel = function (l) { return U.map(l.split(sep), function (x) { return U.trim(String(x).replace(/^"|"$/g, '')); }); };
+    var c0 = U.map(cel(lineas[0]), function (x) { return U.sinAcentos(x).toUpperCase(); }), ix = { t: -1, m: -1, k: -1, f: -1 };
+    U.each(c0, function (h, i) {
+      if (ix.t < 0 && /SEGUIM|TRACK|N.?\s*ENVIO|ENVIO|ORDEN|GUIA|CODIGO|^OT$/.test(h)) ix.t = i;
+      else if (ix.m < 0 && /MONTO|TOTAL|VALOR|COBRO|NETO|PRECIO|IMPORTE|TARIFA/.test(h)) ix.m = i;
+      else if (ix.k < 0 && /KG|PESO|KILO/.test(h)) ix.k = i;
+      else if (ix.f < 0 && /FECHA/.test(h)) ix.f = i;
+    });
+    var conCab = ix.t >= 0 && ix.m >= 0;
+    if (!conCab) ix = { t: 0, m: 1, k: -1, f: -1 };
+    var out = [];
+    U.each(conCab ? lineas.slice(1) : lineas, function (l, n) {
+      var c = cel(l), t = Valoriza.claveSeg(c[ix.t]), m = Valores.num(c[ix.m]);
+      if (!t || m == null) return;
+      out.push({ t: t, txt: c[ix.t], m: Math.round(m), k: ix.k >= 0 ? U.num(String(c[ix.k] || '').replace(',', '.')) || null : null, f: ix.f >= 0 ? c[ix.f] : '', linea: n + (conCab ? 2 : 1) });
+    });
+    return { filas: out, cabecera: conCab };
+  },
+  aplicarCobros: function (filas, courier) {
+    if (!Sesion.puede('AUTORIZAR')) return { error: 'Sin permiso', asignados: 0, bultos: 0, noEncontrados: [], repetidos: [], reemplazos: 0, nOTs: 0 };
+    var idx = {}, r = { asignados: 0, bultos: 0, noEncontrados: [], repetidos: [], reemplazos: 0, ots: {} };
+    U.each(OT.lista, function (ot) { if (ot.eliminado) return; U.each(ot.bultos || [], function (b) { var k = Valoriza.claveSeg(b.ordenCourierEscaneada || b.ordenCourier); if (!k) return; if (courier && U.norm(b.courier) !== courier) return; (idx[k] = idx[k] || []).push({ ot: ot, b: b }); }); });
+    var porT = {}, vistos = {};
+    U.each(filas, function (f) { if (vistos[f.t]) r.repetidos.push(f.txt); vistos[f.t] = 1; var x = porT[f.t] || (porT[f.t] = { m: 0, k: null, f: f.f, txt: f.txt, n: 0 }); x.m += f.m; if (f.k != null) x.k = (x.k || 0) + f.k; x.n++; });
+    var quien = (Sesion.d && Sesion.d.nombre) || DB.cfg.operador || '', ahora = new Date().toISOString();
+    U.each(Object.keys(porT), function (k) {
+      var f = porT[k], l = idx[k];
+      if (!l || !l.length) { r.noEncontrados.push(f.txt); return; }
+      var asign = 0;
+      U.each(l, function (x, i) {
+        var m = i === l.length - 1 ? f.m - asign : Math.round(f.m / l.length); asign += m;
+        if (x.b.cobro && x.b.cobro.m !== m) r.reemplazos++;
+        x.b.cobro = { m: m, k: i === 0 ? f.k : null, fe: f.f || '', ref: f.txt, rep: f.n > 1 ? f.n : 0, u: quien, at: ahora };
+        x.b.act = ahora; r.ots[x.ot.id] = x.ot; r.bultos++;
+      });
+      r.asignados++;
+    });
+    U.each(Object.keys(r.ots), function (id) { var ot = r.ots[id]; ot.actualizado = ahora; Sync.marcarOT(ot.id); });
+    StorageManager.guardar(CLAVES.ordenes, OT.lista);
+    r.nOTs = Object.keys(r.ots).length; delete r.ots;
+    return r;
+  },
+  medianaOtros: function (l, i) { var o = U.filter(l, function (x, j) { return j !== i; }).sort(function (a, b) { return a - b; }); return o.length ? o[Math.floor(o.length / 2)] : 0; },
+  alertasBulto: function (b, pos) {
+    var a = [], d = [Number(b.ancho) || 0, Number(b.alto) || 0, Number(b.largo) || 0], p = Number(b.peso) || 0, vol = d[0] * d[1] * d[2] / 1000000, et = 'Bulto ' + pos + ': ';
+    if (vol > 0 && p > 0) { var den = p / vol; if (den < 15 || den > 1500) a.push(et + 'densidad improbable (' + Math.round(den) + ' kg/m³): revise medidas o peso'); }
+    U.each(d, function (x, i) { var m = Valoriza.medianaOtros(d, i); if (x >= 100 && m > 0 && x >= m * 10) a.push(et + 'una medida (' + x + ' cm) es 10 veces las otras: posible cero de más'); });
+    if (b.producto && typeof Medidas !== 'undefined' && Medidas.porCodigo) {
+      var md = Medidas.porCodigo(b.producto), pr = md ? Number(md.pesoExacto || md.peso) || 0 : 0;
+      if (pr > 0 && p > 0) { var q = p / pr; if ((q >= 8 && q <= 12) || (q >= 0.08 && q <= 0.125)) a.push(et + 'peso ' + U.fx(p, 2) + ' kg vs. ' + U.fx(pr, 2) + ' kg del producto: posible error de digitación'); }
+    }
+    return a;
+  },
+  digitos: function (a, b) { var x = String(Math.round(a)), y = String(Math.round(b)); return x.length === y.length && x !== y && x.split('').sort().join('') === y.split('').sort().join(''); },
+  filasControl: function (f) {
+    var out = [], tol = Valoriza.cfg().tol / 100, segs = {};
+    U.each(OT.lista, function (ot) { if (ot.eliminado) return; U.each(ot.bultos || [], function (b) { var k = Valoriza.claveSeg(b.ordenCourierEscaneada || b.ordenCourier); if (k) (segs[k] = segs[k] || {})[b.docKey] = 1; }); });
+    U.each(OT.lista, function (ot) {
+      if (ot.eliminado) return;
+      if (f.desde && String(ot.fecha || '') < f.desde) return;
+      if (f.hasta && String(ot.fecha || '') > f.hasta) return;
+      U.each(Valoriza.gruposOT(ot), function (g) {
+        if (!g.cou) return;
+        if (f.courier && f.courier !== 'TODOS' && g.cou !== f.courier) return;
+        var v = Valoriza.docOT(ot, g), cob = Valoriza.cobroDoc(g.bultos), kgc = Valoriza.kgCobroDoc(g.bultos), al = [], base = v.total;
+        var conC = U.filter(g.bultos, function (b) { return !!b.cobro; });
+        if (cob != null && conC.length < g.bultos.length) {
+          al.push('Cobro informado para ' + conC.length + ' de ' + g.bultos.length + ' bultos');
+          var sm = 0, ok = true; U.each(conC, function (b) { if (b.val && b.val.m > 0) sm += b.val.m; else ok = false; });
+          base = ok && sm > 0 ? sm : null;
+        }
+        if (cob != null && base > 0) {
+          var dif = (cob - base) / base, q = cob / base;
+          if (dif > tol) al.push('Cobro ' + Math.round(dif * 100) + ' % sobre lo estimado');
+          if (dif < -tol) al.push('Cobro ' + Math.round(-dif * 100) + ' % bajo lo estimado: ¿otro servicio o destino?');
+          if ((q >= 8 && q <= 12) || (q >= 0.08 && q <= 0.125)) al.push('Monto cobrado ≈ 10 veces distinto: posible error de digitación');
+          if (Valoriza.digitos(cob, base)) al.push('Mismos dígitos que lo estimado en otro orden: posible dígitos traspuestos');
+        }
+        if (cob != null && v.total == null) al.push('Cobro sin estimación: ' + (v.motivo || 'sin tarifa'));
+        if (kgc != null && v.kg > 0 && kgc > v.kg * 1.3 + 0.5) al.push('Courier cobró ' + U.fx(kgc, 2) + ' kg; calculado ' + U.fx(v.kg, 2) + ' kg');
+        U.each(g.bultos, function (b, i) {
+          U.each(Valoriza.alertasBulto(b, i + 1), function (x) { al.push(x); });
+          var k = Valoriza.claveSeg(b.ordenCourierEscaneada || b.ordenCourier);
+          if (k && segs[k] && Object.keys(segs[k]).length > 1 && al.indexOf('N° de seguimiento repetido en otro envío') < 0) al.push('N° de seguimiento repetido en otro envío');
+          if (b.cobro && b.cobro.rep > 1 && al.indexOf('Cobrado ' + b.cobro.rep + ' veces en el archivo del courier') < 0) al.push('Cobrado ' + b.cobro.rep + ' veces en el archivo del courier');
+        });
+        if (f.soloAlertas && !al.length) return;
+        var seg = U.filter(U.map(g.bultos, function (b) { return b.ordenCourierEscaneada || b.ordenCourier || ''; }), function (x) { return !!x; });
+        out.push({ fecha: ot.fecha || '', ot: ot.numero, otId: ot.id, orden: g.doc.orden || '', doc: OT.etiquetaDoc(g.doc), courier: g.cou, servicio: v.servicio || '', bultos: g.bultos.length, seg: seg.join(' '), est: v.total, estado: v.estado, cobro: cob, kgCalc: v.kg || null, kgCob: kgc, dif: cob != null && base != null ? cob - base : null, alertas: al });
+      });
+    });
+    out.sort(function (a, b) { return a.fecha < b.fecha ? 1 : (a.fecha > b.fecha ? -1 : 0); });
+    return out;
+  }
+};
+
+var ValorUI = {
+  f: null, tab: 'control',
+  abrir: function (tab) {
+    var hoy = U.fechaISO(), d30 = new Date(Date.now() - 30 * 86400000).toISOString().substr(0, 10);
+    ValorUI.f = ValorUI.f || { desde: d30, hasta: hoy, courier: 'TODOS', soloAlertas: false };
+    ValorUI.tab = tab || 'control';
+    var tabs = [['control', 'CONTROL DE COBROS'], ['cobros', 'CARGAR COBROS'], ['valorizar', 'VALORIZACIÓN MASIVA'], ['ajustes', 'AJUSTES']];
+    UI.modal({ titulo: 'Valorización de envíos', html: '<div class="subtabs" id="vaTabs">' + U.map(tabs, function (t) { return '<button type="button" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div><div style="clear:both"></div><div id="vaCuerpo"></div>',
+      botones: [{ txt: 'CERRAR', cls: 'btn-sec' }],
+      alAbrir: function () {
+        U.$('vaTabs').onclick = function (e) { var t = U.cerca(e.target, 'data-t', this); if (t) ValorUI.ver(t.getAttribute('data-t')); };
+        U.$('vaCuerpo').onclick = ValorUI.clic;
+        U.$('vaCuerpo').onchange = function (e) { if (e.target && /^vaF/.test(e.target.id)) { ValorUI.leerFiltro(); ValorUI.ver('control'); } };
+        ValorUI.ver(ValorUI.tab);
+      } });
+  },
+  cuerpo: function (h) { var c = U.$('vaCuerpo'); if (c) c.innerHTML = h; },
+  admin: function () { return Sesion.puede('USUARIOS'); },
+  ver: function (t) {
+    ValorUI.tab = t;
+    U.each(U.qa(U.$('vaTabs'), 'button'), function (b) { b.className = b.getAttribute('data-t') === t ? 'on' : ''; });
+    if (t === 'cobros') return ValorUI.pintarCobros();
+    if (t === 'valorizar') return ValorUI.pintarMasivo();
+    if (t === 'ajustes') return ValorUI.pintarAjustes();
+    ValorUI.pintarControl();
+  },
+  leerFiltro: function () { var f = ValorUI.f; f.desde = U.$('vaFD').value; f.hasta = U.$('vaFH').value; f.courier = U.$('vaFC').value; f.soloAlertas = U.$('vaFA').checked; },
+  couriersSel: function (id, sel, todos) { return '<select id="' + id + '" class="inp sm">' + (todos ? '<option>TODOS</option>' : '') + U.map(Listas.activos('COURIER'), function (c) { return '<option' + (c === sel ? ' selected' : '') + '>' + U.esc(c) + '</option>'; }).join('') + '</select>'; },
+  pintarControl: function () {
+    var f = ValorUI.f, l = Valoriza.filasControl(f), tE = 0, tC = 0, nC = 0, nA = 0, nSin = 0;
+    ValorUI._filas = l;
+    U.each(l, function (x) { if (x.est != null) tE += x.est; else nSin++; if (x.cobro != null) { tC += x.cobro; nC++; } if (x.alertas.length) nA++; });
+    var h = '<div class="fila"><div class="c"><label class="lbl">DESDE (fecha OT)</label><input id="vaFD" type="date" class="inp sm" value="' + U.esc(f.desde) + '"></div><div class="c"><label class="lbl">HASTA</label><input id="vaFH" type="date" class="inp sm" value="' + U.esc(f.hasta) + '"></div><div class="c"><label class="lbl">COURIER</label>' + ValorUI.couriersSel('vaFC', f.courier, true) + '</div><div class="c"><label class="ed-ret" style="margin-top:26px"><input id="vaFA" type="checkbox"' + (f.soloAlertas ? ' checked' : '') + '> Solo con alertas</label></div></div>' +
+      '<div class="tot">Envíos: <b>' + l.length + '</b> · Estimado: <b>' + U.clp(tE) + '</b>' + (nSin ? ' (' + nSin + ' sin tarifa)' : '') + ' · Cobrado: <b>' + U.clp(tC) + '</b> en ' + nC + ' envío(s) · Con alertas: <b style="color:' + (nA ? '#c00000' : 'inherit') + '">' + nA + '</b></div>' +
+      '<div class="btns"><button type="button" class="btn btn-sec btn-sm" data-a="vaCsv">EXPORTAR CSV</button></div>' +
+      '<div style="overflow:auto;max-height:55vh"><table class="tbl"><tr><th>Fecha</th><th>OT</th><th>Orden · documento</th><th>Courier · servicio</th><th>Bultos</th><th>Estimado</th><th>Cobrado</th><th>Diferencia</th><th>Alertas</th></tr>' +
+      U.map(l, function (x) {
+        var dc = x.dif == null ? '' : (x.dif > 0 ? 'color:#c00000' : (x.dif < 0 ? 'color:#0b4fb3' : ''));
+        return '<tr><td style="white-space:nowrap">' + U.esc(U.fechaCL(x.fecha)) + '</td><td>' + U.esc(x.ot) + '</td><td>' + U.esc(x.orden) + '<br><span class="muted">' + U.esc(x.doc) + '</span></td><td>' + U.esc(x.courier) + (x.servicio ? '<br><span class="muted">' + U.esc(x.servicio) + '</span>' : '') + '</td><td class="n">' + x.bultos + '</td>' +
+          '<td class="n">' + (x.est != null ? U.clp(x.est) + (x.estado === 'ESTIMADO' ? '<br><span class="muted">sin registrar</span>' : '') : '—') + '</td><td class="n">' + (x.cobro != null ? U.clp(x.cobro) : '—') + '</td><td class="n" style="' + dc + '">' + (x.dif != null ? (x.dif > 0 ? '+' : '') + U.clp(x.dif) : '') + '</td>' +
+          '<td style="font-size:12px;color:#9a5b00">' + U.map(x.alertas, function (a) { return '⚠ ' + U.esc(a); }).join('<br>') + '</td></tr>';
+      }).join('') + '</table></div>';
+    ValorUI.cuerpo(h);
+  },
+  pintarCobros: function () {
+    if (!Sesion.puede('AUTORIZAR')) { ValorUI.cuerpo('<div class="aviso amar">Cargar cobros requiere perfil supervisor o administrador.</div>'); return; }
+    ValorUI.cuerpo('<div class="muted">Pegue el detalle de la factura o estado de cuenta del courier (desde Excel o CSV). Debe traer el <b>N° de seguimiento</b> y el <b>monto cobrado</b>; opcionalmente los <b>kg cobrados</b> y la fecha. Si la primera fila tiene encabezados, se reconocen solos; si no, se toma la columna 1 como seguimiento y la 2 como monto.</div>' +
+      '<label class="lbl">COURIER</label>' + ValorUI.couriersSel('vaCC', CotCorreos.COURIER, true) +
+      '<label class="lbl">DATOS</label><textarea id="vaTxt" class="inp" rows="8" placeholder="seguimiento;monto;kg"></textarea>' +
+      '<div class="btns"><label class="btn btn-sec btn-sm" style="cursor:pointer">ABRIR ARCHIVO CSV<input id="vaFile" type="file" accept=".csv,.txt,.tsv" hidden></label><button type="button" class="btn btn-ok btn-sm" data-a="vaLeer">REVISAR</button></div><div id="vaRes"></div>');
+    U.$('vaFile').onchange = function (e) { var fl = e.target.files && e.target.files[0]; if (!fl) return; var rd = new FileReader(); rd.onload = function () { U.$('vaTxt').value = String(rd.result || ''); }; rd.readAsText(fl); };
+  },
+  pintarMasivo: function () {
+    if (!ValorUI.admin()) { ValorUI.cuerpo('<div class="aviso amar">La valorización masiva está habilitada solo para administradores.</div>'); return; }
+    var f = ValorUI.f;
+    ValorUI.cuerpo('<div class="muted">Calcula y registra el valor estimado de cada envío según el courier asignado en la OT, su destino, sus medidas y las tarifas vigentes (con el descuento de convenio definido en Ajustes). Usa el servicio elegido en cubicación o, si no hay, el servicio por defecto del courier.</div>' +
+      '<div class="fila"><div class="c"><label class="lbl">DESDE (fecha OT)</label><input id="vmD" type="date" class="inp sm" value="' + U.esc(f.desde) + '"></div><div class="c"><label class="lbl">HASTA</label><input id="vmH" type="date" class="inp sm" value="' + U.esc(f.hasta) + '"></div></div>' +
+      '<label class="ed-ret"><input id="vmDesp" type="checkbox" checked> Solo envíos despachados (OT cerrada o bulto despachado)</label>' +
+      '<label class="ed-ret"><input id="vmRe" type="checkbox"> Recalcular también los envíos ya valorizados</label>' +
+      '<div class="btns"><button type="button" class="btn btn-ok btn-sm" data-a="vaMasivo">VALORIZAR</button></div><div id="vaRes"></div>');
+  },
+  pintarAjustes: function () {
+    if (!ValorUI.admin()) { ValorUI.cuerpo('<div class="aviso amar">Los ajustes de valorización están habilitados solo para administradores.</div>'); return; }
+    var c = Valoriza.cfg(), h = '<div class="muted">Descuento de convenio: porcentaje que el courier rebaja sobre su tarifa pública (por ejemplo, niveles de cliente frecuente). Servicio por defecto: el que se usa al valorizar si no se eligió otro en cubicación.</div>' +
+      '<label class="lbl">TOLERANCIA PARA ALERTAR DIFERENCIAS (%)</label><input id="vjTol" class="inp sm" type="number" min="1" max="100" step="1" value="' + c.tol + '">' +
+      '<table class="tbl" style="margin-top:8px"><tr><th>Courier</th><th>Descuento convenio %</th><th>Servicio por defecto</th></tr>';
+    U.each(Listas.activos('COURIER'), function (cou) {
+      var sv = Valoriza.servicios(cou);
+      h += '<tr><td><b>' + U.esc(cou) + '</b></td><td><input class="inp sm vjD" data-c="' + U.esc(cou) + '" type="number" min="0" max="89" step="0.5" value="' + (c.desc[cou] || '') + '" placeholder="0"></td><td>' +
+        (sv.length ? '<select class="inp sm vjS" data-c="' + U.esc(cou) + '"><option value="">El más económico</option>' + U.map(sv, function (s) { return '<option value="' + U.esc(s.v) + '"' + (c.serv[cou] === s.v ? ' selected' : '') + '>' + U.esc(s.n) + '</option>'; }).join('') + '</select>' : '<span class="muted">sin servicios con tarifa</span>') + '</td></tr>';
+    });
+    ValorUI.cuerpo(h + '</table><div class="btns"><button type="button" class="btn btn-ok btn-sm" data-a="vaAjustes">GUARDAR AJUSTES</button></div>');
+  },
+  clic: function (e) {
+    var el = U.cerca(e.target, 'data-a', this); if (!el || el.disabled) return;
+    var a = el.getAttribute('data-a');
+    if (a === 'vaCsv') {
+      var l = ValorUI._filas || [], q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+      var t = [['FECHA', 'OT', 'ORDEN', 'DOCUMENTO', 'COURIER', 'SERVICIO', 'BULTOS', 'N_SEGUIMIENTO', 'ESTIMADO', 'ESTADO_ESTIMACION', 'COBRADO', 'DIFERENCIA', 'KG_CALCULADO', 'KG_COBRADO', 'ALERTAS']].concat(U.map(l, function (x) { return [x.fecha, x.ot, x.orden, x.doc, x.courier, x.servicio, x.bultos, x.seg, x.est, x.estado, x.cobro, x.dif, x.kgCalc, x.kgCob, x.alertas.join(' | ')]; }));
+      var blob = new Blob(['﻿' + U.map(t, function (r) { return U.map(r, q).join(';'); }).join('\r\n')], { type: 'text/csv' }), u = URL.createObjectURL(blob), ln = document.createElement('a');
+      ln.href = u; ln.download = 'control_cobros_' + U.fechaISO() + '.csv'; document.body.appendChild(ln); ln.click(); ln.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
+    } else if (a === 'vaLeer' || a === 'vaAplicar') {
+      var cou = U.$('vaCC').value, rd = Valoriza.leerCobros(U.$('vaTxt').value), res = U.$('vaRes');
+      if (rd.error || !rd.filas.length) { res.innerHTML = '<div class="aviso rojo">' + U.esc(rd.error || 'No se reconocieron filas con seguimiento y monto.') + '</div>'; return; }
+      if (a === 'vaLeer') {
+        var tot = 0; U.each(rd.filas, function (x) { tot += x.m; });
+        res.innerHTML = '<div class="tot">' + rd.filas.length + ' fila(s) reconocidas · total ' + U.clp(tot) + (rd.cabecera ? '' : ' · sin encabezados: columna 1 = seguimiento, columna 2 = monto') + '</div><div style="overflow:auto;max-height:30vh"><table class="tbl"><tr><th>Línea</th><th>Seguimiento</th><th>Monto</th><th>Kg</th><th>Fecha</th></tr>' + U.map(rd.filas.slice(0, 200), function (x) { return '<tr><td>' + x.linea + '</td><td>' + U.esc(x.txt) + '</td><td class="n">' + U.clp(x.m) + '</td><td class="n">' + (x.k != null ? U.fx(x.k, 2) : '') + '</td><td>' + U.esc(x.f) + '</td></tr>'; }).join('') + '</table></div><div class="btns"><button type="button" class="btn btn-ok btn-sm" data-a="vaAplicar">REGISTRAR COBROS</button></div>';
+        return;
+      }
+      var r = Valoriza.aplicarCobros(rd.filas, cou === 'TODOS' ? '' : cou);
+      if (r.error) { UI.toast(r.error, 'warn'); return; }
+      res.innerHTML = '<div class="aviso ' + (r.noEncontrados.length ? 'amar' : 'verde') + '">Cobros registrados en <b>' + r.asignados + '</b> envío(s) (' + r.bultos + ' bulto(s), ' + r.nOTs + ' OT).' + (r.reemplazos ? ' ' + r.reemplazos + ' reemplazaron un cobro anterior.' : '') +
+        (r.repetidos.length ? '<br><b>Repetidos en el archivo (se sumaron):</b> ' + U.esc(r.repetidos.slice(0, 30).join(', ')) : '') + (r.noEncontrados.length ? '<br><b>Sin envío registrado en el Satélite (' + r.noEncontrados.length + '):</b> ' + U.esc(r.noEncontrados.slice(0, 40).join(', ')) + (r.noEncontrados.length > 40 ? '…' : '') : '') + '</div>';
+    } else if (a === 'vaMasivo') {
+      var op = { desde: U.$('vmD').value, hasta: U.$('vmH').value, soloDesp: U.$('vmDesp').checked, recalcular: U.$('vmRe').checked };
+      el.disabled = true; U.$('vaRes').innerHTML = '<div class="muted">Valorizando…</div>';
+      setTimeout(function () {
+        var n = Valoriza.masivo(op), mot = Object.keys(n.motivos);
+        if (n.error) { el.disabled = false; UI.toast(n.error, 'warn'); return; }
+        U.$('vaRes').innerHTML = '<div class="aviso verde">Valorizados <b>' + n.envios + '</b> envío(s), ' + n.bultos + ' bulto(s), en ' + n.ots + ' OT · total estimado <b>' + U.clp(n.total) + '</b>.' + (n.sin ? '<br><b>' + n.sin + ' envío(s) sin valorizar:</b> ' + U.esc(U.map(mot, function (k) { return k + ' (' + n.motivos[k] + ')'; }).join(' · ')) : '') + '<br>Los cambios se suben a la planilla en las próximas sincronizaciones.</div>';
+        el.disabled = false;
+      }, 30);
+    } else if (a === 'vaAjustes') {
+      var c = Valoriza.cfg(), d = {}, sv = {};
+      U.each(U.qa(U.$('vaCuerpo'), '.vjD'), function (x) { var v = Number(x.value); if (v > 0 && v < 90) d[x.getAttribute('data-c')] = v; });
+      U.each(U.qa(U.$('vaCuerpo'), '.vjS'), function (x) { if (x.value) sv[x.getAttribute('data-c')] = x.value; });
+      Valoriza.guardarCfg({ desc: d, serv: sv, tol: Math.max(1, Math.min(100, Number(U.$('vjTol').value) || c.tol)) });
+      UI.toast('Ajustes de valorización guardados', 'ok');
+    }
+  }
+};
+
+var Bandeja = {
+  etapa: '', dias: '30', vis: [],
+  G: [['PEDIDO', 'POR PREPARAR', 'Ingresados, sin cubicar'], ['CUBICADO', 'CUBICADOS', 'Medidos, todavía sin OT'], ['OT', 'EN OT', 'En packing o despacho'], ['DESPACHADO', 'DESPACHADOS', 'Con manifiesto emitido'], ['ENTREGADO', 'ENTREGADOS', 'Retiro o entrega registrada']],
+  ACTIVOS: { PEDIDO: 1, CUBICADO: 1, OT: 1 },
+  grupo: function (e) { if (e === 'EN PACKING' || e === 'VERIFICADO' || e === 'DESPACHO PARCIAL') return 'OT'; return e; },
+  desde: function () { if (Bandeja.dias === 'TODO') return ''; var d = new Date(); d.setDate(d.getDate() - Number(Bandeja.dias) + 1); return U.fechaISO(d); },
+  base: function () {
+    var desde = Bandeja.desde(), out = [];
+    U.each(Dash._docs || [], function (d) {
+      if (!d.pedido && !d.cub.length && !d.bultos.length) return;
+      var g = Bandeja.grupo(d.etapa); if (!U.find(Bandeja.G, function (x) { return x[0] === g; })) return;
+      if (!Bandeja.ACTIVOS[g] && desde && (d.fecha || '') < desde) return;
+      out.push({ d: d, g: g, c: Dash.canalDe(d) });
+    });
+    return out;
+  },
+  pend: function (l, c) { return U.filter(l, function (x) { return Bandeja.ACTIVOS[x.g] && (c === 'TODOS' || x.c === c); }).length; },
+  html: function (l) {
+    var c = Dash.canal || 'TODOS', del = U.filter(l, function (x) { return c === 'TODOS' || x.c === c; }), cnt = {};
+    U.each(Bandeja.G, function (g) { cnt[g[0]] = 0; }); U.each(del, function (x) { cnt[x.g]++; });
+    var vis = U.filter(del, function (x) { return Bandeja.etapa ? x.g === Bandeja.etapa : !!Bandeja.ACTIVOS[x.g]; }), rank = { PEDIDO: 0, CUBICADO: 1, OT: 2, DESPACHADO: 3, ENTREGADO: 4 };
+    vis.sort(function (a, b) { if (rank[a.g] !== rank[b.g]) return rank[a.g] - rank[b.g]; return (a.d.fecha || '') < (b.d.fecha || '') ? -1 : ((a.d.fecha || '') > (b.d.fecha || '') ? 1 : 0); });
+    Bandeja.vis = vis;
+    var pipe = '<div class="pipe">' + U.map(Bandeja.G, function (g, i) { return '<button type="button" class="pst' + (Bandeja.etapa === g[0] ? ' on' : '') + (Bandeja.ACTIVOS[g[0]] ? '' : ' cerr') + '" data-a="bdjEtapa" data-x="' + g[0] + '"><span class="pv">' + cnt[g[0]] + '</span><span class="pt">' + g[1] + '</span><span class="ps">' + g[2] + (Bandeja.ACTIVOS[g[0]] ? '' : ' · ' + (Bandeja.dias === 'TODO' ? 'todo' : 'últ. ' + Bandeja.dias + ' días')) + '</span></button>' + (i < Bandeja.G.length - 1 ? '<span class="parr">›</span>' : ''); }).join('') + '</div>';
+    var per = '<div class="dash-per"><span class="muted">Despachados y entregados:</span>' + U.map([['1', 'Hoy'], ['7', '7 días'], ['30', '30 días'], ['TODO', 'Todo']], function (o) { return '<button type="button" class="btn btn-sm ' + (Bandeja.dias === o[0] ? 'btn-ok' : 'btn-sec') + '" data-a="bdjDias" data-x="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
+    var tit = Bandeja.etapa ? U.find(Bandeja.G, function (g) { return g[0] === Bandeja.etapa; })[1] : 'PENDIENTES (por preparar, cubicados y en OT)';
+    var pb = Pag.cortar('dashB', vis);
+    var filas = U.map(pb.items, function (x, k) {
+      var d = x.d, p = d.pedido, dest = p && p.envio && p.envio.destinatario ? p.envio.destinatario : null, ots = U.map(d.ots, function (o) { return o.numero; }).join(', '), nb = d.bultos.length || d.cub.length;
+      return '<tr data-a="bdjDoc" data-x="' + (pb.ini + k) + '"><td>' + U.esc(d.fecha ? U.fechaCL(d.fecha) : '') + '</td><td><b>' + U.esc(d.orden) + '</b>' + (c === 'TODOS' ? '<div class="muted">' + U.esc(x.c) + '</div>' : '') + '</td><td>' + U.esc(U.trim(d.numeroDocumento) ? d.tipoDocumento + ' ' + d.numeroDocumento : '—') + '</td><td>' + U.esc(dest ? (dest.nombre || '') + (dest.comuna ? ' · ' + dest.comuna : '') : '') + (p && p.porPagar ? ' <span class="tag pp">POR PAGAR</span>' : '') + '</td><td><span class="et et-' + x.g + '">' + U.esc(d.etapa === 'PEDIDO' ? 'POR PREPARAR' : d.etapa) + '</span></td><td class="n">' + (nb || '') + '</td><td>' + U.esc(ots) + '</td><td>' + (d.couriers.length ? U.esc(d.couriers.join(', ')) : (p ? Modos.tag(p) : '')) + '</td></tr>';
+    }).join('');
+    return '<div class="card dash-canal"><h2>MI BANDEJA</h2>' + pipe + per +
+      '<h3 class="dash-bt">' + U.esc((c === 'TODOS' ? 'TODOS LOS CANALES' : c) + ' · ' + tit) + ' <span class="muted">(' + vis.length + ')</span>' + (Bandeja.etapa ? ' <button type="button" class="btn btn-sm btn-sec" data-a="bdjEtapa" data-x="">VER PENDIENTES</button>' : '') + '</h3>' +
+      (vis.length ? Pag.html('dashB', pb, 'requerimiento(s)') + '<div style="overflow-x:auto"><table class="tbl dash-tab"><thead><tr><th>Fecha</th><th>Pedido / OC</th><th>Documento</th><th>Destinatario</th><th>Etapa</th><th>Bultos</th><th>OT</th><th>Entrega</th></tr></thead><tbody>' + filas + '</tbody></table></div>' : '<div class="muted" style="padding:10px">Sin requerimientos en esta vista.</div>') + '</div>';
+  },
+  mas: function () { if (Dash.kpi) return true; try { return localStorage.getItem('rdm_dash_mas') === '1'; } catch (e) { return false; } }
 };
 
 var Pantallas = {};
@@ -6806,8 +7349,10 @@ var CubPool = {
     var n = 0;
     U.each(ids, function (id) {
       var b = U.find(CubPool.lista, function (x) { return x.id === id; }); if (!b || b.estado !== 'DISPONIBLE' || !U.trim(b.numeroDocumento)) return;
-      var d = { orden: b.orden, tipoDocumento: b.tipoDocumento, numeroDocumento: b.numeroDocumento, factura: b.numeroDocumento, ancho: b.ancho, alto: b.alto, largo: b.largo, peso: b.peso, courier: '', ordenCourier: '' };
-      var nb = OT.agregarBulto(ot, d, 0); if (nb) { nb.origenCubicacionId = b.id; b.estado = 'ASIGNADO'; b.otId = ot.id; b.otNumero = ot.numero; b.act = new Date().toISOString(); SyncReg.marcar(b); n++; }
+      var pc = b.pedidoId ? Pedidos.porId(b.pedidoId) : CubPool.pedidoDe(b), cp = pc && !Modos.de(pc) && pc.courier ? U.norm(pc.courier) : (b.val && b.val.c ? U.norm(b.val.c) : '');
+      if (cp && (DB.cfg.couriers || []).indexOf(cp) < 0) cp = '';
+      var d = { orden: b.orden, tipoDocumento: b.tipoDocumento, numeroDocumento: b.numeroDocumento, factura: b.numeroDocumento, ancho: b.ancho, alto: b.alto, largo: b.largo, peso: b.peso, courier: cp, ordenCourier: '' };
+      var nb = OT.agregarBulto(ot, d, 0); if (nb) { nb.origenCubicacionId = b.id; if (b.val) nb.val = U.clone(b.val); b.estado = 'ASIGNADO'; b.otId = ot.id; b.otNumero = ot.numero; b.act = new Date().toISOString(); SyncReg.marcar(b); n++; }
     });
     OT._limpiarDocsVacios(ot); OT.recalcular(ot); OT.recalcularDespacho(ot);
     StorageManager.guardar(CLAVES.cubicacion, CubPool.lista); StorageManager.guardar(CLAVES.ordenes, OT.lista);
@@ -7669,7 +8214,8 @@ Pantallas.dashboard = function (m) {
   U.each(Dash.CANALES, function (c) { porCanal[c] = 0; });
   U.each(Dash._docs, function (d) { porCanal[Dash.canalDe(d)]++; });
   var docs = Dash.docsCanal(), ot = Dash.otStats(), sy = Dash.syncInfo();
-  var tab = function (c) { return '<button type="button" class="dsh-tab' + (Dash.canal === c ? ' on' : '') + '" data-a="dshCanal" data-x="' + U.esc(c) + '">' + U.esc(c === 'TODOS' ? 'TODOS' : c) + '<b>' + porCanal[c] + '</b></button>'; };
+  var bdj = Bandeja.base();
+  var tab = function (c) { return '<button type="button" class="dsh-tab' + (Dash.canal === c ? ' on' : '') + '" data-a="dshCanal" data-x="' + U.esc(c) + '" title="Pendientes del canal">' + U.esc(c === 'TODOS' ? 'TODOS' : c) + '<b>' + Bandeja.pend(bdj, c) + '</b></button>'; };
   var kpi = function (k, t, n, tono, accion, x) { return '<button type="button" class="dsh-k ' + (tono || '') + (Dash.kpi === k ? ' on' : '') + '" data-a="' + accion + '" data-x="' + x + '"><div class="v">' + n + '</div><div class="t">' + U.esc(t) + '</div></button>'; };
   var kh = U.map(Dash.KPIS, function (q) { return kpi(q[0], q[1], U.filter(docs, q[2]).length, q[3], 'dshKpi', q[0]); }).join('');
   var ah = U.map(Dash.ALERTAS, function (q) { var n = U.filter(docs, q[2]).length; return kpi(q[0], q[1], n, n ? 'al' : '', 'dshKpi', q[0]); }).join('');
@@ -7677,10 +8223,12 @@ Pantallas.dashboard = function (m) {
   var f = Dash.f, sel = function (id, op, v) { return '<select id="' + id + '" class="inp sm">' + U.map(op, function (o) { return '<option value="' + U.esc(o) + '"' + (o === v ? ' selected' : '') + '>' + U.esc(o) + '</option>'; }).join('') + '</select>'; };
   m.innerHTML = '<div class="dash-h"><div class="t">Dashboard</div><div class="s">Centro de operaciones · ' + U.esc(Dash.canal === 'TODOS' ? 'todos los canales' : Dash.canal) + (sy.n ? ' · ' + sy.n + ' cambio(s) por sincronizar' : '') + '</div></div>' +
     '<div class="dsh-tabs">' + tab('TODOS') + U.map(Dash.CANALES, tab).join('') + '</div>' +
+    Bandeja.html(bdj) +
+    '<button type="button" class="pp-dash" data-a="iniPrep"><span class="pp-n">' + PorPreparar.hoy() + '</span><span class="pp-t"><b>POR PREPARAR HOY</b><span>Pedidos del día sin cubicar · consultar por fechas e imprimir lista de control</span></span><span class="pp-go">VER / IMPRIMIR ›</span></button>' +
+    '<details class="dsh-mas"' + (Bandeja.mas() ? ' open' : '') + '><summary>INDICADORES, ALERTAS Y BÚSQUEDA AVANZADA</summary>' +
     '<div class="dsh-sec">ESTADO DE LOS PEDIDOS</div><div class="dsh-kpis">' + kh + '</div>' +
     '<div class="dsh-sec">ÓRDENES DE TRANSPORTE Y MANIFIESTOS</div><div class="dsh-kpis">' + oh + '</div>' +
     '<div class="dsh-sec">ALERTAS</div><div class="dsh-kpis">' + ah + '</div>' +
-    '<button type="button" class="pp-dash" data-a="iniPrep"><span class="pp-n">' + PorPreparar.hoy() + '</span><span class="pp-t"><b>POR PREPARAR HOY</b><span>Pedidos del día sin cubicar · consultar por fechas e imprimir lista de control</span></span><span class="pp-go">VER / IMPRIMIR ›</span></button>' +
     '<div class="card"><div class="dsh-fil">' +
       '<div class="q"><label class="lbl" for="dsQ">BUSCAR PEDIDO, O.C., FACTURA U OT</label><input id="dsQ" class="inp sm" type="search" autocomplete="off" value="' + U.esc(f.q) + '"></div>' +
       '<div><label class="lbl" for="dsE">ESTADO</label>' + sel('dsE', ['TODAS'].concat(Seguimiento.etapas), f.estado) + '</div>' +
@@ -7689,9 +8237,14 @@ Pantallas.dashboard = function (m) {
       '<div><label class="lbl" for="dsR">RESPONSABLE</label><input id="dsR" class="inp sm" type="text" value="' + U.esc(f.resp) + '"></div>' +
       '<div><label class="lbl" for="dsO">ORDEN DE TRANSPORTE</label>' + sel('dsO', ['TODAS', 'CON OT', 'SIN OT'], f.ot) + '</div>' +
     '</div><div class="btns"><button type="button" class="btn btn-sec" data-a="dshLimpiar">LIMPIAR FILTROS</button><button type="button" class="btn btn-sec" data-a="dshCanales">REVISAR CANALES</button><button type="button" class="btn btn-sec" data-a="dshUmbral">UMBRALES</button></div></div>' +
-    '<div id="dshLista"></div>';
+    '<div id="dshLista"></div></details>';
+  var dm = m.querySelector('.dsh-mas'); if (dm) dm.addEventListener('toggle', function () { try { localStorage.setItem('rdm_dash_mas', dm.open ? '1' : '0'); } catch (e) {} });
+  Pag.registrar('dashB', function () { App.ir('dashboard'); });
   UI.delegar(m, {
-    dshCanal: function (x) { Dash.canal = x; Dash.kpi = ''; Dash.lim = 50; App.ir('dashboard'); },
+    bdjEtapa: function (e) { Bandeja.etapa = Bandeja.etapa === e ? '' : e; Pag.reiniciar('dashB'); App.ir('dashboard'); },
+    bdjDias: function (d) { Bandeja.dias = d; Pag.reiniciar('dashB'); App.ir('dashboard'); },
+    bdjDoc: function (i) { var x = Bandeja.vis[Number(i)]; if (x) Seguimiento.detalle(x.d); },
+    dshCanal: function (x) { Dash.canal = x; Dash.kpi = ''; Dash.lim = 50; Pag.reiniciar('dashB'); App.ir('dashboard'); },
     dshKpi: function (x) { Dash.kpi = Dash.kpi === x ? '' : x; Dash.lim = 50; App.ir('dashboard'); },
     dshQuitar: function () { Dash.kpi = ''; App.ir('dashboard'); },
     dshMas: function () { Dash.lim += 50; Dash.pintarLista(); },
@@ -7711,7 +8264,7 @@ Pantallas.dashboard = function (m) {
   var t = null;
   m.oninput = function (e) { if (!e.target || e.target.id.indexOf('ds') !== 0) return; clearTimeout(t); t = setTimeout(lee, 180); };
   m.onchange = function (e) { if (e.target && e.target.id && e.target.id.indexOf('ds') === 0) lee(); };
-  m.onkeydown = function (e) { var a = e.target && e.target.getAttribute && e.target.getAttribute('data-a'); if ((e.keyCode === 13 || e.keyCode === 32) && a === 'dshAbrir') { e.preventDefault(); e.target.click(); } };
+  m.onkeydown = function (e) { var a = e.target && e.target.getAttribute && e.target.getAttribute('data-a'); if ((e.keyCode === 13 || e.keyCode === 32) && (a === 'dshAbrir' || a === 'bdjDoc')) { e.preventDefault(); e.target.click(); } };
   Dash.pintarLista();
 };
 
@@ -8030,7 +8583,7 @@ Pantallas.pedidos = function (m) {
       if (estadoFiltro === 'HISTÓRICO' && ['CUBICADO','EN PREPARACIÓN','ENVIADO','ENTREGADO','CANCELADO','CIERRE ADMINISTRATIVO'].indexOf(p.estado)<0) return;
       if (estadoFiltro !== 'TODOS' && estadoFiltro !== 'VIGENTES' && estadoFiltro !== 'HISTÓRICO' && estadoFiltro !== 'ACTIVOS' && estadoFiltro !== 'ELIMINADOS' && p.estado !== estadoFiltro) return;
       if (canalFiltro !== 'TODOS' && U.norm(p.origen)!==canalFiltro) return;
-      if(q && U.norm([p.numero,p.origen,p.tipo,p.tipoDocumento,p.numeroDocumento,p.estado,Modos.de(p)?Modos.N[Modos.de(p)]+' '+(p.modoObs||''):'',p.envio&&p.envio.destinatario?EnvioDatos.resumen(p.envio.destinatario):''].join(' ')).indexOf(q)<0)return;
+      if(q && U.norm([p.numero,p.origen,p.tipo,p.tipoDocumento,p.numeroDocumento,p.estado,Modos.texto(p)+' '+(p.modoObs||'')+(p.porPagar?' POR PAGAR':''),p.envio&&p.envio.destinatario?EnvioDatos.resumen(p.envio.destinatario):''].join(' ')).indexOf(q)<0)return;
       n++;
       var cls = p.estado === 'ENTREGADO' ? 'COMPLETO' : ((p.estado === 'CANCELADO' || p.estado === 'CIERRE ADMINISTRATIVO') ? 'ANULADO' : (p.estado === 'ENVIADO' ? 'COMPLETO' : (p.estado === 'CUBICADO' || p.estado === 'EN PREPARACIÓN' ? 'PARCIAL' : 'PENDIENTE')));
       var cubYa = p.estado==='CUBICADO'||p.estado==='EN PREPARACIÓN'||p.estado==='ENVIADO'||p.estado==='ENTREGADO';
@@ -8038,7 +8591,7 @@ Pantallas.pedidos = function (m) {
         hh += '<!--pe--><div class="doc" style="border-left:7px solid #6c757d;background:#f4f4f4"><div class="dh"><div class="cnt"><span class="est ANULADO">ELIMINADO</span></div><div class="o">'+U.esc(p.numero)+'</div><div class="s">'+U.esc(p.origen)+' · '+U.esc(U.fechaCL(p.fecha))+(p.numeroDocumento?' · '+U.esc(p.tipoDocumento)+' '+U.esc(p.numeroDocumento):'')+'</div></div><div class="db"><div class="muted">'+U.esc(p.observacion||'')+'</div><div class="btns"><button class="btn btn-sec btn-sm" data-a="pedRestaurar" data-x="'+p.id+'">RESTAURAR</button></div></div></div>';
         return;
       }
-      hh +='<!--pe--><div class="doc'+(Modos.de(p)?' '+Modos.CLS[Modos.de(p)]:'')+'" style="'+(cls==='COMPLETO'?'border-left:7px solid #198754;background:#f1fff6':(cls==='PARCIAL'?'border-left:7px solid #f0ad00;background:#fffaf0':'border-left:7px solid #dc3545;background:#fff5f5'))+'"><div class="dh"><div class="cnt"><span class="est '+cls+'">'+U.esc(Listas.etq('ESTADO',p.estado))+'</span><select class="pe-mod" data-modo="'+p.id+'" title="Modalidad de entrega">'+U.map(Modos.L,function(o){return '<option value="'+o[0]+'"'+(o[0]===Modos.de(p)?' selected':'')+'>'+(o[0]?Modos.N[o[0]]:'COURIER')+'</option>';}).join('')+'</select></div><div class="o">'+U.esc(p.numero)+(Modos.de(p)?' '+Modos.tag(p)+(p.modoObs?' <span class="muted">'+U.esc(p.modoObs)+'</span>':''):'')+'</div><div class="s">'+U.esc(p.origen)+' · '+U.esc(U.fechaCL(p.fecha))+(p.numeroDocumento?' · '+U.esc(p.tipoDocumento)+' '+U.esc(p.numeroDocumento):' · SIN DOCUMENTO')+(Valores.num(p.monto)!=null?' · '+U.esc(Valores.txt(Valores.num(p.monto))):'')+'</div></div>'+
+      hh +='<!--pe--><div class="doc'+(Modos.de(p)?' '+Modos.CLS[Modos.de(p)]:'')+'" style="'+(cls==='COMPLETO'?'border-left:7px solid #198754;background:#f1fff6':(cls==='PARCIAL'?'border-left:7px solid #f0ad00;background:#fffaf0':'border-left:7px solid #dc3545;background:#fff5f5'))+'"><div class="dh"><div class="cnt"><span class="est '+cls+'">'+U.esc(Listas.etq('ESTADO',p.estado))+'</span>'+Modos.select('',Modos.valor(p),false,'pe-mod',' data-modo="'+p.id+'" title="Modalidad de envío / courier"')+'</div><div class="o">'+U.esc(p.numero)+(Modos.tag(p)?' '+Modos.tag(p):'')+(Modos.de(p)&&p.modoObs?' <span class="muted">'+U.esc(p.modoObs)+'</span>':'')+(p.porPagar?' <span class="tag pp">POR PAGAR</span>':'')+'</div><div class="s">'+U.esc(p.origen)+' · '+U.esc(U.fechaCL(p.fecha))+(p.numeroDocumento?' · '+U.esc(p.tipoDocumento)+' '+U.esc(p.numeroDocumento):' · SIN DOCUMENTO')+(Valores.num(p.monto)!=null?' · '+U.esc(Valores.txt(Valores.num(p.monto))):'')+'</div></div>'+
         '<div class="db"><div class="btns"><span class="ord-tag">'+U.esc(p.numero)+'</span><button class="btn btn-sec btn-sm" data-a="pedEditar" data-x="'+p.id+'">EDITAR</button><button class="btn btn-sec btn-sm" data-a="pedEliminar" data-x="'+p.id+'" style="color:#b02a37;border-color:#e4a5ab">ELIMINAR</button><button class="btn btn-sec btn-sm" data-a="pedEnvio" data-x="'+p.id+'">'+(p.retiro?(p.retiroDatos&&p.retiroDatos.fecha&&p.estado==='ENTREGADO'?'✓ ENTREGADO':'ENTREGA / RETIRO'):(p.envio?'✓ DATOS ENVÍO':'DATOS ENVÍO'))+'</button>'+(p.envio&&EnvioDatos.tieneDatos(p.envio.destinatario)?'<button class="btn btn-sec btn-sm" data-a="pedRotulo" data-x="'+p.id+'">RÓTULO</button>':'')+'<button class="btn '+(cubYa?'btn-sec':'btn-ok')+' btn-sm" data-a="pedCubicar" data-x="'+p.id+'">'+(cubYa?'VER CUBICACIÓN':'CUBICAR →')+'</button></div>'+(p.envio&&EnvioDatos.tieneDatos(p.envio.destinatario)?'<div class="muted" style="margin-top:4px">Para: '+U.esc(EnvioDatos.resumen(p.envio.destinatario))+'</div>':'')+'</div></div>';
     });
     var bloques = hh ? hh.split('<!--pe-->') : [];
@@ -8067,14 +8620,15 @@ Pantallas.pedidos = function (m) {
       '<label class="lbl">ESTADO <span class="unidad">según el flujo del proceso</span></label><select id="pnEstado" class="inp sm">' + U.map(opcionesEstado, function (x) { return '<option value="' + U.esc(x) + '"' + (p.estado === x ? ' selected' : '') + '>' + U.esc(Listas.etq('ESTADO', x)) + '</option>'; }).join('') + '</select>' +
       '<div class="muted">Flujo: RECIBIDO → EN RECOLECCIÓN → PARA REVISIÓN → REVISADO → CUBICADO (al medir) → EN PREPARACIÓN (OT) → ENVIADO (despacho) → ENTREGADO. Las etapas automáticas no se eligen a mano.</div>'
       : '<label class="lbl">ESTADO</label><div class="inp sm" style="background:#f4f4f4">RECIBIDO</div><div class="muted">Todo pedido nuevo entra como RECIBIDO; avanza después según el flujo.</div>';
-    UI.modal({titulo:p.id?'Editar pedido':'Nuevo pedido',alAbrir:function(h){if(p.id)Pestanas.edita(Pestanas.ref(p.numero),'El pedido '+p.numero);h.oninput=function(e){if(/^(pnNumero|pnND)$/.test(e.target.id)){firmaAviso='';avisoDup();}};h.onchange=function(e){if(e.target.id==='pnModo'){var m=e.target.value;U.$('pnModF').style.display=m?'':'none';if(m){U.$('pnModL').textContent=Modos.OBS[m];U.$('pnModObs').placeholder=Modos.PH[m];}return;}if(/^(pnOrigen|pnTipo|pnTD)$/.test(e.target.id)){firmaAviso='';avisoDup();}};h.onclick=function(e){var b=U.cerca(e.target,'data-a',h);if(b&&b.getAttribute('data-a')==='pnRevisar'){var x=Pedidos.porId(b.getAttribute('data-x'));UI.cerrarModal();editar(x);}};if(p.id)avisoDup();Listas.ligarTipo('pnOrigen','pnTipo');},html:
+    UI.modal({titulo:p.id?'Editar pedido':'Nuevo pedido',alAbrir:function(h){if(p.id)Pestanas.edita(Pestanas.ref(p.numero),'El pedido '+p.numero);h.oninput=function(e){if(/^(pnNumero|pnND)$/.test(e.target.id)){firmaAviso='';avisoDup();}};h.onchange=function(e){if(e.target.id==='pnModo'){var m=Modos.parse(e.target.value).modo;U.$('pnModF').style.display=m?'':'none';if(m){U.$('pnModL').textContent=Modos.OBS[m];U.$('pnModObs').placeholder=Modos.PH[m];}Modos.detRefrescar('pnDet',e.target.value,'');U.$('pnPP').disabled=!!m;if(m)U.$('pnPP').checked=false;return;}if(/^(pnOrigen|pnTipo|pnTD)$/.test(e.target.id)){firmaAviso='';avisoDup();}};h.onclick=function(e){var b=U.cerca(e.target,'data-a',h);if(b&&b.getAttribute('data-a')==='pnRevisar'){var x=Pedidos.porId(b.getAttribute('data-x'));UI.cerrarModal();editar(x);}};if(p.id)avisoDup();Listas.ligarTipo('pnOrigen','pnTipo');},html:
       (p.id?Pestanas.aviso(Pestanas.ref(p.numero),'El pedido '+p.numero):'')+
       '<div class="fila pn-fila"><div class="c"><label class="lbl" for="pnOrigen">ORIGEN</label><select id="pnOrigen" class="inp sm">'+(Listas.canon('CANAL',p.origen)?'':'<option value="">— ELIJA EL CANAL —</option>')+U.map(origenes,function(x){return '<option'+(Listas.canon('CANAL',p.origen)===x?' selected':'')+'>'+x+'</option>';}).join('')+'</select></div>'+
       '<div class="c"><label class="lbl" for="pnTipo">TIPO <span class="unidad">según el canal</span></label><select id="pnTipo" class="inp sm" disabled>'+U.map(tipos,function(x){return '<option'+(p.tipo===x?' selected':'')+'>'+x+'</option>';}).join('')+'</select></div></div>'+
       '<div class="fila pn-fila"><div class="c"><label class="lbl" for="pnNumero">N° PEDIDO / O.C.</label><input id="pnNumero" class="inp sm" value="'+U.esc(p.numero)+'"></div>'+
       '<div class="c"><label class="lbl" for="pnFecha">FECHA</label><input id="pnFecha" class="inp sm" type="date" value="'+U.esc(p.fecha)+'"></div></div>'+
       '<div class="fila pn-fila"><div class="c"><label class="lbl" for="pnTD">TIPO DOCUMENTO</label><select id="pnTD" class="inp sm"><option value=""></option>'+CubUI.tipos(p.tipoDocumento||'')+'</select></div><div class="c"><label class="lbl" for="pnND">N° DOCUMENTO</label><input id="pnND" class="inp sm" value="'+U.esc(p.numeroDocumento||'')+'"></div></div>'+
-      '<div class="fila pn-fila"><div class="c"><label class="lbl" for="pnMonto">VALOR / TOTAL DEL PEDIDO $</label><input id="pnMonto" class="inp sm" inputmode="numeric" autocomplete="off" placeholder="Ej. 89.990" value="'+U.esc(Valores.num(p.monto)!=null?U.clp(Valores.num(p.monto)).replace(/^\$\s*/,''):'')+'"></div><div class="c"><label class="lbl" for="pnModo">MODALIDAD DE ENTREGA</label>'+Modos.select('pnModo',Modos.de(p))+'</div></div>'+
+      '<div class="fila pn-fila"><div class="c"><label class="lbl" for="pnMonto">VALOR / TOTAL DEL PEDIDO $</label><input id="pnMonto" class="inp sm" inputmode="numeric" autocomplete="off" placeholder="Ej. 89.990" value="'+U.esc(Valores.num(p.monto)!=null?U.clp(Valores.num(p.monto)).replace(/^\$\s*/,''):'')+'"></div><div class="c"><label class="lbl" for="pnModo">MODALIDAD DE ENVÍO / COURIER</label>'+Modos.select('pnModo',Modos.valor(p))+'</div></div>'+
+      '<div class="fila pn-fila"><div class="c">'+Modos.detCampo('pnDet',Modos.valor(p),p.modoDet||'')+'</div><div class="c"><label class="chk ed-pp" style="margin-top:18px"><input type="checkbox" id="pnPP"'+(p.porPagar?' checked':'')+(Modos.de(p)?' disabled':'')+'> <b>ENVÍO POR PAGAR</b> <span class="muted">· lo paga el destinatario</span></label></div></div>'+
       '<div id="pnModF"'+(Modos.de(p)?'':' style="display:none"')+'><label class="lbl" for="pnModObs" id="pnModL">'+(Modos.OBS[Modos.de(p)]||'OBSERVACIÓN DE ENTREGA')+'</label><input id="pnModObs" class="inp sm" maxlength="300" autocomplete="off" placeholder="'+U.esc(Modos.PH[Modos.de(p)]||'')+'" value="'+U.esc(p.modoObs||'')+'"></div>'+
       est+
       '<label class="lbl">OBSERVACIÓN</label><input id="pnObs" class="inp sm" value="'+U.esc(p.observacion||'')+'"><div id="pnAviso"></div>',
@@ -8091,7 +8645,7 @@ Pantallas.pedidos = function (m) {
         var obs=U.$('pnObs').value;
         if(dups.length)obs=U.trim(obs+(obs?' · ':'')+'Registrado pese a aviso de duplicado ('+U.map(dups,function(x){return x.p.numero;}).join(', ')+')');
         var r=Pedidos.upsert({id:p.id,nuevo:!p.id,origen:U.$('pnOrigen').value,tipo:U.$('pnTipo').value,numero:U.$('pnNumero').value,fecha:U.$('pnFecha').value,
-          tipoDocumento:U.$('pnTD').value,numeroDocumento:U.$('pnND').value,estado:nuevoEstado,observacion:obs,modo:U.$('pnModo').value,modoObs:U.$('pnModObs').value,monto:U.$('pnMonto').value});
+          tipoDocumento:U.$('pnTD').value,numeroDocumento:U.$('pnND').value,estado:nuevoEstado,observacion:obs,modo:Modos.parse(U.$('pnModo').value).modo,courier:Modos.parse(U.$('pnModo').value).courier,modoDet:Modos.detLeer('pnDet'),porPagar:!Modos.parse(U.$('pnModo').value).modo&&U.$('pnPP').checked,modoObs:U.$('pnModObs').value,monto:U.$('pnMonto').value});
         if(!r.ok){UI.toast(r.error,'error');return false;}
         if(r.avisoEstado){UI.toast(r.avisoEstado,'warn',5000);}
         if(Sync.modo()!=='local') Sync.programar(300);
@@ -8154,7 +8708,7 @@ Pantallas.pedidos = function (m) {
   });
   Pag.registrar('ped', function () { if (U.$('peLista')) render(); });
   m.oninput=function(e){if(e.target.id==='peBuscar'){Pag.reiniciar('ped');render();}};
-  m.onchange=function(e){if(e.target.getAttribute&&e.target.getAttribute('data-modo')){var mv=e.target.value,rr=Pedidos.marcarModo(e.target.getAttribute('data-modo'),mv);if(!rr.ok){UI.toast(rr.error,'error');return;}if(Sync.modo()!=='local')Sync.programar(300);render();UI.toast('Pedido '+rr.pedido.numero+': '+(mv?Modos.N[mv].toLowerCase():'despacho por courier'),'ok');return;} if(e.target.id==='peFiltro'){estadoFiltro=e.target.value;Pag.reiniciar('ped');render();} if(e.target.id==='peCanal'){canalFiltro=U.norm(e.target.value);Pag.reiniciar('ped');render();}};
+  m.onchange=function(e){if(e.target.getAttribute&&e.target.getAttribute('data-modo')){var mv=e.target.value,rr=Pedidos.marcarEntrega(e.target.getAttribute('data-modo'),mv);if(!rr.ok){UI.toast(rr.error,'error');return;}if(Sync.modo()!=='local')Sync.programar(300);render();UI.toast('Pedido '+rr.pedido.numero+': '+(Modos.texto(rr.pedido)||'courier por definir').toLowerCase(),'ok');return;} if(e.target.id==='peFiltro'){estadoFiltro=e.target.value;Pag.reiniciar('ped');render();} if(e.target.id==='peCanal'){canalFiltro=U.norm(e.target.value);Pag.reiniciar('ped');render();}};
   render();
 };
 
@@ -9489,7 +10043,7 @@ var DespachoGrupo = {
 Pantallas.despacho = function (m) { DespachoGrupo.pantalla(m); };
 
 var Compartida = {
-  CAMPOS: ['empresa', 'subtitulo', 'factorVol', 'whatsapp', 'formatoBulto', 'barraBulto', 'remitente', 'urlSeguimiento', 'rotuloFmt', 'manifCfg', 'correosTab', 'courierRef', 'portalLinks', 'dashUmbral', 'canalMapa'],
+  CAMPOS: ['empresa', 'subtitulo', 'factorVol', 'whatsapp', 'valorCfg', 'descCourier', 'formatoBulto', 'barraBulto', 'remitente', 'urlSeguimiento', 'rotuloFmt', 'manifCfg', 'correosTab', 'courierRef', 'portalLinks', 'dashUmbral', 'canalMapa'],
   datos: function () { var o = {}; U.each(Compartida.CAMPOS, function (k) { if (DB.cfg[k] != null) o[k] = DB.cfg[k]; }); return o; },
   activo: function () { return Sync.modo() !== 'local' && Sesion.valida(); },
   subir: function (cb) {
@@ -9780,7 +10334,7 @@ var Seguimiento = {
         var cls = Seguimiento.clases[d.etapa] || 'PENDIENTE', cl = Seguimiento.cliente(d), nb = d.bultos.length || d.cub.length;
         var cods = d.ordenesCourier.slice(0), cor = d.correos && d.correos.length ? CorreosSat.ids(d.correos) : [];
         return '<tr class="seg-fila" data-a="segVer" data-x="' + i + '" tabindex="0"><td><b>' + U.esc(d.orden || '—') + '</b>' + (d.fecha ? '<br><span class="muted">' + U.esc(U.fechaCL(d.fecha)) + '</span>' : '') + '</td>' +
-          '<td>' + U.esc(d.numeroDocumento ? d.tipoDocumento + ' ' + d.numeroDocumento : 'SIN DOCUMENTO') + (d.origen ? '<br><span class="muted">' + U.esc(d.origen) + '</span>' : '') + '</td>' +
+          '<td>' + U.esc(d.numeroDocumento ? d.tipoDocumento + ' ' + d.numeroDocumento : 'SIN DOCUMENTO') + (d.origen ? '<br><span class="muted">' + U.esc(d.origen) + '</span>' : '') + (d.pedido && d.pedido.porPagar ? '<br><span class="tag pp">POR PAGAR</span>' : '') + '</td>' +
           '<td>' + (cl ? '<b>' + U.esc(cl.nombre || '—') + '</b>' + (cl.lugar ? '<br><span class="muted">' + U.esc(cl.lugar) + '</span>' : '') : '<span class="muted">Sin datos de envío</span>') + '</td>' +
           '<td><span class="est ' + cls + '">' + U.esc(d.etapa) + '</span>' + (d.bultos.length ? '<br><span class="muted">Verif. ' + d.verificados + '/' + d.bultos.length + '</span>' : '') + '</td>' +
           '<td>' + (d.couriers.length ? U.esc(d.couriers.join(', ')) : '<span class="muted">—</span>') + (cods.length ? '<br><span class="muted" style="word-break:break-all">' + U.esc(cods.join(', ')) + '</span>' : '') + (cor.length ? '<br><span class="muted" style="word-break:break-all">Correos: ' + U.esc(cor.join(', ')) + '</span>' : '') + '</td>' +
@@ -9793,7 +10347,7 @@ var Seguimiento = {
     var ots = U.map(d.ots, function (o) { return o.numero; }).join(', ');
     return '<div class="doc seg-doc seg-' + cls + '" data-a="segVer" data-x="' + i + '"><div class="dh"><div class="cnt"><span class="est ' + cls + '">' + U.esc(d.etapa) + '</span></div>' +
       '<div class="o">' + U.esc(d.orden || '—') + '</div>' +
-      '<div class="s"><b>' + U.esc(d.numeroDocumento ? d.tipoDocumento + ' ' + d.numeroDocumento : 'SIN DOCUMENTO') + '</b>' + (d.origen ? ' · ' + U.esc(d.origen) : '') + (d.fecha ? ' · ' + U.esc(U.fechaCL(d.fecha)) : '') + '</div>' +
+      '<div class="s"><b>' + U.esc(d.numeroDocumento ? d.tipoDocumento + ' ' + d.numeroDocumento : 'SIN DOCUMENTO') + '</b>' + (d.origen ? ' · ' + U.esc(d.origen) : '') + (d.fecha ? ' · ' + U.esc(U.fechaCL(d.fecha)) : '') + (d.pedido && d.pedido.porPagar ? ' <span class="tag pp">POR PAGAR</span>' : '') + '</div>' +
       Seguimiento.barra(d.etapa) +
       '<div class="s">' + (nb ? 'Bultos: <b>' + nb + '</b>' : 'Sin bultos registrados') + (d.bultos.length ? ' · Verificados: <b>' + d.verificados + '/' + d.bultos.length + '</b>' : '') + (ots ? ' · OT: <b>' + U.esc(ots) + '</b>' : '') + '</div>' +
       (d.couriers.length || d.ordenesCourier.length ? '<div class="s">' + U.esc(d.couriers.join(', ') || 'SIN COURIER') + (d.ordenesCourier.length ? ' · OT courier: <b style="word-break:break-all">' + U.esc(d.ordenesCourier.join(', ')) + '</b>' : '') + '</div>' : '') +
@@ -9907,7 +10461,7 @@ var Seguimiento = {
   COLS: [['FECHA', 'Fecha manifiesto (u OT si no hay)'], ['HORA', ''], ['OT', ''], ['ESTADO_OT', ''], ['COURIER', ''], ['N_ORDEN_COURIER', ''], ['ORDEN_TICKET', ''], ['TIPO_DOC', ''], ['N_DOCUMENTO', ''],
     ['DESTINATARIO', ''], ['RUT', ''], ['COMUNA', ''], ['REGION', ''], ['MODALIDAD', ''], ['BULTO', ''], ['BULTOS_DOC', ''], ['ANCHO_CM', ''], ['ALTO_CM', ''], ['LARGO_CM', ''], ['SUMA_LADOS_CM', ''],
     ['PESO_REAL_KG', ''], ['VOLUMEN_M3', ''], ['FACTOR_SATELITE', ''], ['PESO_VOL_KG', ''], ['FACTOR_COURIER', ''], ['PESO_VOL_COURIER_KG', ''], ['PESO_COBRABLE_KG', ''],
-    ['SERVICIO_REF', ''], ['COTIZACION_REF', ''], ['FUENTE_REF', ''], ['VALOR_DECLARADO', ''], ['ETAPA', ''], ['COBRO_COURIER', ''], ['DIFERENCIA', '']],
+    ['SERVICIO_REF', ''], ['COTIZACION_REF', ''], ['DESCUENTO_PCT', ''], ['COTIZACION_CON_DESC', ''], ['FUENTE_REF', ''], ['VALOR_DECLARADO', ''], ['POR_PAGAR', ''], ['ETAPA', ''], ['COBRO_COURIER', ''], ['DIFERENCIA', '']],
   filasReporte: function (vista, courier) {
     var filas = [], fv = Number(DB.cfg.factorVol) || 5000, cache = {}, mod = DB.cfg.cotModalidad === 'SUCURSAL' ? 'SUCURSAL' : 'DOMICILIO';
     var destDe = function (p) { var de = p && p.envio && p.envio.destinatario; return de || {}; };
@@ -9926,11 +10480,11 @@ var Seguimiento = {
       var pv = b.pesoVol != null && b.pesoVol !== '' ? Number(b.pesoVol) : c.pesoVol, fvo = o.factor || fv;
       filas.push({ FECHA: o.fecha ? U.fechaCL(o.fecha) : '', HORA: o.hora || '', OT: o.ot || '', ESTADO_OT: o.estOT || '', COURIER: cou, N_ORDEN_COURIER: U.norm(b.ordenCourierEscaneada || b.ordenCourier || ''),
         ORDEN_TICKET: o.d.orden, TIPO_DOC: o.d.numeroDocumento ? o.d.tipoDocumento : '', N_DOCUMENTO: o.d.numeroDocumento || '', DESTINATARIO: U.trim(de.nombre || ''), RUT: de.rut ? Rut.formato(de.rut) : '',
-        COMUNA: U.trim(de.comuna || ''), REGION: U.trim(de.region || ''), MODALIDAD: o.d.pedido && Modos.de(o.d.pedido) ? Modos.N[Modos.de(o.d.pedido)] : 'COURIER', BULTO: o.pos, BULTOS_DOC: o.tot,
+        COMUNA: U.trim(de.comuna || ''), REGION: U.trim(de.region || ''), MODALIDAD: o.d.pedido ? (Modos.texto(o.d.pedido) || 'COURIER POR DEFINIR') : 'COURIER', BULTO: o.pos, BULTOS_DOC: o.tot,
         ANCHO_CM: a, ALTO_CM: al, LARGO_CM: la, SUMA_LADOS_CM: a + al + la, PESO_REAL_KG: real, VOLUMEN_M3: U.red(a * al * la / 1000000, 6), FACTOR_SATELITE: fvo, PESO_VOL_KG: pv,
         FACTOR_COURIER: r && r.pesos ? r.pesos.factor : '', PESO_VOL_COURIER_KG: pb ? pb.vol : '', PESO_COBRABLE_KG: pb ? pb.kg : U.red(Math.max(real, pv), 2),
-        SERVICIO_REF: r && r.total > 0 ? r.servicio || '' : '', COTIZACION_REF: r && r.total > 0 ? r.total : '', FUENTE_REF: r ? (r.total > 0 ? ({ CORREOS: 'TABLA OFICIAL CORREOS', ERP: 'FÓRMULA ERP', TARIFA: 'TARIFA CARGADA' }[r.fuente] || r.fuente || '') : (r.motivo || '')) : '',
-        VALOR_DECLARADO: o.valor != null ? o.valor : '', ETAPA: o.d.etapa, COBRO_COURIER: '', DIFERENCIA: '' });
+        SERVICIO_REF: r && r.total > 0 ? r.servicio || '' : '', COTIZACION_REF: r && r.total > 0 ? r.total : '', DESCUENTO_PCT: Desc.pct(cou) || '', COTIZACION_CON_DESC: r && r.total > 0 ? Desc.neto(cou, r.total) : '', POR_PAGAR: o.d.pedido && o.d.pedido.porPagar ? 'SI' : '', FUENTE_REF: r ? (r.total > 0 ? ({ CORREOS: 'TABLA OFICIAL CORREOS', ERP: 'FÓRMULA ERP', TARIFA: 'TARIFA CARGADA' }[r.fuente] || r.fuente || '') : (r.motivo || '')) : '',
+        VALOR_DECLARADO: o.valor != null ? o.valor : '', POR_PAGAR: o.d.pedido && o.d.pedido.porPagar ? 'SI' : '', ETAPA: o.d.etapa, COBRO_COURIER: '', DIFERENCIA: '' });
     };
     U.each(vista, function (d) {
       var vistos = {};
@@ -10007,23 +10561,24 @@ Pantallas.seguimiento = function (m) {
     '<div class="c"><label class="lbl" for="sgHasta">HASTA</label><input id="sgHasta" class="inp sm" type="date" value="' + U.esc(f.hasta) + '"></div></div>' +
     '<div class="btns"><button class="btn btn-sec btn-sm" data-a="segRango" data-x="0">HOY</button><button class="btn btn-sec btn-sm" data-a="segRango" data-x="7">7 DÍAS</button><button class="btn btn-sec btn-sm" data-a="segRango" data-x="30">30 DÍAS</button><button class="btn btn-sec btn-sm" data-a="segLimpiar">LIMPIAR</button></div></div>' +
     '<div id="sgKpis" class="kpis"></div>' +
-    '<div class="card"><div class="fila"><div class="c2"><div id="sgConteo" class="muted" style="padding-top:12px"></div></div><div class="c"><div class="btns" style="margin:0;justify-content:flex-end"><button class="btn btn-sec btn-sm" data-a="segPrep" title="Pedidos activos sin cubicar, por fecha, con lista imprimible">POR PREPARAR</button><button class="btn btn-sec btn-sm" data-a="segCsv">EXPORTAR CSV</button><button class="btn btn-ok btn-sm" data-a="segRep" title="Un registro por bulto según los filtros: orden, factura, bulto, medidas, pesos, cotización referencial y columna para el cobro del courier">REPORTE COURIER (EXCEL)</button></div></div></div><div id="sgLista"></div></div>';
+    '<div class="card"><div class="fila"><div class="c2"><div id="sgConteo" class="muted" style="padding-top:12px"></div></div><div class="c"><div class="btns" style="margin:0;justify-content:flex-end"><button class="btn btn-sec btn-sm" data-a="segPrep" title="Pedidos activos sin cubicar, por fecha, con lista imprimible">POR PREPARAR</button><button class="btn btn-sec btn-sm" data-a="segValor" title="Valor estimado vs. cobro del courier">VALORIZACIÓN Y COBROS</button><button class="btn btn-sec btn-sm" data-a="segCsv">EXPORTAR CSV</button><button class="btn btn-ok btn-sm" data-a="segRep" title="Un registro por bulto según los filtros: orden, factura, bulto, medidas, pesos, cotización referencial y columna para el cobro del courier">REPORTE COURIER (EXCEL)</button></div></div></div><div id="sgLista"></div></div>';
   var kpi = function (n, t, s, c, k) { var act = (Seguimiento.kpi || '') === k; return '<div class="kpi ' + (c || '') + (act ? ' act' : '') + '" role="button" tabindex="0" aria-pressed="' + act + '" data-a="segKpi" data-x="' + k + '"><div class="v">' + n + '</div><div class="t">' + U.esc(t) + '</div><div class="s">' + U.esc(act && k ? 'Filtro activo · tocar para quitar' : s) + '</div></div>'; };
   var nBultos = function (d) { return d.bultos.length || d.cub.length; };
   var esDesp = function (d) { return d.etapa === 'DESPACHADO' || d.etapa === 'ENTREGADO'; };
-  var KPI_FILTRO = { bultos: function (d) { return nBultos(d) > 0; }, proceso: function (d) { return !esDesp(d) && d.etapa !== 'CANCELADO' && d.etapa !== 'CIERRE ADMINISTRATIVO'; }, despachados: esDesp };
-  var KPI_TXT = { bultos: 'CON BULTOS', proceso: 'EN PROCESO', despachados: 'DESPACHADOS' };
+  var esPP = function (d) { return !!(d.pedido && d.pedido.porPagar); };
+  var KPI_FILTRO = { bultos: function (d) { return nBultos(d) > 0; }, proceso: function (d) { return !esDesp(d) && d.etapa !== 'CANCELADO' && d.etapa !== 'CIERRE ADMINISTRATIVO'; }, despachados: esDesp, porpagar: esPP };
+  var KPI_TXT = { bultos: 'CON BULTOS', proceso: 'EN PROCESO', despachados: 'DESPACHADOS', porpagar: 'POR PAGAR' };
   var render = function () {
     var base = Seguimiento.filtrar(todos);
-    var nb = 0, pend = 0, desp = 0, h = '';
+    var nb = 0, pend = 0, desp = 0, npp = 0, h = '';
     U.each(base, function (d) {
-      nb += nBultos(d);
+      nb += nBultos(d); if (esPP(d)) npp++;
       if (esDesp(d)) desp++;
       else if (d.etapa !== 'CANCELADO' && d.etapa !== 'CIERRE ADMINISTRATIVO') pend++;
     });
     if (!KPI_FILTRO[Seguimiento.kpi]) Seguimiento.kpi = '';
     vista = Seguimiento.kpi ? U.filter(base, KPI_FILTRO[Seguimiento.kpi]) : base;
-    U.$('sgKpis').innerHTML = kpi(base.length, 'DOCUMENTOS', 'En la consulta', '', '') + kpi(nb, 'BULTOS', 'Cubicados o en OT', 'k4', 'bultos') + kpi(pend, 'EN PROCESO', 'Sin despachar', 'k2', 'proceso') + kpi(desp, 'DESPACHADOS', 'Manifiesto cerrado', 'k3', 'despachados');
+    U.$('sgKpis').innerHTML = kpi(base.length, 'DOCUMENTOS', 'En la consulta', '', '') + kpi(nb, 'BULTOS', 'Cubicados o en OT', 'k4', 'bultos') + kpi(pend, 'EN PROCESO', 'Sin despachar', 'k2', 'proceso') + kpi(desp, 'DESPACHADOS', 'Manifiesto cerrado', 'k3', 'despachados') + kpi(npp, 'POR PAGAR', 'Flete lo paga el destinatario', 'kpp', 'porpagar');
     h = Seguimiento.tabla(vista.slice(0, Seguimiento.max));
     if (vista.length > Seguimiento.max) h += '<div class="muted" style="padding:10px">Se muestran ' + Seguimiento.max + ' de ' + vista.length + '. Ajuste los filtros o exporte a CSV.</div>';
     U.$('sgLista').innerHTML = h || '<div class="muted" style="padding:12px">Sin documentos para estos filtros.</div>';
@@ -10056,6 +10611,7 @@ Pantallas.seguimiento = function (m) {
     },
     segVer: function (i) { var d = vista[parseInt(i, 10)]; if (d) Seguimiento.detalle(d); },
     segPrep: function () { PorPreparar.abrir(); },
+    segValor: function () { ValorUI.abrir('control'); },
     segRep: function () { if (!vista.length) { UI.toast('No hay documentos para exportar', 'warn'); return; } Seguimiento.reporte(vista, f.courier); },
     segCsv: function () { if (!vista.length) { UI.toast('No hay documentos para exportar', 'warn'); return; } UI.descargar('rdm_seguimiento_' + U.sello() + '.csv', Seguimiento.csv(vista), 'text/csv'); }
   });
@@ -10822,6 +11378,12 @@ var Asistente = {
 };
 
 var Manif = { otId: null, vista: 'vigentes', cour: '*',
+  rezagados: function (ot) {
+    var keys = {}, peds = {};
+    U.each(ot.documentos || [], function (d) { if (!OT.bultosDoc(ot, d.key).length) return; keys[d.key] = 1; var p = Plantillas.pedidoDoc(ot, d); if (p) peds[p.id] = 1; });
+    U.each(ot.bultos || [], function (b) { var cb = b.origenCubicacionId ? U.find(CubPool.lista, function (x) { return x.id === b.origenCubicacionId; }) : null; if (cb && cb.pedidoId) peds[cb.pedidoId] = 1; });
+    return U.filter(CubPool.lista, function (b) { return b.estado === 'DISPONIBLE' && !b.otId && (keys[OT.docKey(b.orden, b.tipoDocumento, b.numeroDocumento)] || (b.pedidoId && peds[b.pedidoId])); });
+  },
   resumenCouriers: function (ot) {
     var gs = Plantillas.gruposCourier(ot), av = Plantillas.avisosCourier(ot), h = '<div class="card"><h2>Couriers de esta OT</h2><div class="muted">El manifiesto se imprime uno por courier, con la dirección de envío de cada documento.</div>';
     h += U.map(gs, function (g) { return '<div class="frow"><span class="fx"><b>' + (g.courier ? U.esc(g.courier) : '<span style="color:#c00000">SIN COURIER</span>') + '</b></span><span>' + g.t.documentos + ' doc. · ' + g.t.bultos + ' bulto(s) · ' + U.fx(g.t.peso, 1) + ' kg</span></div>'; }).join('');
@@ -10833,7 +11395,7 @@ var Manif = { otId: null, vista: 'vigentes', cour: '*',
     var docs = U.filter(ot.documentos, function (d) { return OT.bultosDoc(ot, d.key).length > 0; });
     if (!docs.length) return '';
     return '<div class="card"><h2>Direcciones de envío</h2><div class="muted">Dirección del documento mandante que sale en la OT y en el manifiesto. Puede ingresarla o modificarla aquí.</div><div class="lista-int">' +
-      U.map(docs, function (d) { var r = EnvioDatos.refOT(ot, d); return '<div class="doc"><div><b>' + U.esc(d.orden) + '</b> · ' + U.esc(OT.etiquetaDoc(d)) + '</div>' + EnvioDatos.linea(r) + '<div class="btns">' + EnvioDatos.boton('mfEnvio', d.key, r) + '<button class="btn btn-sec btn-sm" data-a="mfWa" data-x="' + U.esc(d.key) + '">WHATSAPP</button><button class="btn btn-sec btn-sm" data-a="mfRot" data-x="' + U.esc(d.key) + '">RÓTULO</button></div></div>'; }).join('') + '<div class="btns"><button class="btn btn-sec btn-sm" data-a="mfRotTodos">RÓTULOS DE TODOS</button></div>' + '</div></div>';
+      U.map(docs, function (d) { var r = EnvioDatos.refOT(ot, d); return '<div class="doc"><div><b>' + U.esc(d.orden) + '</b> · ' + U.esc(OT.etiquetaDoc(d)) + (Plantillas.esPP(ot, d) ? ' <span class="tag pp">POR PAGAR</span>' : '') + '</div>' + EnvioDatos.linea(r) + '<div class="btns">' + EnvioDatos.boton('mfEnvio', d.key, r) + '<button class="btn btn-sec btn-sm" data-a="mfWa" data-x="' + U.esc(d.key) + '">WHATSAPP</button><button class="btn btn-sec btn-sm" data-a="mfRot" data-x="' + U.esc(d.key) + '">RÓTULO</button></div></div>'; }).join('') + '<div class="btns"><button class="btn btn-sec btn-sm" data-a="mfRotTodos">RÓTULOS DE TODOS</button></div>' + '</div></div>';
   },
   selectorCourier: function (ot, id, val) {
     var gs = Plantillas.gruposCourier(ot);
@@ -10938,7 +11500,7 @@ Pantallas.manifiesto = function (m) {
     Manif.sel.keys = U.filter(Manif.sel.keys, function (k) { return !!U.find(ot.documentos, function (d) { return d.key === k; }); });
     h += '<h2>Documentos a imprimir</h2><div class="muted">Marque los documentos que van en el manifiesto impreso. Los totales impresos corresponden solo a lo marcado.</div>' +
       '<div class="btns"><button class="btn btn-sec btn-sm" data-a="mfTodos">MARCAR TODOS</button><button class="btn btn-sec btn-sm" data-a="mfNinguno">QUITAR TODOS</button></div>' +
-      U.map(Plantillas.ordenarDocs(ot.documentos), function (d) { var x = OT.totalesDoc(ot, d.key); return '<label class="chk"><input type="checkbox" class="mfDoc" value="' + U.esc(d.key) + '"' + (Manif.sel.keys.indexOf(d.key) >= 0 ? ' checked' : '') + '> ' + U.esc(d.orden + ' · ' + OT.etiquetaDoc(d)) + ' <span class="muted">(' + x.bultos + ' bulto/s · ' + U.fx(x.peso, 1) + ' kg)</span></label>'; }).join('') +
+      U.map(Plantillas.ordenarDocs(ot.documentos), function (d) { var x = OT.totalesDoc(ot, d.key); return '<label class="chk"><input type="checkbox" class="mfDoc" value="' + U.esc(d.key) + '"' + (Manif.sel.keys.indexOf(d.key) >= 0 ? ' checked' : '') + '> ' + U.esc(d.orden + ' · ' + OT.etiquetaDoc(d)) + (Plantillas.esPP(ot, d) ? ' <span class="tag pp">POR PAGAR</span>' : '') + ' <span class="muted">(' + x.bultos + ' bulto/s · ' + U.fx(x.peso, 1) + ' kg)</span></label>'; }).join('') +
       '<div class="muted" id="mfSelTxt"></div>' + Manif.selectorCourier(ot, 'mfCour', Manif.cour) +
       ZoomImp.html() + '<div class="btns"><button class="btn" data-a="imp58">IMPRIMIR 58 mm</button><button class="btn" data-a="imp80">IMPRIMIR 80 mm</button><button class="btn" data-a="impA4">IMPRIMIR A4</button></div>' +
       (mf.desactualizado ? '<button class="btn btn-ok btn-xl" data-a="generar">REGENERAR MANIFIESTO</button>' : '') +
@@ -10975,6 +11537,16 @@ Pantallas.manifiesto = function (m) {
       var av = Plantillas.avisosCourier(ot);
       if (av.sinCourier.length && !Manif._confSin) {
         UI.confirmar('Hay ' + av.sinCourier.length + ' documento(s) sin courier asociado:\n' + U.map(av.sinCourier, function (x) { return '• ' + x.doc.orden + ' · ' + OT.etiquetaDoc(x.doc); }).join('\n') + '\n\nSus bultos saldrán en un manifiesto «SIN COURIER». ¿Generar de todas formas?', function () { Manif._confSin = true; try { U.$('modalHost') && UI.cerrarModal(); m.querySelector('[data-a=generar]').click(); } finally { Manif._confSin = false; } }, { titulo: 'Documentos sin courier', si: 'GENERAR IGUAL' });
+        return;
+      }
+      var rez = Manif.rezagados(ot);
+      if (rez.length && !Manif._confRez) {
+        var nd = {}; U.each(rez, function (b) { nd[b.orden + ' · ' + (U.trim(b.numeroDocumento) ? b.tipoDocumento + ' ' + b.numeroDocumento : 'sin documento')] = (nd[b.orden + ' · ' + (U.trim(b.numeroDocumento) ? b.tipoDocumento + ' ' + b.numeroDocumento : 'sin documento')] || 0) + 1; });
+        UI.modal({ titulo: 'Bultos cubicados fuera de la OT', html: '<div class="msg">Estos documentos de la OT tienen bultos cubicados que <b>no están en ella</b> y quedarían pendientes en Cubicación y Packing:<br>' + U.map(Object.keys(nd), function (k) { return '• ' + U.esc(k) + ': ' + nd[k] + ' bulto(s)'; }).join('<br>') + '</div><div class="muted">INCORPORAR los agrega a esta OT antes de generar. GENERAR SIN ELLOS los deja pendientes para otra OT.</div>', botones: [
+          { txt: 'CANCELAR', cls: 'btn-sec' },
+          { txt: 'GENERAR SIN ELLOS', cls: 'btn-sec', fn: function () { UI.cerrarModal(); Manif._confRez = true; try { U.$('main').querySelector('[data-a="generar"]').click(); } finally { Manif._confRez = false; } return false; } },
+          { txt: 'INCORPORAR Y GENERAR', cls: 'btn-ok', fn: function () { UI.cerrarModal(); PackingUI.exigirDocumento(U.map(rez, function (b) { return b.id; }), function () { var n = CubPool.asignar(U.map(rez, function (b) { return b.id; }), ot); U.each(ot.bultos, function (b) { if (b.courier) return; var h = U.find(ot.bultos, function (x) { return x.docKey === b.docKey && x.courier; }); if (h) { b.courier = h.courier; b.act = new Date().toISOString(); } }); OT.guardar(ot); UI.toast(n + ' bulto(s) incorporados a ' + ot.numero, 'ok'); Manif._confRez = true; try { U.$('main').querySelector('[data-a="generar"]').click(); } finally { Manif._confRez = false; } }); return false; } }
+        ] });
         return;
       }
       var err = OT.generarManifiesto(ot);
@@ -12004,6 +12576,7 @@ Pantallas.datos = function (m) {
     if (!c) { box.innerHTML = '<div class="muted">No hay couriers en la lista.</div>'; return; }
     var p = Cotizador.param(c), op = function (v, t, sel) { return '<option value="' + v + '"' + (v === sel ? ' selected' : '') + '>' + U.esc(t) + '</option>'; };
     box.innerHTML = '<label class="chk"><input type="checkbox" id="ccEn"' + (p.en ? ' checked' : '') + '> Mostrar este courier en el cotizador</label>' +
+      '<div class="fila"><div class="c">' + ccFila('DESCUENTO CONVENIO %', 'ccDesc', '<input id="ccDesc" class="inp sm" type="number" min="0" max="90" step="any" value="' + (Desc.pct(c) || '') + '" placeholder="0">') + '</div><div class="c2"><div class="muted" style="padding-top:22px">El cotizador y el valor referencial de Cubicación muestran el valor normal y, aparte, el valor con este descuento. Se guarda en la configuración compartida.</div></div></div>' +
       '<div class="fila"><div class="c">' + ccFila('FACTOR VOL. cm³/kg', 'ccFv', '<input id="ccFv" class="inp sm" type="number" min="1000" max="10000" step="1" placeholder="no confirmado" value="' + (p.fv || '') + '">') + '</div>' +
       '<div class="c">' + ccFila('PESO MÍNIMO kg', 'ccMin', '<input id="ccMin" class="inp sm" type="number" min="0" max="100" step="any" value="' + (p.min || '') + '">') + '</div></div>' +
       '<div class="muted">Factor vacío = no confirmado: se usa 4000, el valor público común (Blue Express, Chilexpress y Correos), y el cotizador lo advierte. El redondeo es siempre hacia arriba (↑).</div>' +
@@ -12101,11 +12674,13 @@ Pantallas.datos = function (m) {
       U.$('ccMsg').innerHTML = '<div class="aviso amar" style="font-size:13px">Valores publicados cargados en el formulario. Revíselos contra su contrato y presione GUARDAR PARÁMETROS.' + (pu.ze ? ' Para aplicar zona extrema, indique a qué comunas o regiones aplica.' : '') + '</div>';
     },
     ccExportar: function () { UI.descargar('tarifas_' + U.sinAcentos(ccCual).replace(/[^A-Z0-9]+/g, '_') + '_' + U.sello() + '.csv', Cotizador.exportar(ccCual), 'text/csv'); },
-    ccoGuardar: function () { var o = CotCorreos.leerPanel(); if (!o.lejos.length && U.trim(U.$('ccoLejos').value)) { UI.toast('Regiones no reconocidas en zona Lejos', 'error'); return; } CotCorreos.guardar(o); U.$('ccoBox').innerHTML = CotCorreos.panel(); U.$('ccRes').innerHTML = ccResumen(ccCual); U.$('ccoMsg').innerHTML = '<div class="msg ok">Tabla de Correos guardada' + (Compartida.activo() ? ' y compartida' : '') + '.</div>'; },
+    ccoGuardar: function () { var o = CotCorreos.leerPanel(), rl = CotCorreos.recargosLeer(U.$('ccoRecargos') ? U.$('ccoRecargos').value : ''); if (!o.lejos.length && U.trim(U.$('ccoLejos').value)) { UI.toast('Regiones no reconocidas en zona Lejos', 'error'); return; } if (rl.err.length) { UI.toast('Recargo por comuna no reconocido: ' + rl.err.join(', ') + ' (use «COMUNA 10%»)', 'error', 5000); return; } CotCorreos.guardar(o); U.$('ccoBox').innerHTML = CotCorreos.panel(); U.$('ccRes').innerHTML = ccResumen(ccCual); U.$('ccoMsg').innerHTML = '<div class="msg ok">Tabla de Correos guardada' + (Compartida.activo() ? ' y compartida' : '') + '.</div>'; },
     ccoReset: function () { UI.confirmar('¿Restablecer la tabla de Correos con los valores de la Resolución Exenta N° 66/2025? Se pierden los valores editados.', function () { CotCorreos.guardar(U.clone(CotCorreos.DEF)); U.$('ccoBox').innerHTML = CotCorreos.panel(); U.$('ccRes').innerHTML = ccResumen(ccCual); }, { titulo: 'Restablecer tabla', si: 'RESTABLECER' }); },
     ccGuardar: function () {
-      var c = ccCual, q = ccLeerForm(), e = ccValidar(q);
+      var c = ccCual, q = ccLeerForm(), e = ccValidar(q), dp = U.$('ccDesc') ? U.num(U.$('ccDesc').value) : null;
       if (e) { UI.toast(e, 'error', 4000); return; }
+      if (dp != null && !(dp >= 0 && dp <= 90)) { UI.toast('Descuento de convenio: use un valor entre 0 y 90 %', 'error', 4000); return; }
+      if (U.$('ccDesc')) Desc.fijar(c, dp || 0);
       U.$('ccMsg').innerHTML = '<div class="muted">Guardando…</div>';
       Cotizador.guardarCourier(c, q, null, function () { ccCargar(c); U.$('ccMsg').innerHTML = '<div class="aviso verde" style="font-size:13px">Parámetros de ' + U.esc(Listas.etq('COURIER', c)) + ' guardados en la planilla.</div>'; }, function (m2) { U.$('ccMsg').innerHTML = '<div class="aviso rojo" style="font-size:13px">' + U.esc(m2) + '</div>'; });
     },
