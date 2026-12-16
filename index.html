@@ -780,7 +780,7 @@ html.dv-tablet .pk-a2>.btn,html.dv-escritorio .pk-a2>.btn{min-width:0;white-spac
 <div id="printArea"></div>
 
 <script>
-var APP = { nombre: 'RDMusico Packing', version: '2.61.0', build: '2026-12-16', formatoRespaldo: 4 };
+var APP = { nombre: 'RDMusico Packing', version: '2.62.0', build: '2026-12-16', formatoRespaldo: 4 };
 var CLAVES = { config: 'rdm_config', catalogo: 'rdm_catalogo', ordenes: 'rdm_ordenes_transporte', cubicacion: 'rdm_cubicaciones', formatos: 'rdm_formatos_etiqueta', pedidos: 'rdm_pedidos', medidas: 'rdm_medidas', correos: 'rdm_correos', ubicaciones: 'rdm_ubicaciones', archivados: 'rdm_archivados', cotizador: 'rdm_cotizador', conflictos: 'rdm_conflictos', operaciones: 'rdm_operaciones' };
 var CLAVE_LEGACY_DESPACHOS = 'rdm_despachos';
 var CLAVE_LEGACY_RESPALDADA = 'rdm_despachos_respaldado_v150';
@@ -5944,7 +5944,7 @@ var ZoomImp = {
 var ManifCfg = {
   CAMPOS: [
     ['destinatario', 'Destinatario (nombre)', 'Destino'], ['rut', 'RUT del destinatario', 'Destino'], ['direccion', 'Dirección de envío', 'Destino'], ['telefono', 'Teléfono', 'Destino'],
-    ['bulto', 'N° de bulto (1/N)', 'Bultos'], ['courier', 'N° de orden del courier', 'Bultos'], ['medidas', 'Medidas (cm)', 'Bultos'], ['peso', 'Peso (kg)', 'Bultos'], ['volumen', 'Volumen (m³)', 'Bultos'], ['pesoVol', 'Peso volumétrico (kg)', 'Bultos'], ['valor', 'Valor referencial ($)', 'Bultos'],
+    ['bulto', 'N° de bulto (1/N)', 'Bultos'], ['courier', 'Servicio de envío (Normal, Express o AM)', 'Bultos'], ['medidas', 'Medidas (cm)', 'Bultos'], ['peso', 'Peso (kg)', 'Bultos'], ['volumen', 'Volumen (m³)', 'Bultos'], ['pesoVol', 'Peso volumétrico (kg)', 'Bultos'], ['valor', 'Valor referencial ($)', 'Bultos'],
     ['resTipos', 'Resumen por tipo de documento', 'Resumen'], ['resOrdenes', 'Resumen por orden (RUT, documentos, bultos y valor)', 'Resumen'], ['resCanales', 'Pedidos por canal', 'Resumen'], ['totales', 'Totales (bultos, peso, volumen y valor)', 'Resumen'], ['firmas', 'Firmas', 'Resumen']
   ],
   actual: function () { var c = DB.cfg.manifCfg || {}, o = {}; U.each(ManifCfg.CAMPOS, function (k) { o[k[0]] = c[k[0]] !== false; }); return o; },
@@ -6175,6 +6175,23 @@ var Plantillas = {
     });
     return U.filter(out, function (x) { return !x.pp; }).concat(U.filter(out, function (x) { return x.pp; }));
   },
+  SERV_TXT: { PAQUETE: 'NORMAL', EXPRESS: 'EXPRESS', AM: 'EXPRESS AM' },
+  servTxt: function (sv, s) {
+    var k = U.norm(sv || ''), t = U.norm(s || '');
+    if (Plantillas.SERV_TXT[k]) return Plantillas.SERV_TXT[k];
+    if (/\bAM\b/.test(t)) return 'EXPRESS AM';
+    if (/EXPRESS/.test(t)) return 'EXPRESS';
+    if (/PAQUETE|NORMAL/.test(t)) return 'NORMAL';
+    return t;
+  },
+  servicioBulto: function (ot, b, g, couGr) {
+    var cou = U.norm(b.courier || couGr || ''), v = b.val;
+    if (v && (!cou || U.norm(v.c) === cou)) return Plantillas.servTxt(v.sv, v.s);
+    if (!cou) return '';
+    var pe = g && g.doc ? Plantillas.pedidoDoc(ot, g.doc) : null;
+    if (pe && Modos.de(pe)) return '';
+    return Plantillas.servTxt(Valoriza.servDef(pe, cou), '');
+  },
   esPP: function (ot, d) { var p = Plantillas.pedidoDoc(ot, d); return !!(p && p.porPagar); },
   PP_SEC: '-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#000;color:#fff;font-weight:bold;letter-spacing:.5px',
   PP_ORD: '-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#d9d9d9;font-weight:bold;border-top:2.5px solid #000;border-bottom:1.5px solid #000',
@@ -6297,7 +6314,8 @@ var Plantillas = {
             if (c.volumen) p.push(U.fx(b.volumen, 3) + 'm3');
             if (c.pesoVol) p.push('PV ' + U.fx(b.pesoVol, 1) + 'kg');
             if (vd && vd.mapa[b.id] != null) p.push(Valores.txt(vd.mapa[b.id]));
-            h += '<div>' + p.join('  ') + (c.courier && b.ordenCourier ? '<br>&nbsp;&nbsp;N° courier ' + U.esc(b.ordenCourier) : '') + '</div>';
+            var sv58 = c.courier ? Plantillas.servicioBulto(ot, b, g, gr.courier) : '';
+            h += '<div>' + p.join('  ') + (sv58 ? '<br>&nbsp;&nbsp;Servicio: <b>' + U.esc(sv58) + '</b>' : '') + '</div>';
           });
           h += '</div>';
         });
@@ -6322,7 +6340,7 @@ var Plantillas = {
     OT.recalcular(ot); op = op || {};
     var m = ot.manifiesto || {}, esOT = op.tipo === 'OT', sel = Plantillas._selTxt(ot, keys), gs = Plantillas.gruposCourier(ot, keys, op.courier), h = '', c = ManifCfg.actual();
     var dest = c.destinatario || c.rut || c.direccion || c.telefono;
-    var cols = [['bulto', 'Bulto'], ['courier', 'N° Courier'], ['medidas', 'Medidas (cm)'], ['peso', 'Peso (kg)'], ['volumen', 'Vol. (m³)'], ['pesoVol', 'P.Vol (kg)'], ['valor', 'Valor ($)']];
+    var cols = [['bulto', 'Bulto'], ['courier', 'Servicio'], ['medidas', 'Medidas (cm)'], ['peso', 'Peso (kg)'], ['volumen', 'Vol. (m³)'], ['pesoVol', 'P.Vol (kg)'], ['valor', 'Valor ($)']];
     cols = U.filter(cols, function (k) { return c[k[0]]; });
     var nCol = 1 + (dest ? 1 : 0) + cols.length;
     U.each(gs, function (gr, gi) {
@@ -6340,7 +6358,7 @@ var Plantillas = {
         U.each(o.docs, function (g, di) {
           var n = g.bultos.length, vd = c.valor ? Plantillas.valorDoc(ot, g) : null, de = g.destino;
           U.each(g.bultos, function (b, i) {
-            var pb = Plantillas._posBulto(ot, b), cel = { bulto: pb.pos + '/' + pb.tot, courier: U.esc(b.ordenCourier || ''), medidas: b.ancho + 'x' + b.alto + 'x' + b.largo, peso: U.fx(b.peso, 2), volumen: U.fx(b.volumen, 3), pesoVol: U.fx(b.pesoVol, 2), valor: vd && vd.mapa[b.id] != null ? Valores.txt(vd.mapa[b.id]) : '' };
+            var pb = Plantillas._posBulto(ot, b), cel = { bulto: pb.pos + '/' + pb.tot, courier: '<b>' + U.esc(Plantillas.servicioBulto(ot, b, g, gr.courier)) + '</b>', medidas: b.ancho + 'x' + b.alto + 'x' + b.largo, peso: U.fx(b.peso, 2), volumen: U.fx(b.volumen, 3), pesoVol: U.fx(b.pesoVol, 2), valor: vd && vd.mapa[b.id] != null ? Valores.txt(vd.mapa[b.id]) : '' };
             h += '<tr' + (g.pp ? ' class="pp"' : '') + '>' + (i ? '' : '<td rowspan="' + n + '"' + (g.pp ? ' style="border-left:3px solid #000"' : '') + '>' + U.esc(OT.etiquetaDoc(g.doc)) + (g.pp ? '<div style="margin-top:1mm;display:inline-block;border:1.5px solid #000;padding:0 3px;font-weight:bold;font-size:8pt">POR PAGAR</div>' : '') + '</td>' + (dest ? '<td rowspan="' + n + '">' + Plantillas.destinoHtml(de, c) + '</td>' : '')) +
               U.map(cols, function (k) { return '<td' + (/peso|volumen|pesoVol|valor/.test(k[0]) ? ' class="n"' : '') + '>' + cel[k[0]] + '</td>'; }).join('') + '</tr>';
           });
