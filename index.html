@@ -834,6 +834,16 @@ html.dv-escritorio .rc-fijo{top:-16px}html.dv-tablet .rc-fijo{top:-14px}
 .rc-sino{display:flex;gap:8px}.rc-sino button{flex:1;justify-content:center!important;min-height:56px;font-size:18px!important;font-weight:700;background:var(--ok)!important;color:#fff!important}.rc-sino button.no{background:#fff!important;color:var(--pri)!important}
 #rcLis .pagbar{margin:2px 0 8px}
 .fr-it{display:flex;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linea)}.fr-it>div{flex:1;min-width:0;overflow-wrap:anywhere}.fr-it span,.fr-it small{display:block;font-size:13px;color:var(--txt2)}
+.fo-p{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--linea)}.fo-p>span{width:20px;font-weight:700;text-align:center}.fo-p div{flex:1;min-width:0;overflow-wrap:anywhere}.fo-p small{display:block;color:var(--txt2);font-size:13px}.fo-p.lista>span{color:var(--ok)}.fo-p.error>span,.fo-p.error small{color:var(--err-txt)}
+.fo-bt{display:flex;gap:8px;margin-top:8px}.fo-bt .btn{flex:1}
+.fo-d{border-top:3px solid var(--pri);margin-top:14px;padding-top:10px}.fo-h label{display:block;font-size:12px;font-weight:700;color:var(--txt2);margin-bottom:8px}
+.fo-h input,.fo-l input,.fo-l textarea{display:block;width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--borde-f);border-radius:8px;background:#fff;color:var(--txt);font:inherit;font-size:16px;padding:8px}
+.fo-r{margin:8px 0;font-size:14px}.fo-rv{color:var(--warn)}
+.fo-l{border:1px solid var(--borde);border-left:5px solid var(--ok);border-radius:10px;padding:8px;margin-bottom:8px}.fo-l.dud{border-left-color:#e0a100;background:#fffdf5}.fo-l.mal{border-left-color:var(--err-txt);background:#fff5f5}
+.fo-a{display:flex;gap:6px;align-items:center;margin-bottom:6px}.fo-a b{flex:none;min-width:22px;color:var(--pri)}.fo-l input.fo-q{flex:none;width:72px;font-weight:700;text-align:center}
+.fo-a button,.fo-b button,.fo-m button{flex:none;min-height:40px;border:1px solid var(--borde-b);border-radius:8px;background:#fff;color:var(--pri);font-weight:700;font-size:13px;padding:0 10px;cursor:pointer}
+.fo-l textarea{resize:vertical;line-height:1.3}.fo-b{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--txt2)}.fo-m{margin-top:6px;font-size:14px;font-weight:600}
+.fo-ver{position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#000;display:flex;flex-direction:column}.fo-ver>button{min-height:52px;border:0;background:var(--pri);color:#fff;font-weight:700;font-size:15px}.fo-ver>div{flex:1;overflow:auto}.fo-ver img{display:block;width:1100px;max-width:none}
 </style>
 </head>
 <body>
@@ -869,7 +879,7 @@ html.dv-escritorio .rc-fijo{top:-16px}html.dv-tablet .rc-fijo{top:-14px}
 <div id="printArea"></div>
 
 <script>
-var APP = { nombre: 'RDMusico Packing', version: '2.64.0', build: '2026-12-16', formatoRespaldo: 4 };
+var APP = { nombre: 'RDMusico Packing', version: '2.65.0', build: '2026-12-16', formatoRespaldo: 4 };
 var CLAVES = { config: 'rdm_config', catalogo: 'rdm_catalogo', ordenes: 'rdm_ordenes_transporte', cubicacion: 'rdm_cubicaciones', formatos: 'rdm_formatos_etiqueta', pedidos: 'rdm_pedidos', medidas: 'rdm_medidas', correos: 'rdm_correos', ubicaciones: 'rdm_ubicaciones', archivados: 'rdm_archivados', cotizador: 'rdm_cotizador', conflictos: 'rdm_conflictos', operaciones: 'rdm_operaciones', recoleccion: 'rdm_recoleccion', frases: 'rdm_frases' };
 var CLAVE_LEGACY_DESPACHOS = 'rdm_despachos';
 var CLAVE_LEGACY_RESPALDADA = 'rdm_despachos_respaldado_v150';
@@ -5423,7 +5433,7 @@ function entrarDatos(fn) {
 
 var Sync = {
   _t: null, _enCurso: false, _cola: [],
-  FUNCIONES: ['satFotoSubir','satFotosListar','satFotoLeer','satFotoBorrar','satInfo','satIAEstado','satIAPreguntar','satListasLeer','satListasGuardar','satComunasLeer','satComunasGuardar','satCotizadorLeer','satCotizadorGuardar','satCotizacionGuardar','satCotizacionesListar','satCotizacionPrecio','satRecoleccionListar','satRecoleccionGuardar','satFrasesListar','satFrasesGuardar','satFormatosLeer','satFormatosGuardar','satSubir','satBajar','satCatalogo','satMedidas','satUbicaciones','satUbicacionesImportar','satUbicacionesGuardar','satCatalogoImportar','satMedidasImportar','satProductoGuardar','satProductosCambios','satProductoHistorial','satCorreosListar','satCubicaciones','satGuardarCubicaciones','satPdfCubicacion','satEnviarPdfCubicacion','satPedidosListar','satPedidoGuardar','satPedidosGuardar','satSeguimientoListar','satSeguimientoGuardar','satSeguimientoConsultar','satConfigLeer','satConfigGuardar','satEquipos','satLogin','satSesion','satLogout','satCambiarClave','satAutorizar','satUsuarios','satUsuarioGuardar','satUsuarioClave','satPerfiles','satPerfilGuardar','satAuditoria','satSesionesCerrar'],
+  FUNCIONES: ['satFotoSubir','satFotosListar','satFotoLeer','satFotoBorrar','satInfo','satIAEstado','satIAPreguntar','satListasLeer','satListasGuardar','satComunasLeer','satComunasGuardar','satCotizadorLeer','satCotizadorGuardar','satCotizacionGuardar','satCotizacionesListar','satCotizacionPrecio','satRecoleccionListar','satRecoleccionGuardar','satRecLeerFoto','satFrasesListar','satFrasesGuardar','satFormatosLeer','satFormatosGuardar','satSubir','satBajar','satCatalogo','satMedidas','satUbicaciones','satUbicacionesImportar','satUbicacionesGuardar','satCatalogoImportar','satMedidasImportar','satProductoGuardar','satProductosCambios','satProductoHistorial','satCorreosListar','satCubicaciones','satGuardarCubicaciones','satPdfCubicacion','satEnviarPdfCubicacion','satPedidosListar','satPedidoGuardar','satPedidosGuardar','satSeguimientoListar','satSeguimientoGuardar','satSeguimientoConsultar','satConfigLeer','satConfigGuardar','satEquipos','satLogin','satSesion','satLogout','satCambiarClave','satAutorizar','satUsuarios','satUsuarioGuardar','satUsuarioClave','satPerfiles','satPerfilGuardar','satAuditoria','satSesionesCerrar'],
   gas: function () { try { return typeof google !== 'undefined' && !!google.script && !!google.script.run; } catch (e) { return false; } },
   urlServidor: function () {
     var u = window.SAT_CONFIG ? String(SAT_CONFIG.API_URL || '') : '';
@@ -7813,6 +7823,7 @@ var Recol = {
         var el = U.qa(U.$('rcPrev'), '[data-rci]'), n = [];
         for (var i = 0; i < el.length; i++) if (el[i].checked) n.push(Recol.incorporar(r.docs[+el[i].getAttribute('data-rci')]));
         if (!n.length) { UI.toast('Marque al menos un documento', 'error'); return false; }
+        if (nombre === 'fotos') { Fotos.docs = null; Fotos.fotos = []; }
         Recol.cambio(); UI.cerrarModal();
         Recol.vista = 'abiertas';
         if (n.length === 1) Recol.abrirDoc(n[0].id); else { Recol.docId = ''; App.ir('recolector'); }
@@ -8635,6 +8646,245 @@ var Recol = {
   }
 };
 
+
+/* ---------- Recolector: leer una cotización desde fotos o PDF ---------- */
+var Fotos = {
+  MAX: 2200, TOPE: 20, docs: null, fotos: [], avisos: [], solo: false, _n: 0,
+  orden: function (f) { var m = String(f.name || '').match(/^(.*?)(?:\s*\((\d+)\))?\.[a-z0-9]+$/i); return m ? [m[1], Number(m[2] || 0)] : [String(f.name || ''), 0]; },
+  num: function (v) {
+    var s = U.trim(v).replace(/[^\d.,\-]/g, ''); if (!/\d/.test(s)) return null;
+    s = s.replace(/,\d{1,2}$/, function (x) { return '#' + x.substr(1); }).replace(/[.,]/g, '').replace('#', '.');
+    var n = Number(s); return isFinite(n) ? Math.abs(n) : null;
+  },
+  cant: function (v, p, s, t) {
+    s = s || 0; var x = U.trim(v).replace(/[^\d.,]/g, ''), n, m; if (!x) return 0;
+    if (/,\d{3}$/.test(x)) n = Number(x.replace(/\./g, '').replace(',', '.')); else n = Recol.cantidad(x);
+    if (p && t != null && (m = x.match(/^(\d+)[.,](\d{3})$/))) U.each([Number(m[1] + '.' + m[2]), Number(m[1] + m[2])], function (y) { if (Math.abs(y * p - s - t) <= y + 1) n = y; });
+    return n > 0 ? U.red(n, 3) : 0;
+  },
+  elegir: function (lista) {
+    if (!lista || !lista.length || !Recol.puede()) return;
+    if (Sync.modo() === 'local') { UI.toast('Para leer fotos se necesita la conexión con la planilla.', 'error', 6000); return; }
+    var l = []; for (var i = 0; i < lista.length; i++) l.push(lista[i]);
+    if (l.length > Fotos.TOPE) { UI.toast('Elija hasta ' + Fotos.TOPE + ' fotos por vez.', 'error', 5000); return; }
+    l.sort(function (a, b) { var x = Fotos.orden(a), y = Fotos.orden(b); return x[0] < y[0] ? -1 : (x[0] > y[0] ? 1 : x[1] - y[1]); });
+    Fotos.fotos = U.map(l, function (f, i) { return { n: i + 1, f: f, est: 'espera', msg: '', data: '', mime: '', pags: null }; });
+    Fotos.docs = null; Fotos.leer();
+  },
+  preparar: function (o, ok, mal) {
+    if (o.data) { ok(); return; }
+    var rd = new FileReader(), pdf = /pdf$/i.test(o.f.type || o.f.name);
+    rd.onerror = function () { mal('No se pudo abrir el archivo.'); };
+    rd.onload = function () {
+      if (pdf) { if (o.f.size > 12e6) { mal('El PDF supera los 12 MB.'); return; } o.mime = 'application/pdf'; o.data = String(rd.result).split(',')[1]; ok(); return; }
+      var im = new Image();
+      im.onerror = function () { mal('Formato de imagen no compatible: use JPG o PNG.'); };
+      im.onload = function () {
+        var k = Math.min(1, Fotos.MAX / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+        c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+        o.mime = 'image/jpeg'; o.data = c.toDataURL('image/jpeg', 0.9).split(',')[1]; ok();
+      };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(o.f);
+  },
+  leer: function () {
+    var tanda = ++Fotos._n, activos = 0, fatal = '';
+    U.each(Fotos.fotos, function (o) { if (o.est !== 'lista') { o.est = 'espera'; o.msg = ''; } });
+    var pinta = function () {
+      var e = U.$('foProg'); if (!e) return;
+      e.innerHTML = U.map(Fotos.fotos, function (o) { return '<div class="fo-p ' + o.est + '"><span>' + (o.est === 'lista' ? '✓' : (o.est === 'error' ? '✕' : (o.est === 'leyendo' ? '…' : '·'))) + '</span><div><b>' + o.n + '. ' + U.esc(o.f.name) + '</b>' + (o.msg ? '<small>' + U.esc(o.msg) + '</small>' : '') + '</div></div>'; }).join('');
+    };
+    var sigue = function () {
+      if (tanda !== Fotos._n) return;
+      pinta();
+      var o; while (!fatal && activos < 3 && (o = U.find(Fotos.fotos, function (x) { return x.est === 'espera'; }))) lanza(o);
+      if (!activos) termina();
+    };
+    var lanza = function (o) {
+      activos++; o.est = 'leyendo'; o.msg = 'Leyendo…';
+      var mal = function (m) {
+        activos--; m = String(m || 'No se pudo leer.'); o.est = 'error';
+        if (/no permitida/i.test(m)) m = 'El servidor todavía no sabe leer fotos: falta publicar Código.gs 2.36.0.';
+        if (/^(PERMISO|SESION|VERSION|LIMITE)|Falta la clave|tope de|2\.36\.0|rechazó la clave|no permite usar|Sin conexión/i.test(m)) fatal = m;
+        o.msg = m; sigue();
+      };
+      Fotos.preparar(o, function () {
+        if (tanda !== Fotos._n) return;
+        Sync.llamar('satRecLeerFoto', { mime: o.mime, data: o.data, nombre: o.f.name }, function (r) {
+          if (tanda !== Fotos._n) return;
+          if (!r || !U.esArray(r.paginas) || !r.paginas.length) { mal('No encontré una cotización en esta foto.'); return; }
+          activos--; o.est = 'lista'; o.pags = r.paginas; var n = 0; U.each(r.paginas, function (p) { n += (p.lineas || []).length; }); o.msg = n + ' línea(s)'; sigue();
+        }, function (m) { if (tanda === Fotos._n) mal(m); });
+      }, mal);
+    };
+    var termina = function () {
+      U.each(Fotos.fotos, function (o) { if (o.est === 'espera') { o.est = 'error'; o.msg = 'No se leyó.'; } });
+      pinta();
+      var malas = U.filter(Fotos.fotos, function (o) { return o.est === 'error'; }).length, buenas = Fotos.fotos.length - malas;
+      if (!malas) { UI.cerrarModal(); Fotos.armar(); Fotos.revisar(); return; }
+      var e = U.$('foFin'); if (!e) return;
+      e.innerHTML = '<div class="aviso ' + (buenas ? 'amar' : 'rojo') + '">' + U.esc(fatal || (malas + ' foto(s) no se pudieron leer.')) + '</div><div class="fo-bt"><button type="button" class="btn btn-sec" data-fo="reint">REINTENTAR</button>' + (buenas ? '<button type="button" class="btn btn-ok" data-fo="sigue">SEGUIR CON ' + buenas + '</button>' : '') + '</div>';
+    };
+    UI.modal({ titulo: 'Leyendo ' + (Fotos.fotos.length === 1 ? 'la foto' : Fotos.fotos.length + ' fotos'), html: '<div id="foProg"></div><div id="foFin"><div class="muted">Puede tardar cerca de un minuto. No cierre la aplicación.</div></div>',
+      botones: [{ txt: 'CANCELAR', cls: 'btn-sec', fn: function () { Fotos._n++; } }],
+      alAbrir: function (h) { h.onclick = function (ev) { var b = ev.target.getAttribute && ev.target.getAttribute('data-fo'); if (b === 'reint') { U.$('foFin').innerHTML = ''; Fotos.leer(); } else if (b === 'sigue') { UI.cerrarModal(); Fotos.armar(); Fotos.revisar(); } }; } });
+    sigue();
+  },
+  palabras: function (s) { return U.filter(U.sinAcentos(U.norm(s)).split(/[^A-Z0-9]+/), function (x) { return x.length > 1; }); },
+  parecido: function (a, b) {
+    a = Fotos.palabras(a); b = Fotos.palabras(b); if (!a.length || !b.length) return 0;
+    var n = 0; U.each(a, function (x) { if (b.indexOf(x) >= 0) n++; }); return n / Math.max(a.length, b.length);
+  },
+  armar: function () {
+    var docs = [], avisos = [], firmas = {}, ult = null;
+    U.each(Fotos.fotos, function (o) {
+      U.each(o.pags || [], function (p) {
+        var num = U.trim(p.numero).toUpperCase().replace(/[^A-Z0-9\-]/g, '').replace(/^0+(?=\d)/, ''), d;
+        if (!num && ult) { num = ult.numero; avisos.push('La foto ' + o.n + ' no muestra el número: la sumé a la cotización ' + (num || 'anterior') + '.'); }
+        var ls = U.map(p.lineas || [], function (y) {
+          return { c: Recol.cod(U.trim(y.codigo)), d: U.trim(y.descripcion).replace(/\s+/g, ' '), q: Fotos.cant(y.cantidad, Fotos.num(y.precio), Fotos.num(y.descuento), Fotos.num(y.subtotal)), p: Fotos.num(y.precio), s: Fotos.num(y.descuento) || 0, t: Fotos.num(y.subtotal), duda: !!y.duda, foto: o.n };
+        });
+        var fi = num + '|' + U.map(ls, function (y) { return [y.c, y.d, y.q, y.p].join('~'); }).join('|');
+        if (ls.length && firmas[fi]) { avisos.push('La foto ' + o.n + ' repite la foto ' + firmas[fi] + ': no la sumé.'); return; }
+        firmas[fi] = o.n;
+        d = U.find(docs, function (x) { return x.numero === num; });
+        if (!d) { d = { numero: num, cliente: '', fecha: '', total: null, ls: [], fotos: [] }; docs.push(d); }
+        ult = d; d.fotos.push(o.n);
+        if (!d.cliente) d.cliente = U.trim(p.cliente).replace(/\s+/g, ' ');
+        if (!d.fecha) d.fecha = Recol.fecha(p.fecha);
+        var t = Fotos.num(p.total); if (t) d.total = t;
+        if (U.trim(p.continuacion) && d.ls.length) d.ls[d.ls.length - 1].d += ' ' + U.trim(p.continuacion).replace(/\s+/g, ' ');
+        d.ls = d.ls.concat(ls);
+      });
+    });
+    U.each(docs, function (d) {
+      var ex = Recol.porId('REC-COT-' + U.sinAcentos(d.numero).replace(/[^A-Z0-9\-_.]+/g, '-'));
+      if (ex) U.each(d.ls, function (x) {
+        if (x.c) return;
+        var m = null, v = 0.65; U.each(ex.items, function (y) { if (y.c) return; var z = Fotos.parecido(x.d, y.d); if (z > v) { v = z; m = y; } });
+        if (m) x.d = m.d;
+      });
+    });
+    Fotos.docs = docs; Fotos.avisos = avisos; Fotos.solo = false;
+  },
+  cercano: function (x) {
+    if (!x.c) return null; var r = null, v = 0.5;
+    U.each(Catalogo.lista, function (p) {
+      var c = String(p.codigo); if (c === x.c || Math.abs(c.length - x.c.length) > 1) return;
+      var dif = 0; if (c.length === x.c.length) { for (var i = 0; i < c.length && dif < 3; i++) if (c.charAt(i) !== x.c.charAt(i)) dif++; if (dif > 2) return; }
+      else { var L = c.length > x.c.length ? c : x.c, S = L === c ? x.c : c, j = 0; while (j < S.length && L.charAt(j) === S.charAt(j)) j++; if (L.substr(j + 1) !== S.substr(j)) return; }
+      var z = Fotos.parecido(x.d, p.descripcion); if (z >= v) { v = z; r = p; }
+    });
+    return r;
+  },
+  problemas: function (x) {
+    var l = [], p;
+    if (!x.d) l.push({ g: 1, t: 'Falta la descripción.' });
+    if (!(x.q > 0)) l.push({ g: 1, t: 'Falta la cantidad.' });
+    if (x.t != null && x.p && x.q > 0 && Math.abs(x.q * x.p - x.s - x.t) > x.q + 1) {
+      var s = (x.t + x.s) / x.p, e = Math.round(s);
+      l.push({ g: 1, t: 'La cantidad no calza con el precio y el subtotal' + (e > 0 && Math.abs(s - e) < 0.02 ? ': serían ' + e + '.' : '.'), q: e > 0 && Math.abs(s - e) < 0.02 ? e : 0 });
+    }
+    if (x.duda) l.push({ t: 'Lectura dudosa: compare con la foto.' });
+    if (x.c && Catalogo.lista.length) {
+      p = Catalogo.porCodigo(x.c);
+      if (!p) { p = Fotos.cercano(x); l.push({ t: 'El código no está en el catálogo.' + (p ? ' ¿Será ' + p.codigo + '?' : ''), c: p ? p.codigo : '' }); }
+      else if (Fotos.parecido(x.d, p.descripcion) < 0.25) l.push({ t: 'En el catálogo ese código es «' + p.descripcion + '».' });
+    }
+    return x.ok ? U.filter(l, function (y) { return y.g; }) : l;
+  },
+  control: function (d) {
+    var s = 0, tol = 2, sin = 0, u = 0;
+    U.each(d.ls, function (x) { u += x.q || 0; if (x.t != null) { s += x.t; tol++; } else if (x.p) { s += x.q * x.p - x.s; tol += (x.q || 0) + 1; } else sin++; });
+    var r = { suma: Math.round(s), u: U.red(u, 3), sin: sin, dif: d.total ? Math.round(d.total - s) : null };
+    r.ok = d.total != null && !sin && Math.abs(r.dif) <= tol; return r;
+  },
+  estadoDoc: function (d) {
+    var k = Fotos.control(d), n = 0; U.each(d.ls, function (x) { if (Fotos.problemas(x).length) n++; });
+    k.rev = n;
+    k.txt = k.ok ? '✓ La suma coincide con el TOTAL impreso (' + U.clp(d.total) + '): no faltan páginas ni líneas.' :
+      (d.total == null ? 'No se pudo leer el TOTAL impreso: compare la cantidad de líneas con el papel.' :
+        (k.sin ? k.sin + ' línea(s) sin precio legible: no puedo comprobar contra el TOTAL.' :
+          (k.dif > 0 ? 'Faltan ' + U.clp(k.dif) + ' para llegar al TOTAL impreso: puede faltar una página o una línea.' : 'La suma supera el TOTAL impreso en ' + U.clp(-k.dif) + ': puede haber una línea repetida o mal leída.')));
+    return k;
+  },
+  filaHtml: function (x, i, j) {
+    var p = Fotos.problemas(x), g = U.find(p, function (y) { return y.g; });
+    return '<div class="fo-l' + (g ? ' mal' : (p.length ? ' dud' : '')) + '" id="foL' + i + '_' + j + '"><div class="fo-a"><b>' + (j + 1) + '</b><input data-foi="c" data-k="' + i + '_' + j + '" value="' + U.esc(x.c) + '" placeholder="Sin código" aria-label="Código"><input class="fo-q" data-foi="q" data-k="' + i + '_' + j + '" inputmode="decimal" value="' + (x.q ? U.esc(String(x.q).replace('.', ',')) : '') + '" placeholder="Cant." aria-label="Cantidad"><button type="button" data-fo="quita" data-k="' + i + '_' + j + '" aria-label="Quitar línea">✕</button></div>' +
+      '<textarea rows="2" data-foi="d" data-k="' + i + '_' + j + '" aria-label="Descripción">' + U.esc(x.d) + '</textarea>' +
+      '<div class="fo-b"><button type="button" data-fo="ver" data-k="' + (x.foto || 0) + '">' + (x.foto ? 'Ver foto ' + x.foto : 'Agregada a mano') + '</button>' + (x.p ? '<span>' + Recol.num(x.q) + ' × ' + U.clp(x.p) + (x.s ? ' − ' + U.clp(x.s) : '') + '</span>' : '') + '</div>' +
+      U.map(p, function (y) { return '<div class="fo-m">' + U.esc(y.t) + (y.q ? ' <button type="button" data-fo="usaq" data-v="' + y.q + '" data-k="' + i + '_' + j + '">USAR ' + y.q + '</button>' : '') + (y.c ? ' <button type="button" data-fo="usac" data-v="' + U.esc(y.c) + '" data-k="' + i + '_' + j + '">USAR ESE</button>' : '') + (y.g ? '' : ' <button type="button" data-fo="bien" data-k="' + i + '_' + j + '">ESTÁ BIEN</button>') + '</div>'; }).join('') + '</div>';
+  },
+  resumenHtml: function (d) { var k = Fotos.estadoDoc(d); return '<div class="aviso ' + (k.ok ? 'verde' : 'rojo') + '">' + U.esc(k.txt) + '</div><div class="fo-r"><b>' + d.ls.length + '</b> líneas · <b>' + Recol.num(k.u) + '</b> unidades · ' + (k.rev ? '<b class="fo-rv">' + k.rev + ' por revisar</b>' : 'sin dudas') + '</div>'; },
+  cuerpo: function () {
+    var tot = 0, h = U.map(Fotos.avisos, function (a) { return '<div class="aviso amar">' + U.esc(a) + '</div>'; }).join('');
+    U.each(Fotos.docs, function (d) { tot += Fotos.estadoDoc(d).rev; });
+    h += '<label class="rc-imp"><input type="checkbox" data-fos="1"' + (Fotos.solo ? ' checked' : '') + '><span><b>Mostrar solo lo que hay que revisar</b> (' + tot + ')</span></label>';
+    return h + U.map(Fotos.docs, function (d, i) {
+      var ex = Recol.porId('REC-COT-' + d.numero);
+      return '<div class="fo-d"><div class="fo-h"><label>COTIZACIÓN N°<input data-foi="numero" data-k="' + i + '" value="' + U.esc(d.numero) + '"></label><label>CLIENTE<input data-foi="cliente" data-k="' + i + '" value="' + U.esc(d.cliente) + '"></label></div>' + (ex ? '<div class="rc-ya">Ya existe en el Recolector: se actualizará y se conserva lo recolectado.</div>' : '') + '<div id="foR' + i + '">' + Fotos.resumenHtml(d) + '</div>' +
+        U.map(d.ls, function (x, j) { return Fotos.solo && !Fotos.problemas(x).length ? '' : Fotos.filaHtml(x, i, j); }).join('') + '<button type="button" class="btn btn-sec" data-fo="mas" data-k="' + i + '">+ AGREGAR LÍNEA</button></div>';
+    }).join('');
+  },
+  ver: function (n) {
+    var o = U.find(Fotos.fotos, function (x) { return x.n === n; }); if (!o || !o.data) return;
+    var e = document.createElement('div'); e.className = 'fo-ver';
+    if (o.mime === 'application/pdf') { UI.toast('Esta línea viene del PDF ' + o.f.name + '. Ábralo para compararla.', '', 5000); return; }
+    e.innerHTML = '<button type="button">CERRAR FOTO ' + n + '</button><div><img alt="Foto ' + n + '" src="data:' + o.mime + ';base64,' + o.data + '"></div>';
+    e.firstChild.onclick = function () { document.body.removeChild(e); }; document.body.appendChild(e);
+  },
+  revisar: function () {
+    var vacio = !U.find(Fotos.docs, function (d) { return d.ls.length; });
+    if (vacio) { Fotos.docs = null; UI.modal({ titulo: 'Sin productos', html: '<div class="aviso amar">No encontré productos en las fotos. Tómelas de frente, con buena luz y la tabla completa.</div>', botones: [{ txt: 'CERRAR', cls: 'btn-sec' }] }); return; }
+    var pos = function (k) { var a = String(k).split('_'); return { i: +a[0], j: +a[1], d: Fotos.docs[+a[0]], x: Fotos.docs[+a[0]].ls[+a[1]] }; };
+    var todo = function () { U.$('foRev').innerHTML = Fotos.cuerpo(); };
+    var una = function (p) { var e = U.$('foL' + p.i + '_' + p.j); if (e) e.outerHTML = Fotos.filaHtml(p.x, p.i, p.j); U.$('foR' + p.i).innerHTML = Fotos.resumenHtml(p.d); };
+    UI.modal({ titulo: 'Revisar lo leído', html: '<div class="muted">Compare con el papel y corrija lo necesario. Los precios se usan solo para comprobar; no se guardan.</div><div id="foRev">' + Fotos.cuerpo() + '</div>',
+      botones: [{ txt: 'CERRAR', cls: 'btn-sec' }, { txt: 'CONTINUAR', cls: 'btn-ok', fn: function () { return Fotos.continuar(); } }],
+      alAbrir: function (h) {
+        h.onchange = function (ev) {
+          var t = ev.target, c = t.getAttribute('data-foi'), k = t.getAttribute('data-k');
+          if (t.getAttribute('data-fos')) { Fotos.solo = t.checked; todo(); return; }
+          if (!c) return;
+          if (c === 'numero' || c === 'cliente') { var d = Fotos.docs[+k]; d[c] = U.trim(t.value); if (c === 'numero') { d.numero = d.numero.toUpperCase().replace(/[^A-Z0-9\-]/g, '').replace(/^0+(?=\d)/, ''); todo(); } return; }
+          var p = pos(k); if (c === 'q') { p.x.q = Recol.cantidad(t.value); if (!(p.x.q > 0)) p.x.q = 0; } else p.x[c] = c === 'c' ? Recol.cod(U.trim(t.value)) : U.trim(t.value).replace(/\s+/g, ' ');
+          una(p);
+        };
+        h.onclick = function (ev) {
+          var b = ev.target, a = b.getAttribute && b.getAttribute('data-fo'), k = a && b.getAttribute('data-k'), p; if (!a) return;
+          if (a === 'ver') { Fotos.ver(+k); return; }
+          if (a === 'mas') { Fotos.docs[+k].ls.push({ c: '', d: '', q: 0, p: null, s: 0, t: null, foto: 0 }); todo(); return; }
+          p = pos(k);
+          if (a === 'quita') { p.d.ls.splice(p.j, 1); todo(); UI.toast('Línea quitada', '', 2000); return; }
+          if (a === 'usaq') p.x.q = +b.getAttribute('data-v'); else if (a === 'usac') p.x.c = b.getAttribute('data-v'); else if (a === 'bien') p.x.ok = true;
+          una(p);
+        };
+      } });
+  },
+  continuar: function () {
+    var falta = 0, dif = [], u = {};
+    for (var i = 0; i < Fotos.docs.length; i++) {
+      var d = Fotos.docs[i]; if (!d.ls.length) continue;
+      if (!d.numero) { UI.toast('Falta el número de la cotización.', 'error', 4000); return false; }
+      if (u['k' + d.numero]) { UI.toast('Hay dos cotizaciones con el número ' + d.numero + '.', 'error', 4000); return false; } u['k' + d.numero] = 1;
+      U.each(d.ls, function (x) { if (!x.d && !x.c || !(x.q > 0)) falta++; });
+      var k = Fotos.estadoDoc(d); if (!k.ok) dif.push('Cotización ' + d.numero + ': ' + k.txt); else if (k.rev) dif.push('Cotización ' + d.numero + ': quedan ' + k.rev + ' línea(s) por revisar.');
+    }
+    if (falta) { UI.toast(falta + ' línea(s) sin producto o sin cantidad: complételas o quítelas.', 'error', 5000); return false; }
+    var sigue = function () { UI.cerrarModal(); Recol.previa(Fotos.csv(), 'fotos'); };
+    if (!dif.length) { sigue(); return false; }
+    UI.cerrarModal();
+    UI.modal({ titulo: 'Hay diferencias', html: U.map(dif, function (t) { return '<div class="aviso amar">' + U.esc(t) + '</div>'; }).join('') + '<p>¿Importar de todas formas?</p>', botones: [{ txt: 'VOLVER A REVISAR', cls: 'btn-sec', fn: function () { UI.cerrarModal(); Fotos.revisar(); return false; } }, { txt: 'IMPORTAR IGUAL', cls: 'btn-ok', fn: function () { sigue(); return false; } }] });
+    return false;
+  },
+  csv: function () {
+    var q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }, l = ['COTIZA;NOM_CLIE;FECHA;COD_PROD;DESCRIP;CANTIDAD'];
+    U.each(Fotos.docs, function (d) { U.each(d.ls, function (x) { l.push([q(d.numero), q(d.cliente), q(d.fecha), q(x.c), q(x.d), q(String(x.q).replace('.', ','))].join(';')); }); });
+    return l.join('\r\n');
+  }
+};
 Pantallas.recolector = function (m) {
   var d = Recol.doc();
   if (!d || d.estado === 'ANULADA') {
@@ -8642,14 +8892,17 @@ Pantallas.recolector = function (m) {
     var ab = Recol.abiertas(), ce = U.filter(Recol.lista, function (x) { return x.estado === 'TERMINADA'; }), act = Recol.vista === 'abiertas', todos = act ? ab : ce, cp = Pag.cortar('recDocs', todos), l = cp.items;
     Pag.registrar('recDocs', function () { if (App.pantalla === 'recolector' && !Recol.docId) App.ir('recolector'); });
     m.innerHTML = '<div class="rc-top"><h2>Recolector</h2><div class="muted">Importe una cotización y junte sus productos desde el celular.</div>' +
-      '<label class="rc-file btn btn-ok btn-xl">IMPORTAR EXCEL<input type="file" id="rcFile" accept=".xlsx,.xls,.xlsm,.csv,.txt"></label></div><div id="rcNube">' + Recol.nubeHtml() + '</div>' +
+      (Fotos.docs ? '<button type="button" class="btn btn-sec btn-xl rc-file" data-a="rcFotoSigue">CONTINUAR LA REVISIÓN DE FOTOS</button>' : '') +
+      '<label class="rc-file btn btn-ok btn-xl">LEER FOTOS O PDF<input type="file" id="rcFoto" accept="image/*,application/pdf" multiple></label>' +
+      '<label class="rc-file btn btn-sec btn-xl">IMPORTAR EXCEL<input type="file" id="rcFile" accept=".xlsx,.xls,.xlsm,.csv,.txt"></label></div><div id="rcNube">' + Recol.nubeHtml() + '</div>' +
       '<div class="rc-tabs"><button type="button" data-a="rcVista" data-x="abiertas" class="' + (act ? 'on' : '') + '">EN CURSO <b>' + ab.length + '</b></button><button type="button" data-a="rcVista" data-x="cerradas" class="' + (act ? '' : 'on') + '">CERRADAS <b>' + ce.length + '</b></button></div>' +
       (l.length ? Pag.html('recDocs', cp, 'documento(s)') + U.map(l, function (x) {
         var pe = Recol.personas(x);
         var s = Recol.stats(x), e = Recol.estado(x);
         return '<button type="button" class="rc-doc" data-a="rcAbrir" data-x="' + U.esc(x.id) + '"><span class="rc-dh"><b>' + U.esc(x.tipo + ' ' + x.numero) + '</b><span class="est ' + e[1] + '">' + U.esc(e[0]) + '</span></span><span class="rc-cl">' + U.esc(x.cliente || 'Sin cliente') + '</span><span class="rc-bar"><i style="width:' + s.pct + '%"></i></span><span class="rc-res"><span>' + s.ok + ' de ' + s.n + ' productos</span><span>' + (s.p ? 'Faltan <b>' + Recol.num(s.p) + '</b>' : 'Completo') + '</span></span>' + (pe.length ? '<span class="rc-quien">👤 ' + U.map(pe.slice(0, 3), function (o) { return U.esc(Recol.quien(o.u)); }).join(', ') + (pe.length > 3 ? ' y ' + (pe.length - 3) + ' más' : '') + '</span>' : '') + '</button>';
       }).join('') : '<div class="rc-vac">' + (act ? 'No hay documentos en recolección.' : 'No hay documentos cerrados en los últimos 60 días.') + '</div>');
-    UI.delegar(m, { rcAbrir: function (id) { Recol.abrirDoc(id); }, rcVista: function (v) { Recol.vista = v; Pag.reiniciar('recDocs'); App.ir('recolector'); } });
+    UI.delegar(m, { rcFotoSigue: function () { Fotos.revisar(); }, rcAbrir: function (id) { Recol.abrirDoc(id); }, rcVista: function (v) { Recol.vista = v; Pag.reiniciar('recDocs'); App.ir('recolector'); } });
+    U.$('rcFoto').onchange = function () { Fotos.elegir(this.files); this.value = ''; };
     U.$('rcFile').onchange = function () { Recol.importar(this.files && this.files[0]); this.value = ''; };
     return;
   }
@@ -12839,7 +13092,7 @@ var Asistente = {
     { id: 'cubicacion', t: 'Cómo cubicar un pedido', k: ['cubicar', 'cubicacion', 'agregar bulto', 'medir', 'repetir medidas', 'otro igual'],
       r: 'En <b>Cubicación</b>: elija el pedido (o escriba orden y documento), busque el producto si quiere traer sus medidas, ingrese ancho, alto, largo y peso, y pulse <b>+ AGREGAR BULTO</b>. <b>REPETIR MEDIDAS</b> y <b>OTRO IGUAL</b> agilizan bultos iguales. Luego imprima las <b>ETIQUETAS</b> y pase a <b>PACKING</b>.', ir: ['Ir a Cubicación', 'ir:cubicacion'] },
     { id: 'recolector', t: 'Recolector: juntar los productos de un pedido', k: ['recolector', 'recolectar', 'recoleccion', 'juntar productos', 'picking', 'importar cotizacion'],
-      r: 'En <b>Recolector</b> importe el Excel de la cotización. Marque la casilla cuando el producto esté completo o escriba la cantidad encontrada: el pendiente se calcula solo. También puede escanear o usar la voz: <i>«marca ukelele tenor»</i>, <i>«marca 2198»</i>, <i>«tres de maracas»</i>, <i>«qué falta»</i>. Toque un producto para ver su ubicación y medidas. <b>GUARDAR Y BLOQUEAR AVANCE</b> protege lo ya recolectado. Al final, <b>TERMINAR</b> cierra el documento, completo o con pendientes.', ir: ['Abrir Recolector', 'ir:recolector'] },
+      r: 'En <b>Recolector</b> importe el Excel de la cotización. Marque la casilla cuando el producto esté completo o escriba la cantidad encontrada: el pendiente se calcula solo. También puede escanear o usar la voz: <i>«marca ukelele tenor»</i>, <i>«marca 2198»</i>, <i>«tres de maracas»</i>, <i>«qué falta»</i>. Toque un producto para ver su ubicación y medidas. <b>LEER FOTOS O PDF</b> carga la cotización desde fotos del papel y las comprueba contra el total impreso. <b>GUARDAR Y BLOQUEAR AVANCE</b> protege lo ya recolectado. Al final, <b>TERMINAR</b> cierra el documento, completo o con pendientes.', ir: ['Abrir Recolector', 'ir:recolector'] },
     { id: 'aprende', t: 'Enseñar frases al asistente', k: ['ensenar', 'aprende', 'entrenar', 'frase', 'comando', 'instruccion'],
       r: 'Diga o escriba <b>«aprende»</b>: le pido la frase, luego qué debo hacer o responder, y la confirma. También de una vez: <i>«aprende que pedido listo significa terminar»</i>, <i>«aprende que cuando diga horario de bodega responde de 9 a 18 horas»</i> o <i>«aprende que la dorada es el código 2198»</i>. <b>«Mis frases»</b> las muestra para editarlas o borrarlas, junto con lo que no entendí.', ir: ['Enseñar frases', 'fr:panel'] },
     { id: 'packing', t: 'Packing y OT', k: ['packing', 'crear ot', 'nueva ot', 'tomar ot', 'incorporar', 'asignar courier', 'orden de trabajo'],
