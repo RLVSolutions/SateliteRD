@@ -844,6 +844,7 @@ html.dv-escritorio .rc-fijo{top:-16px}html.dv-tablet .rc-fijo{top:-14px}
 .fo-a button,.fo-b button,.fo-m button{flex:none;min-height:40px;border:1px solid var(--borde-b);border-radius:8px;background:#fff;color:var(--pri);font-weight:700;font-size:13px;padding:0 10px;cursor:pointer}
 .fo-l textarea{resize:vertical;line-height:1.3}.fo-b{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--txt2)}.fo-m{margin-top:6px;font-size:14px;font-weight:600}
 .fo-ver{position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#000;display:flex;flex-direction:column}.fo-ver>button{min-height:52px;border:0;background:var(--pri);color:#fff;font-weight:700;font-size:15px}.fo-ver>div{flex:1;overflow:auto}.fo-ver img{display:block;width:1100px;max-width:none}
+@media (min-width:600px){.rc-imps{display:flex;gap:12px;max-width:852px}.rc-imps label.rc-file{flex:1 1 0;width:auto;min-width:0}}
 </style>
 </head>
 <body>
@@ -879,7 +880,7 @@ html.dv-escritorio .rc-fijo{top:-16px}html.dv-tablet .rc-fijo{top:-14px}
 <div id="printArea"></div>
 
 <script>
-var APP = { nombre: 'RDMusico Packing', version: '2.65.0', build: '2026-12-16', formatoRespaldo: 4 };
+var APP = { nombre: 'RDMusico Packing', version: '2.65.1', build: '2026-12-16', formatoRespaldo: 4 };
 var CLAVES = { config: 'rdm_config', catalogo: 'rdm_catalogo', ordenes: 'rdm_ordenes_transporte', cubicacion: 'rdm_cubicaciones', formatos: 'rdm_formatos_etiqueta', pedidos: 'rdm_pedidos', medidas: 'rdm_medidas', correos: 'rdm_correos', ubicaciones: 'rdm_ubicaciones', archivados: 'rdm_archivados', cotizador: 'rdm_cotizador', conflictos: 'rdm_conflictos', operaciones: 'rdm_operaciones', recoleccion: 'rdm_recoleccion', frases: 'rdm_frases' };
 var CLAVE_LEGACY_DESPACHOS = 'rdm_despachos';
 var CLAVE_LEGACY_RESPALDADA = 'rdm_despachos_respaldado_v150';
@@ -8893,8 +8894,8 @@ Pantallas.recolector = function (m) {
     Pag.registrar('recDocs', function () { if (App.pantalla === 'recolector' && !Recol.docId) App.ir('recolector'); });
     m.innerHTML = '<div class="rc-top"><h2>Recolector</h2><div class="muted">Importe una cotización y junte sus productos desde el celular.</div>' +
       (Fotos.docs ? '<button type="button" class="btn btn-sec btn-xl rc-file" data-a="rcFotoSigue">CONTINUAR LA REVISIÓN DE FOTOS</button>' : '') +
-      '<label class="rc-file btn btn-ok btn-xl">LEER FOTOS O PDF<input type="file" id="rcFoto" accept="image/*,application/pdf" multiple></label>' +
-      '<label class="rc-file btn btn-sec btn-xl">IMPORTAR EXCEL<input type="file" id="rcFile" accept=".xlsx,.xls,.xlsm,.csv,.txt"></label></div><div id="rcNube">' + Recol.nubeHtml() + '</div>' +
+      '<div class="rc-imps">' +
+      '<label class="rc-file btn btn-sec btn-xl">IMPORTAR EXCEL<input type="file" id="rcFile" accept=".xlsx,.xls,.xlsm,.csv,.txt"></label><label class="rc-file btn btn-ok btn-xl">LEER FOTOS O PDF<input type="file" id="rcFoto" accept="image/*,application/pdf" multiple></label></div></div><div id="rcNube">' + Recol.nubeHtml() + '</div>' +
       '<div class="rc-tabs"><button type="button" data-a="rcVista" data-x="abiertas" class="' + (act ? 'on' : '') + '">EN CURSO <b>' + ab.length + '</b></button><button type="button" data-a="rcVista" data-x="cerradas" class="' + (act ? '' : 'on') + '">CERRADAS <b>' + ce.length + '</b></button></div>' +
       (l.length ? Pag.html('recDocs', cp, 'documento(s)') + U.map(l, function (x) {
         var pe = Recol.personas(x);
