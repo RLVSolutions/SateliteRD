@@ -746,6 +746,81 @@ html.dv-tablet .pk-a2>.btn,html.dv-escritorio .pk-a2>.btn{min-width:0;white-spac
 .pt-adm{display:flex;align-items:center;gap:8px;border:1px solid var(--borde);border-radius:8px;padding:8px;margin-bottom:6px;background:#fff}
 .pt-adm .n{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis}
 .pt-adm .n.off{opacity:.5}
+#main.p-recolector{padding-bottom:170px}
+.rc-top{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px;margin-bottom:10px}
+.rc-top h2{margin:0 0 4px;font-size:20px;color:var(--tinta)}
+label.rc-file{display:flex!important;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:pointer;margin-top:12px!important;max-width:420px}
+.rc-file input{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:100px}
+.rc-tabs{display:flex;gap:6px;margin:0 0 8px}
+.rc-tabs button{flex:1 1 0;min-height:42px;border:1px solid var(--borde-b);border-radius:999px;background:#fff;color:var(--txt2);font-size:12px;font-weight:700;padding:0 4px;cursor:pointer}
+.rc-tabs button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.rc-doc{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px;margin-bottom:10px;color:var(--txt);font-size:14px;cursor:pointer}
+.rc-dh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:17px}
+.rc-dh .est,.rc-ct .est{font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;float:none}
+.rc-cl{display:block;margin:6px 0 10px;color:var(--txt2)}
+.rc-bar{display:block;height:8px;border-radius:8px;background:#e6e1e7;overflow:hidden}
+.rc-bar i{display:block;height:8px;background:var(--ok);border-radius:8px;transition:width .25s}
+.rc-res{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--txt2);margin-top:6px}
+.rc-res b{color:var(--txt)}.rc-res .rc-falta b{color:var(--warn)}.rc-res .rc-full b{color:var(--ok)}
+.rc-vac{text-align:center;color:var(--txt2);padding:34px 12px;background:#fff;border:1px dashed var(--borde-b);border-radius:14px}
+.rc-cab{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.rc-ch{display:flex;align-items:flex-start;gap:8px}
+.rc-ct{flex:1;min-width:0}.rc-tit{font-size:18px;font-weight:700;color:var(--tinta);line-height:1.25;margin-bottom:3px}
+.rc-vol{width:44px;height:44px;flex:none;border:0;border-radius:12px;background:var(--pri-suave);color:var(--pri);font-size:26px;font-weight:700;line-height:1;cursor:pointer}
+.rc-cli{margin:8px 0 10px;font-size:14px;line-height:1.35}.rc-cli span{display:block;color:var(--txt2);font-size:13px}
+.rc-fijo{position:sticky;top:-12px;z-index:6;background:var(--fondo);padding:8px 0 6px}
+html.dv-escritorio .rc-fijo{top:-16px}html.dv-tablet .rc-fijo{top:-14px}
+.rc-busca{display:flex;gap:6px}
+.rc-busca input{flex:1;min-width:0;height:46px;border:1px solid var(--borde-f);border-radius:10px;font-size:16px;padding:0 12px;background:#fff;color:var(--txt)}
+.rc-busca select{width:112px;height:46px;border:1px solid var(--borde-f);border-radius:10px;background:#fff;font-size:13px;padding:0 6px;color:var(--txt)}
+.rc-it{background:#fff;border:1px solid var(--borde);border-left:6px solid #cfc8d3;border-radius:12px;padding:10px;margin-bottom:8px}
+.rc-it.par{border-left-color:#e0a100;background:#fffdf5}.rc-it.ok{border-left-color:var(--ok);background:#f2faf4}
+.rc-it.ult{box-shadow:0 0 0 2px var(--pri)}
+.rc-d{display:flex;gap:10px}
+.rc-n{flex:none;min-width:30px;height:30px;line-height:30px;border-radius:8px;background:var(--pri-suave);color:var(--pri-osc);font-weight:700;font-size:14px;text-align:center}
+.rc-t{flex:1;min-width:0}
+.rc-c{font-size:13px;color:var(--txt2);font-weight:600;letter-spacing:.3px;line-height:1.5}
+.rc-u{display:inline-block;margin-left:8px;background:#e3ecf9;color:#1d4a8a;border-radius:6px;padding:0 7px;font-weight:700}
+.rc-nom{font-size:16px;font-weight:600;line-height:1.3;color:var(--txt);overflow-wrap:anywhere}
+.rc-x{font-size:12px;color:var(--txt2);margin-top:2px}.rc-x.rc-baja{color:var(--err-txt);font-weight:700}
+.rc-g{display:grid;grid-template-columns:62px 48px minmax(0,1fr) 70px;gap:6px;align-items:stretch;margin-top:8px;text-align:center}
+.rc-l{display:block;font-size:10px;font-weight:700;letter-spacing:.2px;color:var(--txt2);margin-bottom:4px}
+.rc-q b,.rc-p b{display:block;font-size:24px;line-height:44px}
+.rc-p b{color:var(--warn)}.rc-it.ok .rc-p b{color:var(--ok)}
+.rc-k{display:block;cursor:pointer}.rc-k input{width:36px;height:36px;margin:4px 0;accent-color:var(--ok);cursor:pointer}
+.rc-st{display:flex;height:44px;max-width:210px;margin:0 auto}
+.rc-st button{width:40px;flex:none;border:1px solid var(--borde-f);background:#fff;color:var(--pri);font-size:24px;font-weight:700;padding:0;line-height:1;cursor:pointer}
+.rc-st button:first-child{border-radius:10px 0 0 10px;border-right:0}.rc-st button:last-child{border-radius:0 10px 10px 0;border-left:0}
+.rc-st button[disabled]{color:#b9b2bd;background:#f6f3f7}
+.rc-st input{flex:1;min-width:0;width:100%;border:1px solid var(--borde-f);border-radius:0;text-align:center;font-size:20px;font-weight:700;color:var(--txt);background:#fff;padding:0;opacity:1}
+.rc-st input:focus{outline:2px solid var(--pri);outline-offset:-2px}
+.rc-st input[disabled]{background:transparent;-webkit-text-fill-color:currentColor}
+.rc-fin{max-width:420px}
+.rc-pie{position:fixed;left:0;right:0;bottom:0;z-index:600;padding:8px 66px 10px 8px;background:rgba(255,255,255,.97);border-top:1px solid var(--borde);box-shadow:0 -4px 16px rgba(43,18,50,.1)}
+.rc-bts{display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr;gap:6px;max-width:620px;margin:0 auto}
+.rc-bt,.rc-mic{height:56px;min-width:0;border-radius:12px;border:1px solid var(--borde-b);background:#fff;color:var(--pri);font-size:9.5px;font-weight:700;line-height:1.1;padding:2px;cursor:pointer}
+.rc-bt i,.rc-mic i{display:block;font-style:normal;font-size:20px;line-height:24px}
+.rc-bt.on{background:var(--pri-suave);border-color:var(--pri)}
+.rc-mic{background:var(--pri);color:#fff;font-size:11px;border-color:var(--pri)}
+.rc-mic.on{background:var(--err);border-color:var(--err);animation:rcp 1.3s infinite}
+@keyframes rcp{50%{box-shadow:0 0 0 6px rgba(179,38,30,.2)}}
+@media (prefers-reduced-motion:reduce){.rc-mic.on{animation:none}}
+.rc-msg{display:none;max-width:620px;margin:0 auto 8px;padding:9px 12px;border-radius:10px;background:#f1ecf2;color:var(--txt);font-size:15px;font-weight:600;line-height:1.3}
+.rc-msg.on{display:block}.rc-msg.ok{background:var(--ok-suave);color:var(--ok-txt)}.rc-msg.warn{background:var(--warn-suave);color:var(--warn-txt)}.rc-msg.err{background:var(--err-suave);color:var(--err-txt)}
+.rc-cand{max-width:620px;max-height:46vh;overflow-y:auto;margin:0 auto 8px}
+.rc-cand button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;background:#fff;border:1px solid var(--borde-b);border-radius:10px;padding:8px 10px;margin-bottom:5px;font-size:14px;color:var(--txt);min-height:48px;cursor:pointer}
+.rc-cand button b{flex:none;width:28px;height:28px;line-height:28px;border-radius:50%;background:var(--pri);color:#fff;text-align:center}
+.rc-cand small{display:block;color:var(--txt2)}.rc-cand button.no{justify-content:center;color:var(--pri);font-weight:700}
+.rc-imp{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--borde);border-radius:12px;padding:12px;margin-bottom:8px;font-size:15px;line-height:1.35;cursor:pointer}
+.rc-imp input{width:26px;height:26px;flex:none;margin:0;accent-color:var(--pri)}.rc-ya{color:var(--warn-txt);font-size:13px;font-weight:600}
+.rc-op{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:12px;margin-bottom:8px;font-size:15px;color:var(--txt);cursor:pointer}
+.rc-op span,.rc-ay span{display:block;font-size:13px;color:var(--txt2);margin-top:2px}
+.rc-ay>div{padding:8px 0;border-bottom:1px solid var(--linea);font-size:15px}
+.rc-plis{max-height:40vh;overflow-y:auto;font-size:14px}.rc-plis>div{padding:7px 0;border-bottom:1px solid var(--linea)}.rc-plis b{display:inline-block;min-width:34px;color:var(--warn)}
+@media (max-width:699px){.p-recolector~.wsp .wsp-btn{width:46px;height:46px}}
+@media (min-width:800px){.rc-it{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:14px;align-items:center}.rc-g{margin-top:0;grid-template-columns:80px 70px 170px 80px}.rc-pie{padding-right:90px}}
+@media (max-width:350px){.rc-g{grid-template-columns:54px 42px minmax(0,1fr) 60px}.rc-st button{width:32px}}
+@media print{.rc-pie{display:none}}
 </style>
 </head>
 <body>
@@ -755,6 +830,7 @@ html.dv-tablet .pk-a2>.btn,html.dv-escritorio .pk-a2>.btn{min-width:0;white-spac
   <button data-p="inicio">INICIO</button>
   <button data-p="dashboard">DASHBOARD</button>
   <button data-p="pedidos">REQUERIMIENTOS</button>
+  <button data-p="recolector">RECOLECTOR</button>
   <button data-p="cubicacion">CUBICACIÓN</button>
   <button data-p="packing">PACKING</button>
   <button data-p="despacho">DESPACHO</button>
@@ -780,8 +856,8 @@ html.dv-tablet .pk-a2>.btn,html.dv-escritorio .pk-a2>.btn{min-width:0;white-spac
 <div id="printArea"></div>
 
 <script>
-var APP = { nombre: 'RDMusico Packing', version: '2.62.0', build: '2026-12-16', formatoRespaldo: 4 };
-var CLAVES = { config: 'rdm_config', catalogo: 'rdm_catalogo', ordenes: 'rdm_ordenes_transporte', cubicacion: 'rdm_cubicaciones', formatos: 'rdm_formatos_etiqueta', pedidos: 'rdm_pedidos', medidas: 'rdm_medidas', correos: 'rdm_correos', ubicaciones: 'rdm_ubicaciones', archivados: 'rdm_archivados', cotizador: 'rdm_cotizador', conflictos: 'rdm_conflictos', operaciones: 'rdm_operaciones' };
+var APP = { nombre: 'RDMusico Packing', version: '2.63.0', build: '2026-12-16', formatoRespaldo: 4 };
+var CLAVES = { config: 'rdm_config', catalogo: 'rdm_catalogo', ordenes: 'rdm_ordenes_transporte', cubicacion: 'rdm_cubicaciones', formatos: 'rdm_formatos_etiqueta', pedidos: 'rdm_pedidos', medidas: 'rdm_medidas', correos: 'rdm_correos', ubicaciones: 'rdm_ubicaciones', archivados: 'rdm_archivados', cotizador: 'rdm_cotizador', conflictos: 'rdm_conflictos', operaciones: 'rdm_operaciones', recoleccion: 'rdm_recoleccion' };
 var CLAVE_LEGACY_DESPACHOS = 'rdm_despachos';
 var CLAVE_LEGACY_RESPALDADA = 'rdm_despachos_respaldado_v150';
 var MM_PX = 3.7795;
@@ -844,7 +920,7 @@ var StorageManager = (function () {
   var disponible = (function () {
     try { localStorage.setItem('rdm__t', '1'); localStorage.removeItem('rdm__t'); return true; } catch (e) { return false; }
   })();
-  var GRANDES = { rdm_catalogo: 1, rdm_medidas: 1, rdm_ubicaciones: 1, rdm_correos: 1, rdm_archivados: 1, rdm_cotizador: 1, rdm_ordenes_transporte: 1, rdm_cubicaciones: 1, rdm_pedidos: 1, rdm_conflictos: 1, rdm_operaciones: 1 };
+  var GRANDES = { rdm_catalogo: 1, rdm_medidas: 1, rdm_ubicaciones: 1, rdm_correos: 1, rdm_archivados: 1, rdm_cotizador: 1, rdm_ordenes_transporte: 1, rdm_cubicaciones: 1, rdm_pedidos: 1, rdm_conflictos: 1, rdm_operaciones: 1, rdm_recoleccion: 1 };
   var big = {}, pend = {}, idb = null, idbOk = null, esperas = [];
   var sucio = {}, prog = null;
   function idbPut(k, v) { try { var tx = idb.transaction('kv', 'readwrite'); if (v == null) tx.objectStore('kv')['delete'](k); else tx.objectStore('kv').put(v, k); } catch (e) {} }
@@ -1141,6 +1217,7 @@ var DB = {
     OT.cargar();
     Pedidos.cargar();
     CubPool.cargar();
+    Recol.cargar();
     Ubicaciones.cargar();
     Catalogo.cargar();
     Medidas.cargar();
@@ -1460,6 +1537,7 @@ var Pestanas = {
     rdm_pedidos: function () { Pedidos.cargar(); },
     rdm_cubicaciones: function () { CubPool.cargar(); },
     rdm_ordenes_transporte: function () { OT.cargar(); },
+    rdm_recoleccion: function () { Recol.cargar(); },
     rdm_catalogo: function () { Catalogo.cargar(); },
     rdm_medidas: function () { Medidas.cargar(); },
     rdm_ubicaciones: function () { Ubicaciones.cargar(); },
@@ -1498,7 +1576,7 @@ var Pestanas = {
 var Ops = {
   lista: [], interrumpidas: 0,
   ETQ: { waPreparado: 'WhatsApp abierto con mensaje (envío no confirmado)' },
-  MUT: { satSubir: 'Subir órdenes de transporte', satPedidosGuardar: 'Subir pedidos', satPedidoGuardar: 'Subir pedido', satGuardarCubicaciones: 'Subir cubicaciones', satSeguimientoGuardar: 'Guardar seguimiento', satConfigGuardar: 'Guardar configuración compartida', satListasGuardar: 'Guardar listas', satComunasGuardar: 'Guardar comunas', satCotizadorGuardar: 'Guardar cotizador', satCotizacionGuardar: 'Guardar cotización', satProductoGuardar: 'Guardar ficha de producto', satUbicacionesGuardar: 'Guardar ubicaciones', satUbicacionesImportar: 'Importar ubicaciones', satCatalogoImportar: 'Importar catálogo', satMedidasImportar: 'Importar medidas', satFormatosGuardar: 'Guardar formatos', satEnviarPdfCubicacion: 'Enviar PDF de cubicación' },
+  MUT: { satSubir: 'Subir órdenes de transporte', satPedidosGuardar: 'Subir pedidos', satPedidoGuardar: 'Subir pedido', satGuardarCubicaciones: 'Subir cubicaciones', satSeguimientoGuardar: 'Guardar seguimiento', satConfigGuardar: 'Guardar configuración compartida', satListasGuardar: 'Guardar listas', satComunasGuardar: 'Guardar comunas', satCotizadorGuardar: 'Guardar cotizador', satCotizacionGuardar: 'Guardar cotización', satRecoleccionGuardar: 'Guardar recolección', satProductoGuardar: 'Guardar ficha de producto', satUbicacionesGuardar: 'Guardar ubicaciones', satUbicacionesImportar: 'Importar ubicaciones', satCatalogoImportar: 'Importar catálogo', satMedidasImportar: 'Importar medidas', satFormatosGuardar: 'Guardar formatos', satEnviarPdfCubicacion: 'Enviar PDF de cubicación' },
   cargar: function () {
     var l = StorageManager.leer(CLAVES.operaciones, []), n = 0, ahora = new Date().toISOString();
     Ops.lista = U.esArray(l) ? l : [];
@@ -5330,7 +5408,7 @@ function entrarDatos(fn) {
 
 var Sync = {
   _t: null, _enCurso: false, _cola: [],
-  FUNCIONES: ['satFotoSubir','satFotosListar','satFotoLeer','satFotoBorrar','satInfo','satIAEstado','satIAPreguntar','satListasLeer','satListasGuardar','satComunasLeer','satComunasGuardar','satCotizadorLeer','satCotizadorGuardar','satCotizacionGuardar','satCotizacionesListar','satCotizacionPrecio','satFormatosLeer','satFormatosGuardar','satSubir','satBajar','satCatalogo','satMedidas','satUbicaciones','satUbicacionesImportar','satUbicacionesGuardar','satCatalogoImportar','satMedidasImportar','satProductoGuardar','satProductosCambios','satProductoHistorial','satCorreosListar','satCubicaciones','satGuardarCubicaciones','satPdfCubicacion','satEnviarPdfCubicacion','satPedidosListar','satPedidoGuardar','satPedidosGuardar','satSeguimientoListar','satSeguimientoGuardar','satSeguimientoConsultar','satConfigLeer','satConfigGuardar','satEquipos','satLogin','satSesion','satLogout','satCambiarClave','satAutorizar','satUsuarios','satUsuarioGuardar','satUsuarioClave','satPerfiles','satPerfilGuardar','satAuditoria','satSesionesCerrar'],
+  FUNCIONES: ['satFotoSubir','satFotosListar','satFotoLeer','satFotoBorrar','satInfo','satIAEstado','satIAPreguntar','satListasLeer','satListasGuardar','satComunasLeer','satComunasGuardar','satCotizadorLeer','satCotizadorGuardar','satCotizacionGuardar','satCotizacionesListar','satCotizacionPrecio','satRecoleccionListar','satRecoleccionGuardar','satFormatosLeer','satFormatosGuardar','satSubir','satBajar','satCatalogo','satMedidas','satUbicaciones','satUbicacionesImportar','satUbicacionesGuardar','satCatalogoImportar','satMedidasImportar','satProductoGuardar','satProductosCambios','satProductoHistorial','satCorreosListar','satCubicaciones','satGuardarCubicaciones','satPdfCubicacion','satEnviarPdfCubicacion','satPedidosListar','satPedidoGuardar','satPedidosGuardar','satSeguimientoListar','satSeguimientoGuardar','satSeguimientoConsultar','satConfigLeer','satConfigGuardar','satEquipos','satLogin','satSesion','satLogout','satCambiarClave','satAutorizar','satUsuarios','satUsuarioGuardar','satUsuarioClave','satPerfiles','satPerfilGuardar','satAuditoria','satSesionesCerrar'],
   gas: function () { try { return typeof google !== 'undefined' && !!google.script && !!google.script.run; } catch (e) { return false; } },
   urlServidor: function () {
     var u = window.SAT_CONFIG ? String(SAT_CONFIG.API_URL || '') : '';
@@ -5391,7 +5469,7 @@ var Sync = {
     if (Date.now() - Sync._remoto < 120000) return 15000;
     return 30000;
   },
-  nPend: function () { var s = DB.cfg.sync, n = 0, k; for (k in s.pendOT) n++; for (k in s.elimOT) n++; return n + SyncReg.contar(Pedidos.lista) + SyncReg.contar(CubPool.lista); },
+  nPend: function () { var s = DB.cfg.sync, n = 0, k; for (k in s.pendOT) n++; for (k in s.elimOT) n++; return n + SyncReg.contar(Pedidos.lista) + SyncReg.contar(CubPool.lista) + Recol.nPendSync(); },
   marcarOT: function (id) { DB.cfg.sync.pendOT[id] = 1; DB.guardarCfg(); Sync.programar(); },
   eliminarOT: function (id) { delete DB.cfg.sync.pendOT[id]; DB.cfg.sync.elimOT[id] = 1; DB.guardarCfg(); Sync.programar(); },
   programar: function (ms) {
@@ -5520,7 +5598,7 @@ var Sync = {
   bajarTodo: function(cb) {
     Sync._conf = 0;
     var reintentar=function(lista,subir){return function(sig){ if(Sync._conf && U.find(lista(),SyncReg.pendiente)) subir(function(ok,r){sig(ok,r);}); else sig(true); };};
-    var pasos=[Sync.bajar, Sync.subirPedidos, Sync.bajarPedidos, reintentar(function(){return Pedidos.lista;},Sync.subirPedidos), Sync.subirCubicaciones, Sync.bajarCubicaciones, reintentar(function(){return CubPool.lista;},Sync.subirCubicaciones)], i=0;
+    var pasos=[Sync.bajar, Sync.subirPedidos, Sync.bajarPedidos, reintentar(function(){return Pedidos.lista;},Sync.subirPedidos), Sync.subirCubicaciones, Sync.bajarCubicaciones, reintentar(function(){return CubPool.lista;},Sync.subirCubicaciones), function(sig){ Recol.sincronizar(function(){ sig(true); }); }], i=0;
     if (Sync._forzar || Date.now() - Sync._ultSec > 120000) { Sync._ultSec = Date.now(); pasos = pasos.concat([function(sig){ if (typeof ProdSync==='undefined') { sig(true); return; } ProdSync.actualizar(function(){ sig(true); }, true); }, function(sig){ FormSync.sincronizar(function(){ sig(true); }); }, function(sig){ Listas.sincronizar(function(){ sig(true); }); }, function(sig){ Cotizador.sincronizar(function(){ sig(true); }); }]); }
     var sig=function(ok,msg){
       if(ok===false){cb(false,msg);return;}
@@ -5552,7 +5630,7 @@ var Sync = {
         cb(ok, msg);
         var c = Sync._cola; Sync._cola = [];
         U.each(c, function (f) { f(ok, msg); });
-        if (Sync.nPend()) Sync.programar(1500);
+        if (Sync.nPend() - Recol.enEspera() > 0) Sync.programar(1500);
       } else {
         s.ultimoError = U.fechaCL(U.fechaISO()) + ' ' + U.hora() + ' · ' + msg;
         var esTrans = Sync.transitorio(msg);
@@ -6561,6 +6639,7 @@ var App = {
       return;
     }
     if (App.pantalla) Borrador.guardar(App.pantalla);
+    if (App.pantalla === 'recolector' && p !== 'recolector') { Recol.pararVoz(); Recol.despierta(false); }
     App.pantalla = p;
     var bs = U.qa(U.$('nav'), 'button');
     for (var i = 0; i < bs.length; i++) {
@@ -6685,7 +6764,7 @@ var Sesion = {
   token: function () { var d = Sesion.d; return d && d.token ? d.token : ''; },
   puede: function (p) { var d = Sesion.d; return !!(d && d.token && !d.bloqueada && U.esArray(d.permisos) && d.permisos.indexOf(p) >= 0); },
   etiqueta: function () { var d = Sesion.d; return d && d.usuario ? (d.nombre || d.usuario) + ' · ' + (d.perfil || '') : 'Sin sesión'; },
-  hayDatos: function () { var a = StorageManager.leer(CLAVES.archivados, []); return !!((Pedidos.lista || []).length || (OT.lista || []).length || (CubPool.lista || []).length || (U.esArray(a) && a.length)); },
+  hayDatos: function () { var a = StorageManager.leer(CLAVES.archivados, []); return !!((Pedidos.lista || []).length || (OT.lista || []).length || (CubPool.lista || []).length || (Recol.lista.length && !Recol.nPend()) || (U.esArray(a) && a.length)); },
   iniciar: function () {
     var d = Sesion.leer();
     if (d && d.expira && Date.parse(d.expira) <= Date.now()) d = d.usuario ? { usuario: d.usuario, nombre: d.nombre, perfil: d.perfil, bloqueada: true } : null;
@@ -6817,8 +6896,9 @@ var Sesion = {
   },
   purgar: function (recargar) {
     U.each(Sesion.PURGAR, function (k) { StorageManager.eliminar(k); });
+    if (!Recol.nPend()) { StorageManager.eliminar(CLAVES.recoleccion); Recol.lista = []; }
     var s = DB.cfg.sync;
-    s.firmaPed = ''; s.firmaCub = ''; s.ultimaBajada = ''; s.pendOT = {}; s.elimOT = {}; s.token = ''; s.url = ''; s.ultimoError = ''; s.intentosFallidos = 0; s.proximoIntento = 0;
+    s.firmaRec = ''; s.firmaPed = ''; s.firmaCub = ''; s.ultimaBajada = ''; s.pendOT = {}; s.elimOT = {}; s.token = ''; s.url = ''; s.ultimoError = ''; s.intentosFallidos = 0; s.proximoIntento = 0;
     DB.cfg.claveAdmin = ''; DB.cfg.otActivaId = null;
     DB.guardarCfg();
     try { StorageManager.vaciar(); } catch (e) {}
@@ -7580,6 +7660,727 @@ var ReqForm = {
 };
 
 var Pantallas = {};
+var Recol = {
+  lista: [], docId: '', vista: 'abiertas', filtro: 'pend', orden: 'doc', q: '', ult: '', hist: [], cand: null, _soporta: null, _vioNo: 0, _hasta: 0, _enCurso: false, _gen: 0, _t: null, _tm: null, _lock: null,
+  voz: { rec: null, on: false, libre: false, quiere: false, hablando: false, vacias: 0 },
+  ALIAS: {
+    numero: ['COTIZA', 'COTIZACION', 'NUM_COTIZACION', 'N_COTIZACION', 'NRO_COTIZACION', 'NUM_DOC', 'NUMERO', 'DOCUMENTO', 'FOLIO', 'PEDIDO', 'NOTA_DE_VENTA', 'NOTA_VENTA'],
+    cc: ['NUM_CLIE', 'COD_CLIE', 'COD_CLIENTE', 'CODIGO_CLIENTE', 'RUT_CLIENTE', 'RUT'], cliente: ['NOM_CLIE', 'NOMBRE_CLIENTE', 'CLIENTE', 'RAZON_SOCIAL'],
+    fecha: ['FECHA', 'FECHA_COTIZACION', 'FEC_COTIZA', 'FECHA_DOC'], c: ['COD_PROD', 'CODIGO', 'COD', 'SKU', 'COD_PRODUCTO', 'CODIGO_PRODUCTO', 'ID'],
+    d: ['DESCRIP', 'DESCRIPCION', 'PRODUCTO', 'DETALLE', 'GLOSA', 'NOMBRE'], q: ['CANTIDAD', 'CANT', 'UNIDADES', 'QTY']
+  },
+  cargar: function () { var l = StorageManager.leer(CLAVES.recoleccion, []); Recol.lista = U.esArray(l) ? l : []; },
+  guardar: function () { return StorageManager.guardar(CLAVES.recoleccion, Recol.lista); },
+  porId: function (id) { return U.find(Recol.lista, function (d) { return d.id === id; }); },
+  doc: function () { return Recol.porId(Recol.docId); },
+  item: function (d, id) { return d ? U.find(d.items, function (x) { return x.id === id; }) : null; },
+  sello: function (previo) { var t = Date.now() + (Number(DB.cfg.sync.desfase) || 0), p = Date.parse(previo || ''); return new Date(!isNaN(p) && t <= p ? p + 1 : t).toISOString(); },
+  yo: function () { return (Sesion.d && Sesion.d.nombre) || DB.cfg.operador || ''; },
+  num: function (n) { return String(U.red(n, 3)).replace('.', ','); },
+  hash: function (s) { return SyncReg.hash(String(s)).toUpperCase(); },
+  cod: function (c) { c = U.trim(c); return /^0*$/.test(c) ? '' : c; },
+  visibles: function (d) { return U.filter(d.items, function (x) { return !x.b || x.r > 0; }); },
+  pend: function (x) { return U.red((x.b ? 0 : x.q) - (x.r || 0), 3); },
+  listo: function (x) { return x.r != null && Recol.pend(x) <= 0; },
+  faltantes: function (d) { return U.filter(d.items, function (x) { return !x.b && Recol.pend(x) > 0; }); },
+  stats: function (d) {
+    var s = { n: 0, ok: 0, q: 0, r: 0, p: 0 };
+    U.each(d.items, function (x) { if (x.b) return; s.n++; s.q += x.q; s.r += Math.min(x.q, x.r || 0); s.p += Math.max(0, Recol.pend(x)); if (Recol.listo(x)) s.ok++; });
+    s.q = U.red(s.q, 3); s.r = U.red(s.r, 3); s.p = U.red(s.p, 3); s.pct = s.q ? Math.floor(s.r * 100 / s.q) : 0;
+    return s;
+  },
+  estado: function (d) {
+    var s = Recol.stats(d);
+    if (d.estado === 'ANULADA') return ['ANULADA', 'ANULADO'];
+    if (d.estado === 'TERMINADA') return s.p ? ['CERRADA CON PENDIENTES', 'PENDIENTE'] : ['RECOLECTADA', 'COMPLETO'];
+    if (s.n && !s.p) return ['COMPLETA · POR CERRAR', 'COMPLETO'];
+    return U.find(d.items, function (x) { return x.r != null; }) ? ['EN RECOLECCIÓN', 'PARCIAL'] : ['POR RECOLECTAR', 'CERRADA'];
+  },
+  abiertas: function () { return U.filter(Recol.lista, function (d) { return d.estado === 'ABIERTA'; }); },
+  ubic: function (x) {
+    if (!x.c) return '';
+    var p = Catalogo.porCodigo(x.c);
+    if (p && U.trim(p.ubicacion)) return U.trim(p.ubicacion);
+    return U.map(Ubicaciones.distintas(x.c).slice(0, 2), function (u) { return u.ubicacion; }).join(' · ');
+  },
+  permiso: function () { return Sync.modo() === 'local' || Sesion.puede('PEDIDOS'); },
+  puede: function () { if (Recol.permiso()) return true; UI.toast('Su perfil solo permite ver. Pida el permiso «Crear y editar pedidos».', 'error', 4500); return false; },
+
+  fecha: function (v) {
+    var s = U.trim(v), m;
+    if (/^\d{5}(\.\d+)?$/.test(s)) return new Date(Math.round((Math.floor(Number(s)) - 25569) * 86400000)).toISOString().substr(0, 10);
+    if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return m[1] + '-' + U.pad(m[2], 2) + '-' + U.pad(m[3], 2);
+    if ((m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/))) return (m[3].length === 2 ? '20' + m[3] : m[3]) + '-' + U.pad(m[2], 2) + '-' + U.pad(m[1], 2);
+    return '';
+  },
+  cantidad: function (v) {
+    var s = U.trim(v).replace(/\s/g, '');
+    if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, '');
+    return U.num(s);
+  },
+  analizar: function (txt, juntar, nombre) {
+    var p = CSV.parse(txt), r = { docs: [], error: '', omitidas: 0, juntadas: 0 }, m = null, ini = -1, i, k;
+    for (i = 0; i < Math.min(p.filas.length, 15) && !m; i++) {
+      var cab = U.map(p.filas[i], function (h) { return U.sinAcentos(U.norm(h)).replace(/[°º#]/g, '').replace(/[\s.\-\/]+/g, '_').replace(/^_|_$/g, ''); }), t = {};
+      for (k in Recol.ALIAS) for (var a = 0; a < Recol.ALIAS[k].length && t[k] == null; a++) { var ix = cab.indexOf(Recol.ALIAS[k][a]); if (ix >= 0) t[k] = ix; }
+      if (t.d != null && t.q != null) { m = t; ini = i; }
+    }
+    if (!m) { r.error = 'No encontré las columnas de descripción y cantidad. El archivo debe traer al menos DESCRIP y CANTIDAD (idealmente también COTIZA, NOM_CLIE y COD_PROD).'; return r; }
+    var por = {};
+    for (i = ini + 1; i < p.filas.length; i++) {
+      var f = p.filas[i], g = function (c) { return m[c] == null ? '' : U.trim(f[m[c]]).replace(/\s+/g, ' '); };
+      var q = Recol.cantidad(g('q')), c = Recol.cod(g('c')), de = g('d');
+      if ((!c && !de) || !(q > 0)) { r.omitidas++; continue; }
+      var num = g('numero').toUpperCase(), D = por['k' + num];
+      if (!D) { D = por['k' + num] = { tipo: 'COTIZACIÓN', numero: num, cc: g('cc'), cliente: g('cliente'), fecha: Recol.fecha(g('fecha')), estado: 'ABIERTA', items: [], _k: {} }; r.docs.push(D); }
+      var key = U.norm(c).replace(/[^A-Z0-9\-_.]/g, '').substr(0, 40) || 'S' + Recol.hash(U.norm(de)), ya = D._k[key];
+      if (ya && juntar) { ya.q = U.red(ya.q + q, 3); ya.n++; r.juntadas++; continue; }
+      var it = { id: key, o: D.items.length + 1, c: c, d: de || c, q: q, n: 1, b: 0, r: null, a: '', u: '' };
+      if (ya) { var z = 2; while (D._k[key + '#' + z]) z++; it.id = key + '#' + z; }
+      D._k[it.id] = it; D.items.push(it);
+    }
+    U.each(r.docs, function (x) {
+      delete x._k;
+      if (!x.numero) x.numero = 'SN-' + Recol.hash(U.norm(nombre || '') + U.map(x.items, function (y) { return y.id; }).join('|')).substr(0, 6);
+      x.id = 'REC-COT-' + U.sinAcentos(x.numero).replace(/[^A-Z0-9\-_.]+/g, '-');
+    });
+    if (!r.docs.length) r.error = 'El archivo no tiene productos con cantidad.';
+    return r;
+  },
+  incorporar: function (n) {
+    var ex = Recol.porId(n.id), vis = {};
+    if (!ex) {
+      n.creado = Recol.sello(); n.por = Recol.yo(); n.ea = n.creado; n._d = 1;
+      U.each(n.items, function (x) { x.qa = n.creado; x._d = 1; });
+      Recol.lista.unshift(n); return n;
+    }
+    U.each(n.items, function (x) {
+      vis[x.id] = 1;
+      var e = Recol.item(ex, x.id);
+      if (!e) { x.qa = Recol.sello(); x._d = 1; ex.items.push(x); return; }
+      if (e.q === x.q && e.d === x.d && e.c === x.c && e.o === x.o && e.n === x.n && !e.b) return;
+      e.q = x.q; e.d = x.d; e.c = x.c; e.o = x.o; e.n = x.n; e.b = 0; e.qa = Recol.sello(e.qa); e._d = 1;
+    });
+    U.each(ex.items, function (e) { if (!vis[e.id] && !e.b) { e.b = 1; e.qa = Recol.sello(e.qa); e._d = 1; } });
+    ex.items.sort(function (a, b) { return a.o - b.o; });
+    if (ex.estado !== 'ABIERTA') { ex.estado = 'ABIERTA'; ex.ea = Recol.sello(ex.ea); }
+    ex._d = 1;
+    return ex;
+  },
+  importar: function (file) {
+    if (!file || !Recol.puede()) return;
+    UI.toast('Leyendo ' + file.name + '…', '', 4000);
+    CSV.leerArchivo(file, function (txt) { Recol.previa(txt, file.name); }, function (t) { UI.toast(Excel.mensaje(t), 'error', 7000); });
+  },
+  previa: function (txt, nombre) {
+    var r, juntar = true, rep = Recol.analizar(txt, true, nombre).juntadas;
+    var cuerpo = function () {
+      r = Recol.analizar(txt, juntar, nombre);
+      if (r.error) return '<div class="aviso amar">' + U.esc(r.error) + '</div>';
+      return U.map(r.docs, function (d, i) {
+        var ex = Recol.porId(d.id), u = 0; U.each(d.items, function (x) { u += x.q; });
+        return '<label class="rc-imp"><input type="checkbox" data-rci="' + i + '" checked><span><b>' + U.esc(d.tipo + ' ' + d.numero) + '</b><br>' + U.esc(d.cliente || 'Sin cliente') + '<br><span class="muted">' + d.items.length + ' productos · ' + Recol.num(u) + ' unidades' + (d.fecha ? ' · ' + U.fechaCL(d.fecha) : '') + '</span>' +
+          (ex ? '<br><span class="rc-ya">Ya existe: se actualizan las cantidades y se conserva lo recolectado</span>' : '') + '</span></label>';
+      }).join('') +
+        (rep ? '<label class="rc-imp"><input type="checkbox" id="rcJuntar"' + (juntar ? ' checked' : '') + '><span><b>Juntar productos repetidos</b><br><span class="muted">' + rep + ' línea(s) repiten un producto. Al juntarlas se busca una sola vez por el total.</span></span></label>' : '') +
+        (r.omitidas ? '<div class="muted">' + r.omitidas + ' fila(s) sin producto o sin cantidad se omiten.</div>' : '');
+    };
+    var html = cuerpo();
+    UI.modal({ titulo: 'Importar para recolectar', html: '<div id="rcPrev">' + html + '</div><div class="muted">Solo se guardan documento, cliente, fecha, código, descripción y cantidad. Los precios no se importan.</div>',
+      botones: [{ txt: 'CANCELAR', cls: 'btn-sec' }].concat(r.error ? [] : [{ txt: 'IMPORTAR', cls: 'btn-ok', fn: function () {
+        var el = U.qa(U.$('rcPrev'), '[data-rci]'), n = [];
+        for (var i = 0; i < el.length; i++) if (el[i].checked) n.push(Recol.incorporar(r.docs[+el[i].getAttribute('data-rci')]));
+        if (!n.length) { UI.toast('Marque al menos un documento', 'error'); return false; }
+        Recol.cambio(); UI.cerrarModal();
+        Recol.vista = 'abiertas';
+        if (n.length === 1) Recol.abrirDoc(n[0].id); else { Recol.docId = ''; App.ir('recolector'); }
+        UI.toast(n.length === 1 ? 'Documento listo para recolectar' : n.length + ' documentos listos para recolectar', 'ok', 3000);
+        return false;
+      } }]),
+      alAbrir: function (h) { h.onchange = function (e) { if (e.target.id === 'rcJuntar') { juntar = e.target.checked; U.$('rcPrev').innerHTML = cuerpo(); } }; } });
+  },
+
+  editable: function (d) { if (d.estado !== 'ABIERTA') { Recol.decir('El documento está cerrado. Use REABRIR para seguir.', 'warn'); return false; } return Recol.puede(); },
+  fijar: function (d, x, v, sinHist) {
+    if (!sinHist) { Recol.hist.push({ doc: d.id, id: x.id, r: x.r }); if (Recol.hist.length > 100) Recol.hist.shift(); }
+    x.r = v; x.a = Recol.sello(x.a); x.u = Recol.yo(); x._d = 1; d._d = 1;
+    Recol.ult = x.id; Equipo.actividad = Date.now();
+  },
+  quitarUlt: function () { U.each(U.qa(U.$('main'), '.rc-it.ult'), function (e) { e.className = e.className.replace(' ult', ''); }); },
+  poner: function (id, v, tarde) {
+    var d = Recol.doc(), x = Recol.item(d, id);
+    if (!x) return false;
+    var pinta = function () { if (tarde) setTimeout(function () { Recol.pintarFila(d, x); }, 250); else Recol.pintarFila(d, x); };
+    if (!Recol.editable(d)) { pinta(); return false; }
+    if (v != null && (!isFinite(v) || v < 0)) { Recol.decir('Ingrese una cantidad válida.', 'err'); pinta(); return false; }
+    if (v != null) v = U.red(v, 3);
+    if (v != null && v > x.q && v > (x.r || 0)) { Recol.decir('El documento pide ' + Recol.num(x.q) + ': no se puede anotar ' + Recol.num(v) + '.', 'err'); Beep.err(); pinta(); return false; }
+    if (v === x.r) { pinta(); return true; }
+    var antes = Recol.stats(d).p;
+    Recol.quitarUlt(); Recol.fijar(d, x, v); Recol.cambio(); pinta(); Recol.pintarCab(d);
+    if (Recol.listo(x)) Beep.ok(); else Beep.vib(25);
+    if (antes && !Recol.stats(d).p) Recol.decir('¡Recolección completa! Pulse TERMINAR para cerrarla.', 'ok');
+    return true;
+  },
+  deshacer: function () {
+    var h = Recol.hist.pop(), d = h && Recol.porId(h.doc), x = d && Recol.item(d, h.id);
+    if (!x) return 'No hay nada que deshacer.';
+    if (d.estado !== 'ABIERTA') return 'El documento está cerrado.';
+    Recol.fijar(d, x, h.r, true); Recol.cambio(); Recol.repintar(d, x);
+    return 'Deshecho: ' + Recol.corto(x) + ' vuelve a ' + (x.r == null ? 'sin recolectar' : Recol.num(x.r)) + '.';
+  },
+  cambio: function () { Recol.guardar(); App.estadoSync(); Recol.programar(2500); },
+
+  nPend: function () { var n = 0; U.each(Recol.lista, function (d) { if (d._d) n++; }); return n; },
+  nPendSync: function () { return Recol._soporta === false ? 0 : Recol.nPend(); },
+  enEspera: function () { return Recol._hasta > Date.now() ? Recol.nPendSync() : 0; },
+  programar: function (ms) {
+    if (Sync.modo() === 'local' || Recol._soporta === false) return;
+    clearTimeout(Recol._t); Recol._t = setTimeout(function () { if (Sesion.valida()) Recol.subir(function () {}); }, Math.max(ms, Recol._hasta - Date.now()));
+  },
+  sinSoporte: function (m) { if (!/no permitida|no registrada/i.test(m) || /^PERMISO/.test(m)) return false; Recol._soporta = false; Recol._vioNo = Date.now(); Recol.avisoNube(); return true; },
+  falla: function (m) {
+    if (Recol.sinSoporte(m)) return;
+    var duro = /^(PERMISO|LIMITE)/.test(m);
+    Recol._hasta = Date.now() + (duro ? 300000 : 20000);
+    if (duro) UI.toast('Recolector: ' + m, 'error', 6000);
+    else if (!/^(SESION|VERSION)/.test(m)) Recol.programar(20000);
+  },
+  reloj: function (iso) {
+    var t = Date.parse(iso || ''); if (isNaN(t)) return;
+    var x = t - Date.now(); if (Math.abs(x) < 4000) x = 0;
+    if (Math.abs((DB.cfg.sync.desfase || 0) - x) > 3000) { DB.cfg.sync.desfase = x; DB.guardarCfg(); }
+  },
+  mezclar: function (loc, srv, env) {
+    U.each(srv.items, function (s) {
+      var l = Recol.item(loc, s.id), e = env && env.items[s.id];
+      if (!l) { loc.items.push(s); return; }
+      if (e && e.a === l.a && e.qa === l.qa) delete l._d;
+      if (!l._d || (s.qa || '') > (l.qa || '')) { l.o = s.o; l.c = s.c; l.d = s.d; l.q = s.q; l.n = s.n; l.b = s.b; l.qa = s.qa; }
+      if (!l._d || (s.a || '') > (l.a || '')) { l.r = s.r; l.a = s.a; l.u = s.u; }
+    });
+    loc.items.sort(function (a, b) { return a.o - b.o; });
+    var propio = env ? env.ea !== loc.ea : !!loc._d && (srv.ea || '') <= (loc.ea || '');
+    if (!propio) { loc.estado = srv.estado; loc.ea = srv.ea; loc.eu = srv.eu; }
+    U.each(['tipo', 'numero', 'cc', 'cliente', 'fecha', 'creado', 'por'], function (k) { loc[k] = srv[k]; });
+    if (env) { delete loc._d; if (propio || U.find(loc.items, function (x) { return x._d; })) loc._d = 1; }
+  },
+  subir: function (cb) {
+    var ds = U.filter(Recol.lista, function (d) { return d._d; }).slice(0, 3), env = {};
+    if (!ds.length || Recol._enCurso || Recol._soporta === false || Recol._hasta > Date.now()) { cb(); return; }
+    Recol._enCurso = true;
+    var docs = U.map(ds, function (d) {
+      var e = env[d.id] = { ea: d.ea, items: {} }, o = { id: d.id, tipo: d.tipo, numero: d.numero, cc: d.cc, cliente: d.cliente, fecha: d.fecha, estado: d.estado, ea: d.ea, items: [] };
+      U.each(d.items, function (x) { if (!x._d) return; e.items[x.id] = { a: x.a, qa: x.qa }; o.items.push({ id: x.id, o: x.o, c: x.c, d: x.d, q: x.q, n: x.n, b: x.b ? 1 : 0, qa: x.qa, r: x.r, a: x.a }); });
+      return o;
+    });
+    Sync.llamar('satRecoleccionGuardar', { docs: docs, dispositivo: Sync.firma() }, function (r) {
+      r = r || {}; Recol._enCurso = false; Recol._soporta = true; Recol._hasta = 0; Recol._gen++;
+      Recol.reloj(r.servidor);
+      var vino = {};
+      U.each(r.docs || [], function (s) { vino[s.id] = 1; var l = Recol.porId(s.id); if (l && env[s.id]) Recol.mezclar(l, s, env[s.id]); });
+      U.each(r.rechazados || [], function (x) { UI.toast('Recolector: ' + x.motivo, 'error', 6000); var l = Recol.porId(x.id); if (l && !vino[x.id]) delete l._d; });
+      Recol.guardar(); App.estadoSync(); Recol.refrescar();
+      if (Recol.nPend()) Recol.programar(1500);
+      cb();
+    }, function (m) { Recol._enCurso = false; Recol.falla(String(m)); App.estadoSync(); cb(); });
+  },
+  bajar: function (cb) {
+    if (Recol._soporta === false && Date.now() - Recol._vioNo < 600000) { cb(); return; }
+    var sx = DB.cfg.sync, gen = Recol._gen;
+    Sync.llamar('satRecoleccionListar', { firma: Sync.completo() || !Recol.lista.length ? '' : (sx.firmaRec || '') }, function (r) {
+      var sin = Recol._soporta === false; r = r || {}; Recol._soporta = true;
+      Recol.reloj(r.servidor);
+      if (sin) { Recol.avisoNube(); if (Recol.nPend()) Recol.programar(500); }
+      if (r.sinCambios || !U.esArray(r.docs) || gen !== Recol._gen || Recol._enCurso) { cb(); return; }
+      var antes = JSON.stringify(Recol.lista), vis = {};
+      U.each(r.docs, function (s) { vis[s.id] = 1; var l = Recol.porId(s.id); if (l) Recol.mezclar(l, s); else Recol.lista.push(s); });
+      var fuera = U.filter(Recol.lista, function (d) { return !vis[d.id] && !d._d && d.estado === 'ABIERTA'; });
+      if (fuera.length) SyncReg.archivar('recoleccion', fuera);
+      Recol.lista = U.filter(Recol.lista, function (d) { return vis[d.id] || d._d; });
+      Recol.lista.sort(function (a, b) { return String(b.creado || '').localeCompare(String(a.creado || '')); });
+      sx.firmaRec = r.firma || ''; DB.guardarCfg();
+      if (JSON.stringify(Recol.lista) !== antes) { Recol.guardar(); Sync._remoto = Date.now(); Recol.refrescar(); }
+      cb();
+    }, function (m) { Recol.sinSoporte(String(m)); cb(); });
+  },
+  sincronizar: function (cb) { Recol.subir(function () { Recol.bajar(cb); }); },
+  avisoNube: function () { var e = U.$('rcNube'); if (e) e.innerHTML = Recol.nubeHtml(); },
+  nubeHtml: function () { return Sync.modo() !== 'local' && Recol._soporta === false ? '<div class="aviso amar" style="font-size:13px">El servidor todavía no tiene el Recolector: los documentos quedan <b>solo en este equipo</b>. Publique el servidor 2.34.0 para compartirlos.</div>' : ''; },
+  refrescar: function () {
+    if (App.pantalla !== 'recolector' || UI.abierto()) return;
+    var ae = document.activeElement, d = Recol.doc();
+    if (Recol.docId && (!d || d.estado === 'ANULADA')) { Recol.docId = ''; App.ir('recolector'); return; }
+    if (!d) { App.ir('recolector'); return; }
+    if (U.$('rcDoc') && U.$('rcDoc').getAttribute('data-est') !== d.estado) { App.ir('recolector'); return; }
+    var nuevo = false;
+    U.each(Recol.visibles(d), function (x) { var e = U.$('rcI_' + x.id); if (!e) { nuevo = nuevo || (Recol.filtro !== 'ok' && !Recol.q && !Recol.listo(x)); return; } if (!(ae && ae.getAttribute('data-rcq') === x.id)) Recol.pintarFila(d, x); });
+    Recol.pintarCab(d);
+    if (nuevo && !App.escribiendo()) Recol.pintarLista();
+  },
+
+  htmlFila: function (d, x) {
+    var p = Recol.pend(x), full = Recol.listo(x), u = Recol.ubic(x), cerr = d.estado !== 'ABIERTA', id = U.esc(x.id), off = ' disabled', nom = U.esc(x.d);
+    return { cls: 'rc-it' + (full ? ' ok' : (x.r != null ? ' par' : '')) + (x.id === Recol.ult ? ' ult' : ''),
+      h: '<div class="rc-d"><span class="rc-n">' + x.o + '</span><div class="rc-t"><div class="rc-c">' + (x.c ? U.esc(x.c) : '<i>SIN CÓDIGO</i>') + (u ? '<span class="rc-u">📍 ' + U.esc(u) + '</span>' : '') + '</div><div class="rc-nom">' + nom + '</div>' +
+        (x.n > 1 ? '<div class="rc-x">Suma de ' + x.n + ' líneas del documento</div>' : '') + (x.b ? '<div class="rc-x rc-baja">Ya no está en el documento: devolver ' + Recol.num(x.r) + '</div>' : '') + '</div></div>' +
+        '<div class="rc-g"><div class="rc-q"><span class="rc-l">CANTIDAD</span><b>' + Recol.num(x.b ? 0 : x.q) + '</b></div>' +
+        '<label class="rc-k"><span class="rc-l">LISTO</span><input type="checkbox" data-rck="' + id + '"' + (full ? ' checked' : '') + (cerr ? off : '') + ' aria-label="Recolectado completo: ' + nom + '"></label>' +
+        '<div class="rc-r"><span class="rc-l">RECOLECTADO</span><div class="rc-st"><button type="button" data-a="rcMenos" data-x="' + id + '"' + (cerr || !x.r ? off : '') + ' aria-label="Quitar uno">−</button>' +
+        '<input type="text" inputmode="decimal" autocomplete="off" data-rcq="' + id + '" value="' + (x.r == null ? '' : Recol.num(x.r)) + '" placeholder="—"' + (cerr || (full && !x.b) ? off : '') + ' aria-label="Cantidad recolectada: ' + nom + '">' +
+        '<button type="button" data-a="rcMas" data-x="' + id + '"' + (cerr || p <= 0 ? off : '') + ' aria-label="Agregar uno">+</button></div></div>' +
+        '<div class="rc-p"><span class="rc-l">' + (p < 0 ? 'SOBRA' : 'PENDIENTE') + '</span><b>' + Recol.num(Math.abs(p)) + '</b></div></div>' };
+  },
+  pintarFila: function (d, x) { var e = x && U.$('rcI_' + x.id); if (!e) return; var f = Recol.htmlFila(d, x); e.className = f.cls; e.innerHTML = f.h; },
+  pintarCab: function (d) {
+    var s = Recol.stats(d), e = Recol.estado(d), c = U.$('rcAv'); if (!c) return;
+    c.innerHTML = '<div class="rc-bar"><i style="width:' + s.pct + '%"></i></div><div class="rc-res"><span><b>' + s.ok + '</b> de ' + s.n + ' productos</span><span><b>' + Recol.num(s.r) + '</b> de ' + Recol.num(s.q) + ' unidades</span><span class="' + (s.p ? 'rc-falta' : 'rc-full') + '">' + (s.p ? 'Faltan <b>' + Recol.num(s.p) + '</b>' : '<b>Completo</b>') + '</span></div>';
+    U.$('rcEst').innerHTML = '<span class="est ' + e[1] + '">' + U.esc(e[0]) + '</span>';
+    U.$('rcFil').innerHTML = U.map([['pend', 'PENDIENTES', s.n - s.ok], ['todo', 'TODOS', Recol.visibles(d).length], ['ok', 'LISTOS', s.ok]], function (f) { return '<button type="button" class="' + (Recol.filtro === f[0] ? 'on' : '') + '" data-a="rcFil" data-x="' + f[0] + '">' + f[1] + ' <b>' + f[2] + '</b></button>'; }).join('');
+  },
+  filas: function (d) {
+    var l = Recol.visibles(d), q = Recol.tokens(Recol.q), crudo = U.norm(Recol.q).replace(/\s+/g, '');
+    l = U.filter(l, function (x) {
+      if (q.length) {
+        if (x.c && U.norm(x.c).indexOf(crudo) >= 0) return true;
+        var t = Recol.tokens(x.d);
+        return !U.find(q, function (w) { return !U.find(t, function (z) { return z.indexOf(w) === 0; }); });
+      }
+      return Recol.filtro === 'todo' || (Recol.filtro === 'ok') === Recol.listo(x);
+    });
+    if (Recol.orden !== 'doc') {
+      var k = {}; U.each(l, function (x) { k[x.id] = Recol.orden === 'ubi' ? Recol.ubic(x) : U.sinAcentos(x.d).toUpperCase(); });
+      l.sort(function (a, b) { var A = k[a.id], B = k[b.id]; if (!A !== !B) return A ? -1 : 1; return A.localeCompare(B, 'es', { numeric: true }) || a.o - b.o; });
+    }
+    return l;
+  },
+  pintarLista: function () {
+    var d = Recol.doc(), e = U.$('rcLis'); if (!d || !e) return;
+    var l = Recol.filas(d);
+    e.innerHTML = l.length ? U.map(l, function (x) { var f = Recol.htmlFila(d, x); return '<div class="' + f.cls + '" id="rcI_' + U.esc(x.id) + '">' + f.h + '</div>'; }).join('') : '<div class="rc-vac">' + (Recol.q ? 'Ningún producto coincide con «' + U.esc(Recol.q) + '».' : (Recol.filtro === 'pend' ? 'No quedan productos pendientes.' : 'Aún no hay productos listos.')) + '</div>';
+  },
+  repintar: function (d, x) {
+    if (App.pantalla !== 'recolector' || Recol.docId !== d.id || !U.$('rcLis')) return;
+    Recol.quitarUlt();
+    if (!U.$('rcI_' + x.id)) {
+      if (Recol.q) { Recol.q = ''; U.$('rcQ').value = ''; }
+      if (Recol.filas(d).indexOf(x) < 0) Recol.filtro = 'todo';
+      Recol.pintarLista();
+    } else Recol.pintarFila(d, x);
+    Recol.pintarCab(d);
+    var el = U.$('rcI_' + x.id); m = U.$('main');
+    if (el) { var a = el.getBoundingClientRect(), b = m.getBoundingClientRect(); m.scrollTop += a.top - b.top - Math.max(120, (m.clientHeight - a.height) / 2 - 40); }
+  },
+  abrirDoc: function (id) { Recol.docId = id; Recol.filtro = 'pend'; Recol.q = ''; Recol.ult = ''; Recol.cand = null; Recol.hist = []; App.ir('recolector'); },
+  decir: function (txt, tono) {
+    var e = U.$('rcMsg');
+    if (App.pantalla === 'recolector' && e) {
+      e.className = 'rc-msg on ' + (tono || ''); e.textContent = txt;
+      clearTimeout(Recol._tm); Recol._tm = setTimeout(function () { if (!Recol.cand && U.$('rcMsg')) U.$('rcMsg').className = 'rc-msg'; }, 6000);
+    } else UI.toast(txt, tono === 'err' ? 'error' : tono, 3500);
+  },
+
+  pendientesTxt: function (d) {
+    var s = Recol.stats(d), l = Recol.faltantes(d);
+    return 'PENDIENTES · ' + d.tipo + ' ' + d.numero + '\n' + (d.cliente ? d.cliente + '\n' : '') + 'Recolectado ' + Recol.num(s.r) + ' de ' + Recol.num(s.q) + ' unidades\n\n' +
+      (l.length ? U.map(l, function (x) { return '• ' + Recol.num(Recol.pend(x)) + ' × ' + x.d + (x.c ? ' (' + x.c + ')' : '') + (x.r ? ' — hay ' + Recol.num(x.r) + ' de ' + Recol.num(x.q) : ''); }).join('\n') : 'Sin pendientes.');
+  },
+  compartir: function (d) {
+    var t = Recol.pendientesTxt(d);
+    if (navigator.share) { navigator.share({ title: 'Pendientes ' + d.numero, text: t })['catch'](function (e) { if (!e || e.name !== 'AbortError') UI.mostrarTexto('Pendientes ' + d.numero, t); }); return; }
+    UI.mostrarTexto('Pendientes ' + d.numero, t);
+  },
+  hoja: function (d) {
+    var f = [['DOCUMENTO', d.tipo + ' ' + d.numero], ['CLIENTE', U.trim((d.cc ? d.cc + ' · ' : '') + (d.cliente || ''))], ['FECHA', U.fechaCL(d.fecha)], ['ESTADO', Recol.estado(d)[0]], [], ['N°', 'CÓDIGO', 'DESCRIPCIÓN', 'CANTIDAD', 'RECOLECTADO', 'PENDIENTE', 'UBICACIÓN', 'REGISTRÓ']];
+    U.each(Recol.visibles(d), function (x) { f.push([x.o, x.c, x.d, x.b ? 0 : x.q, x.r == null ? '' : x.r, Recol.pend(x), Recol.ubic(x), x.r == null ? '' : x.u]); });
+    return f;
+  },
+  excel: function (d) {
+    Excel.cargar(function () {
+      var ws = XLSX.utils.aoa_to_sheet(Recol.hoja(d)), wb = XLSX.utils.book_new();
+      ws['!cols'] = U.map([12, 18, 60, 11, 14, 12, 20, 22], function (w) { return { wch: w }; });
+      XLSX.utils.book_append_sheet(wb, ws, 'Recolección'); XLSX.writeFile(wb, 'Recoleccion ' + d.numero.replace(/[^\w\-]+/g, '-') + '.xlsx');
+    }, function () { UI.toast('No se pudo cargar el generador de Excel (requiere internet).', 'error', 5000); });
+  },
+  cambiarEstado: function (d, est) { d.estado = est; d.ea = Recol.sello(d.ea); d._d = 1; Recol.cambio(); },
+  terminar: function (d) {
+    if (!Recol.puede()) return;
+    var s = Recol.stats(d), l = Recol.faltantes(d);
+    UI.modal({ titulo: s.p ? 'Cerrar con pendientes' : 'Terminar recolección',
+      html: '<div class="msg">' + (s.p ? 'Faltan ' + Recol.num(s.p) + ' unidades de ' + l.length + ' producto(s). Puede cerrar ahora y reabrir cuando lleguen.' : 'Los ' + s.n + ' productos están completos.') + '</div>' + (l.length ? '<div class="rc-plis">' + U.map(l, function (x) { return '<div><b>' + Recol.num(Recol.pend(x)) + '</b> ' + U.esc(x.d) + '</div>'; }).join('') + '</div>' : ''),
+      botones: [{ txt: 'SEGUIR', cls: 'btn-sec' }].concat(s.p ? [{ txt: 'COMPARTIR PENDIENTES', cls: 'btn-sec', fn: function () { Recol.compartir(d); return false; } }] : []).concat([{ txt: s.p ? 'CERRAR CON PENDIENTES' : 'TERMINAR', cls: s.p ? 'btn-warn' : 'btn-ok', fn: function () { UI.cerrarModal(); Recol.pararVoz(); Recol.cambiarEstado(d, 'TERMINADA'); Recol.filtro = s.p ? 'pend' : 'todo'; App.ir('recolector'); return false; } }]) });
+  },
+  marcarTodo: function (d) {
+    if (!Recol.editable(d)) return;
+    var l = Recol.faltantes(d);
+    if (!l.length) { UI.toast('No quedan pendientes', 'ok'); return; }
+    UI.confirmar('Se marcarán como recolectados ' + l.length + ' producto(s) que aún están pendientes.', function () { U.each(l, function (x) { Recol.fijar(d, x, x.q); }); Recol.cambio(); Recol.filtro = 'todo'; App.ir('recolector'); }, { titulo: 'Marcar todo', si: 'MARCAR TODO' });
+  },
+  menu: function (d) {
+    var op = function (a, t, s) { return '<button type="button" class="rc-op" data-rco="' + a + '"><b>' + t + '</b><span>' + s + '</span></button>'; };
+    UI.modal({ titulo: d.tipo + ' ' + d.numero, html: op('share', 'Compartir pendientes', 'Lista de lo que falta, para WhatsApp o correo') + op('xls', 'Descargar Excel', 'Cantidad, recolectado y pendiente') + (d.estado === 'ABIERTA' ? op('todo', 'Marcar todo como recolectado', 'Para pedidos ya separados') : '') +
+      op('ayuda', 'Órdenes de voz', 'Qué puede decir') + op('anular', 'Anular documento', 'Lo quita de la lista en todos los equipos'),
+      alAbrir: function (h) { h.onclick = function (e) {
+        var b = U.cerca(e.target, 'data-rco', h); if (!b) return; var a = b.getAttribute('data-rco');
+        if (a === 'share') Recol.compartir(d);
+        if (a === 'xls') Recol.excel(d);
+        if (a === 'todo') Recol.marcarTodo(d);
+        if (a === 'ayuda') Recol.ayuda();
+        if (a === 'anular' && Recol.puede()) {
+          if (Sync.modo() !== 'local' && !Sesion.puede('ELIMINAR')) { UI.toast('Su perfil no permite anular', 'error'); return; }
+          UI.confirmar('¿Anular ' + d.tipo + ' ' + d.numero + '? Saldrá de la lista en todos los equipos.', function () { Recol.cambiarEstado(d, 'ANULADA'); Recol.docId = ''; App.ir('recolector'); }, { titulo: 'Anular documento', si: 'ANULAR', peligro: true });
+        }
+      }; } });
+  },
+  ayuda: function () {
+    UI.modal({ titulo: 'Órdenes de voz', html: '<div class="rc-ay">' + U.map([['«Marca ukelele tenor»', 'Marca completo el producto'], ['«Marca 2198»', 'Por el código o sus últimos números (3 o más)'], ['«Marca el 12»', 'Por el número de la lista'], ['«Tres de maracas» · «Maracas cantidad 3»', 'Anota la cantidad encontrada'], ['«Cantidad 5»', 'Corrige el último producto'], ['«Faltan 2 de maracas»', 'Anota el resto como recolectado'], ['«No hay chimes»', 'Anota cero'], ['«Desmarca bongo»', 'Deja el producto en blanco'], ['«Deshacer»', 'Revierte lo último'], ['«Siguiente» · «Qué falta»', 'Dice el próximo producto o el resumen'], ['«Muestra pendientes» · «Terminar»', 'Cambia la vista o cierra']], function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div><div class="muted" style="margin-top:8px">Con MANOS LIBRES el micrófono queda escuchando y confirma cada orden en voz alta. El dictado necesita internet y funciona en Chrome.</div>' });
+  },
+
+  NUMS: { cero: 0, un: 1, uno: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, diecisiete: 17, dieciocho: 18, diecinueve: 19, veinte: 20, veintiun: 21, veintiuno: 21, veintiuna: 21, veintidos: 22, veintitres: 23, veinticuatro: 24, veinticinco: 25, veintiseis: 26, veintisiete: 27, veintiocho: 28, veintinueve: 29, treinta: 30, cuarenta: 40, cincuenta: 50, sesenta: 60, setenta: 70, ochenta: 80, noventa: 90, cien: 100 },
+  VACIAS: ' el la los las lo unos unas de del al a y o con por para en favor porfa producto productos articulo articulos item items linea numero codigo id sku que es son tal ese esa este esta ya unidades unidad piezas pieza ',
+  utiles: function (w) { return U.filter(w, function (x) { return Recol.VACIAS.indexOf(' ' + x + ' ') < 0; }); },
+  tokens: function (s) {
+    s = U.sinAcentos(String(s == null ? '' : s)).toLowerCase().replace(/(\d)[.,](?=\d{3}(?!\d))/g, '$1').replace(/[^a-z0-9]+/g, ' ').replace(/([a-z])(\d)/g, '$1 $2').replace(/(\d)([a-z])/g, '$1 $2');
+    return U.filter(s.split(' '), function (w) { return !!w; });
+  },
+  numerar: function (w) {
+    var r = [];
+    for (var i = 0; i < w.length; i++) {
+      var n = Recol.NUMS.hasOwnProperty(w[i]) ? Recol.NUMS[w[i]] : null;
+      if (n == null) { r.push(w[i]); continue; }
+      if (n >= 30 && n < 100 && w[i + 1] === 'y' && Recol.NUMS[w[i + 2]] > 0 && Recol.NUMS[w[i + 2]] < 10) { n += Recol.NUMS[w[i + 2]]; i += 2; }
+      r.push(String(n));
+    }
+    return r;
+  },
+  raiz: function (w) { return w.length > 5 && /[^aeiou]es$/.test(w) ? w.replace(/es$/, '') : (w.length > 3 ? w.replace(/s$/, '') : w); },
+  lev: function (a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var p = [], i, j; for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) { var c = [i]; for (j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1)); p = c; }
+    return p[b.length];
+  },
+  parecido: function (a, b) {
+    if (a === b) return 1;
+    if (/\d/.test(a) || /\d/.test(b) || a.length < 3 || b.length < 3) return 0;
+    var x = Recol.raiz(a), y = Recol.raiz(b), m = Math.min(x.length, y.length), t = m >= 8 ? 2 : (m >= 5 ? 1 : 0);
+    if (x === y) return 1;
+    if (m >= 4 && (y.indexOf(x) === 0 || x.indexOf(y) === 0)) return 0.85;
+    return t && Recol.lev(x, y, t) <= t ? 0.7 : 0;
+  },
+  buscar: function (w, lista) {
+    var linea = w.indexOf('item') >= 0 || w.indexOf('linea') >= 0 || w.indexOf('numero') >= 0, codigo = w.indexOf('codigo') >= 0 || w.indexOf('id') >= 0 || w.indexOf('sku') >= 0, t = Recol.utiles(w);
+    if (!t.length) return [];
+    if (!U.find(t, function (x) { return /\D/.test(x); })) {
+      var n = t.join(''), sc = Medidas.sinCeros(n), ex;
+      if (!codigo && (linea || n.length <= 2)) { ex = U.filter(lista, function (x) { return x.o === +n; }); if (ex.length || n.length <= 2) return ex; }
+      ex = U.filter(lista, function (x) { return x.c && Medidas.sinCeros(x.c) === sc; });
+      if (!ex.length && n.length >= 3) ex = U.filter(lista, function (x) { return x.c && x.c.substr(-n.length) === n; });
+      if (!ex.length && n.length >= 5) ex = U.filter(lista, function (x) { return x.c && x.c.indexOf(n) >= 0; });
+      if (ex.length || codigo) return ex;
+    }
+    var lg = U.filter(t, function (x) { return /^\d{4,}$/.test(x); });
+    if (lg.length === 1 && t.length > 1) { var pc = U.filter(lista, function (x) { return x.c && x.c.substr(-lg[0].length) === lg[0]; }); if (pc.length === 1) return pc; }
+    var toks = U.map(lista, function (x) { return Recol.tokens(x.d); }), tot = 0, pts = U.map(lista, function () { return 0; }), mejor = 0, r = [];
+    U.each(t, function (a) {
+      var df = 0, m = U.map(toks, function (l) { var b = 0; U.each(l, function (z) { b = Math.max(b, Recol.parecido(a, z)); }); if (b) df++; return b; });
+      var peso = Math.log(1 + lista.length / Math.max(1, df)); tot += peso;
+      U.each(m, function (b, i) { pts[i] += b * peso; });
+    });
+    U.each(pts, function (p) { mejor = Math.max(mejor, p / tot); });
+    if (mejor < 0.55) return [];
+    U.each(lista, function (x, i) { if (pts[i] / tot >= mejor - 0.06) r.push(x); });
+    return r;
+  },
+  interpretar: function (txt, d) {
+    var s = Recol.numerar(Recol.tokens(txt)).join(' ').replace(/^((por favor|oye|ya|bueno|ok|asistente) )+/, ''), m, l = d ? Recol.visibles(d) : [];
+    if (!s) return { a: '' };
+    if (/^(deshacer|deshaz|revertir|anula lo ultimo|corrige lo ultimo)\b/.test(s)) return { a: 'deshacer' };
+    if (/^(siguiente|proximo|que sigue|cual sigue)\b/.test(s)) return { a: 'siguiente' };
+    if (/^(que falta|cuanto falta|cuantos faltan|que queda|resumen|como vamos)\b/.test(s)) return { a: 'resumen' };
+    if ((m = s.match(/^(?:muestra|muestrame|mostrar|ver|filtra|lista)(?: solo)?(?: los| las)? (pendientes|todos|todo|listos|recolectados)$/))) return { a: 'filtro', f: m[1] === 'pendientes' ? 'pend' : (/^todo/.test(m[1]) ? 'todo' : 'ok') };
+    if (/^(termina|terminar|finaliza|finalizar|cerrar recoleccion)\b/.test(s)) return { a: 'terminar' };
+    if (/^(marca|marcar) (todo|todos|todas)$/.test(s)) return { a: 'todo' };
+    if (/^(ayuda|que puedo decir|ordenes de voz)$/.test(s)) return { a: 'ayuda' };
+    if (/^(cancela|cancelar|ninguno|ninguna)$/.test(s)) return { a: 'cancelar' };
+    if (/^(para|parar|detener|deten|apaga|silencio)( de escuchar| el microfono| microfono)?$/.test(s)) return { a: 'callar' };
+    var acc = 'marcar', n = null, resto = s, verbo = true;
+    if ((m = s.match(/^(?:desmarca|desmarcar|quita|quitar|borra|borrar|limpia|limpiar)(?: |$)(.*)$/))) { acc = 'quitar'; resto = m[1].replace(/^(la )?marca (a |de |del )?/, ''); }
+    else if ((m = s.match(/^(?:no hay|no queda|no quedan|no encontre|agotado|agotada|sin stock)(?: |$)(.*)$/))) { acc = 'cant'; n = 0; resto = m[1]; }
+    else if ((m = s.match(/^(?:falta|faltan|faltaron|faltaria|faltarian) (\d+)(?: unidades| unidad| piezas| pieza)?(?: (.+))?$/))) { acc = 'falta'; n = +m[1]; resto = m[2] || ''; }
+    else {
+      m = s.match(/^(?:marca|marcar|marcame|marque|marco|listo|lista|anota|anotar|anote|registra|registrar|encontre|encontramos|hay|van|tengo|saque|llevo|llevamos|recolecte|recolectado|recolecta|pon|poner|coloca|deja|agrega|son)(?: |$)(.*)$/);
+      var cuenta = /^(encontre|encontramos|hay|van|tengo|saque|llevo|llevamos|son|deja|pon|poner|coloca)\b/.test(s);
+      verbo = !!m; if (m) resto = m[1];
+      if ((m = resto.match(/^(.*?) ?\b(?:cantidad|con|son|hay|van) (\d+)(?: unidades| unidad| piezas| pieza)?$/))) { acc = 'cant'; n = +m[2]; resto = m[1]; verbo = true; }
+      else if ((m = resto.match(/^(cantidad )?(\d{1,3})( unidades| unidad| piezas| pieza)?(?: (de |del |en )?(.+))?$/)) && (m[1] || m[3] || m[5] || cuenta) && !(m[5] && !m[3] && !m[4] && /^\d/.test(m[5]))) { acc = 'cant'; n = +m[2]; resto = m[5] || ''; verbo = verbo || !!(m[1] || m[3] || m[4]); }
+    }
+    resto = U.trim(resto);
+    var w = resto ? resto.split(' ') : [], u = d && Recol.ult ? Recol.item(d, Recol.ult) : null;
+    var its = Recol.utiles(w).length ? Recol.buscar(w, l) : (u ? [u] : []);
+    if (!its.length && verbo && acc === 'marcar' && (m = resto.match(/^(.*\D.*) (\d{1,3})$/))) { var i2 = Recol.buscar(m[1].split(' '), l); if (i2.length) { its = i2; acc = 'cant'; n = +m[2]; } }
+    return { a: verbo ? acc : 'ver', n: n, items: its, resto: resto };
+  },
+  corto: function (x) { return x.d.toLowerCase().split(/\s+/).slice(0, 5).join(' '); },
+  aplicar: function (d, x, a, n) {
+    if (a === 'ver') { var ub = Recol.ubic(x); Recol.ult = x.id; Recol.repintar(d, x); return { ok: true, t: 'Número ' + x.o + ', ' + Recol.corto(x) + (ub ? ', en ' + ub : '') + '. ' + (Recol.listo(x) ? 'Ya está completo.' : 'Pendiente ' + Recol.num(Recol.pend(x)) + '.') }; }
+    if (d.estado !== 'ABIERTA') return { ok: false, t: 'El documento está cerrado.' };
+    if (!Recol.permiso()) return { ok: false, t: 'Su perfil solo permite ver.' };
+    if (x.b && a !== 'quitar') return { ok: false, t: Recol.corto(x) + ' ya no está en el documento.' };
+    var v = a === 'quitar' ? null : (a === 'cant' ? n : (a === 'falta' ? U.red(x.q - n, 3) : x.q));
+    if (v != null && (v < 0 || v > x.q)) { Recol.ult = x.id; Recol.repintar(d, x); return { ok: false, t: 'De ' + Recol.corto(x) + ' se piden ' + Recol.num(x.q) + '. No anoté ' + Recol.num(n) + '.' }; }
+    if (v !== x.r) { Recol.fijar(d, x, v); Recol.cambio(); } else Recol.ult = x.id;
+    Recol.repintar(d, x);
+    var p = Recol.pend(x);
+    return { ok: true, t: a === 'quitar' ? 'Desmarcado: ' + Recol.corto(x) + '.' : (p > 0 ? 'Anotado ' : 'Listo ') + Recol.corto(x) + ', ' + Recol.num(x.r) + ' de ' + Recol.num(x.q) + (p > 0 ? ', faltan ' + Recol.num(p) : '') + '.' + (Recol.stats(d).p ? '' : ' ¡Recolección completa!') };
+  },
+  ORD: { primero: 1, primera: 1, segundo: 2, segunda: 2, tercero: 3, tercera: 3, cuarto: 4, cuarta: 4, quinto: 5, quinta: 5, sexto: 6, sexta: 6 },
+  elegido: function (txt, d, c) {
+    var w = Recol.numerar(Recol.tokens(txt)), l = Recol.utiles(w), its = U.filter(U.map(c.ids, function (id) { return Recol.item(d, id); }), function (x) { return !!x; });
+    if (l.length === 1) { var k = Recol.ORD[l[0]] || (/^\d$/.test(l[0]) ? +l[0] : 0); if (its[k - 1]) return its[k - 1]; }
+    var i = Recol.interpretar(txt, d); if (i.a !== 'ver') return null;
+    var e = Recol.buscar(w, its); return e.length === 1 ? e[0] : null;
+  },
+  orden1: function (txts, d) {
+    if (!U.esArray(txts)) txts = [txts];
+    var r = null, i, c = Recol.cand && Recol.cand.doc === d.id ? Recol.cand : null;
+    Recol.cand = null; Recol.ocultarCand();
+    if (c) for (i = 0; i < txts.length; i++) { var x = Recol.elegido(txts[i], d, c); if (x) return Recol.aplicar(d, x, c.a, c.n); }
+    for (i = 0; i < txts.length; i++) {
+      var z = Recol.interpretar(txts[i], d); if (!z.a) continue;
+      if (!z.items || z.items.length === 1) { r = z; break; }
+      if (!r || (!r.items.length && z.items.length)) r = z;
+    }
+    if (!r) return { ok: false, t: 'No entendí.' };
+    if (r.a === 'deshacer') return { ok: true, t: Recol.deshacer() };
+    if (r.a === 'cancelar') return { ok: true, t: 'Cancelado.' };
+    if (r.a === 'callar') { Recol.pararVoz(); return { ok: true, t: 'Micrófono apagado.' }; }
+    if (r.a === 'ayuda') { Recol.pararVoz(); Recol.ayuda(); return { ok: true, t: 'Estas son las órdenes.' }; }
+    if (r.a === 'terminar') { if (d.estado !== 'ABIERTA') return { ok: true, t: 'Ya está cerrado.' }; Recol.terminar(d); return { ok: true, t: 'Confirme en la pantalla.' }; }
+    if (r.a === 'todo') { Recol.marcarTodo(d); return { ok: true, t: 'Confirme en la pantalla.' }; }
+    if (r.a === 'filtro') { Recol.filtro = r.f; if (App.pantalla === 'recolector' && U.$('rcLis')) { Recol.pintarCab(d); Recol.pintarLista(); } return { ok: true, t: { pend: 'Pendientes', todo: 'Todos', ok: 'Listos' }[r.f] + '.' }; }
+    if (r.a === 'resumen') { var st = Recol.stats(d); return { ok: true, t: st.p ? 'Faltan ' + (st.n - st.ok) + ' productos, ' + Recol.num(st.p) + ' unidades.' : 'No falta nada. Recolección completa.' }; }
+    if (r.a === 'siguiente') {
+      var f = Recol.filtro, q = Recol.q; Recol.filtro = 'todo'; Recol.q = ''; var ls = Recol.filas(d); Recol.filtro = f; Recol.q = q;
+      var pos = U.findIdx(ls, function (y) { return y.id === Recol.ult; });
+      for (i = 1; i <= ls.length; i++) { var sg = ls[(pos + i) % ls.length]; if (!sg.b && !Recol.listo(sg)) return Recol.aplicar(d, sg, 'ver'); }
+      return { ok: true, t: 'No quedan pendientes.' };
+    }
+    if (!r.items.length) return { ok: false, t: r.resto ? 'No encontré «' + r.resto + '» en este documento.' : 'Diga qué producto.' };
+    if (r.items.length > 1) { Recol.cand = { doc: d.id, a: r.a, n: r.n, ids: U.map(r.items.slice(0, 6), function (y) { return y.id; }) }; return { ok: false, cand: true, t: 'Hay ' + r.items.length + ' parecidos. ¿Cuál?' }; }
+    return Recol.aplicar(d, r.items[0], r.a, r.n);
+  },
+  ocultarCand: function () { var e = U.$('rcCand'); if (e) { e.style.display = 'none'; e.innerHTML = ''; } },
+  mostrarCand: function () {
+    var c = Recol.cand, e = U.$('rcCand'), d = Recol.doc(); if (!c || !e || !d || c.doc !== d.id) return;
+    e.innerHTML = U.map(c.ids, function (id, i) { var x = Recol.item(d, id); return '<button type="button" data-a="rcCand" data-x="' + U.esc(id) + '"><b>' + (i + 1) + '</b><span>' + U.esc(x.d) + '<small>' + (x.c ? U.esc(x.c) + ' · ' : '') + Recol.num(x.r || 0) + ' de ' + Recol.num(x.q) + '</small></span></button>'; }).join('') + '<button type="button" data-a="rcCandNo" class="no">Cancelar</button>';
+    e.style.display = 'block';
+  },
+  ejecutar: function (txts) {
+    var d = Recol.doc(); if (!d) return null;
+    var r = Recol.orden1(txts, d);
+    if (r.cand) Recol.mostrarCand(); else if (r.ok) Beep.ok(); else Beep.err();
+    Recol.decir(r.t, r.ok ? 'ok' : 'warn'); Recol.hablar(r.t);
+    return r;
+  },
+  hablar: function (t) {
+    var v = Recol.voz;
+    if (!v.quiere || !v.libre || !window.speechSynthesis) return;
+    try {
+      var u = new SpeechSynthesisUtterance(t), fin = false, ya = function () { if (fin) return; fin = true; v.hablando = false; Recol.escuchar(); };
+      u.lang = 'es-CL'; u.rate = 1.1; u.onend = ya; u.onerror = ya; v.hablando = true;
+      if (v.rec) { try { v.rec.abort(); } catch (e) {} }
+      speechSynthesis.cancel(); speechSynthesis.speak(u); setTimeout(ya, 2500 + t.length * 90);
+    } catch (e) { v.hablando = false; }
+  },
+  pintarVoz: function () {
+    var v = Recol.voz, b = U.$('rcMic'), l = U.$('rcLibre'), sigue = v.quiere && v.libre;
+    if (b) { b.className = 'rc-mic' + (v.on || sigue ? ' on' : ''); b.querySelector('span').textContent = v.on ? 'ESCUCHANDO…' : (sigue ? 'UN MOMENTO…' : 'HABLAR'); }
+    if (l) { l.className = 'rc-bt' + (v.libre ? ' on' : ''); l.setAttribute('aria-pressed', v.libre ? 'true' : 'false'); }
+  },
+  pararVoz: function () {
+    var v = Recol.voz, r = v.rec; v.quiere = false; v.hablando = false; v.on = false; v.rec = null;
+    if (r) { try { r.abort(); } catch (e) {} }
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e2) {}
+    Recol.pintarVoz();
+  },
+  mic: function () {
+    if (!Asistente.micDisponible()) { UI.toast('Este navegador no permite dictar. Use Chrome, o el micrófono del teclado en la búsqueda.', 'warn', 5000); return; }
+    if (Recol.voz.quiere) { Recol.pararVoz(); return; }
+    Recol.voz.quiere = true; Recol.voz.vacias = 0; Recol.escuchar();
+  },
+  escuchar: function () {
+    var v = Recol.voz;
+    if (!v.quiere || v.on || v.rec || v.hablando) { Recol.pintarVoz(); return; }
+    if (App.pantalla !== 'recolector' || !Recol.doc() || document.hidden || Asistente.escuchando || U.$('sesOv')) { v.quiere = false; Recol.pintarVoz(); return; }
+    try {
+      var R = window.SpeechRecognition || window.webkitSpeechRecognition, r = new R(), fin = null;
+      r.lang = 'es-CL'; r.interimResults = true; r.maxAlternatives = 4; v.rec = r;
+      r.onstart = function () { if (v.rec !== r) return; v.on = true; Recol.pintarVoz(); };
+      r.onresult = function (e) {
+        var x = e.results[e.results.length - 1], l = [];
+        for (var i = 0; i < x.length; i++) l.push(x[i].transcript);
+        if (x.isFinal) fin = l; else if (v.rec === r) Recol.decir('« ' + l[0] + ' »');
+      };
+      r.onerror = function (e) {
+        var n = e && e.error;
+        if (n === 'not-allowed' || n === 'service-not-allowed') { v.quiere = false; UI.toast('Permiso de micrófono denegado', 'error', 4000); }
+        else if (n === 'network') { v.quiere = false; UI.toast('El dictado necesita internet', 'warn', 4000); }
+      };
+      r.onend = function () {
+        if (v.rec !== r) return;
+        v.on = false; v.rec = null;
+        if (!v.libre) v.quiere = false;
+        if (fin && App.pantalla === 'recolector') { v.vacias = 0; Equipo.actividad = Date.now(); Recol.ejecutar(fin); }
+        else if (v.quiere && !v.hablando && ++v.vacias > 12) { v.quiere = false; Recol.decir('Micrófono apagado por falta de uso.', 'warn'); }
+        Recol.pintarVoz();
+        if (v.quiere && !v.hablando) setTimeout(Recol.escuchar, 350);
+      };
+      r.start();
+    } catch (e) { v.quiere = false; v.on = false; v.rec = null; Recol.pintarVoz(); UI.toast('No se pudo iniciar el dictado', 'warn', 3500); }
+  },
+
+  porLector: function (cod) {
+    var l = Recol.visibles(Recol.doc()), k = Medidas.sinCeros(cod), por = function (z) { return U.filter(l, function (y) { return y.c && Medidas.sinCeros(y.c) === z; }); };
+    var xs = por(k);
+    if (!xs.length) { var p = Catalogo.porCodigo(cod); if (p) xs = por(Medidas.sinCeros(p.codigo)); }
+    return U.find(xs, function (y) { return Recol.pend(y) > 0; }) || xs[0] || null;
+  },
+  leido: function (cod) {
+    var d = Recol.doc(), x = Recol.porLector(cod);
+    if (!x) { Beep.err(); return { ok: false, t: cod + ' no está en este documento.' }; }
+    if (d.estado !== 'ABIERTA') return { ok: false, t: 'El documento está cerrado.' };
+    if (Recol.pend(x) <= 0) { Beep.warn(); Recol.ult = x.id; Recol.repintar(d, x); return { ok: false, t: Recol.corto(x) + ' ya está completo.' }; }
+    var r = Recol.aplicar(d, x, 'cant', Math.min(x.q, U.red((x.r || 0) + 1, 3)));
+    if (r.ok) Beep.ok(); else Beep.err();
+    return r;
+  },
+  escanear: function () {
+    if (!window.BarcodeDetector || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { UI.toast('Este navegador no lee códigos con la cámara. Use Chrome en Android o un lector conectado.', 'warn', 5500); return; }
+    if (!Recol.editable(Recol.doc())) return;
+    Recol.pararVoz();
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false }).then(function (st) {
+      var v = document.createElement('video'), det, timer = null, ult = '', en = 0, ocupado = false;
+      v.setAttribute('playsinline', ''); v.muted = true; v.srcObject = st; v.style.cssText = 'width:100%;max-height:46vh;background:#000;border-radius:10px';
+      try { det = new BarcodeDetector({ formats: ['code_128', 'code_39', 'ean_13', 'ean_8', 'qr_code', 'itf', 'upc_a', 'upc_e'] }); } catch (e) { det = new BarcodeDetector(); }
+      var parar = function () { clearInterval(timer); U.each(st.getTracks(), function (t) { t.stop(); }); };
+      UI.modal({ titulo: 'Escanear productos', html: '<div id="rcCam"></div><div id="rcLee" class="rc-msg on" style="margin-top:8px">Cada lectura suma 1 unidad. Aparte el producto y vuelva a leer para sumar otra.</div>', botones: [{ txt: 'LISTO', cls: 'btn-ok', fn: function () { parar(); } }], alAbrir: function () {
+        U.$('rcCam').appendChild(v); var p = v.play(); if (p && p['catch']) p['catch'](function () {});
+        timer = setInterval(function () {
+          if (!U.$('rcCam')) { parar(); return; }
+          if (ocupado) return; ocupado = true;
+          det.detect(v).then(function (cs) {
+            ocupado = false; if (!U.$('rcLee')) return;
+            var c = cs && cs[0] && cs[0].rawValue, t = Date.now();
+            if (!c) return;
+            if (c === ult && t - en < 1500) { en = t; return; }
+            ult = c; en = t; var r = Recol.leido(c); U.$('rcLee').className = 'rc-msg on ' + (r.ok ? 'ok' : 'warn'); U.$('rcLee').textContent = r.t;
+          })['catch'](function () { ocupado = false; });
+        }, 250);
+      } });
+    })['catch'](function (e) { UI.toast(e && e.name === 'NotAllowedError' ? 'Permiso de cámara denegado' : 'No se pudo abrir la cámara', 'error', 5000); });
+  },
+  despierta: function (si) {
+    try {
+      if (!si) { if (Recol._lock) { Recol._lock.release(); Recol._lock = null; } return; }
+      if ((Recol._lock && !Recol._lock.released) || !navigator.wakeLock) return;
+      navigator.wakeLock.request('screen').then(function (l) { if (App.pantalla === 'recolector' && Recol.docId) Recol._lock = l; else l.release(); })['catch'](function () {});
+    } catch (e) {}
+  },
+
+  asistente: function (t) {
+    var s = Recol.tokens(t).join(' '), m = s.match(/\b(\d{3,})\b/), ab = Recol.abiertas(), act = Recol.doc();
+    if (/\brecolec(tor|tores|cion|ciones|tar)\b/.test(s) && (/^(recolector|recoleccion)$/.test(s) || /\b(abre|abrir|abreme|abra|ir|ve|vamos|entra|entrar|inicia|iniciar|muestra|mostrar|lleva|llevame|continua|continuar|sigue|seguir)\b/.test(s)) && !/^(como|que|para que)\b/.test(s)) {
+      var d = m ? U.find(Recol.lista, function (x) { return x.estado !== 'ANULADA' && x.numero.substr(-m[1].length) === m[1]; }) : (act && act.estado === 'ABIERTA' ? act : (ab.length === 1 ? ab[0] : null)), dic = Asistente.dictado;
+      Asistente.dice(m && !d ? 'No encontré el documento ' + U.esc(m[1]) + ' en el Recolector. Te muestro la lista.' : '📦 Abriendo el Recolector' + (d ? ' con <b>' + U.esc(d.tipo + ' ' + d.numero) + '</b>' : '') + '…');
+      setTimeout(function () { Asistente.cerrar(); if (d) Recol.abrirDoc(d.id); else { Recol.docId = ''; App.ir('recolector'); } if (d && dic && d.estado === 'ABIERTA') Recol.mic(); }, 900);
+      return true;
+    }
+    var en = App.pantalla === 'recolector' && !!act, doc = act || (ab.length === 1 ? ab[0] : null);
+    if (!en && !Recol.cand && !/^(marca|marcar|marcame|desmarca|desmarcar|anota|anotar|encontre|recolecte)\b/.test(s)) return false;
+    if (!doc) {
+      if (!ab.length || !U.find(ab, function (x) { var z = Recol.interpretar(t, x); return z.items && z.items.length; })) return false;
+      Asistente.dice('Hay varios documentos en recolección. Elige uno y repite la orden ahí.', U.map(ab.slice(0, 6), function (x) { return [x.tipo + ' ' + x.numero + ' · ' + (x.cliente || '').substr(0, 24), 'rcd:' + x.id]; })); return true;
+    }
+    var i = Recol.interpretar(t, doc), it = Asistente.intencion(t), eleg = Recol.cand && Recol.elegido(t, doc, Recol.cand);
+    if (!eleg) {
+      if (!i.a || i.a === 'callar' || (i.a === 'cancelar' && !Recol.cand)) return false;
+      if (i.items && !i.items.length && (i.a === 'ver' || !en)) return false;
+      if (i.a === 'ver' && (!en || (it && it !== 'ubicacion'))) return false;
+    }
+    Recol.docId = doc.id;
+    if (i.a === 'terminar' || i.a === 'todo' || i.a === 'ayuda') Asistente.cerrar();
+    var r = Recol.orden1(t, doc);
+    Asistente.dice(U.esc(r.t) + '<br><small>' + U.esc(doc.tipo + ' ' + doc.numero) + '</small>', r.cand ? U.map(Recol.cand.ids, function (id, k) { return [(k + 1) + '. ' + Recol.item(doc, id).d, 'rci:' + id]; }) : (en ? [] : [['📦 Ver en el Recolector', 'ir:recolector']]));
+    return true;
+  },
+  accionAsis: function (a) {
+    if (a.indexOf('rcd:') === 0) { Asistente.cerrar(); Recol.abrirDoc(a.substr(4)); return true; }
+    if (a.indexOf('rci:') !== 0) return false;
+    var c = Recol.cand, d = c && Recol.porId(c.doc), x = d && Recol.item(d, a.substr(4)); Recol.cand = null; Recol.ocultarCand();
+    if (x) { Asistente.msj(U.esc(x.d), 'yo'); Asistente.dice(U.esc(Recol.aplicar(d, x, c.a, c.n).t)); }
+    return true;
+  }
+};
+
+Pantallas.recolector = function (m) {
+  var d = Recol.doc();
+  if (!d || d.estado === 'ANULADA') {
+    Recol.docId = ''; Recol.pararVoz(); Recol.despierta(false);
+    var ab = Recol.abiertas(), ce = U.filter(Recol.lista, function (x) { return x.estado === 'TERMINADA'; }), act = Recol.vista === 'abiertas', l = act ? ab : ce;
+    m.innerHTML = '<div class="rc-top"><h2>Recolector</h2><div class="muted">Importe una cotización y junte sus productos desde el celular.</div>' +
+      '<label class="rc-file btn btn-ok btn-xl">IMPORTAR EXCEL<input type="file" id="rcFile" accept=".xlsx,.xls,.xlsm,.csv,.txt"></label></div><div id="rcNube">' + Recol.nubeHtml() + '</div>' +
+      '<div class="rc-tabs"><button type="button" data-a="rcVista" data-x="abiertas" class="' + (act ? 'on' : '') + '">EN CURSO <b>' + ab.length + '</b></button><button type="button" data-a="rcVista" data-x="cerradas" class="' + (act ? '' : 'on') + '">CERRADAS <b>' + ce.length + '</b></button></div>' +
+      (l.length ? U.map(l, function (x) {
+        var s = Recol.stats(x), e = Recol.estado(x);
+        return '<button type="button" class="rc-doc" data-a="rcAbrir" data-x="' + U.esc(x.id) + '"><span class="rc-dh"><b>' + U.esc(x.tipo + ' ' + x.numero) + '</b><span class="est ' + e[1] + '">' + U.esc(e[0]) + '</span></span><span class="rc-cl">' + U.esc(x.cliente || 'Sin cliente') + '</span><span class="rc-bar"><i style="width:' + s.pct + '%"></i></span><span class="rc-res"><span>' + s.ok + ' de ' + s.n + ' productos</span><span>' + (s.p ? 'Faltan <b>' + Recol.num(s.p) + '</b>' : 'Completo') + '</span></span></button>';
+      }).join('') : '<div class="rc-vac">' + (act ? 'No hay documentos en recolección.' : 'No hay documentos cerrados en los últimos 60 días.') + '</div>');
+    UI.delegar(m, { rcAbrir: function (id) { Recol.abrirDoc(id); }, rcVista: function (v) { Recol.vista = v; App.ir('recolector'); } });
+    U.$('rcFile').onchange = function () { Recol.importar(this.files && this.files[0]); this.value = ''; };
+    return;
+  }
+  var edita = d.estado === 'ABIERTA';
+  m.innerHTML = '<div id="rcDoc" data-est="' + d.estado + '" class="rc-cab"><div class="rc-ch"><button type="button" class="rc-vol" data-a="rcVolver" aria-label="Volver a la lista">‹</button><div class="rc-ct"><div class="rc-tit">' + U.esc(d.tipo + ' ' + d.numero) + '</div><div id="rcEst"></div></div><button type="button" class="rc-vol" data-a="rcMenu" aria-label="Más opciones">⋮</button></div>' +
+    '<div class="rc-cli"><b>' + U.esc(d.cliente || 'Sin cliente') + '</b><span>' + U.esc([d.cc ? 'Cliente ' + d.cc : '', d.fecha ? U.fechaCL(d.fecha) : ''].filter(function (x) { return x; }).join(' · ')) + '</span></div><div id="rcAv"></div></div><div id="rcNube">' + Recol.nubeHtml() + '</div>' +
+    '<div class="rc-fijo"><div class="rc-tabs" id="rcFil"></div><div class="rc-busca"><input id="rcQ" type="search" placeholder="Buscar o leer código" autocomplete="off" autocorrect="off" spellcheck="false" value="' + U.esc(Recol.q) + '"><select id="rcOrd" aria-label="Orden de la lista">' + U.map([['doc', 'Orden doc.'], ['ubi', 'Ubicación'], ['az', 'A–Z']], function (o) { return '<option value="' + o[0] + '"' + (Recol.orden === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div></div>' +
+    '<div id="rcLis"></div>' + (edita ? '<button type="button" class="btn btn-ok btn-xl rc-fin" data-a="rcFin">TERMINAR RECOLECCIÓN</button>' : '<button type="button" class="btn btn-sec btn-xl rc-fin" data-a="rcReabrir">REABRIR</button>') +
+    (edita ? '<div class="rc-pie"><div id="rcCand" class="rc-cand" style="display:none"></div><div id="rcMsg" class="rc-msg" role="status" aria-live="polite"></div><div class="rc-bts"><button type="button" class="rc-bt" data-a="rcScan"><i>▥</i>ESCANEAR</button><button type="button" id="rcMic" class="rc-mic" data-a="rcMic"><i>🎤</i><span>HABLAR</span></button><button type="button" id="rcLibre" class="rc-bt" data-a="rcLibre"><i>∞</i>MANOS LIBRES</button><button type="button" class="rc-bt" data-a="rcDes"><i>↶</i>DESHACER</button></div></div>' : '');
+  Recol.pintarCab(d); Recol.pintarLista(); Recol.pintarVoz(); Recol.despierta(edita); Recol.mostrarCand();
+  var it = function (id) { return Recol.item(Recol.doc(), id); };
+  UI.delegar(m, {
+    rcVolver: function () { Recol.docId = ''; App.ir('recolector'); },
+    rcMenu: function () { Recol.menu(Recol.doc()); },
+    rcFil: function (f) { Recol.filtro = f; Recol.q = ''; U.$('rcQ').value = ''; Recol.pintarCab(Recol.doc()); Recol.pintarLista(); },
+    rcMenos: function (id) { var x = it(id); Recol.poner(id, x.r - 1 <= 0 ? null : x.r - 1); },
+    rcMas: function (id) { var x = it(id); Recol.poner(id, Math.min(x.q, (x.r || 0) + 1)); },
+    rcFin: function () { Recol.terminar(Recol.doc()); },
+    rcReabrir: function () { if (!Recol.puede()) return; Recol.cambiarEstado(Recol.doc(), 'ABIERTA'); App.ir('recolector'); },
+    rcScan: function () { Recol.escanear(); },
+    rcMic: function () { Recol.mic(); },
+    rcLibre: function () { var v = Recol.voz; v.libre = !v.libre; if (!v.libre) Recol.pararVoz(); Recol.pintarVoz(); Recol.decir(v.libre ? 'Manos libres activado: pulse HABLAR una vez y siga dando órdenes.' : 'Manos libres desactivado.', 'ok'); },
+    rcDes: function () { Recol.decir(Recol.deshacer(), 'ok'); },
+    rcCand: function (id) { var c = Recol.cand, x = it(id); Recol.cand = null; Recol.ocultarCand(); if (c && x) { var r = Recol.aplicar(Recol.doc(), x, c.a, c.n); Recol.decir(r.t, r.ok ? 'ok' : 'warn'); Recol.hablar(r.t); } },
+    rcCandNo: function () { Recol.cand = null; Recol.ocultarCand(); Recol.decir('Cancelado.'); }
+  });
+  m.onchange = function (e) {
+    var t = e.target, id;
+    if (t.id === 'rcOrd') { Recol.orden = t.value; Recol.pintarLista(); return; }
+    if ((id = t.getAttribute('data-rck'))) { Recol.poner(id, t.checked ? (it(id).b ? 0 : it(id).q) : null); return; }
+    if ((id = t.getAttribute('data-rcq'))) { var s = U.trim(t.value); Recol.poner(id, s === '' ? null : U.num(s), true); }
+  };
+  m.oninput = function (e) { if (e.target.id === 'rcQ') { Recol.q = e.target.value; Recol.pintarLista(); } };
+  m.onkeydown = function (e) {
+    if (!UI.esEnter(e)) return;
+    var t = e.target, v = U.trim(t.value);
+    if (t.getAttribute('data-rcq')) { e.preventDefault(); t.blur(); return; }
+    if (t.id !== 'rcQ' || !v) return;
+    e.preventDefault();
+    if (/^\S*\d{4,}\S*$/.test(v) && Recol.porLector(v)) { Recol.q = ''; t.value = ''; Recol.pintarLista(); var r = Recol.leido(v); Recol.decir(r.t, r.ok ? 'ok' : 'warn'); t.focus(); }
+    else t.blur();
+  };
+  if (!m._rcSel) { m._rcSel = true; m.addEventListener('focusin', function (e) { var t = e.target; if (t && t.getAttribute && t.getAttribute('data-rcq')) setTimeout(function () { try { t.select(); } catch (x) {} }, 0); }, false); }
+};
+
 
 function opcionesCourier(sel, textoVacio) {
   var l = DB.cfg.couriers.slice(0), h = '<option value="">' + U.esc(textoVacio || '— SIN COURIER —') + '</option>';
@@ -8597,7 +9398,7 @@ Pantallas.dashboard = function (m) {
 };
 
 var Portal = {
-  MODULOS: [['pedidos', 'RQ', 'Requerimientos', 'Pedidos, órdenes y requisiciones'], ['cubicacion', 'CU', 'Cubicación', 'Medidas y peso de bultos'], ['packing', 'PK', 'Packing', 'Preparación de OT'], ['despacho', 'DE', 'Despacho', 'Courier y verificación'], ['manifiesto', 'MA', 'Manifiesto', 'Cierre y documentos'], ['seguimiento', 'SG', 'Seguimiento', 'Consulta de documentos'], ['dashboard', 'DB', 'Dashboard', 'Centro de operaciones por canal'], ['rotulado', 'RO', 'Rotulado', 'Etiquetas de producto'], ['catalogo', 'CA', 'Catálogo', 'Productos y códigos'], ['cotizador', 'CT', 'Cotizador', 'Cotización de envíos'], ['datos', 'DA', 'Datos', 'Sincronización y respaldo']],
+  MODULOS: [['pedidos', 'RQ', 'Requerimientos', 'Pedidos, órdenes y requisiciones'], ['recolector', 'RE', 'Recolector', 'Juntar los productos de un pedido'], ['cubicacion', 'CU', 'Cubicación', 'Medidas y peso de bultos'], ['packing', 'PK', 'Packing', 'Preparación de OT'], ['despacho', 'DE', 'Despacho', 'Courier y verificación'], ['manifiesto', 'MA', 'Manifiesto', 'Cierre y documentos'], ['seguimiento', 'SG', 'Seguimiento', 'Consulta de documentos'], ['dashboard', 'DB', 'Dashboard', 'Centro de operaciones por canal'], ['rotulado', 'RO', 'Rotulado', 'Etiquetas de producto'], ['catalogo', 'CA', 'Catálogo', 'Productos y códigos'], ['cotizador', 'CT', 'Cotizador', 'Cotización de envíos'], ['datos', 'DA', 'Datos', 'Sincronización y respaldo']],
   lista: function () { if (!U.esArray(DB.cfg.portalLinks)) DB.cfg.portalLinks = []; return DB.cfg.portalLinks; },
   ordenadas: function (soloActivos) {
     var l = U.filter(Portal.lista(), function (x) { return !soloActivos || x.activo !== false; });
@@ -11379,7 +12180,7 @@ var Asistente = {
   opsMenu: function () {
     return [['1. ¿Dónde está un producto?', 'g:ubicacion'], ['2. Medidas y peso de un producto', 'g:medida'], ['3. Código o ID de un producto', 'g:codigo'],
       ['4. Órdenes del courier de un documento', 'g:courier'], ['5. ¿Qué etiqueta va en cada bulto?', 'g:etiqueta'], ['6. ¿Cuándo se despachó una orden?', 'g:despacho'],
-      ['7. ¿Cuántos bultos iban en una orden?', 'g:bultos'], ['8. ¿Cuánto cuesta un envío?', 'g:cotizar'], ['9. Consultar pedidos y despachos', 'g:consulta']].concat(AsisIA.habilitado() ? [['10. ✨ Analizar con IA (Gemini)', 'ia:modo', 'mor'], ['11. Preguntas frecuentes', 'faq', 'mor'], ['12. Hablar con una persona', 'humano', 'verde']] : [['10. Preguntas frecuentes', 'faq', 'mor'], ['11. Hablar con una persona', 'humano', 'verde']]);
+      ['7. ¿Cuántos bultos iban en una orden?', 'g:bultos'], ['8. ¿Cuánto cuesta un envío?', 'g:cotizar'], ['9. Consultar pedidos y despachos', 'g:consulta'], ['📦 Abrir Recolector', 'ir:recolector']].concat(AsisIA.habilitado() ? [['10. ✨ Analizar con IA (Gemini)', 'ia:modo', 'mor'], ['11. Preguntas frecuentes', 'faq', 'mor'], ['12. Hablar con una persona', 'humano', 'verde']] : [['10. Preguntas frecuentes', 'faq', 'mor'], ['11. Hablar con una persona', 'humano', 'verde']]);
   },
   guias: { ubicacion: 'Escribe el nombre, marca o código del producto.', medida: 'Escribe el nombre, marca o código del producto (o el N° de orden si buscas las medidas de un envío).', codigo: 'Escribe el nombre o la marca del producto.', despacho: 'Escribe el N° de orden, ticket, factura, boleta, guía u OT courier.', ot: 'Escribe el N° de ticket, orden, factura o boleta.', bultos: 'Escribe el N° de orden, ticket, factura o boleta.',
     courier: 'Escribe el N° de orden, ticket, factura o boleta. Te muestro, bulto por bulto, el courier, su orden y el seguimiento de Correos.',
@@ -11395,6 +12196,8 @@ var Asistente = {
       r: 'Las etiquetas de bulto se imprimen desde <b>Cubicación → ETIQUETAS</b> o desde <b>Packing</b>. El formato se elige al imprimir; el de uso habitual se fija en <b>Datos → Formato etiqueta de bulto</b>, y se editan en <b>Rotulado → FORMATOS</b> (sección bultos). La numeración <b>n DE N</b> cuenta todos los bultos del documento, estén cubicados o ya en una OT, así que sale igual en Cubicación y en Packing.', ir: ['Ir a Rotulado', 'ir:rotulado'] },
     { id: 'cubicacion', t: 'Cómo cubicar un pedido', k: ['cubicar', 'cubicacion', 'agregar bulto', 'medir', 'repetir medidas', 'otro igual'],
       r: 'En <b>Cubicación</b>: elija el pedido (o escriba orden y documento), busque el producto si quiere traer sus medidas, ingrese ancho, alto, largo y peso, y pulse <b>+ AGREGAR BULTO</b>. <b>REPETIR MEDIDAS</b> y <b>OTRO IGUAL</b> agilizan bultos iguales. Luego imprima las <b>ETIQUETAS</b> y pase a <b>PACKING</b>.', ir: ['Ir a Cubicación', 'ir:cubicacion'] },
+    { id: 'recolector', t: 'Recolector: juntar los productos de un pedido', k: ['recolector', 'recolectar', 'recoleccion', 'juntar productos', 'picking', 'importar cotizacion'],
+      r: 'En <b>Recolector</b> importe el Excel de la cotización. Marque la casilla cuando el producto esté completo o escriba la cantidad encontrada: el pendiente se calcula solo. También puede escanear o usar la voz: <i>«marca ukelele tenor»</i>, <i>«marca 2198»</i>, <i>«tres de maracas»</i>, <i>«qué falta»</i>. Al final, <b>TERMINAR</b> cierra el documento, completo o con pendientes.', ir: ['Abrir Recolector', 'ir:recolector'] },
     { id: 'packing', t: 'Packing y OT', k: ['packing', 'crear ot', 'nueva ot', 'tomar ot', 'incorporar', 'asignar courier', 'orden de trabajo'],
       r: 'En <b>Packing</b> se crea o toma una <b>OT</b> y se incorporan los documentos ya cubicados (uno a uno o en forma masiva). A cada documento se le asigna el courier. Los bultos conservan su número n DE N de la cubicación.', ir: ['Ir a Packing', 'ir:packing'] },
     { id: 'despacho', t: 'Despacho y verificación', k: ['verificar', 'verificacion', 'escanear', 'escaneo', 'despachar', 'retiro', 'transportista'],
@@ -11555,6 +12358,7 @@ var Asistente = {
   },
   texto: function (t) {
     if (Asistente.modo === 'humano') { Asistente.enviarWsp(t); return; }
+    if (Recol.asistente(t)) return;
     var it = Asistente.intencion(t);
     Asistente.ultPregunta = t;
     if (Asistente.modo === 'ia' && it !== 'menu' && it !== 'humano' && it !== 'faq') { AsisIA.preguntar(t); return; }
@@ -11596,6 +12400,7 @@ var Asistente = {
   },
   accion: function (a) {
     var u = Asistente.ult;
+    if (Recol.accionAsis(a)) return;
     if (AsisX.accion(a)) return;
     if (a === 'ia:modo') { Asistente.msj('✨ Analizar con IA', 'yo'); Asistente.modo = 'ia'; Asistente.dice('✨ Escribe tu solicitud y Gemini la analiza con los datos operativos de este equipo (pedidos, documentos, bultos, despachos, couriers y, si la pides, el catálogo). No se envían nombres, RUT, teléfonos, correos ni direcciones. Ej.: <i>«¿qué pedidos llevan más días sin despachar y por qué etapa van?»</i>', [['Salir del análisis con IA', 'menu']]); setTimeout(function () { U.$('wspIn').focus(); }, 400); return; }
     if (a === 'ia:q') { Asistente.msj('✨ Preguntar a Gemini', 'yo'); AsisIA.preguntar(Asistente.ultPregunta); return; }
@@ -11665,7 +12470,7 @@ var Asistente = {
       r.onstart = function () { Asistente.escuchando = true; b.className = 'mic on'; inp.placeholder = 'Escuchando…'; };
       r.onresult = function (e) { var s = ''; for (var i = 0; i < e.results.length; i++) s += e.results[i][0].transcript; inp.value = s; };
       r.onerror = function (e) { var n = e && e.error; UI.toast(n === 'not-allowed' ? 'Permiso de micrófono denegado' : (n === 'network' ? 'El dictado necesita internet' : 'No se pudo dictar. Use el micrófono del teclado.'), 'warn', 4000); };
-      r.onend = function () { Asistente.escuchando = false; b.className = 'mic'; inp.placeholder = 'Escribe tu pregunta…'; if (U.trim(inp.value)) Asistente.enviar(); };
+      r.onend = function () { Asistente.escuchando = false; b.className = 'mic'; inp.placeholder = 'Escribe tu pregunta…'; if (U.trim(inp.value)) { Asistente.dictado = true; Asistente.enviar(); Asistente.dictado = false; } };
       r.start();
     } catch (e) { UI.toast('Dictado no disponible. Use el micrófono del teclado.', 'warn', 4000); }
   },
@@ -13168,7 +13973,7 @@ var Integridad = {
     var req = { U: typeof U, StorageManager: typeof StorageManager, DB: typeof DB, OT: typeof OT, CubPool: typeof CubPool, Catalogo: typeof Catalogo, CSV: typeof CSV, Sync: typeof Sync,
       Code128: typeof Code128, Impresion: typeof Impresion, Plantillas: typeof Plantillas, UI: typeof UI, App: typeof App, Pantallas: typeof Pantallas, PackingUI: typeof PackingUI, DespachoGrupo: typeof DespachoGrupo };
     for (var k in req) { n++; if (req[k] !== 'object') fallas.push('módulo ' + k); }
-    var pant = ['inicio', 'pedidos', 'cubicacion', 'packing', 'despacho', 'manifiesto', 'seguimiento', 'rotulado', 'catalogo', 'datos'];
+    var pant = ['inicio', 'pedidos', 'cubicacion', 'packing', 'despacho', 'manifiesto', 'seguimiento', 'rotulado', 'catalogo', 'datos', 'recolector'];
     for (var i = 0; i < pant.length; i++) { n++; if (typeof Pantallas[pant[i]] !== 'function') fallas.push('pantalla ' + pant[i]); }
     n++; if (typeof RDM_FIN_SCRIPT === 'undefined' || RDM_FIN_SCRIPT !== APP.version) fallas.push('fin de script');
     n++; if (!document.getElementById('printArea') || !document.getElementById('pageRule')) fallas.push('estructura HTML');
