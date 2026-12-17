@@ -821,6 +821,19 @@ html.dv-escritorio .rc-fijo{top:-16px}html.dv-tablet .rc-fijo{top:-14px}
 @media (min-width:800px){.rc-it{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:14px;align-items:center}.rc-g{margin-top:0;grid-template-columns:80px 70px 170px 80px}.rc-pie{padding-right:90px}}
 @media (max-width:350px){.rc-g{grid-template-columns:54px 42px minmax(0,1fr) 60px}.rc-st button{width:32px}}
 @media print{.rc-pie{display:none}}
+.rc-d{cursor:pointer}.rc-flecha{flex:none;align-self:center;color:var(--pri);font-size:24px;line-height:1}
+.rc-por{color:var(--ok-txt)}
+.rc-it.lk{border-left-color:var(--pri);background:#f6f2f7}
+.rc-st button.rc-llave{font-size:17px;background:var(--pri-suave);color:var(--pri)}
+.rc-quien{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13px;color:var(--txt2);margin-top:6px}
+.rc-ficha .tb,.rc-tq{width:100%;border-collapse:collapse}.rc-ficha .tb td,.rc-tq td{padding:7px 6px;border-bottom:1px solid var(--linea);font-size:14px;vertical-align:top;text-align:left}
+.rc-fu{font-size:17px;line-height:1.45;background:#e3ecf9;border-radius:12px;padding:12px;margin-bottom:10px}
+.rc-fm{font-size:15px;line-height:1.45;border:1px solid var(--borde);border-radius:12px;padding:12px;margin-bottom:10px}
+.rc-pa{border-top:1px solid var(--linea);padding:7px 0;margin-top:6px;font-size:14px}
+.rc-ayt{margin:16px 0 4px;font-size:15px;color:var(--pri)}
+.rc-sino{display:flex;gap:8px}.rc-sino button{flex:1;justify-content:center!important;min-height:56px;font-size:18px!important;font-weight:700;background:var(--ok)!important;color:#fff!important}.rc-sino button.no{background:#fff!important;color:var(--pri)!important}
+#rcLis .pagbar{margin:2px 0 8px}
+.fr-it{display:flex;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linea)}.fr-it>div{flex:1;min-width:0;overflow-wrap:anywhere}.fr-it span,.fr-it small{display:block;font-size:13px;color:var(--txt2)}
 </style>
 </head>
 <body>
@@ -856,8 +869,8 @@ html.dv-escritorio .rc-fijo{top:-16px}html.dv-tablet .rc-fijo{top:-14px}
 <div id="printArea"></div>
 
 <script>
-var APP = { nombre: 'RDMusico Packing', version: '2.63.0', build: '2026-12-16', formatoRespaldo: 4 };
-var CLAVES = { config: 'rdm_config', catalogo: 'rdm_catalogo', ordenes: 'rdm_ordenes_transporte', cubicacion: 'rdm_cubicaciones', formatos: 'rdm_formatos_etiqueta', pedidos: 'rdm_pedidos', medidas: 'rdm_medidas', correos: 'rdm_correos', ubicaciones: 'rdm_ubicaciones', archivados: 'rdm_archivados', cotizador: 'rdm_cotizador', conflictos: 'rdm_conflictos', operaciones: 'rdm_operaciones', recoleccion: 'rdm_recoleccion' };
+var APP = { nombre: 'RDMusico Packing', version: '2.64.0', build: '2026-12-16', formatoRespaldo: 4 };
+var CLAVES = { config: 'rdm_config', catalogo: 'rdm_catalogo', ordenes: 'rdm_ordenes_transporte', cubicacion: 'rdm_cubicaciones', formatos: 'rdm_formatos_etiqueta', pedidos: 'rdm_pedidos', medidas: 'rdm_medidas', correos: 'rdm_correos', ubicaciones: 'rdm_ubicaciones', archivados: 'rdm_archivados', cotizador: 'rdm_cotizador', conflictos: 'rdm_conflictos', operaciones: 'rdm_operaciones', recoleccion: 'rdm_recoleccion', frases: 'rdm_frases' };
 var CLAVE_LEGACY_DESPACHOS = 'rdm_despachos';
 var CLAVE_LEGACY_RESPALDADA = 'rdm_despachos_respaldado_v150';
 var MM_PX = 3.7795;
@@ -1218,6 +1231,7 @@ var DB = {
     Pedidos.cargar();
     CubPool.cargar();
     Recol.cargar();
+    Frases.cargar();
     Ubicaciones.cargar();
     Catalogo.cargar();
     Medidas.cargar();
@@ -1538,6 +1552,7 @@ var Pestanas = {
     rdm_cubicaciones: function () { CubPool.cargar(); },
     rdm_ordenes_transporte: function () { OT.cargar(); },
     rdm_recoleccion: function () { Recol.cargar(); },
+    rdm_frases: function () { Frases.cargar(); },
     rdm_catalogo: function () { Catalogo.cargar(); },
     rdm_medidas: function () { Medidas.cargar(); },
     rdm_ubicaciones: function () { Ubicaciones.cargar(); },
@@ -1576,7 +1591,7 @@ var Pestanas = {
 var Ops = {
   lista: [], interrumpidas: 0,
   ETQ: { waPreparado: 'WhatsApp abierto con mensaje (envío no confirmado)' },
-  MUT: { satSubir: 'Subir órdenes de transporte', satPedidosGuardar: 'Subir pedidos', satPedidoGuardar: 'Subir pedido', satGuardarCubicaciones: 'Subir cubicaciones', satSeguimientoGuardar: 'Guardar seguimiento', satConfigGuardar: 'Guardar configuración compartida', satListasGuardar: 'Guardar listas', satComunasGuardar: 'Guardar comunas', satCotizadorGuardar: 'Guardar cotizador', satCotizacionGuardar: 'Guardar cotización', satRecoleccionGuardar: 'Guardar recolección', satProductoGuardar: 'Guardar ficha de producto', satUbicacionesGuardar: 'Guardar ubicaciones', satUbicacionesImportar: 'Importar ubicaciones', satCatalogoImportar: 'Importar catálogo', satMedidasImportar: 'Importar medidas', satFormatosGuardar: 'Guardar formatos', satEnviarPdfCubicacion: 'Enviar PDF de cubicación' },
+  MUT: { satSubir: 'Subir órdenes de transporte', satPedidosGuardar: 'Subir pedidos', satPedidoGuardar: 'Subir pedido', satGuardarCubicaciones: 'Subir cubicaciones', satSeguimientoGuardar: 'Guardar seguimiento', satConfigGuardar: 'Guardar configuración compartida', satListasGuardar: 'Guardar listas', satComunasGuardar: 'Guardar comunas', satCotizadorGuardar: 'Guardar cotizador', satCotizacionGuardar: 'Guardar cotización', satRecoleccionGuardar: 'Guardar recolección', satFrasesGuardar: 'Guardar frases del asistente', satProductoGuardar: 'Guardar ficha de producto', satUbicacionesGuardar: 'Guardar ubicaciones', satUbicacionesImportar: 'Importar ubicaciones', satCatalogoImportar: 'Importar catálogo', satMedidasImportar: 'Importar medidas', satFormatosGuardar: 'Guardar formatos', satEnviarPdfCubicacion: 'Enviar PDF de cubicación' },
   cargar: function () {
     var l = StorageManager.leer(CLAVES.operaciones, []), n = 0, ahora = new Date().toISOString();
     Ops.lista = U.esArray(l) ? l : [];
@@ -5408,7 +5423,7 @@ function entrarDatos(fn) {
 
 var Sync = {
   _t: null, _enCurso: false, _cola: [],
-  FUNCIONES: ['satFotoSubir','satFotosListar','satFotoLeer','satFotoBorrar','satInfo','satIAEstado','satIAPreguntar','satListasLeer','satListasGuardar','satComunasLeer','satComunasGuardar','satCotizadorLeer','satCotizadorGuardar','satCotizacionGuardar','satCotizacionesListar','satCotizacionPrecio','satRecoleccionListar','satRecoleccionGuardar','satFormatosLeer','satFormatosGuardar','satSubir','satBajar','satCatalogo','satMedidas','satUbicaciones','satUbicacionesImportar','satUbicacionesGuardar','satCatalogoImportar','satMedidasImportar','satProductoGuardar','satProductosCambios','satProductoHistorial','satCorreosListar','satCubicaciones','satGuardarCubicaciones','satPdfCubicacion','satEnviarPdfCubicacion','satPedidosListar','satPedidoGuardar','satPedidosGuardar','satSeguimientoListar','satSeguimientoGuardar','satSeguimientoConsultar','satConfigLeer','satConfigGuardar','satEquipos','satLogin','satSesion','satLogout','satCambiarClave','satAutorizar','satUsuarios','satUsuarioGuardar','satUsuarioClave','satPerfiles','satPerfilGuardar','satAuditoria','satSesionesCerrar'],
+  FUNCIONES: ['satFotoSubir','satFotosListar','satFotoLeer','satFotoBorrar','satInfo','satIAEstado','satIAPreguntar','satListasLeer','satListasGuardar','satComunasLeer','satComunasGuardar','satCotizadorLeer','satCotizadorGuardar','satCotizacionGuardar','satCotizacionesListar','satCotizacionPrecio','satRecoleccionListar','satRecoleccionGuardar','satFrasesListar','satFrasesGuardar','satFormatosLeer','satFormatosGuardar','satSubir','satBajar','satCatalogo','satMedidas','satUbicaciones','satUbicacionesImportar','satUbicacionesGuardar','satCatalogoImportar','satMedidasImportar','satProductoGuardar','satProductosCambios','satProductoHistorial','satCorreosListar','satCubicaciones','satGuardarCubicaciones','satPdfCubicacion','satEnviarPdfCubicacion','satPedidosListar','satPedidoGuardar','satPedidosGuardar','satSeguimientoListar','satSeguimientoGuardar','satSeguimientoConsultar','satConfigLeer','satConfigGuardar','satEquipos','satLogin','satSesion','satLogout','satCambiarClave','satAutorizar','satUsuarios','satUsuarioGuardar','satUsuarioClave','satPerfiles','satPerfilGuardar','satAuditoria','satSesionesCerrar'],
   gas: function () { try { return typeof google !== 'undefined' && !!google.script && !!google.script.run; } catch (e) { return false; } },
   urlServidor: function () {
     var u = window.SAT_CONFIG ? String(SAT_CONFIG.API_URL || '') : '';
@@ -5598,7 +5613,7 @@ var Sync = {
   bajarTodo: function(cb) {
     Sync._conf = 0;
     var reintentar=function(lista,subir){return function(sig){ if(Sync._conf && U.find(lista(),SyncReg.pendiente)) subir(function(ok,r){sig(ok,r);}); else sig(true); };};
-    var pasos=[Sync.bajar, Sync.subirPedidos, Sync.bajarPedidos, reintentar(function(){return Pedidos.lista;},Sync.subirPedidos), Sync.subirCubicaciones, Sync.bajarCubicaciones, reintentar(function(){return CubPool.lista;},Sync.subirCubicaciones), function(sig){ Recol.sincronizar(function(){ sig(true); }); }], i=0;
+    var pasos=[Sync.bajar, Sync.subirPedidos, Sync.bajarPedidos, reintentar(function(){return Pedidos.lista;},Sync.subirPedidos), Sync.subirCubicaciones, Sync.bajarCubicaciones, reintentar(function(){return CubPool.lista;},Sync.subirCubicaciones), function(sig){ Recol.sincronizar(function(){ Frases.sincronizar(function(){ sig(true); }); }); }], i=0;
     if (Sync._forzar || Date.now() - Sync._ultSec > 120000) { Sync._ultSec = Date.now(); pasos = pasos.concat([function(sig){ if (typeof ProdSync==='undefined') { sig(true); return; } ProdSync.actualizar(function(){ sig(true); }, true); }, function(sig){ FormSync.sincronizar(function(){ sig(true); }); }, function(sig){ Listas.sincronizar(function(){ sig(true); }); }, function(sig){ Cotizador.sincronizar(function(){ sig(true); }); }]); }
     var sig=function(ok,msg){
       if(ok===false){cb(false,msg);return;}
@@ -7661,7 +7676,7 @@ var ReqForm = {
 
 var Pantallas = {};
 var Recol = {
-  lista: [], docId: '', vista: 'abiertas', filtro: 'pend', orden: 'doc', q: '', ult: '', hist: [], cand: null, _soporta: null, _vioNo: 0, _hasta: 0, _enCurso: false, _gen: 0, _t: null, _tm: null, _lock: null,
+  lista: [], docId: '', vista: 'abiertas', filtro: 'pend', orden: 'doc', q: '', ult: '', hist: [], cand: null, conf: null, snap: null, snapDe: '', dicho: '', _grupo: null, _sinLlave: false, _soporta: null, _vioNo: 0, _hasta: 0, _enCurso: false, _gen: 0, _t: null, _tm: null, _lock: null,
   voz: { rec: null, on: false, libre: false, quiere: false, hablando: false, vacias: 0 },
   ALIAS: {
     numero: ['COTIZA', 'COTIZACION', 'NUM_COTIZACION', 'N_COTIZACION', 'NRO_COTIZACION', 'NUM_DOC', 'NUMERO', 'DOCUMENTO', 'FOLIO', 'PEDIDO', 'NOTA_DE_VENTA', 'NOTA_VENTA'],
@@ -7675,7 +7690,14 @@ var Recol = {
   doc: function () { return Recol.porId(Recol.docId); },
   item: function (d, id) { return d ? U.find(d.items, function (x) { return x.id === id; }) : null; },
   sello: function (previo) { var t = Date.now() + (Number(DB.cfg.sync.desfase) || 0), p = Date.parse(previo || ''); return new Date(!isNaN(p) && t <= p ? p + 1 : t).toISOString(); },
-  yo: function () { return (Sesion.d && Sesion.d.nombre) || DB.cfg.operador || ''; },
+  yo: function () { var s = Sesion.d; return s && s.usuario ? (s.nombre || s.usuario) + ' (' + s.usuario + ')' : (DB.cfg.operador || 'Sin identificar'); },
+  quien: function (u) { return U.trim(String(u || '').replace(/\s*\([^)]*\)/g, '')); },
+  fh: function (iso) { var d = new Date(iso || ''); return isNaN(d.getTime()) ? '' : U.pad(d.getDate(), 2) + '/' + U.pad(d.getMonth() + 1, 2) + ' ' + U.pad(d.getHours(), 2) + ':' + U.pad(d.getMinutes(), 2); },
+  personas: function (d) {
+    var m = {}, l = [];
+    U.each(d.items, function (x) { if (!(x.r > 0)) return; var u = x.u || 'Sin identificar', o = m[u]; if (!o) { o = m[u] = { u: u, n: 0, q: 0, a: '' }; l.push(o); } o.n++; o.q = U.red(o.q + x.r, 3); if (x.a > o.a) o.a = x.a; });
+    return l.sort(function (a, b) { return b.n - a.n; });
+  },
   num: function (n) { return String(U.red(n, 3)).replace('.', ','); },
   hash: function (s) { return SyncReg.hash(String(s)).toUpperCase(); },
   cod: function (c) { c = U.trim(c); return /^0*$/.test(c) ? '' : c; },
@@ -7802,9 +7824,34 @@ var Recol = {
 
   editable: function (d) { if (d.estado !== 'ABIERTA') { Recol.decir('El documento está cerrado. Use REABRIR para seguir.', 'warn'); return false; } return Recol.puede(); },
   fijar: function (d, x, v, sinHist) {
-    if (!sinHist) { Recol.hist.push({ doc: d.id, id: x.id, r: x.r }); if (Recol.hist.length > 100) Recol.hist.shift(); }
+    if (!sinHist) { var h = { id: x.id, r: x.r }; if (Recol._grupo) Recol._grupo.push(h); else { Recol.hist.push({ doc: d.id, l: [h] }); if (Recol.hist.length > 100) Recol.hist.shift(); } }
     x.r = v; x.a = Recol.sello(x.a); x.u = Recol.yo(); x._d = 1; d._d = 1;
     Recol.ult = x.id; Equipo.actividad = Date.now();
+  },
+  enGrupo: function (d, fn) { var g = Recol._grupo = []; try { fn(); } finally { Recol._grupo = null; } if (g.length) Recol.hist.push({ doc: d.id, l: g }); return g.length; },
+  candado: function (d, x, si) { x.k = si ? 1 : 0; x.ka = Recol.sello(x.ka > (x.a || '') ? x.ka : x.a); x.ku = Recol.yo(); x._d = 1; d._d = 1; Equipo.actividad = Date.now(); },
+  bloqueables: function (d, parciales) { return U.filter(Recol.visibles(d), function (x) { return !x.k && x.r != null && (Recol.listo(x) || parciales); }); },
+  bloquearAvance: function (d, parciales) { var l = Recol.bloqueables(d, parciales); U.each(l, function (x) { Recol.candado(d, x, true); }); return l.length; },
+  guardarYa: function (cb) {
+    Recol.guardar(); App.estadoSync();
+    if (Sync.modo() === 'local' || Recol._soporta === false) { cb('Guardado en este equipo.'); return; }
+    Recol._hasta = 0;
+    Recol.subir(function () { cb(Recol.nPend() ? 'Guardado en este equipo; se subirá a la planilla al recuperar la conexión.' : 'Guardado en la planilla.'); });
+  },
+  guardarBloquear: function (d) {
+    if (!Recol.editable(d)) return;
+    var li = Recol.bloqueables(d, false).length, pa = Recol.bloqueables(d, true).length - li;
+    if (!li && !pa) { UI.toast(U.find(d.items, function (x) { return x.k; }) ? 'Todo lo recolectado ya está bloqueado' : 'Aún no hay productos recolectados', 'warn', 3500); return; }
+    UI.modal({ titulo: 'Guardar y bloquear avance', html: '<div class="msg">' + (li ? li + ' producto(s) completos quedarán bloqueados para evitar cambios por error.' : 'No hay productos completos por bloquear.') + ' Los pendientes siguen editables.</div>' +
+      (pa ? '<label class="rc-imp"><input type="checkbox" id="rcPar"' + (li ? '' : ' checked') + '><span><b>Bloquear también ' + pa + ' con cantidad parcial</b><br><span class="muted">Para agregar lo que falte habrá que desbloquearlos.</span></span></label>' : '') + '<div class="muted">Cualquier producto se desbloquea tocando su candado.</div>',
+      botones: [{ txt: 'CANCELAR', cls: 'btn-sec' }, { txt: 'GUARDAR Y BLOQUEAR', cls: 'btn-ok', fn: function () {
+        var p = U.$('rcPar'), n = Recol.bloquearAvance(d, !!(p && p.checked)); UI.cerrarModal();
+        Recol.guardarYa(function (t) { Recol.decir(n + ' producto(s) bloqueados. ' + t, 'ok'); }); App.ir('recolector'); return false;
+      } }] });
+  },
+  abrirCandado: function (d, x) {
+    if (!Recol.editable(d)) return;
+    UI.confirmar(x.d + ': ' + Recol.num(x.r || 0) + ' de ' + Recol.num(x.q) + (x.u ? ', recolectado por ' + x.u : '') + (x.ku ? '. Lo bloqueó ' + x.ku + ' el ' + Recol.fh(x.ka) : '') + '. ¿Desbloquear para editar?', function () { Recol.candado(d, x, false); Recol.cambio(); Recol.repintar(d, x); }, { titulo: 'Producto bloqueado', si: 'DESBLOQUEAR' });
   },
   quitarUlt: function () { U.each(U.qa(U.$('main'), '.rc-it.ult'), function (e) { e.className = e.className.replace(' ult', ''); }); },
   poner: function (id, v, tarde) {
@@ -7812,6 +7859,7 @@ var Recol = {
     if (!x) return false;
     var pinta = function () { if (tarde) setTimeout(function () { Recol.pintarFila(d, x); }, 250); else Recol.pintarFila(d, x); };
     if (!Recol.editable(d)) { pinta(); return false; }
+    if (x.k) { Recol.decir(Recol.corto(x) + ' está bloqueado. Toque su candado para desbloquearlo.', 'warn'); pinta(); return false; }
     if (v != null && (!isFinite(v) || v < 0)) { Recol.decir('Ingrese una cantidad válida.', 'err'); pinta(); return false; }
     if (v != null) v = U.red(v, 3);
     if (v != null && v > x.q && v > (x.r || 0)) { Recol.decir('El documento pide ' + Recol.num(x.q) + ': no se puede anotar ' + Recol.num(v) + '.', 'err'); Beep.err(); pinta(); return false; }
@@ -7823,11 +7871,15 @@ var Recol = {
     return true;
   },
   deshacer: function () {
-    var h = Recol.hist.pop(), d = h && Recol.porId(h.doc), x = d && Recol.item(d, h.id);
-    if (!x) return 'No hay nada que deshacer.';
+    var h = Recol.hist.pop(), d = h && Recol.porId(h.doc), n = 0, u = null, blq = 0;
+    if (!d) return 'No hay nada que deshacer.';
     if (d.estado !== 'ABIERTA') return 'El documento está cerrado.';
-    Recol.fijar(d, x, h.r, true); Recol.cambio(); Recol.repintar(d, x);
-    return 'Deshecho: ' + Recol.corto(x) + ' vuelve a ' + (x.r == null ? 'sin recolectar' : Recol.num(x.r)) + '.';
+    if (!Recol.permiso()) return 'Su perfil solo permite ver.';
+    U.each(h.l, function (y) { var x = Recol.item(d, y.id); if (!x) return; if (x.k) { blq++; return; } Recol.fijar(d, x, y.r, true); u = x; n++; });
+    if (!n) return blq ? 'No se deshizo: el producto está bloqueado.' : 'No hay nada que deshacer.';
+    Recol.cambio(); Recol.repintar(d, u);
+    if (h.l.length > 1) { if (App.pantalla === 'recolector' && U.$('rcLis')) Recol.pintarLista(true); return 'Deshecho en ' + n + ' productos.' + (blq ? ' ' + blq + ' bloqueados no cambiaron.' : ''); }
+    return 'Deshecho: ' + Recol.corto(u) + ' vuelve a ' + (u.r == null ? 'sin recolectar' : Recol.num(u.r)) + '.';
   },
   cambio: function () { Recol.guardar(); App.estadoSync(); Recol.programar(2500); },
 
@@ -7855,7 +7907,9 @@ var Recol = {
     U.each(srv.items, function (s) {
       var l = Recol.item(loc, s.id), e = env && env.items[s.id];
       if (!l) { loc.items.push(s); return; }
-      if (e && e.a === l.a && e.qa === l.qa) delete l._d;
+      if (e && e.a === l.a && e.qa === l.qa && e.ka === l.ka) delete l._d;
+      if (s.ka === undefined) Recol._sinLlave = true;
+      else { Recol._sinLlave = false; if (!l._d || (s.ka || '') > (l.ka || '')) { l.k = s.k; l.ka = s.ka; l.ku = s.ku; } }
       if (!l._d || (s.qa || '') > (l.qa || '')) { l.o = s.o; l.c = s.c; l.d = s.d; l.q = s.q; l.n = s.n; l.b = s.b; l.qa = s.qa; }
       if (!l._d || (s.a || '') > (l.a || '')) { l.r = s.r; l.a = s.a; l.u = s.u; }
     });
@@ -7871,7 +7925,7 @@ var Recol = {
     Recol._enCurso = true;
     var docs = U.map(ds, function (d) {
       var e = env[d.id] = { ea: d.ea, items: {} }, o = { id: d.id, tipo: d.tipo, numero: d.numero, cc: d.cc, cliente: d.cliente, fecha: d.fecha, estado: d.estado, ea: d.ea, items: [] };
-      U.each(d.items, function (x) { if (!x._d) return; e.items[x.id] = { a: x.a, qa: x.qa }; o.items.push({ id: x.id, o: x.o, c: x.c, d: x.d, q: x.q, n: x.n, b: x.b ? 1 : 0, qa: x.qa, r: x.r, a: x.a }); });
+      U.each(d.items, function (x) { if (!x._d) return; e.items[x.id] = { a: x.a, qa: x.qa, ka: x.ka }; o.items.push({ id: x.id, o: x.o, c: x.c, d: x.d, q: x.q, n: x.n, b: x.b ? 1 : 0, qa: x.qa, r: x.r, a: x.a, u: x.u, k: x.k ? 1 : 0, ka: x.ka || '' }); });
       return o;
     });
     Sync.llamar('satRecoleccionGuardar', { docs: docs, dispositivo: Sync.firma() }, function (r) {
@@ -7906,7 +7960,7 @@ var Recol = {
   },
   sincronizar: function (cb) { Recol.subir(function () { Recol.bajar(cb); }); },
   avisoNube: function () { var e = U.$('rcNube'); if (e) e.innerHTML = Recol.nubeHtml(); },
-  nubeHtml: function () { return Sync.modo() !== 'local' && Recol._soporta === false ? '<div class="aviso amar" style="font-size:13px">El servidor todavía no tiene el Recolector: los documentos quedan <b>solo en este equipo</b>. Publique el servidor 2.34.0 para compartirlos.</div>' : ''; },
+  nubeHtml: function () { return Sync.modo() !== 'local' && Recol._soporta === false ? '<div class="aviso amar" style="font-size:13px">El servidor todavía no tiene el Recolector: los documentos quedan <b>solo en este equipo</b>. Publique el servidor 2.35.0 para compartirlos.</div>' : (Recol._sinLlave ? '<div class="aviso amar" style="font-size:13px">Los bloqueos quedan <b>solo en este equipo</b> hasta publicar el servidor 2.35.0.</div>' : ''); },
   refrescar: function () {
     if (App.pantalla !== 'recolector' || UI.abierto()) return;
     var ae = document.activeElement, d = Recol.doc();
@@ -7914,19 +7968,19 @@ var Recol = {
     if (!d) { App.ir('recolector'); return; }
     if (U.$('rcDoc') && U.$('rcDoc').getAttribute('data-est') !== d.estado) { App.ir('recolector'); return; }
     var nuevo = false;
-    U.each(Recol.visibles(d), function (x) { var e = U.$('rcI_' + x.id); if (!e) { nuevo = nuevo || (Recol.filtro !== 'ok' && !Recol.q && !Recol.listo(x)); return; } if (!(ae && ae.getAttribute('data-rcq') === x.id)) Recol.pintarFila(d, x); });
+    U.each(Recol.visibles(d), function (x) { var e = U.$('rcI_' + x.id); if (!e) { nuevo = nuevo || (Recol.filtro !== 'ok' && !Recol.q && !Recol.listo(x) && (!Recol.snap || !Recol.snap[x.id])); return; } if (!(ae && ae.getAttribute('data-rcq') === x.id)) Recol.pintarFila(d, x); });
     Recol.pintarCab(d);
-    if (nuevo && !App.escribiendo()) Recol.pintarLista();
+    if (nuevo && !App.escribiendo()) Recol.pintarLista(true);
   },
 
   htmlFila: function (d, x) {
-    var p = Recol.pend(x), full = Recol.listo(x), u = Recol.ubic(x), cerr = d.estado !== 'ABIERTA', id = U.esc(x.id), off = ' disabled', nom = U.esc(x.d);
-    return { cls: 'rc-it' + (full ? ' ok' : (x.r != null ? ' par' : '')) + (x.id === Recol.ult ? ' ult' : ''),
-      h: '<div class="rc-d"><span class="rc-n">' + x.o + '</span><div class="rc-t"><div class="rc-c">' + (x.c ? U.esc(x.c) : '<i>SIN CÓDIGO</i>') + (u ? '<span class="rc-u">📍 ' + U.esc(u) + '</span>' : '') + '</div><div class="rc-nom">' + nom + '</div>' +
-        (x.n > 1 ? '<div class="rc-x">Suma de ' + x.n + ' líneas del documento</div>' : '') + (x.b ? '<div class="rc-x rc-baja">Ya no está en el documento: devolver ' + Recol.num(x.r) + '</div>' : '') + '</div></div>' +
+    var p = Recol.pend(x), full = Recol.listo(x), u = Recol.ubic(x), abre = d.estado === 'ABIERTA', cerr = !abre || !!x.k, id = U.esc(x.id), off = ' disabled', nom = U.esc(x.d);
+    return { cls: 'rc-it' + (full ? ' ok' : (x.r != null ? ' par' : '')) + (x.k ? ' lk' : '') + (x.id === Recol.ult ? ' ult' : ''),
+      h: '<div class="rc-d" data-a="rcFicha" data-x="' + id + '" role="button" aria-label="Ver ubicación y medidas: ' + nom + '"><span class="rc-n">' + x.o + '</span><div class="rc-t"><div class="rc-c">' + (x.c ? U.esc(x.c) : '<i>SIN CÓDIGO</i>') + (u ? '<span class="rc-u">📍 ' + U.esc(u) + '</span>' : '') + '</div><div class="rc-nom">' + nom + '</div>' +
+        (x.n > 1 ? '<div class="rc-x">Suma de ' + x.n + ' líneas del documento</div>' : '') + (x.b ? '<div class="rc-x rc-baja">Ya no está en el documento: devolver ' + Recol.num(x.r) + '</div>' : '') + (x.r != null && x.u ? '<div class="rc-x rc-por">👤 ' + U.esc(x.u) + (x.a ? ' · ' + Recol.fh(x.a) : '') + '</div>' : '') + '</div><span class="rc-flecha" aria-hidden="true">›</span></div>' +
         '<div class="rc-g"><div class="rc-q"><span class="rc-l">CANTIDAD</span><b>' + Recol.num(x.b ? 0 : x.q) + '</b></div>' +
         '<label class="rc-k"><span class="rc-l">LISTO</span><input type="checkbox" data-rck="' + id + '"' + (full ? ' checked' : '') + (cerr ? off : '') + ' aria-label="Recolectado completo: ' + nom + '"></label>' +
-        '<div class="rc-r"><span class="rc-l">RECOLECTADO</span><div class="rc-st"><button type="button" data-a="rcMenos" data-x="' + id + '"' + (cerr || !x.r ? off : '') + ' aria-label="Quitar uno">−</button>' +
+        '<div class="rc-r"><span class="rc-l">RECOLECTADO</span><div class="rc-st">' + (x.k ? '<button type="button" class="rc-llave" data-a="rcLlave" data-x="' + id + '"' + (abre ? '' : off) + ' aria-label="Desbloquear: ' + nom + '">🔒</button>' : '<button type="button" data-a="rcMenos" data-x="' + id + '"' + (cerr || !x.r ? off : '') + ' aria-label="Quitar uno">−</button>') +
         '<input type="text" inputmode="decimal" autocomplete="off" data-rcq="' + id + '" value="' + (x.r == null ? '' : Recol.num(x.r)) + '" placeholder="—"' + (cerr || (full && !x.b) ? off : '') + ' aria-label="Cantidad recolectada: ' + nom + '">' +
         '<button type="button" data-a="rcMas" data-x="' + id + '"' + (cerr || p <= 0 ? off : '') + ' aria-label="Agregar uno">+</button></div></div>' +
         '<div class="rc-p"><span class="rc-l">' + (p < 0 ? 'SOBRA' : 'PENDIENTE') + '</span><b>' + Recol.num(Math.abs(p)) + '</b></div></div>' };
@@ -7935,12 +7989,15 @@ var Recol = {
   pintarCab: function (d) {
     var s = Recol.stats(d), e = Recol.estado(d), c = U.$('rcAv'); if (!c) return;
     c.innerHTML = '<div class="rc-bar"><i style="width:' + s.pct + '%"></i></div><div class="rc-res"><span><b>' + s.ok + '</b> de ' + s.n + ' productos</span><span><b>' + Recol.num(s.r) + '</b> de ' + Recol.num(s.q) + ' unidades</span><span class="' + (s.p ? 'rc-falta' : 'rc-full') + '">' + (s.p ? 'Faltan <b>' + Recol.num(s.p) + '</b>' : '<b>Completo</b>') + '</span></div>';
+    var pe = Recol.personas(d), nk = U.filter(d.items, function (x) { return x.k; }).length;
+    if (pe.length || nk) c.innerHTML += '<div class="rc-quien">' + (pe.length ? '👤 ' + U.map(pe.slice(0, 3), function (o) { return U.esc(Recol.quien(o.u)) + ' <b>' + o.n + '</b>'; }).join(' · ') + (pe.length > 3 ? ' · +' + (pe.length - 3) : '') : '') + (nk ? '<span>🔒 ' + nk + ' bloqueado(s)</span>' : '') + '</div>';
     U.$('rcEst').innerHTML = '<span class="est ' + e[1] + '">' + U.esc(e[0]) + '</span>';
     U.$('rcFil').innerHTML = U.map([['pend', 'PENDIENTES', s.n - s.ok], ['todo', 'TODOS', Recol.visibles(d).length], ['ok', 'LISTOS', s.ok]], function (f) { return '<button type="button" class="' + (Recol.filtro === f[0] ? 'on' : '') + '" data-a="rcFil" data-x="' + f[0] + '">' + f[1] + ' <b>' + f[2] + '</b></button>'; }).join('');
   },
-  filas: function (d) {
+  filas: function (d, fijos) {
     var l = Recol.visibles(d), q = Recol.tokens(Recol.q), crudo = U.norm(Recol.q).replace(/\s+/g, '');
     l = U.filter(l, function (x) {
+      if (fijos && fijos[x.id]) return true;
       if (q.length) {
         if (x.c && U.norm(x.c).indexOf(crudo) >= 0) return true;
         var t = Recol.tokens(x.d);
@@ -7954,29 +8011,51 @@ var Recol = {
     }
     return l;
   },
-  pintarLista: function () {
-    var d = Recol.doc(), e = U.$('rcLis'); if (!d || !e) return;
-    var l = Recol.filas(d);
-    e.innerHTML = l.length ? U.map(l, function (x) { var f = Recol.htmlFila(d, x); return '<div class="' + f.cls + '" id="rcI_' + U.esc(x.id) + '">' + f.h + '</div>'; }).join('') : '<div class="rc-vac">' + (Recol.q ? 'Ningún producto coincide con «' + U.esc(Recol.q) + '».' : (Recol.filtro === 'pend' ? 'No quedan productos pendientes.' : 'Aún no hay productos listos.')) + '</div>';
+  enVista: function (d, mantener) {
+    if (!mantener || Recol.snapDe !== d.id) { Recol.snap = null; Recol.snapDe = d.id; if (!mantener) Pag.reiniciar('recol'); }
+    var l = Recol.filas(d, Recol.snap); Recol.snap = {}; U.each(l, function (x) { Recol.snap[x.id] = 1; });
+    return l;
   },
+  pintarLista: function (mantener) {
+    var d = Recol.doc(), e = U.$('rcLis'); if (!d || !e) return;
+    var l = Recol.enVista(d, mantener), c = Pag.cortar('recol', l), pie = Pag.html('recol', c, 'producto(s)');
+    e.innerHTML = l.length ? pie + U.map(c.items, function (x) { var f = Recol.htmlFila(d, x); return '<div class="' + f.cls + '" id="rcI_' + U.esc(x.id) + '">' + f.h + '</div>'; }).join('') + (c.np > 1 ? pie : '') : '<div class="rc-vac">' + (Recol.q ? 'Ningún producto coincide con «' + U.esc(Recol.q) + '».' : (Recol.filtro === 'pend' ? 'No quedan productos pendientes.' : 'Aún no hay productos listos.')) + '</div>';
+  },
+  alInicio: function () { var f = document.querySelector('.rc-fijo'), m = U.$('main'); if (!f || !m) return; var l = U.$('rcLis').getBoundingClientRect().top - f.offsetHeight - m.getBoundingClientRect().top; if (l < 0) m.scrollTop += l; },
   repintar: function (d, x) {
     if (App.pantalla !== 'recolector' || Recol.docId !== d.id || !U.$('rcLis')) return;
     Recol.quitarUlt();
     if (!U.$('rcI_' + x.id)) {
-      if (Recol.q) { Recol.q = ''; U.$('rcQ').value = ''; }
-      if (Recol.filas(d).indexOf(x) < 0) Recol.filtro = 'todo';
-      Recol.pintarLista();
+      var l = Recol.enVista(d, true), i = l.indexOf(x);
+      if (i < 0) { if (Recol.q) { Recol.q = ''; U.$('rcQ').value = ''; } if (Recol.filas(d).indexOf(x) < 0) Recol.filtro = 'todo'; l = Recol.enVista(d, false); i = l.indexOf(x); }
+      var t = Pag.tam('recol'); Pag.pag.recol = t ? Math.floor(i / t) : 0;
+      Recol.pintarLista(true);
     } else Recol.pintarFila(d, x);
     Recol.pintarCab(d);
-    var el = U.$('rcI_' + x.id); m = U.$('main');
+    var el = U.$('rcI_' + x.id), m = U.$('main');
     if (el) { var a = el.getBoundingClientRect(), b = m.getBoundingClientRect(); m.scrollTop += a.top - b.top - Math.max(120, (m.clientHeight - a.height) / 2 - 40); }
   },
-  abrirDoc: function (id) { Recol.docId = id; Recol.filtro = 'pend'; Recol.q = ''; Recol.ult = ''; Recol.cand = null; Recol.hist = []; App.ir('recolector'); },
+  ficha: function (d, x) {
+    var p = x.c ? Productos.ficha(x.c) : null, par = p ? [] : U.filter(Asistente.buscarProd(x.d, []), function (y) { return Catalogo.porCodigo(y.codigo); }).slice(0, 4), fila = function (a, b) { return '<tr><td>' + a + '</td><td><b>' + b + '</b></td></tr>'; };
+    if (p) Asistente.ult = { tipo: 'prod', p: p };
+    Recol.quitarUlt(); Recol.ult = x.id; Recol.pintarFila(d, x);
+    UI.modal({ titulo: x.d, html: '<div class="rc-ficha"><div class="rc-fu">' + (p ? Asistente.ubicHtml(p) : '📍 ' + (x.c ? 'El código <b>' + U.esc(x.c) + '</b> no está en el catálogo de este equipo.' : 'Este producto viene <b>sin código</b> en la cotización.')) + '</div>' +
+      (par.length ? '<div class="rc-fm"><b>Parecidos en el catálogo</b>' + U.map(par, function (y) { return '<div class="rc-pa">' + U.esc(y.descripcion) + '<br><small>' + U.esc(y.codigo) + '</small> ' + Productos.linea(y) + '</div>'; }).join('') + '</div>' : '') +
+      (p ? '<div class="rc-fm">' + Asistente.medHtml(p) + '</div>' : '') +
+      '<table class="tb">' + fila('Código', U.esc(x.c || 'sin código')) + (p && p.codigoBarra ? fila('Cód. barras', U.esc(p.codigoBarra)) : '') + (p && p.marca ? fila('Marca', U.esc(p.marca)) : '') + (p && p.descripcion && U.norm(p.descripcion) !== U.norm(x.d) ? fila('En catálogo', U.esc(p.descripcion)) : '') +
+      fila('Recolectado', Recol.num(x.r || 0) + ' de ' + Recol.num(x.b ? 0 : x.q)) + (x.r != null && x.u ? fila('Registró', U.esc(x.u) + '<br><small>' + Recol.fh(x.a) + '</small>') : '') + (x.k ? fila('Bloqueó', U.esc(x.ku || '') + '<br><small>' + Recol.fh(x.ka) + '</small>') : '') + '</table></div>',
+      botones: [{ txt: 'CERRAR', cls: 'btn-sec' }].concat(p ? [{ txt: 'COTIZAR ENVÍO', cls: 'btn-ok', fn: function () { UI.cerrarModal(); Recol.pararVoz(); Asistente.abrir(); Asistente.msj('Cotizar envío de ' + U.esc(p.descripcion || p.codigo), 'yo'); var c = AsisX.ctxDe({}, p, null); if (c.error) { AsisX.cot = AsisX.ctxDe({}, null, null); Asistente.modo = 'cotizar'; Asistente.dice(c.error); } else AsisX.cotizar(c); return false; } }] : []) });
+  },
+  verQuien: function (d) {
+    var l = Recol.personas(d);
+    UI.modal({ titulo: 'Quién recolectó', html: l.length ? '<table class="tb rc-tq"><tr><td><b>Usuario</b></td><td><b>Productos</b></td><td><b>Unidades</b></td><td><b>Último</b></td></tr>' + U.map(l, function (o) { return '<tr><td>' + U.esc(o.u) + '</td><td>' + o.n + '</td><td>' + Recol.num(o.q) + '</td><td>' + Recol.fh(o.a) + '</td></tr>'; }).join('') + '</table><div class="muted">Cada cambio de cantidad queda además en la hoja SAT_RecoleccionLog.</div>' : '<div class="msg">Aún no hay productos recolectados.</div>' });
+  },
+  abrirDoc: function (id) { Recol.docId = id; Recol.filtro = 'pend'; Recol.q = ''; Recol.ult = ''; Recol.cand = null; Recol.hist = []; Recol.conf = null; Recol.snap = null; App.ir('recolector'); },
   decir: function (txt, tono) {
     var e = U.$('rcMsg');
     if (App.pantalla === 'recolector' && e) {
       e.className = 'rc-msg on ' + (tono || ''); e.textContent = txt;
-      clearTimeout(Recol._tm); Recol._tm = setTimeout(function () { if (!Recol.cand && U.$('rcMsg')) U.$('rcMsg').className = 'rc-msg'; }, 6000);
+      clearTimeout(Recol._tm); Recol._tm = setTimeout(function () { if (!Recol.cand && !Recol.conf && U.$('rcMsg')) U.$('rcMsg').className = 'rc-msg'; }, 6000);
     } else UI.toast(txt, tono === 'err' ? 'error' : tono, 3500);
   },
 
@@ -7991,14 +8070,14 @@ var Recol = {
     UI.mostrarTexto('Pendientes ' + d.numero, t);
   },
   hoja: function (d) {
-    var f = [['DOCUMENTO', d.tipo + ' ' + d.numero], ['CLIENTE', U.trim((d.cc ? d.cc + ' · ' : '') + (d.cliente || ''))], ['FECHA', U.fechaCL(d.fecha)], ['ESTADO', Recol.estado(d)[0]], [], ['N°', 'CÓDIGO', 'DESCRIPCIÓN', 'CANTIDAD', 'RECOLECTADO', 'PENDIENTE', 'UBICACIÓN', 'REGISTRÓ']];
-    U.each(Recol.visibles(d), function (x) { f.push([x.o, x.c, x.d, x.b ? 0 : x.q, x.r == null ? '' : x.r, Recol.pend(x), Recol.ubic(x), x.r == null ? '' : x.u]); });
+    var f = [['DOCUMENTO', d.tipo + ' ' + d.numero], ['CLIENTE', U.trim((d.cc ? d.cc + ' · ' : '') + (d.cliente || ''))], ['FECHA', U.fechaCL(d.fecha)], ['ESTADO', Recol.estado(d)[0]], [], ['N°', 'CÓDIGO', 'DESCRIPCIÓN', 'CANTIDAD', 'RECOLECTADO', 'PENDIENTE', 'UBICACIÓN', 'REGISTRÓ', 'FECHA REGISTRO', 'BLOQUEADO']];
+    U.each(Recol.visibles(d), function (x) { f.push([x.o, x.c, x.d, x.b ? 0 : x.q, x.r == null ? '' : x.r, Recol.pend(x), Recol.ubic(x), x.r == null ? '' : x.u, x.r == null ? '' : Recol.fh(x.a), x.k ? 'SÍ · ' + (x.ku || '') : '']); });
     return f;
   },
   excel: function (d) {
     Excel.cargar(function () {
       var ws = XLSX.utils.aoa_to_sheet(Recol.hoja(d)), wb = XLSX.utils.book_new();
-      ws['!cols'] = U.map([12, 18, 60, 11, 14, 12, 20, 22], function (w) { return { wch: w }; });
+      ws['!cols'] = U.map([12, 18, 60, 11, 14, 12, 20, 26, 16, 26], function (w) { return { wch: w }; });
       XLSX.utils.book_append_sheet(wb, ws, 'Recolección'); XLSX.writeFile(wb, 'Recoleccion ' + d.numero.replace(/[^\w\-]+/g, '-') + '.xlsx');
     }, function () { UI.toast('No se pudo cargar el generador de Excel (requiere internet).', 'error', 5000); });
   },
@@ -8007,24 +8086,41 @@ var Recol = {
     if (!Recol.puede()) return;
     var s = Recol.stats(d), l = Recol.faltantes(d);
     UI.modal({ titulo: s.p ? 'Cerrar con pendientes' : 'Terminar recolección',
-      html: '<div class="msg">' + (s.p ? 'Faltan ' + Recol.num(s.p) + ' unidades de ' + l.length + ' producto(s). Puede cerrar ahora y reabrir cuando lleguen.' : 'Los ' + s.n + ' productos están completos.') + '</div>' + (l.length ? '<div class="rc-plis">' + U.map(l, function (x) { return '<div><b>' + Recol.num(Recol.pend(x)) + '</b> ' + U.esc(x.d) + '</div>'; }).join('') + '</div>' : ''),
-      botones: [{ txt: 'SEGUIR', cls: 'btn-sec' }].concat(s.p ? [{ txt: 'COMPARTIR PENDIENTES', cls: 'btn-sec', fn: function () { Recol.compartir(d); return false; } }] : []).concat([{ txt: s.p ? 'CERRAR CON PENDIENTES' : 'TERMINAR', cls: s.p ? 'btn-warn' : 'btn-ok', fn: function () { UI.cerrarModal(); Recol.pararVoz(); Recol.cambiarEstado(d, 'TERMINADA'); Recol.filtro = s.p ? 'pend' : 'todo'; App.ir('recolector'); return false; } }]) });
+      html: '<div class="msg">' + (s.p ? 'Faltan ' + Recol.num(s.p) + ' unidades de ' + l.length + ' producto(s). Puede cerrar ahora y reabrir cuando lleguen.' : 'Los ' + s.n + ' productos están completos.') + ' Lo recolectado queda bloqueado.</div>' + (l.length ? '<div class="rc-plis">' + U.map(l, function (x) { return '<div><b>' + Recol.num(Recol.pend(x)) + '</b> ' + U.esc(x.d) + '</div>'; }).join('') + '</div>' : ''),
+      botones: [{ txt: 'SEGUIR', cls: 'btn-sec' }].concat(s.p ? [{ txt: 'COMPARTIR PENDIENTES', cls: 'btn-sec', fn: function () { Recol.compartir(d); return false; } }] : []).concat([{ txt: s.p ? 'CERRAR CON PENDIENTES' : 'TERMINAR', cls: s.p ? 'btn-warn' : 'btn-ok', fn: function () { UI.cerrarModal(); Recol.cerrar(d); return false; } }]) });
   },
+  lote: function (d, l, v) {
+    var n = Recol.enGrupo(d, function () { U.each(l, function (x) { if (!x.k) Recol.fijar(d, x, typeof v === 'function' ? v(x) : v); }); });
+    Recol.cambio(); if (App.pantalla === 'recolector' && Recol.docId === d.id && U.$('rcLis')) { Recol.pintarCab(d); Recol.pintarLista(true); }
+    return n;
+  },
+  aMarcar: function (d, l) { return U.filter(l || d.items, function (x) { return !x.b && !x.k && Recol.pend(x) > 0; }); },
+  aDesmarcar: function (d, l) { return U.filter(l || d.items, function (x) { return !x.k && x.r != null; }); },
   marcarTodo: function (d) {
     if (!Recol.editable(d)) return;
-    var l = Recol.faltantes(d);
-    if (!l.length) { UI.toast('No quedan pendientes', 'ok'); return; }
-    UI.confirmar('Se marcarán como recolectados ' + l.length + ' producto(s) que aún están pendientes.', function () { U.each(l, function (x) { Recol.fijar(d, x, x.q); }); Recol.cambio(); Recol.filtro = 'todo'; App.ir('recolector'); }, { titulo: 'Marcar todo', si: 'MARCAR TODO' });
+    var l = Recol.aMarcar(d);
+    if (!l.length) { UI.toast('No quedan pendientes por marcar', 'ok'); return; }
+    UI.confirmar('Se marcarán como recolectados ' + l.length + ' producto(s) que aún están pendientes, a nombre de ' + Recol.yo() + '.', function () { Recol.lote(d, l, function (x) { return x.q; }); }, { titulo: 'Marcar todo', si: 'MARCAR TODO' });
+  },
+  desmarcarTodo: function (d) {
+    if (!Recol.editable(d)) return;
+    var l = Recol.aDesmarcar(d);
+    if (!l.length) { UI.toast('No hay productos marcados sin bloquear', 'warn'); return; }
+    UI.confirmar('Se borrará lo recolectado de ' + l.length + ' producto(s). Los bloqueados no cambian.', function () { Recol.lote(d, l, null); }, { titulo: 'Desmarcar todo', si: 'DESMARCAR TODO', peligro: true });
   },
   menu: function (d) {
     var op = function (a, t, s) { return '<button type="button" class="rc-op" data-rco="' + a + '"><b>' + t + '</b><span>' + s + '</span></button>'; };
-    UI.modal({ titulo: d.tipo + ' ' + d.numero, html: op('share', 'Compartir pendientes', 'Lista de lo que falta, para WhatsApp o correo') + op('xls', 'Descargar Excel', 'Cantidad, recolectado y pendiente') + (d.estado === 'ABIERTA' ? op('todo', 'Marcar todo como recolectado', 'Para pedidos ya separados') : '') +
+    UI.modal({ titulo: d.tipo + ' ' + d.numero, html: op('share', 'Compartir pendientes', 'Lista de lo que falta, para WhatsApp o correo') + op('xls', 'Descargar Excel', 'Cantidad, recolectado y pendiente') + (d.estado === 'ABIERTA' ? op('todo', 'Marcar todo como recolectado', 'Para pedidos ya separados') + op('nada', 'Desmarcar todo', 'Vuelve a empezar; lo bloqueado no cambia') : '') +
+      op('quien', 'Quién recolectó', 'Productos y unidades por usuario') + op('frases', 'Enseñar frases', 'Órdenes y respuestas propias para la voz') +
       op('ayuda', 'Órdenes de voz', 'Qué puede decir') + op('anular', 'Anular documento', 'Lo quita de la lista en todos los equipos'),
       alAbrir: function (h) { h.onclick = function (e) {
         var b = U.cerca(e.target, 'data-rco', h); if (!b) return; var a = b.getAttribute('data-rco');
         if (a === 'share') Recol.compartir(d);
         if (a === 'xls') Recol.excel(d);
         if (a === 'todo') Recol.marcarTodo(d);
+        if (a === 'nada') Recol.desmarcarTodo(d);
+        if (a === 'quien') Recol.verQuien(d);
+        if (a === 'frases') Frases.panel();
         if (a === 'ayuda') Recol.ayuda();
         if (a === 'anular' && Recol.puede()) {
           if (Sync.modo() !== 'local' && !Sesion.puede('ELIMINAR')) { UI.toast('Su perfil no permite anular', 'error'); return; }
@@ -8032,12 +8128,270 @@ var Recol = {
         }
       }; } });
   },
+  ORDENES: [
+    ['Marcar y anotar', [['«Marca ukelele tenor» · «Selecciona ukelele tenor»', 'Marca completo el producto'], ['«Marca código 2198»', 'Por el código o sus últimos números (3 o más)'], ['«Marca el 12»', 'Por el número de la lista'], ['«Marca código 2198 y código 2238»', 'Varios a la vez, por código, número o nombre'], ['«Marca del 1 al 10»', 'Un tramo de la lista'], ['«Marca todos los códigos»', 'Todo lo pendiente; pide confirmar'], ['«Marca todos los ukeleles»', 'Todos los que se parezcan; pide confirmar']]],
+    ['Cantidades', [['«Tres de maracas» · «Maracas cantidad 3»', 'Anota la cantidad encontrada'], ['«Cantidad 5»', 'Corrige el último producto'], ['«Agrega 2 de maracas» · «Resta 1»', 'Suma o descuenta de lo anotado'], ['«Faltan 2 de maracas»', 'Anota el resto como recolectado'], ['«No hay chimes»', 'Anota cero']]],
+    ['Corregir', [['«Desmarca bongo»', 'Deja el producto en blanco'], ['«Desmarca todos los códigos»', 'Vuelve a empezar; pide confirmar'], ['«Deshacer»', 'Revierte lo último, también un grupo']]],
+    ['Ubicación y medidas', [['«Indica la ubicación de bongo» · «¿Dónde está el 2198?»', 'Ubicación según el catálogo'], ['«Medidas de bongo» · «¿Cuánto pesa el bongo?»', 'Medidas y peso del catálogo']]],
+    ['Avance', [['«Siguiente»', 'Dice el próximo pendiente y dónde está'], ['«Qué falta» · «Lee los pendientes»', 'Resumen o detalle de lo que falta'], ['«Cuántas maracas piden»', 'Pedido, recolectado y pendiente'], ['«Quién recolectó bongo»', 'Usuario y hora'], ['«Repite»', 'Vuelve a decir lo último']]],
+    ['Guardar y bloquear', [['«Guardar avance» · «Bloquea lo recolectado»', 'Bloquea los productos completos'], ['«Bloquea bongo» · «Desbloquea bongo»', 'Solo ese producto'], ['«Terminar» · «Reabrir»', 'Cierra o reabre el documento']]],
+    ['Pantalla', [['«Muestra pendientes» · «todos» · «listos»', 'Cambia la vista'], ['«Busca guitarra» · «Limpia la búsqueda»', 'Filtra la lista'], ['«Ordena por ubicación»', 'También por nombre o documento'], ['«Página siguiente» · «Muestra 50 por página»', 'Se mueve por la lista'], ['«Escanear» · «Volver a la lista»', 'Abre la cámara o sale del documento']]],
+    ['Enseñar y cotizar', [['«Aprende»', 'Enseña una frase nueva paso a paso'], ['«Aprende que listo el pedido significa terminar»', 'Lo enseña de una vez'], ['«Cotiza el envío del código 2198 a Temuco»', 'Cotiza con las medidas del catálogo'], ['«Cotiza un bulto de 40 de ancho por 30 de alto por 20 de largo y 3 kilos a Temuco»', 'Cotiza con medidas dictadas']]]
+  ],
   ayuda: function () {
-    UI.modal({ titulo: 'Órdenes de voz', html: '<div class="rc-ay">' + U.map([['«Marca ukelele tenor»', 'Marca completo el producto'], ['«Marca 2198»', 'Por el código o sus últimos números (3 o más)'], ['«Marca el 12»', 'Por el número de la lista'], ['«Tres de maracas» · «Maracas cantidad 3»', 'Anota la cantidad encontrada'], ['«Cantidad 5»', 'Corrige el último producto'], ['«Faltan 2 de maracas»', 'Anota el resto como recolectado'], ['«No hay chimes»', 'Anota cero'], ['«Desmarca bongo»', 'Deja el producto en blanco'], ['«Deshacer»', 'Revierte lo último'], ['«Siguiente» · «Qué falta»', 'Dice el próximo producto o el resumen'], ['«Muestra pendientes» · «Terminar»', 'Cambia la vista o cierra']], function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div><div class="muted" style="margin-top:8px">Con MANOS LIBRES el micrófono queda escuchando y confirma cada orden en voz alta. El dictado necesita internet y funciona en Chrome.</div>' });
+    UI.modal({ titulo: 'Órdenes de voz', html: U.map(Recol.ORDENES, function (g) { return '<h4 class="rc-ayt">' + g[0] + '</h4><div class="rc-ay">' + U.map(g[1], function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div>'; }).join('') + '<div class="muted" style="margin-top:8px">Con MANOS LIBRES el micrófono queda escuchando y confirma cada orden en voz alta. El dictado necesita internet y funciona en Chrome.</div>',
+      botones: [{ txt: 'CERRAR', cls: 'btn-sec' }, { txt: 'ENSEÑAR FRASES', cls: 'btn-ok', fn: function () { Frases.panel(); return false; } }] });
   },
 
+  VM: 'marca|marcar|marcame|marcale|marque|marques|marco|selecciona|seleccionar|seleccioname|seleccione|completa|completar|chequea|chequear|checkea|tickea|tiquea|ticar|confirma|recolecta|recolectar|recolecte|recolectado|listo|lista|listos|listas',
+  VC: 'anota|anotar|anote|registra|registrar|encontre|encontramos|hay|van|tengo|ya tengo|saque|llevo|llevamos|pon|poner|ponle|coloca|deja|dejar|son|junte|tome',
+  VD: 'desmarca|desmarcar|desmarque|deselecciona|deseleccionar|des selecciona|des seleccionar|des marcar|des marca|quita|quitar|borra|borrar|limpia|limpiar|saca',
+  limpiaOrden: function (txt) {
+    var s = Recol.numerar(Recol.tokens(String(txt == null ? '' : txt).replace(/[,;](?!\d)/g, ' y '))).join(' ').replace(/(^| )(y )+$/, '').replace(/( y)+$/, '');
+    return s.replace(/^((por favor|porfa|oye|ya|bueno|ok|asistente|satelite|ahora|a ver|entonces|necesito que|quiero que|necesito|quiero|puedes|podrias|me puedes|me podrias) )+/, '').replace(/( por favor| porfa| gracias)+$/, '');
+  },
+  interpretar: function (txt, d, solo) {
+    var s = Recol.limpiaOrden(txt), m, l = d ? Recol.visibles(d) : [], u = d && Recol.ult ? Recol.item(d, Recol.ult) : null;
+    if (!s) return { a: '' };
+    var con = function (a, resto, n) {
+      resto = U.trim(resto || '').replace(/^(?:el|la|los|las|de|del|a|al) (?=.)/, '');
+      var w = resto ? resto.split(' ') : []; Recol._p = 0;
+      return { a: a, n: n, items: Recol.utiles(w).length ? Recol.buscar(w, l) : (u ? [u] : []), resto: resto };
+    };
+    if (!solo) {
+      if (/^(si|si confirmo|confirmo|confirmar|confirmado|dale|acepto|acepta|correcto|hazlo|asi es|afirmativo)$/.test(s)) return { a: 'si' };
+      if (/^(cancela|cancelar|ninguno|ninguna|no|negativo|olvidalo|dejalo)$/.test(s)) return { a: 'cancelar' };
+      if (/^(deshacer|deshaz|deshazlo|revertir|revierte|anula lo ultimo|corrige lo ultimo|me equivoque|vuelve atras|borra lo ultimo)\b/.test(s)) return { a: 'deshacer' };
+      if (/^(repite|repetir|que dijiste|como|otra vez)$/.test(s)) return { a: 'repetir' };
+      if (/^(ayuda|que puedo decir|que te puedo pedir|que sabes hacer|ordenes de voz|comandos|comandos de voz|instrucciones)$/.test(s)) return { a: 'ayuda' };
+      if (/^(para|parar|detener|detente|deten|apaga|silencio|callate)( de escuchar| el microfono| microfono)?$/.test(s)) return { a: 'callar' };
+      if ((m = s.match(/^(?:ir a (?:la )?|ve a (?:la )?|muestra (?:la )?|abre (?:la )?)?pagina (\d+)$/))) return { a: 'pagina', n: +m[1] };
+      if (/^(pagina siguiente|siguiente pagina|proxima pagina|(pasa|avanza|cambia)( de| a la)? pagina)$/.test(s)) return { a: 'pagina', d: 1 };
+      if (/^(pagina anterior|anterior pagina|(retrocede|vuelve)( de| a la| una)? pagina( anterior)?)$/.test(s)) return { a: 'pagina', d: -1 };
+      if ((m = s.match(/^(?:muestra|mostrar|ver|pon) (\d+|todos)(?: productos| registros| items)? por pagina$/))) return { a: 'tam', n: m[1] === 'todos' ? 0 : +m[1] };
+      if ((m = s.match(/^ordena(?:r|lo|los)?(?: la lista)?(?: por| segun)?(?: el| la| orden)* (ubicacion|pasillo|estante|nombre|descripcion|alfabeto|alfabetico|abecedario|documento|cotizacion|original|numero|lista)\b/))) return { a: 'ordenar', f: /ubic|pasi|esta/.test(m[1]) ? 'ubi' : (/nomb|desc|alfa|abec/.test(m[1]) ? 'az' : 'doc') };
+      if (/^(limpia|limpiar|borra|borrar|quita|quitar)( la| el)? (busqueda|filtro|filtros)$/.test(s)) return { a: 'buscar', resto: '' };
+      if (/^(vuelve|volver|regresa|regresar|sal|salir)( a la lista| a los documentos| del documento| al inicio del recolector)?$/.test(s) || /^cambia(r)? de (documento|cotizacion)$/.test(s)) return { a: 'volver' };
+      if (/^(escanea|escanear|escaner|abre la camara|abrir la camara|lee(r)? (el )?codigo( de barras)?|usa la camara)$/.test(s)) return { a: 'escanear' };
+      if (/^(reabre|reabrir|vuelve a abrir)( el| la)?( documento| cotizacion| recoleccion)?$/.test(s)) return { a: 'reabrir' };
+      if (/^(comparte|compartir|envia|enviar|manda|mandar)( la lista de| los| lo que)? (pendientes|faltantes|falta)$/.test(s)) return { a: 'compartir' };
+      if ((m = s.match(/^(?:muestra|muestrame|mostrar|ver|filtra|lista|deja)(?: solo| solamente)?(?: los| las)? (pendientes|faltantes|todos|todo|listos|recolectados|completos|marcados)$/))) return { a: 'filtro', f: /^(pend|falt)/.test(m[1]) ? 'pend' : (/^todo/.test(m[1]) ? 'todo' : 'ok') };
+      if (/^(lee|leeme|leer|dime|lista|listame|enumera|nombra|cuales son)( los| las| lo)?( productos| codigos| items)?( pendientes| faltantes| que falta| que faltan| que quedan)$/.test(s)) return { a: 'leer' };
+      if (/^quien(es)? (recolecto|juntaron|recolectaron|ha recolectado|han recolectado|esta recolectando|estan recolectando|participo|participaron|trabajo aqui)( esto| aqui| el documento| la cotizacion| este documento| todo)?$/.test(s)) return { a: 'quien' };
+      if ((m = s.match(/^quien(?:es)? (?:recolecto|junto|marco|tomo|saco|registro|hizo|anoto|encontro) (.+)$/))) return con('autor', m[1]);
+      if (/^(termina|terminar|finaliza|finalizar|cierra|cerrar|concluye|concluir)( y guarda(r)?)?( el| la)?( recoleccion| documento| cotizacion| pedido)?$/.test(s)) return { a: 'terminar' };
+      if (/^(guarda|guardar|guardalo|graba|grabar|salva|salvar)( y bloquea(r)?)?( el| los| la| lo)?( avance| recolectado| registro| registros| cambios| todo| recoleccion| documento)?$/.test(s) || /^(bloquea|bloquear|asegura|asegurar)( el| los| la| lo| todos| todo)*( avance| recolectado| recolectados| listo| listos| completos| marcados| marcado| registros| codigos| productos| items)?$/.test(s)) return { a: 'bloquear' };
+      if (/^(desbloquea|desbloquear|libera|liberar)( el| los| la| lo| todos| todo)*( avance| recolectado| recolectados| listos| registros| codigos| productos| items)?$/.test(s) && /todo|avance|recolectad|registros|codigos|productos|items/.test(s)) return { a: 'desbloquearTodo' };
+    }
+    if ((m = s.match(/^(?:bloquea|bloquear|asegura|asegurar) (.+)$/))) { if (!solo) { m.x = Recol.multi(s, d); if (m.x) return m.x; } return con('candado', m[1]); }
+    if ((m = s.match(/^(?:desbloquea|desbloquear|libera|liberar)(?: (.+))?$/))) { if (!solo) { m.x = Recol.multi(s, d); if (m.x) return m.x; } return con('liberar', m[1]); }
+    var PED = '(?:(?:indica|indicar|indicame|dime|dame|di|muestra|muestrame|mostrar|senala|senalar|senalame|consulta|consultar|cual es|cuales son|busca|buscar|buscame|ver|revisa|quiero saber|necesito saber|me das|entrega|entregame) )*';
+    if ((m = s.match(new RegExp('^' + PED + '(?:la |las |el |los )?(?:ubicacion|ubicaciones|posicion|pasillo|estante|rack|lugar)(?: (?:de|del|para|donde esta))?(?: (.+))?$'))) ||
+        (m = s.match(new RegExp('^' + PED + '(?:a |en |por )?(?:donde|en que (?:pasillo|estante|lugar|parte|rack|ubicacion|bodega|zona))(?: (?:esta|estan|queda|quedan|se encuentra|se encuentran|encuentro|busco|hay|tenemos|guardamos|se guarda|se guardan|va|van|ubico|saco))?(?: ubicado| ubicada| guardado| guardada)?(?: (.+))?$'))) ||
+        (m = s.match(/^(?:ubica|ubicame|ubicar|localiza|localizar|localizame|encuentra|encuentrame) (.+)$/))) return con('ubicar', m[1]);
+    if ((m = s.match(new RegExp('^' + PED + '(?:la |las |el |los )?(?:medidas?|dimension|dimensiones|tamano|peso|cubicaje)(?: y (?:el )?(?:peso|medidas?|dimensiones))?(?: (?:de|del|para))?(?: (.+))?$'))) ||
+        (m = s.match(new RegExp('^' + PED + '(?:cuanto|que) (?:mide|miden|pesa|pesan)(?: (.+))?$')))) return con('medir', m[1]);
+    if (!solo && (m = s.match(/^(?:cuant[oa]s?|que cantidad)(?: (?:de|del))?(?: (.+?))?(?: (?:se )?(?:piden|pide|necesito|necesitamos|son|hay que (?:sacar|juntar|llevar|buscar)|faltan|falta|van|llevo|llevamos|hay|quedan|queda))(?: (?:de |del |por )?(.+))?$/)) && U.trim((m[1] || '') + ' ' + (m[2] || '')).replace(/^(por|juntar|recolectar|marcar|productos?|unidades?|codigos?|items?| )+$/, '')) { m.x = con('ver', (m[1] || '') + ' ' + (m[2] || '')); if (m.x.items.length) { m.x.a = 'estado'; return m.x; } }
+    if (!solo && /^(que falta|cuant[oa]s? (me )?faltan?|que queda|que quedan|cuant[oa]s? quedan?|resumen|como vamos|como voy|avance|cual es el avance|estado|en que vamos)\b/.test(s)) return { a: 'resumen' };
+    if (!solo && /^(siguiente|proximo|proxima|que sigue|cual sigue|sigue|continua|el que sigue)( producto| codigo| item)?$/.test(s)) return { a: 'siguiente' };
+
+    var TODO = '(?: la| las)?(?: marcas?)?(?: de| del| a| con| como (?:listos?|recolectados?))?(?: todo| todos| todas)(?: (?:el|la|los|las|lo|que|codigos?|productos?|items?|articulos?|lineas?|casillas?|registros?|pendientes?|lista|documento|cotizacion|pedido|falta|faltan|recolectados?|marcados?|listos?|seleccionados?))*';
+    if (!solo) {
+      if (new RegExp('^(?:' + Recol.VD + ')' + TODO + '$').test(s) || /^(quita|borra|limpia|quitar|borrar|limpiar) (las|la) (marcas?|seleccion|lista)$/.test(s) || /^(empezar|empieza|comenzar|partir) de (nuevo|cero)$/.test(s)) return { a: 'nada' };
+      if (new RegExp('^(?:' + Recol.VM + ')' + TODO + '$').test(s) || /^(esta todo|todo listo|tengo todo|ya esta todo|encontre todo|todo recolectado|todo completo)$/.test(s)) return { a: 'todo' };
+      if ((m = s.match(new RegExp('^(?:(' + Recol.VD + ')|(?:' + Recol.VM + '))(?: los| las)?(?: productos?| items?| lineas?| numeros?)? ?(?:del?|desde)(?: el| la)? (\\d{1,3}) (?:al?|hasta)(?: el| la)? (\\d{1,3})$')))) {
+        var a0 = Math.min(+m[2], +m[3]), b0 = Math.max(+m[2], +m[3]);
+        return { a: 'grupo', que: m[1] ? 'quitar' : 'marcar', items: U.filter(l, function (x) { return x.o >= a0 && x.o <= b0; }), resto: 'del ' + a0 + ' al ' + b0, directo: true };
+      }
+      if ((m = s.match(new RegExp('^(?:(' + Recol.VD + ')|(?:' + Recol.VM + ')) (?:a )?(?:todos|todas)(?: los| las)? (.+)$')))) { m.x = con('grupo', m[2]); m.x.que = m[1] ? 'quitar' : 'marcar'; return m.x; }
+      if ((m = s.match(/^(?:busca|buscar|filtra|filtrar|buscame)(?: por| los| las| el| la)* (.+)$/))) return { a: 'buscar', resto: m[1] };
+    }
+    if ((m = s.match(/^(?:suma|sumar|sumale|agrega|agregar|agregale|anade|anadir|aumenta|otro|otra|otros|otras)(?: (\d{1,3}))?(?: mas)?(?: unidades| unidad| piezas| pieza)?(?:(?: de | del | a | al | en | )(.+))?$/))) { if (!/^(suma|suma|agrega|anad|aument|otr)/.test(s)) return { a: '' }; return con('suma', m[2], m[1] ? +m[1] : 1); }
+    if ((m = s.match(/^(?:resta|restar|restale|descuenta|descontar|quita|quitale|saca)(?: (\d{1,3}))(?: unidades| unidad| piezas| pieza)?(?: (?:de|del|a|al) (.+))?$/)) && (m[2] || /^(resta|descuent|descont|quitale)/.test(s))) return con('resta', m[2], +m[1]);
+
+    if (!solo && /^\S+ (?:y |e |el |la |los |las |codigos? |productos? |items? |lineas? |numeros? |\d+ )*\d+$/.test(s) && / (?:y|e|el|codigo|item|linea|producto|numero) (?:(?:el|la|codigo|item|linea|producto|numero) )*\d+$/.test(s) && (s.match(/\d+/g) || []).length > 1) { m = Recol.multi(s, d); if (m) return m; }
+    var r = Recol.generica(s, con), p = Recol._p;
+    if (!solo && !(r.items.length === 1 && p >= 0.9)) { m = Recol.multi(s, d); if (m) return m; }
+    Recol._p = p;
+    return r;
+  },
+  generica: function (s, con) {
+    var acc = 'marcar', n = null, resto = s, verbo = true, m;
+    if ((m = s.match(new RegExp('^(?:' + Recol.VD + ')(?: |$)(.*)$')))) { acc = 'quitar'; resto = m[1].replace(/^(la )?(marca|seleccion) (a |de |del )?/, ''); }
+    else if ((m = s.match(/^(?:no hay|no queda|no quedan|no encontre|no encuentro|no esta|no estan|agotado|agotada|sin stock|sin)(?: |$)(.*)$/))) { acc = 'cant'; n = 0; resto = m[1]; }
+    else if ((m = s.match(/^(?:me )?(?:falta|faltan|faltaron|faltaria|faltarian) (\d+)(?: unidades| unidad| piezas| pieza)?(?: (.+))?$/))) { acc = 'falta'; n = +m[1]; resto = m[2] || ''; }
+    else {
+      m = s.match(new RegExp('^(?:' + Recol.VM + '|' + Recol.VC + ')(?: |$)(.*)$'));
+      var cuenta = new RegExp('^(?:' + Recol.VC + ')\\b').test(s);
+      verbo = !!m; if (m) resto = m[1].replace(/^(?:como )?(?:listo|lista|recolectado|recolectada|completo|completa)(?: |$)/, '');
+      if ((m = resto.match(/^(.*?) ?\b(?:cantidad|con|son|hay|van|en) (\d+)(?: unidades| unidad| piezas| pieza)?$/))) { acc = 'cant'; n = +m[2]; resto = m[1]; verbo = true; }
+      else if ((m = resto.match(/^(cantidad )?(\d{1,3})( unidades| unidad| piezas| pieza)?(?: (de |del |en )?(.+))?$/)) && (m[1] || m[3] || m[5] || cuenta) && !(m[5] && !m[3] && !m[4] && /^\d/.test(m[5]))) { acc = 'cant'; n = +m[2]; resto = m[5] || ''; verbo = verbo || !!(m[1] || m[3] || m[4]); }
+    }
+    var r = con(verbo ? acc : 'ver', resto, n), i2;
+    if (!r.items.length && verbo && acc === 'marcar' && (m = r.resto.match(/^(.*\D.*) (\d{1,3})$/))) { i2 = con('cant', m[1], +m[2]); if (i2.items.length) return i2; }
+    return r;
+  },
+  multi: function (s, d) {
+    var m = s.match(new RegExp('^(' + Recol.VD + '|' + Recol.VM + '|' + Recol.VC + '|bloquea|bloquear|desbloquea|desbloquear|libera|liberar) (.+)$')), v = m ? m[1] : '', rest = m ? m[2] : s;
+    var g = U.filter(rest.split(/ (?:y|e|ademas|tambien|luego|despues)(?: (?:tambien|ademas|luego|despues))* | (?=(?:codigo|producto|item|linea) \S)| (?=el \d)/), function (x) { return Recol.utiles(x.split(' ')).length; });
+    if (g.length === 1) {
+      var t = Recol.utiles(g[0].split(' '));
+      if (v && t.length > 1 && !U.find(t, function (x) { return /\D/.test(x); }) && !Recol.buscar(g[0].split(' '), Recol.visibles(d)).length) g = U.map(t, function (x, i) { return (i ? '' : (/\bcodigos?\b/.test(rest) ? 'codigo ' : (/\b(items?|lineas?|numeros?)\b/.test(rest) ? 'item ' : ''))) + x; });
+    }
+    if (g.length < 2) return null;
+    var pre = /\bcodigos?\b/.test(g[0]) ? 'codigo ' : (/\b(items?|lineas?|numeros?)\b/.test(g[0]) ? 'item ' : ''), vis = {}, n = 0, ver = false;
+    var l = U.map(g, function (x) {
+      x = x.replace(/\bcodigos\b/, 'codigo').replace(/\b(items|lineas|numeros)\b/, 'item');
+      if (pre && /^(?:el |la )?\d[\d ]*$/.test(x)) x = pre + x;
+      var propio = new RegExp('^(?:' + Recol.VD + '|' + Recol.VM + '|' + Recol.VC + ') ').test(x), r = Recol.interpretar(propio || !v ? x : v + ' ' + x, d, true);
+      if (r.a === 'ver') ver = true;
+      if (!r.items) r.items = [];
+      if (r.items.length) n++;
+      U.each(r.items.length === 1 ? r.items : [], function (y) { vis[y.id] = 1; });
+      return r;
+    });
+    return ver || n < 1 || (n < 2 && l.length === 2 && !v) || (n === l.length && Object.keys(vis).length < 2 && !U.find(l, function (r) { return r.items.length > 1; })) ? null : { a: 'multi', l: l };
+  },
+  pl: function (n, uno, varios) { return n + ' ' + (n === 1 ? uno : varios); },
+  corto: function (x) { return x.d.toLowerCase().split(/\s+/).slice(0, 5).join(' '); },
+  ubicTxt: function (cod) {
+    var p = cod ? Catalogo.porCodigo(cod) : null, pr = p ? U.trim(p.ubicacion) : '', o = U.filter(U.map(cod ? Ubicaciones.distintas(cod) : [], function (u) { return u.ubicacion; }), function (u) { return U.norm(u) !== U.norm(pr); });
+    return (pr ? [pr] : []).concat(o.slice(0, pr ? 2 : 3)).join(', también en ');
+  },
+  responderUbic: function (nombre, cod) { var u = Recol.ubicTxt(cod); return u ? { ok: true, t: nombre + ' está en ' + u + '.' } : { ok: false, t: nombre + (cod ? ' no tiene ubicación registrada en el catálogo.' : ' viene sin código en la cotización: no puedo ubicarlo.') }; },
+  responderMed: function (nombre, cod) { var f = cod ? Productos.ficha(cod) : null, m = f && Medidas.texto(f.med); return m ? { ok: true, t: nombre + ': ' + m.replace(/×/g, ' por ').replace(' · ', ', ') + (Medidas.estimado(f.med) ? ' (estimado)' : '') + '.' } : { ok: false, t: nombre + ' no tiene medidas registradas.' }; },
+  enCatalogo: function (z) {
+    var ps = Asistente.buscarProd(z.resto, Asistente.claves(z.resto.replace(/(\d) (?=\d)/g, '$1')));
+    if (!ps.length) return null;
+    if (ps.length > 1) return { ok: false, t: 'No está en este documento. En el catálogo hay ' + (ps.length >= 40 ? 'muchos' : ps.length) + ' parecidos: ' + U.map(ps.slice(0, 3), function (p) { return Recol.corto({ d: p.descripcion || p.codigo }) + (z.a === 'ubicar' ? ' en ' + (Recol.ubicTxt(p.codigo) || 'sin ubicación') : ''); }).join('; ') + '.' };
+    var p = ps[0], n = Recol.corto({ d: p.descripcion || p.codigo }), r = z.a === 'ubicar' ? Recol.responderUbic(n, p.codigo) : Recol.responderMed(n, p.codigo);
+    r.t += ' No está en este documento.'; return r;
+  },
+  aplicar: function (d, x, a, n) {
+    var p0 = Recol.pend(x), sel = function () { Recol.ult = x.id; Recol.repintar(d, x); };
+    if (a === 'ubicar') { sel(); return Recol.responderUbic(Recol.corto(x), x.c); }
+    if (a === 'medir') { sel(); return Recol.responderMed(Recol.corto(x), x.c); }
+    if (a === 'autor') { sel(); return { ok: true, t: x.r == null ? Recol.corto(x) + ' aún no se recolecta.' : Recol.corto(x) + ': ' + Recol.num(x.r) + ' de ' + Recol.num(x.q) + ', registró ' + (Recol.quien(x.u) || 'sin identificar') + ' el ' + Recol.fh(x.a) + '.' }; }
+    if (a === 'estado') { sel(); return { ok: true, t: 'De ' + Recol.corto(x) + ' se piden ' + Recol.num(x.b ? 0 : x.q) + ', hay ' + Recol.num(x.r || 0) + ' y ' + (p0 > 0 ? 'faltan ' + Recol.num(p0) : 'no falta nada') + '.' }; }
+    if (a === 'ver') { var ub = Recol.ubic(x); sel(); return { ok: true, t: 'Número ' + x.o + ', ' + Recol.corto(x) + (ub ? ', en ' + ub : '') + '. ' + (Recol.listo(x) ? 'Ya está completo.' : 'Pendiente ' + Recol.num(p0) + '.') }; }
+    if (d.estado !== 'ABIERTA') return { ok: false, t: 'El documento está cerrado. Diga «reabrir» para seguir.' };
+    if (!Recol.permiso()) return { ok: false, t: 'Su perfil solo permite ver.' };
+    if (a === 'candado' || a === 'liberar') {
+      if (a === 'candado' && x.r == null) { sel(); return { ok: false, t: Recol.corto(x) + ' aún no tiene cantidad: no hay nada que bloquear.' }; }
+      if (!!x.k !== (a === 'candado')) { Recol.candado(d, x, a === 'candado'); Recol.cambio(); }
+      sel(); return { ok: true, t: (a === 'candado' ? 'Bloqueado: ' : 'Desbloqueado: ') + Recol.corto(x) + '.' };
+    }
+    if (x.k) { sel(); return { ok: false, t: Recol.corto(x) + ' está bloqueado en ' + Recol.num(x.r || 0) + '. Diga «desbloquea» para editarlo.' }; }
+    if (x.b && a !== 'quitar') return { ok: false, t: Recol.corto(x) + ' ya no está en el documento.' };
+    if (a === 'suma') { n = U.red((x.r || 0) + n, 3); a = 'cant'; }
+    else if (a === 'resta') { n = U.red((x.r || 0) - n, 3); if (n < 0) { sel(); return { ok: false, t: 'De ' + Recol.corto(x) + ' solo hay ' + Recol.num(x.r || 0) + ' anotados.' }; } a = 'cant'; }
+    var v = a === 'quitar' ? null : (a === 'cant' ? n : (a === 'falta' ? U.red(x.q - n, 3) : x.q));
+    if (v != null && (v < 0 || v > x.q)) { sel(); return { ok: false, t: 'De ' + Recol.corto(x) + ' se piden ' + Recol.num(x.q) + '. No anoté ' + Recol.num(n) + '.' }; }
+    if (v !== x.r) { Recol.fijar(d, x, v); Recol.cambio(); } else Recol.ult = x.id;
+    Recol.repintar(d, x);
+    var p = Recol.pend(x);
+    return { ok: true, t: a === 'quitar' ? 'Desmarcado: ' + Recol.corto(x) + '.' : (p > 0 ? 'Anotado ' : 'Listo ') + Recol.corto(x) + ', ' + Recol.num(x.r) + ' de ' + Recol.num(x.q) + (p > 0 ? ', faltan ' + Recol.num(p) : '') + '.' + (Recol.stats(d).p ? '' : ' ¡Recolección completa!') };
+  },
+  pedir: function (d, t, fn) { Recol.conf = { doc: d.id, fn: fn, t: Date.now() }; return { ok: true, conf: true, t: t + ' Diga sí o no.' }; },
+  responderConf: function (si) { var c = Recol.conf; Recol.conf = null; Recol.ocultarCand(); return si && c ? c.fn() : { ok: true, t: 'Cancelado, no cambié nada.' }; },
+  cerrar: function (d) {
+    Recol.pararVoz(); Recol.bloquearAvance(d, true); Recol.filtro = Recol.stats(d).p ? 'pend' : 'todo'; Recol.cambiarEstado(d, 'TERMINADA');
+    if (App.pantalla === 'recolector') App.ir('recolector');
+    Recol.guardarYa(function (t) { UI.toast(t, 'ok', 3500); });
+  },
+  ORD: { primero: 1, primera: 1, segundo: 2, segunda: 2, tercero: 3, tercera: 3, cuarto: 4, cuarta: 4, quinto: 5, quinta: 5, sexto: 6, sexta: 6 },
+  elegido: function (txt, d, c) {
+    var w = Recol.numerar(Recol.tokens(txt)), l = Recol.utiles(w), its = U.filter(U.map(c.ids, function (id) { return Recol.item(d, id); }), function (x) { return !!x; });
+    if (l.length === 1) { var k = Recol.ORD[l[0]] || (/^\d$/.test(l[0]) ? +l[0] : 0); if (its[k - 1]) return its[k - 1]; }
+    var i = Recol.interpretar(txt, d, true); if (i.a !== 'ver') return null;
+    var e = Recol.buscar(w, its); return e.length === 1 ? e[0] : null;
+  },
+  editarVoz: function (d) { return d.estado !== 'ABIERTA' ? 'El documento está cerrado. Diga «reabrir» para seguir.' : (Recol.permiso() ? '' : 'Su perfil solo permite ver.'); },
+  orden1: function (txts, d) {
+    if (!U.esArray(txts)) txts = [txts];
+    var r = null, i, c = Recol.cand && Recol.cand.doc === d.id ? Recol.cand : null, cf = Recol.conf && Recol.conf.doc === d.id && Date.now() - Recol.conf.t < 90000, en = App.pantalla === 'recolector' && !!U.$('rcLis'), no;
+    if (cf) for (i = 0; i < txts.length; i++) { var y = Recol.interpretar(txts[i], d).a; if (y === 'si' || y === 'cancelar') return Recol.responderConf(y === 'si'); }
+    Recol.cand = null; Recol.conf = null; Recol.ocultarCand();
+    if (c) for (i = 0; i < txts.length; i++) { var x = Recol.elegido(txts[i], d, c); if (x) return Recol.aplicar(d, x, c.a, c.n); }
+    for (i = 0; i < txts.length; i++) {
+      var z = Recol.interpretar(txts[i], d); if (!z.a) continue;
+      if (z.a === 'grupo' ? z.items.length : (!z.items || z.items.length === 1)) { r = z; break; }
+      if (!r || (!r.items.length && z.items.length)) r = z;
+    }
+    if (!r) { Frases.noEntendi(txts[0]); return { ok: false, t: 'No entendí.' }; }
+    var lista = function () { if (en) { Recol.pintarCab(d); Recol.pintarLista(); } };
+    switch (r.a) {
+      case 'si': return { ok: false, t: 'No hay nada por confirmar.' };
+      case 'cancelar': return { ok: true, t: 'Cancelado.' };
+      case 'deshacer': return { ok: true, t: Recol.deshacer() };
+      case 'repetir': return { ok: true, t: Recol.dicho || 'Aún no he dicho nada.' };
+      case 'callar': Recol.pararVoz(); return { ok: true, t: 'Micrófono apagado.' };
+      case 'ayuda': Recol.pararVoz(); Recol.ayuda(); return { ok: true, t: 'Estas son las órdenes.' };
+      case 'volver': Recol.pararVoz(); Recol.docId = ''; App.ir('recolector'); return { ok: true, t: 'Lista de documentos.' };
+      case 'escanear': Recol.pararVoz(); Recol.docId = d.id; if (App.pantalla !== 'recolector') App.ir('recolector'); Recol.escanear(); return { ok: true, t: 'Abriendo la cámara.' };
+      case 'compartir': Recol.compartir(d); return { ok: true, t: 'Esta es la lista de pendientes.' };
+      case 'pagina': {
+        if (!en) return { ok: false, t: 'Abra el documento para cambiar de página.' };
+        var cp = Pag.cortar('recol', Recol.enVista(d, true)), np = r.n ? r.n - 1 : cp.p + r.d;
+        if (np < 0 || np >= cp.np) return { ok: false, t: cp.np === 1 ? 'Solo hay una página.' : 'Hay ' + cp.np + ' páginas.' };
+        Pag.pag.recol = np; Recol.pintarLista(true); Recol.alInicio(); return { ok: true, t: 'Página ' + (np + 1) + ' de ' + cp.np + '.' };
+      }
+      case 'tam': {
+        if (Pag.OPC.indexOf(r.n) < 0) return { ok: false, t: 'Puedo mostrar 10, 20, 50, 100 o todos por página.' };
+        if (!DB.cfg.porPagina) DB.cfg.porPagina = {}; DB.cfg.porPagina.recol = r.n; DB.guardarCfg(); Pag.reiniciar('recol'); if (en) Recol.pintarLista(true);
+        return { ok: true, t: r.n ? r.n + ' productos por página.' : 'Todos en una página.' };
+      }
+      case 'ordenar': Recol.orden = r.f; if (en) { U.$('rcOrd').value = r.f; Recol.pintarLista(); } return { ok: true, t: 'Ordenado por ' + { ubi: 'ubicación', az: 'nombre', doc: 'documento' }[r.f] + '.' };
+      case 'buscar': Recol.q = r.resto; if (en) { U.$('rcQ').value = r.resto; Recol.pintarLista(); } i = r.resto ? Recol.filas(d).length : 0; return { ok: !r.resto || i > 0, t: r.resto ? (i ? i + ' producto(s) con ' + r.resto + '.' : 'Ningún producto con ' + r.resto + '.') : 'Búsqueda borrada.' };
+      case 'filtro': Recol.filtro = r.f; Recol.q = ''; if (en) U.$('rcQ').value = ''; lista(); return { ok: true, t: { pend: 'Pendientes', todo: 'Todos', ok: 'Listos' }[r.f] + '.' };
+      case 'quien': { var pe = Recol.personas(d); return { ok: true, t: pe.length ? U.map(pe.slice(0, 5), function (o) { return Recol.quien(o.u) + ', ' + Recol.pl(o.n, 'producto', 'productos'); }).join('; ') + '.' : 'Aún no hay productos recolectados.' }; }
+      case 'leer': { var fa = Recol.faltantes(d); return { ok: true, t: fa.length ? 'Faltan ' + fa.length + ': ' + U.map(fa.slice(0, 6), function (q) { return Recol.num(Recol.pend(q)) + ' de ' + Recol.corto(q); }).join('; ') + (fa.length > 6 ? '; y ' + (fa.length - 6) + ' más.' : '.') : 'No falta nada.' }; }
+      case 'resumen': { var st = Recol.stats(d); return { ok: true, t: st.p ? 'Van ' + st.ok + ' de ' + st.n + ' productos. Pendiente: ' + Recol.pl(st.n - st.ok, 'producto, ', 'productos, ') + Recol.num(st.p) + (st.p === 1 ? ' unidad.' : ' unidades.') : 'No falta nada. Recolección completa.' }; }
+      case 'siguiente': {
+        var f = Recol.filtro, q = Recol.q; Recol.filtro = 'todo'; Recol.q = ''; var ls = Recol.filas(d); Recol.filtro = f; Recol.q = q;
+        var pos = U.findIdx(ls, function (w) { return w.id === Recol.ult; });
+        for (i = 1; i <= ls.length; i++) { var sg = ls[(pos + i) % ls.length]; if (!sg.b && !Recol.listo(sg)) return Recol.aplicar(d, sg, 'ver'); }
+        return { ok: true, t: 'No quedan pendientes.' };
+      }
+      case 'reabrir':
+        if (d.estado === 'ABIERTA') return { ok: true, t: 'El documento ya está abierto.' };
+        if (!Recol.permiso()) return { ok: false, t: 'Su perfil solo permite ver.' };
+        Recol.cambiarEstado(d, 'ABIERTA'); if (App.pantalla === 'recolector') App.ir('recolector'); return { ok: true, t: 'Documento reabierto. Lo ya recolectado sigue bloqueado.' };
+    }
+    if (/^(terminar|bloquear|desbloquearTodo|todo|nada|grupo|multi)$/.test(r.a) && (no = Recol.editarVoz(d))) return { ok: false, t: no };
+    if (r.a === 'terminar') { var s0 = Recol.stats(d); return Recol.pedir(d, s0.p ? (s0.p === 1 ? 'Falta 1 unidad' : 'Faltan ' + Recol.num(s0.p) + ' unidades') + '. ¿Cierro con pendientes?' : '¿Termino la recolección?', function () { Recol.cerrar(d); return { ok: true, t: 'Documento cerrado.' }; }); }
+    if (r.a === 'bloquear') { var nb = Recol.bloquearAvance(d, false); Recol.guardarYa(function () { App.estadoSync(); }); lista(); return { ok: true, t: nb ? 'Guardado. ' + Recol.pl(nb, 'producto completo bloqueado.', 'productos completos bloqueados.') : 'Guardado. No hay productos completos nuevos por bloquear.' }; }
+    if (r.a === 'desbloquearTodo') { var bl = U.filter(d.items, function (w) { return w.k; }); return bl.length ? Recol.pedir(d, '¿Desbloqueo ' + Recol.pl(bl.length, 'producto?', 'productos?'), function () { U.each(bl, function (w) { Recol.candado(d, w, false); }); Recol.cambio(); lista(); return { ok: true, t: Recol.pl(bl.length, 'producto desbloqueado.', 'productos desbloqueados.') }; }) : { ok: true, t: 'No hay productos bloqueados.' }; }
+    if (r.a === 'todo' || r.a === 'nada' || r.a === 'grupo') {
+      if (r.a === 'grupo' && !r.items.length) { Frases.noEntendi(txts[0]); return { ok: false, t: 'No encontré «' + r.resto + '» en este documento.' }; }
+      var quita = r.a === 'nada' || r.que === 'quitar', base = r.a === 'grupo' ? r.items : null, gl = quita ? Recol.aDesmarcar(d, base) : Recol.aMarcar(d, base);
+      if (!gl.length) return { ok: true, t: quita ? 'No hay productos marcados sin bloquear.' : 'Ya están todos completos.' };
+      var hacer = function () { var k = Recol.lote(d, gl, quita ? null : function (w) { return w.q; }); return { ok: true, t: Recol.pl(k, 'producto ', 'productos ') + (quita ? 'desmarcado' : 'marcado') + (k === 1 ? '.' : 's.') + ' Diga «deshacer» si fue un error.' + (Recol.stats(d).p ? '' : ' ¡Recolección completa!') }; };
+      return r.directo ? hacer() : Recol.pedir(d, '¿' + (quita ? 'Desmarco ' : 'Marco como recolectado' + (gl.length === 1 ? ' ' : 's ')) + Recol.pl(gl.length, 'producto?', 'productos?'), hacer);
+    }
+    if (r.a === 'multi') {
+      var bien = [], mal = [], amb = null, otros = [], soltar = '';
+      Recol.enGrupo(d, function () {
+        U.each(r.l, function (z1) {
+          if (!z1.items.length) { mal.push('No encontré «' + z1.resto + '».'); return; }
+          if (z1.items.length > 1) { if (amb) otros.push(z1.resto); else amb = z1; return; }
+          var o = Recol.aplicar(d, z1.items[0], z1.a, z1.n);
+          if (o.ok) bien.push(Recol.corto(z1.items[0]) + (z1.a === 'marcar' || z1.a === 'quitar' || z1.a === 'candado' || z1.a === 'liberar' ? '' : ' ' + Recol.num(z1.items[0].r || 0))); else mal.push(o.t);
+          soltar = z1.a;
+        });
+      });
+      if (/No encontré/.test(mal.join())) Frases.noEntendi(txts[0]);
+      var tt = (bien.length ? ({ quitar: 'Desmarcados ', candado: 'Bloqueados ', liberar: 'Desbloqueados ' }[soltar] || 'Anotados ') + bien.length + ': ' + bien.join('; ') + '.' : '') + (bien.length && mal.length ? ' ' : '') + mal.join(' ') + (otros.length ? ' Queda por definir ' + otros.join(' y ') + '.' : '');
+      if (amb) { Recol.cand = { doc: d.id, a: amb.a, n: amb.n, ids: U.map(amb.items.slice(0, 6), function (w) { return w.id; }) }; return { ok: false, cand: true, t: U.trim(tt + ' Hay ' + amb.items.length + ' parecidos a «' + amb.resto + '». ¿Cuál?') }; }
+      return { ok: !mal.length, t: U.trim(tt) };
+    }
+    if (!r.items.length && (r.a === 'ubicar' || r.a === 'medir') && r.resto) { var ec = Recol.enCatalogo(r); if (ec) return ec; }
+    if (!r.items.length) { Frases.noEntendi(txts[0]); return { ok: false, t: r.resto ? 'No encontré «' + r.resto + '» en este documento.' : 'Diga qué producto.' }; }
+    if (r.items.length > 1) { Recol.cand = { doc: d.id, a: r.a, n: r.n, ids: U.map(r.items.slice(0, 6), function (y) { return y.id; }) }; return { ok: false, cand: true, t: 'Hay ' + r.items.length + ' parecidos. ¿Cuál?' }; }
+    return Recol.aplicar(d, r.items[0], r.a, r.n);
+  },
   NUMS: { cero: 0, un: 1, uno: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, diecisiete: 17, dieciocho: 18, diecinueve: 19, veinte: 20, veintiun: 21, veintiuno: 21, veintiuna: 21, veintidos: 22, veintitres: 23, veinticuatro: 24, veinticinco: 25, veintiseis: 26, veintisiete: 27, veintiocho: 28, veintinueve: 29, treinta: 30, cuarenta: 40, cincuenta: 50, sesenta: 60, setenta: 70, ochenta: 80, noventa: 90, cien: 100 },
-  VACIAS: ' el la los las lo unos unas de del al a y o con por para en favor porfa producto productos articulo articulos item items linea numero codigo id sku que es son tal ese esa este esta ya unidades unidad piezas pieza ',
+  VACIAS: ' el la los las lo unos unas de del codigos numeros lineas ids mas tambien al a y o con por para en favor porfa producto productos articulo articulos item items linea numero codigo id sku que es son tal ese esa este esta ya unidades unidad piezas pieza ',
   utiles: function (w) { return U.filter(w, function (x) { return Recol.VACIAS.indexOf(' ' + x + ' ') < 0; }); },
   tokens: function (s) {
     s = U.sinAcentos(String(s == null ? '' : s)).toLowerCase().replace(/(\d)[.,](?=\d{3}(?!\d))/g, '$1').replace(/[^a-z0-9]+/g, ' ').replace(/([a-z])(\d)/g, '$1 $2').replace(/(\d)([a-z])/g, '$1 $2');
@@ -8068,19 +8422,21 @@ var Recol = {
     if (m >= 4 && (y.indexOf(x) === 0 || x.indexOf(y) === 0)) return 0.85;
     return t && Recol.lev(x, y, t) <= t ? 0.7 : 0;
   },
+  _p: 0,
   buscar: function (w, lista) {
     var linea = w.indexOf('item') >= 0 || w.indexOf('linea') >= 0 || w.indexOf('numero') >= 0, codigo = w.indexOf('codigo') >= 0 || w.indexOf('id') >= 0 || w.indexOf('sku') >= 0, t = Recol.utiles(w);
-    if (!t.length) return [];
+    Recol._p = 0; if (!t.length) return [];
     if (!U.find(t, function (x) { return /\D/.test(x); })) {
       var n = t.join(''), sc = Medidas.sinCeros(n), ex;
-      if (!codigo && (linea || n.length <= 2)) { ex = U.filter(lista, function (x) { return x.o === +n; }); if (ex.length || n.length <= 2) return ex; }
+      if (!codigo && (linea || n.length <= 2)) { ex = U.filter(lista, function (x) { return x.o === +n; }); if (ex.length || n.length <= 2) { Recol._p = ex.length ? 1 : 0; return ex; } }
       ex = U.filter(lista, function (x) { return x.c && Medidas.sinCeros(x.c) === sc; });
       if (!ex.length && n.length >= 3) ex = U.filter(lista, function (x) { return x.c && x.c.substr(-n.length) === n; });
       if (!ex.length && n.length >= 5) ex = U.filter(lista, function (x) { return x.c && x.c.indexOf(n) >= 0; });
-      if (ex.length || codigo) return ex;
+      if (!ex.length && codigo && n.length <= 3) ex = U.filter(lista, function (x) { return x.o === +n; });
+      if (ex.length || codigo) { Recol._p = ex.length ? 1 : 0; return ex; }
     }
     var lg = U.filter(t, function (x) { return /^\d{4,}$/.test(x); });
-    if (lg.length === 1 && t.length > 1) { var pc = U.filter(lista, function (x) { return x.c && x.c.substr(-lg[0].length) === lg[0]; }); if (pc.length === 1) return pc; }
+    if (lg.length === 1 && t.length > 1) { var pc = U.filter(lista, function (x) { return x.c && x.c.substr(-lg[0].length) === lg[0]; }); if (pc.length === 1) { Recol._p = 1; return pc; } }
     var toks = U.map(lista, function (x) { return Recol.tokens(x.d); }), tot = 0, pts = U.map(lista, function () { return 0; }), mejor = 0, r = [];
     U.each(t, function (a) {
       var df = 0, m = U.map(toks, function (l) { var b = 0; U.each(l, function (z) { b = Math.max(b, Recol.parecido(a, z)); }); if (b) df++; return b; });
@@ -8088,99 +8444,34 @@ var Recol = {
       U.each(m, function (b, i) { pts[i] += b * peso; });
     });
     U.each(pts, function (p) { mejor = Math.max(mejor, p / tot); });
-    if (mejor < 0.55) return [];
+    Recol._p = mejor; if (mejor < 0.55) return [];
     U.each(lista, function (x, i) { if (pts[i] / tot >= mejor - 0.06) r.push(x); });
     return r;
   },
-  interpretar: function (txt, d) {
-    var s = Recol.numerar(Recol.tokens(txt)).join(' ').replace(/^((por favor|oye|ya|bueno|ok|asistente) )+/, ''), m, l = d ? Recol.visibles(d) : [];
-    if (!s) return { a: '' };
-    if (/^(deshacer|deshaz|revertir|anula lo ultimo|corrige lo ultimo)\b/.test(s)) return { a: 'deshacer' };
-    if (/^(siguiente|proximo|que sigue|cual sigue)\b/.test(s)) return { a: 'siguiente' };
-    if (/^(que falta|cuanto falta|cuantos faltan|que queda|resumen|como vamos)\b/.test(s)) return { a: 'resumen' };
-    if ((m = s.match(/^(?:muestra|muestrame|mostrar|ver|filtra|lista)(?: solo)?(?: los| las)? (pendientes|todos|todo|listos|recolectados)$/))) return { a: 'filtro', f: m[1] === 'pendientes' ? 'pend' : (/^todo/.test(m[1]) ? 'todo' : 'ok') };
-    if (/^(termina|terminar|finaliza|finalizar|cerrar recoleccion)\b/.test(s)) return { a: 'terminar' };
-    if (/^(marca|marcar) (todo|todos|todas)$/.test(s)) return { a: 'todo' };
-    if (/^(ayuda|que puedo decir|ordenes de voz)$/.test(s)) return { a: 'ayuda' };
-    if (/^(cancela|cancelar|ninguno|ninguna)$/.test(s)) return { a: 'cancelar' };
-    if (/^(para|parar|detener|deten|apaga|silencio)( de escuchar| el microfono| microfono)?$/.test(s)) return { a: 'callar' };
-    var acc = 'marcar', n = null, resto = s, verbo = true;
-    if ((m = s.match(/^(?:desmarca|desmarcar|quita|quitar|borra|borrar|limpia|limpiar)(?: |$)(.*)$/))) { acc = 'quitar'; resto = m[1].replace(/^(la )?marca (a |de |del )?/, ''); }
-    else if ((m = s.match(/^(?:no hay|no queda|no quedan|no encontre|agotado|agotada|sin stock)(?: |$)(.*)$/))) { acc = 'cant'; n = 0; resto = m[1]; }
-    else if ((m = s.match(/^(?:falta|faltan|faltaron|faltaria|faltarian) (\d+)(?: unidades| unidad| piezas| pieza)?(?: (.+))?$/))) { acc = 'falta'; n = +m[1]; resto = m[2] || ''; }
-    else {
-      m = s.match(/^(?:marca|marcar|marcame|marque|marco|listo|lista|anota|anotar|anote|registra|registrar|encontre|encontramos|hay|van|tengo|saque|llevo|llevamos|recolecte|recolectado|recolecta|pon|poner|coloca|deja|agrega|son)(?: |$)(.*)$/);
-      var cuenta = /^(encontre|encontramos|hay|van|tengo|saque|llevo|llevamos|son|deja|pon|poner|coloca)\b/.test(s);
-      verbo = !!m; if (m) resto = m[1];
-      if ((m = resto.match(/^(.*?) ?\b(?:cantidad|con|son|hay|van) (\d+)(?: unidades| unidad| piezas| pieza)?$/))) { acc = 'cant'; n = +m[2]; resto = m[1]; verbo = true; }
-      else if ((m = resto.match(/^(cantidad )?(\d{1,3})( unidades| unidad| piezas| pieza)?(?: (de |del |en )?(.+))?$/)) && (m[1] || m[3] || m[5] || cuenta) && !(m[5] && !m[3] && !m[4] && /^\d/.test(m[5]))) { acc = 'cant'; n = +m[2]; resto = m[5] || ''; verbo = verbo || !!(m[1] || m[3] || m[4]); }
-    }
-    resto = U.trim(resto);
-    var w = resto ? resto.split(' ') : [], u = d && Recol.ult ? Recol.item(d, Recol.ult) : null;
-    var its = Recol.utiles(w).length ? Recol.buscar(w, l) : (u ? [u] : []);
-    if (!its.length && verbo && acc === 'marcar' && (m = resto.match(/^(.*\D.*) (\d{1,3})$/))) { var i2 = Recol.buscar(m[1].split(' '), l); if (i2.length) { its = i2; acc = 'cant'; n = +m[2]; } }
-    return { a: verbo ? acc : 'ver', n: n, items: its, resto: resto };
-  },
-  corto: function (x) { return x.d.toLowerCase().split(/\s+/).slice(0, 5).join(' '); },
-  aplicar: function (d, x, a, n) {
-    if (a === 'ver') { var ub = Recol.ubic(x); Recol.ult = x.id; Recol.repintar(d, x); return { ok: true, t: 'Número ' + x.o + ', ' + Recol.corto(x) + (ub ? ', en ' + ub : '') + '. ' + (Recol.listo(x) ? 'Ya está completo.' : 'Pendiente ' + Recol.num(Recol.pend(x)) + '.') }; }
-    if (d.estado !== 'ABIERTA') return { ok: false, t: 'El documento está cerrado.' };
-    if (!Recol.permiso()) return { ok: false, t: 'Su perfil solo permite ver.' };
-    if (x.b && a !== 'quitar') return { ok: false, t: Recol.corto(x) + ' ya no está en el documento.' };
-    var v = a === 'quitar' ? null : (a === 'cant' ? n : (a === 'falta' ? U.red(x.q - n, 3) : x.q));
-    if (v != null && (v < 0 || v > x.q)) { Recol.ult = x.id; Recol.repintar(d, x); return { ok: false, t: 'De ' + Recol.corto(x) + ' se piden ' + Recol.num(x.q) + '. No anoté ' + Recol.num(n) + '.' }; }
-    if (v !== x.r) { Recol.fijar(d, x, v); Recol.cambio(); } else Recol.ult = x.id;
-    Recol.repintar(d, x);
-    var p = Recol.pend(x);
-    return { ok: true, t: a === 'quitar' ? 'Desmarcado: ' + Recol.corto(x) + '.' : (p > 0 ? 'Anotado ' : 'Listo ') + Recol.corto(x) + ', ' + Recol.num(x.r) + ' de ' + Recol.num(x.q) + (p > 0 ? ', faltan ' + Recol.num(p) : '') + '.' + (Recol.stats(d).p ? '' : ' ¡Recolección completa!') };
-  },
-  ORD: { primero: 1, primera: 1, segundo: 2, segunda: 2, tercero: 3, tercera: 3, cuarto: 4, cuarta: 4, quinto: 5, quinta: 5, sexto: 6, sexta: 6 },
-  elegido: function (txt, d, c) {
-    var w = Recol.numerar(Recol.tokens(txt)), l = Recol.utiles(w), its = U.filter(U.map(c.ids, function (id) { return Recol.item(d, id); }), function (x) { return !!x; });
-    if (l.length === 1) { var k = Recol.ORD[l[0]] || (/^\d$/.test(l[0]) ? +l[0] : 0); if (its[k - 1]) return its[k - 1]; }
-    var i = Recol.interpretar(txt, d); if (i.a !== 'ver') return null;
-    var e = Recol.buscar(w, its); return e.length === 1 ? e[0] : null;
-  },
-  orden1: function (txts, d) {
-    if (!U.esArray(txts)) txts = [txts];
-    var r = null, i, c = Recol.cand && Recol.cand.doc === d.id ? Recol.cand : null;
-    Recol.cand = null; Recol.ocultarCand();
-    if (c) for (i = 0; i < txts.length; i++) { var x = Recol.elegido(txts[i], d, c); if (x) return Recol.aplicar(d, x, c.a, c.n); }
-    for (i = 0; i < txts.length; i++) {
-      var z = Recol.interpretar(txts[i], d); if (!z.a) continue;
-      if (!z.items || z.items.length === 1) { r = z; break; }
-      if (!r || (!r.items.length && z.items.length)) r = z;
-    }
-    if (!r) return { ok: false, t: 'No entendí.' };
-    if (r.a === 'deshacer') return { ok: true, t: Recol.deshacer() };
-    if (r.a === 'cancelar') return { ok: true, t: 'Cancelado.' };
-    if (r.a === 'callar') { Recol.pararVoz(); return { ok: true, t: 'Micrófono apagado.' }; }
-    if (r.a === 'ayuda') { Recol.pararVoz(); Recol.ayuda(); return { ok: true, t: 'Estas son las órdenes.' }; }
-    if (r.a === 'terminar') { if (d.estado !== 'ABIERTA') return { ok: true, t: 'Ya está cerrado.' }; Recol.terminar(d); return { ok: true, t: 'Confirme en la pantalla.' }; }
-    if (r.a === 'todo') { Recol.marcarTodo(d); return { ok: true, t: 'Confirme en la pantalla.' }; }
-    if (r.a === 'filtro') { Recol.filtro = r.f; if (App.pantalla === 'recolector' && U.$('rcLis')) { Recol.pintarCab(d); Recol.pintarLista(); } return { ok: true, t: { pend: 'Pendientes', todo: 'Todos', ok: 'Listos' }[r.f] + '.' }; }
-    if (r.a === 'resumen') { var st = Recol.stats(d); return { ok: true, t: st.p ? 'Faltan ' + (st.n - st.ok) + ' productos, ' + Recol.num(st.p) + ' unidades.' : 'No falta nada. Recolección completa.' }; }
-    if (r.a === 'siguiente') {
-      var f = Recol.filtro, q = Recol.q; Recol.filtro = 'todo'; Recol.q = ''; var ls = Recol.filas(d); Recol.filtro = f; Recol.q = q;
-      var pos = U.findIdx(ls, function (y) { return y.id === Recol.ult; });
-      for (i = 1; i <= ls.length; i++) { var sg = ls[(pos + i) % ls.length]; if (!sg.b && !Recol.listo(sg)) return Recol.aplicar(d, sg, 'ver'); }
-      return { ok: true, t: 'No quedan pendientes.' };
-    }
-    if (!r.items.length) return { ok: false, t: r.resto ? 'No encontré «' + r.resto + '» en este documento.' : 'Diga qué producto.' };
-    if (r.items.length > 1) { Recol.cand = { doc: d.id, a: r.a, n: r.n, ids: U.map(r.items.slice(0, 6), function (y) { return y.id; }) }; return { ok: false, cand: true, t: 'Hay ' + r.items.length + ' parecidos. ¿Cuál?' }; }
-    return Recol.aplicar(d, r.items[0], r.a, r.n);
-  },
   ocultarCand: function () { var e = U.$('rcCand'); if (e) { e.style.display = 'none'; e.innerHTML = ''; } },
   mostrarCand: function () {
-    var c = Recol.cand, e = U.$('rcCand'), d = Recol.doc(); if (!c || !e || !d || c.doc !== d.id) return;
+    var c = Recol.cand, e = U.$('rcCand'), d = Recol.doc();
+    if (e && Recol.conf && d && Recol.conf.doc === d.id) { e.innerHTML = '<div class="rc-sino"><button type="button" data-a="rcSi">SÍ</button><button type="button" class="no" data-a="rcNo">NO</button></div>'; e.style.display = 'block'; return; }
+    if (!c || !e || !d || c.doc !== d.id) return;
     e.innerHTML = U.map(c.ids, function (id, i) { var x = Recol.item(d, id); return '<button type="button" data-a="rcCand" data-x="' + U.esc(id) + '"><b>' + (i + 1) + '</b><span>' + U.esc(x.d) + '<small>' + (x.c ? U.esc(x.c) + ' · ' : '') + Recol.num(x.r || 0) + ' de ' + Recol.num(x.q) + '</small></span></button>'; }).join('') + '<button type="button" data-a="rcCandNo" class="no">Cancelar</button>';
     e.style.display = 'block';
   },
   ejecutar: function (txts) {
     var d = Recol.doc(); if (!d) return null;
-    var r = Recol.orden1(txts, d);
-    if (r.cand) Recol.mostrarCand(); else if (r.ok) Beep.ok(); else Beep.err();
+    if (!U.esArray(txts)) txts = [txts];
+    var t0 = U.trim(txts[0]), fr = Frases.manejar(t0), r = null, x = null, i;
+    if (fr) r = { ok: !fr.mal, t: fr.t, panel: fr.panel };
+    else {
+      for (i = 0; i < txts.length && !x; i++) x = Frases.expandir(txts[i]);
+      if (x && x.t === 'RESPUESTA') r = { ok: true, t: x.x }; else if (x) { txts = [x.x]; t0 = x.x; }
+    }
+    if (!r && AsisX.esCotizar(Asistente.norm(t0))) { Recol.pararVoz(); Asistente.abrir(); Asistente.msj(U.esc(t0), 'yo'); Asistente.dictado = true; Asistente.texto(t0); Asistente.dictado = false; return null; }
+    if (!r && (i = Asistente.modulo(t0)) && i[0] !== 'recolector') { Recol.pararVoz(); App.ir(i[0]); return null; }
+    if (!r) r = Recol.orden1(txts, d);
+    if (r.cand || r.conf) Recol.mostrarCand(); else if (r.ok) Beep.ok(); else Beep.err();
+    if (r.t !== Recol.dicho) Recol.dicho = r.t;
     Recol.decir(r.t, r.ok ? 'ok' : 'warn'); Recol.hablar(r.t);
+    if (r.panel) { Recol.pararVoz(); Frases.panel(); }
     return r;
   },
   hablar: function (t) {
@@ -8190,7 +8481,7 @@ var Recol = {
       var u = new SpeechSynthesisUtterance(t), fin = false, ya = function () { if (fin) return; fin = true; v.hablando = false; Recol.escuchar(); };
       u.lang = 'es-CL'; u.rate = 1.1; u.onend = ya; u.onerror = ya; v.hablando = true;
       if (v.rec) { try { v.rec.abort(); } catch (e) {} }
-      speechSynthesis.cancel(); speechSynthesis.speak(u); setTimeout(ya, 2500 + t.length * 90);
+      speechSynthesis.cancel(); speechSynthesis.speak(u); setTimeout(ya, 3500 + t.length * 95);
     } catch (e) { v.hablando = false; }
   },
   pintarVoz: function () {
@@ -8289,33 +8580,54 @@ var Recol = {
   },
 
   asistente: function (t) {
-    var s = Recol.tokens(t).join(' '), m = s.match(/\b(\d{3,})\b/), ab = Recol.abiertas(), act = Recol.doc();
-    if (/\brecolec(tor|tores|cion|ciones|tar)\b/.test(s) && (/^(recolector|recoleccion)$/.test(s) || /\b(abre|abrir|abreme|abra|ir|ve|vamos|entra|entrar|inicia|iniciar|muestra|mostrar|lleva|llevame|continua|continuar|sigue|seguir)\b/.test(s)) && !/^(como|que|para que)\b/.test(s)) {
-      var d = m ? U.find(Recol.lista, function (x) { return x.estado !== 'ANULADA' && x.numero.substr(-m[1].length) === m[1]; }) : (act && act.estado === 'ABIERTA' ? act : (ab.length === 1 ? ab[0] : null)), dic = Asistente.dictado;
+    if (Asistente.modo === 'cotizar' || Asistente.modo === 'ia') { if (!/recolector/.test(Asistente.norm(t))) return false; Asistente.modo = ''; }
+    var s = Recol.limpiaOrden(t), m = s.match(/\b(\d{3,})\b/), ab = Recol.abiertas(), act = Recol.doc(), nd = m && U.find(Recol.lista, function (x) { return x.estado !== 'ANULADA' && x.numero.substr(-m[1].length) === m[1]; });
+    var deRec = /\brecolec(tor|tores|cion|ciones|tar|tado|tados|to|taron)\b/.test(s);
+    if (deRec && !act && /^(como va|como van|estado|avance|que falta|cuanto falta|resumen|quien|quienes)\b/.test(s) || deRec && nd && /^(como va|estado|avance|que falta|cuanto falta|resumen|quien|quienes)\b/.test(s)) {
+      var ds = nd ? [nd] : ab, qn = /^quien/.test(s);
+      if (!ds.length) { Asistente.dice('No hay documentos en recolección.', [['📦 Abrir Recolector', 'ir:recolector'], Asistente.OP_MENU]); return true; }
+      Asistente.dice(U.map(ds.slice(0, 6), function (x) {
+        var k = Recol.stats(x), fa = Recol.faltantes(x);
+        return '<b>' + U.esc(x.tipo + ' ' + x.numero) + '</b> · ' + U.esc(Recol.estado(x)[0].toLowerCase()) + '<br>' + (qn ? U.map(Recol.personas(x), function (o) { return '👤 ' + U.esc(o.u) + ': ' + o.n + ' productos, ' + Recol.num(o.q) + ' unidades'; }).join('<br>') || 'Aún sin productos recolectados' : k.ok + ' de ' + k.n + ' productos · faltan ' + Recol.num(k.p) + ' unidades' + (ds.length === 1 && fa.length ? '<br>' + U.map(fa.slice(0, 8), function (y) { return '• ' + Recol.num(Recol.pend(y)) + ' × ' + U.esc(y.d); }).join('<br>') + (fa.length > 8 ? '<br>… y ' + (fa.length - 8) + ' más' : '') : ''));
+      }).join('<br><br>'), U.map(ds.slice(0, 4), function (x) { return ['Abrir ' + x.numero, 'rcd:' + x.id, 'mor']; }).concat([Asistente.OP_MENU])); return true;
+    }
+    if (deRec && (/^(recolector|recoleccion)$/.test(s) || /\b(abre|abrir|abreme|abra|ir|ve|vamos|entra|entrar|inicia|iniciar|muestra|mostrar|lleva|llevame|continua|continuar|sigue|seguir)\b/.test(s)) && !/^(como|que|para que)\b/.test(s)) {
+      var d = m ? nd : (act && act.estado === 'ABIERTA' ? act : (ab.length === 1 ? ab[0] : null)), dic = Asistente.dictado;
       Asistente.dice(m && !d ? 'No encontré el documento ' + U.esc(m[1]) + ' en el Recolector. Te muestro la lista.' : '📦 Abriendo el Recolector' + (d ? ' con <b>' + U.esc(d.tipo + ' ' + d.numero) + '</b>' : '') + '…');
       setTimeout(function () { Asistente.cerrar(); if (d) Recol.abrirDoc(d.id); else { Recol.docId = ''; App.ir('recolector'); } if (d && dic && d.estado === 'ABIERTA') Recol.mic(); }, 900);
       return true;
     }
-    var en = App.pantalla === 'recolector' && !!act, doc = act || (ab.length === 1 ? ab[0] : null);
-    if (!en && !Recol.cand && !/^(marca|marcar|marcame|desmarca|desmarcar|anota|anotar|encontre|recolecte)\b/.test(s)) return false;
+    var z = Recol.interpretar(t, act || ab[0] || { id: '', items: [] });
+    if ((z.a === 'ubicar' || z.a === 'medir') && z.resto) {
+      var it0 = z.a === 'ubicar' ? 'ubicacion' : 'medida', dp = act && z.items.length === 1 && Recol._p >= 0.9 ? Productos.ficha(z.items[0].c) : null, cl = Asistente.claves(z.resto.replace(/(\d) (?=\d)/g, '$1')), ps = dp ? [dp] : Asistente.buscarProd(z.resto, cl);
+      if (it0 === 'medida' && cl.length && !dp && Asistente.buscarDocs(cl).length) return false;
+      if (ps.length === 1) { Asistente.responderProd(ps[0], it0); return true; }
+      if (ps.length > 1) { Asistente.elegir(ps, 'prod', it0); return true; }
+      return false;
+    }
+    var en = App.pantalla === 'recolector' && !!act, doc = act || (ab.length === 1 ? ab[0] : null), dir = /^(marca|marcar|marcame|marque|selecciona|seleccionar|desmarca|desmarcar|deselecciona|deseleccionar|anota|anotar|encontre|recolecte|bloquea|bloquear|desbloquea|desbloquear)\b/.test(s);
+    if (!en && !Recol.cand && !Recol.conf && !dir) return false;
     if (!doc) {
-      if (!ab.length || !U.find(ab, function (x) { var z = Recol.interpretar(t, x); return z.items && z.items.length; })) return false;
+      if (!ab.length || !U.find(ab, function (x) { var y = Recol.interpretar(t, x); return y.a === 'todo' || y.a === 'nada' || y.a === 'multi' || (y.items && y.items.length); })) return false;
       Asistente.dice('Hay varios documentos en recolección. Elige uno y repite la orden ahí.', U.map(ab.slice(0, 6), function (x) { return [x.tipo + ' ' + x.numero + ' · ' + (x.cliente || '').substr(0, 24), 'rcd:' + x.id]; })); return true;
     }
     var i = Recol.interpretar(t, doc), it = Asistente.intencion(t), eleg = Recol.cand && Recol.elegido(t, doc, Recol.cand);
-    if (!eleg) {
-      if (!i.a || i.a === 'callar' || (i.a === 'cancelar' && !Recol.cand)) return false;
-      if (i.items && !i.items.length && (i.a === 'ver' || !en)) return false;
-      if (i.a === 'ver' && (!en || (it && it !== 'ubicacion'))) return false;
+    if (!eleg && !(Recol.conf && (i.a === 'si' || i.a === 'cancelar'))) {
+      if (!i.a || i.a === 'callar' || i.a === 'si' || i.a === 'ayuda' || (i.a === 'cancelar' && !Recol.cand)) return false;
+      if (!en && !dir) return false;
+      if (i.items && !i.items.length && (i.a === 'ver' || i.a === 'buscar' || !en)) return false;
+      if (i.a === 'ver' && it) return false;
+      if (i.a === 'estado' && !i.items.length) return false;
     }
     Recol.docId = doc.id;
-    if (i.a === 'terminar' || i.a === 'todo' || i.a === 'ayuda') Asistente.cerrar();
+    if (/^(volver|escanear|compartir)$/.test(i.a)) Asistente.cerrar();
     var r = Recol.orden1(t, doc);
-    Asistente.dice(U.esc(r.t) + '<br><small>' + U.esc(doc.tipo + ' ' + doc.numero) + '</small>', r.cand ? U.map(Recol.cand.ids, function (id, k) { return [(k + 1) + '. ' + Recol.item(doc, id).d, 'rci:' + id]; }) : (en ? [] : [['📦 Ver en el Recolector', 'ir:recolector']]));
+    Asistente.dice(U.esc(r.t) + '<br><small>' + U.esc(doc.tipo + ' ' + doc.numero) + '</small>', r.conf ? [['Sí', 'rcs:1', 'mor'], ['No', 'rcs:0']] : (r.cand ? U.map(Recol.cand.ids, function (id, k) { return [(k + 1) + '. ' + Recol.item(doc, id).d, 'rci:' + id]; }) : (en ? [] : [['📦 Ver en el Recolector', 'ir:recolector']])));
     return true;
   },
   accionAsis: function (a) {
     if (a.indexOf('rcd:') === 0) { Asistente.cerrar(); Recol.abrirDoc(a.substr(4)); return true; }
+    if (a.indexOf('rcs:') === 0) { Asistente.msj(a === 'rcs:1' ? 'Sí' : 'No', 'yo'); Asistente.dice(Recol.conf ? U.esc(Recol.responderConf(a === 'rcs:1').t) : 'Esa pregunta ya no está vigente.'); return true; }
     if (a.indexOf('rci:') !== 0) return false;
     var c = Recol.cand, d = c && Recol.porId(c.doc), x = d && Recol.item(d, a.substr(4)); Recol.cand = null; Recol.ocultarCand();
     if (x) { Asistente.msj(U.esc(x.d), 'yo'); Asistente.dice(U.esc(Recol.aplicar(d, x, c.a, c.n).t)); }
@@ -8327,15 +8639,17 @@ Pantallas.recolector = function (m) {
   var d = Recol.doc();
   if (!d || d.estado === 'ANULADA') {
     Recol.docId = ''; Recol.pararVoz(); Recol.despierta(false);
-    var ab = Recol.abiertas(), ce = U.filter(Recol.lista, function (x) { return x.estado === 'TERMINADA'; }), act = Recol.vista === 'abiertas', l = act ? ab : ce;
+    var ab = Recol.abiertas(), ce = U.filter(Recol.lista, function (x) { return x.estado === 'TERMINADA'; }), act = Recol.vista === 'abiertas', todos = act ? ab : ce, cp = Pag.cortar('recDocs', todos), l = cp.items;
+    Pag.registrar('recDocs', function () { if (App.pantalla === 'recolector' && !Recol.docId) App.ir('recolector'); });
     m.innerHTML = '<div class="rc-top"><h2>Recolector</h2><div class="muted">Importe una cotización y junte sus productos desde el celular.</div>' +
       '<label class="rc-file btn btn-ok btn-xl">IMPORTAR EXCEL<input type="file" id="rcFile" accept=".xlsx,.xls,.xlsm,.csv,.txt"></label></div><div id="rcNube">' + Recol.nubeHtml() + '</div>' +
       '<div class="rc-tabs"><button type="button" data-a="rcVista" data-x="abiertas" class="' + (act ? 'on' : '') + '">EN CURSO <b>' + ab.length + '</b></button><button type="button" data-a="rcVista" data-x="cerradas" class="' + (act ? '' : 'on') + '">CERRADAS <b>' + ce.length + '</b></button></div>' +
-      (l.length ? U.map(l, function (x) {
+      (l.length ? Pag.html('recDocs', cp, 'documento(s)') + U.map(l, function (x) {
+        var pe = Recol.personas(x);
         var s = Recol.stats(x), e = Recol.estado(x);
-        return '<button type="button" class="rc-doc" data-a="rcAbrir" data-x="' + U.esc(x.id) + '"><span class="rc-dh"><b>' + U.esc(x.tipo + ' ' + x.numero) + '</b><span class="est ' + e[1] + '">' + U.esc(e[0]) + '</span></span><span class="rc-cl">' + U.esc(x.cliente || 'Sin cliente') + '</span><span class="rc-bar"><i style="width:' + s.pct + '%"></i></span><span class="rc-res"><span>' + s.ok + ' de ' + s.n + ' productos</span><span>' + (s.p ? 'Faltan <b>' + Recol.num(s.p) + '</b>' : 'Completo') + '</span></span></button>';
+        return '<button type="button" class="rc-doc" data-a="rcAbrir" data-x="' + U.esc(x.id) + '"><span class="rc-dh"><b>' + U.esc(x.tipo + ' ' + x.numero) + '</b><span class="est ' + e[1] + '">' + U.esc(e[0]) + '</span></span><span class="rc-cl">' + U.esc(x.cliente || 'Sin cliente') + '</span><span class="rc-bar"><i style="width:' + s.pct + '%"></i></span><span class="rc-res"><span>' + s.ok + ' de ' + s.n + ' productos</span><span>' + (s.p ? 'Faltan <b>' + Recol.num(s.p) + '</b>' : 'Completo') + '</span></span>' + (pe.length ? '<span class="rc-quien">👤 ' + U.map(pe.slice(0, 3), function (o) { return U.esc(Recol.quien(o.u)); }).join(', ') + (pe.length > 3 ? ' y ' + (pe.length - 3) + ' más' : '') + '</span>' : '') + '</button>';
       }).join('') : '<div class="rc-vac">' + (act ? 'No hay documentos en recolección.' : 'No hay documentos cerrados en los últimos 60 días.') + '</div>');
-    UI.delegar(m, { rcAbrir: function (id) { Recol.abrirDoc(id); }, rcVista: function (v) { Recol.vista = v; App.ir('recolector'); } });
+    UI.delegar(m, { rcAbrir: function (id) { Recol.abrirDoc(id); }, rcVista: function (v) { Recol.vista = v; Pag.reiniciar('recDocs'); App.ir('recolector'); } });
     U.$('rcFile').onchange = function () { Recol.importar(this.files && this.files[0]); this.value = ''; };
     return;
   }
@@ -8343,8 +8657,9 @@ Pantallas.recolector = function (m) {
   m.innerHTML = '<div id="rcDoc" data-est="' + d.estado + '" class="rc-cab"><div class="rc-ch"><button type="button" class="rc-vol" data-a="rcVolver" aria-label="Volver a la lista">‹</button><div class="rc-ct"><div class="rc-tit">' + U.esc(d.tipo + ' ' + d.numero) + '</div><div id="rcEst"></div></div><button type="button" class="rc-vol" data-a="rcMenu" aria-label="Más opciones">⋮</button></div>' +
     '<div class="rc-cli"><b>' + U.esc(d.cliente || 'Sin cliente') + '</b><span>' + U.esc([d.cc ? 'Cliente ' + d.cc : '', d.fecha ? U.fechaCL(d.fecha) : ''].filter(function (x) { return x; }).join(' · ')) + '</span></div><div id="rcAv"></div></div><div id="rcNube">' + Recol.nubeHtml() + '</div>' +
     '<div class="rc-fijo"><div class="rc-tabs" id="rcFil"></div><div class="rc-busca"><input id="rcQ" type="search" placeholder="Buscar o leer código" autocomplete="off" autocorrect="off" spellcheck="false" value="' + U.esc(Recol.q) + '"><select id="rcOrd" aria-label="Orden de la lista">' + U.map([['doc', 'Orden doc.'], ['ubi', 'Ubicación'], ['az', 'A–Z']], function (o) { return '<option value="' + o[0] + '"' + (Recol.orden === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div></div>' +
-    '<div id="rcLis"></div>' + (edita ? '<button type="button" class="btn btn-ok btn-xl rc-fin" data-a="rcFin">TERMINAR RECOLECCIÓN</button>' : '<button type="button" class="btn btn-sec btn-xl rc-fin" data-a="rcReabrir">REABRIR</button>') +
+    '<div id="rcLis"></div>' + (edita ? '<button type="button" class="btn btn-sec btn-xl rc-fin" data-a="rcBloq">🔒 GUARDAR Y BLOQUEAR AVANCE</button><button type="button" class="btn btn-ok btn-xl rc-fin" data-a="rcFin">TERMINAR RECOLECCIÓN</button>' : '<button type="button" class="btn btn-sec btn-xl rc-fin" data-a="rcReabrir">REABRIR</button>') +
     (edita ? '<div class="rc-pie"><div id="rcCand" class="rc-cand" style="display:none"></div><div id="rcMsg" class="rc-msg" role="status" aria-live="polite"></div><div class="rc-bts"><button type="button" class="rc-bt" data-a="rcScan"><i>▥</i>ESCANEAR</button><button type="button" id="rcMic" class="rc-mic" data-a="rcMic"><i>🎤</i><span>HABLAR</span></button><button type="button" id="rcLibre" class="rc-bt" data-a="rcLibre"><i>∞</i>MANOS LIBRES</button><button type="button" class="rc-bt" data-a="rcDes"><i>↶</i>DESHACER</button></div></div>' : '');
+  Pag.registrar('recol', function () { if (App.pantalla === 'recolector' && Recol.docId) { Recol.pintarLista(true); Recol.alInicio(); } });
   Recol.pintarCab(d); Recol.pintarLista(); Recol.pintarVoz(); Recol.despierta(edita); Recol.mostrarCand();
   var it = function (id) { return Recol.item(Recol.doc(), id); };
   UI.delegar(m, {
@@ -8353,6 +8668,11 @@ Pantallas.recolector = function (m) {
     rcFil: function (f) { Recol.filtro = f; Recol.q = ''; U.$('rcQ').value = ''; Recol.pintarCab(Recol.doc()); Recol.pintarLista(); },
     rcMenos: function (id) { var x = it(id); Recol.poner(id, x.r - 1 <= 0 ? null : x.r - 1); },
     rcMas: function (id) { var x = it(id); Recol.poner(id, Math.min(x.q, (x.r || 0) + 1)); },
+    rcFicha: function (id) { Recol.ficha(Recol.doc(), it(id)); },
+    rcLlave: function (id) { Recol.abrirCandado(Recol.doc(), it(id)); },
+    rcBloq: function () { Recol.guardarBloquear(Recol.doc()); },
+    rcSi: function () { var r = Recol.responderConf(true); Recol.decir(r.t, r.ok ? 'ok' : 'warn'); Recol.hablar(r.t); },
+    rcNo: function () { var r = Recol.responderConf(false); Recol.decir(r.t); Recol.hablar(r.t); },
     rcFin: function () { Recol.terminar(Recol.doc()); },
     rcReabrir: function () { if (!Recol.puede()) return; Recol.cambiarEstado(Recol.doc(), 'ABIERTA'); App.ir('recolector'); },
     rcScan: function () { Recol.escanear(); },
@@ -8379,6 +8699,214 @@ Pantallas.recolector = function (m) {
     else t.blur();
   };
   if (!m._rcSel) { m._rcSel = true; m.addEventListener('focusin', function (e) { var t = e.target; if (t && t.getAttribute && t.getAttribute('data-rcq')) setTimeout(function () { try { t.select(); } catch (x) {} }, 0); }, false); }
+};
+var Frases = {
+  lista: [], dlg: null, _soporta: null, _vioNo: 0, _enCurso: false, _t: null, _prof: 0, ultima: '',
+  TIPOS: { ORDEN: 'Ejecutar una orden', RESPUESTA: 'Responder un texto', APODO: 'Es el apodo de un producto' },
+  RESERVADAS: /^(aprende|aprender|olvida|cancela|cancelar|si|no|menu|ayuda|deshacer|confirmar|confirmo|marca|desmarca|algo|\d+)$/,
+  cargar: function () { var l = StorageManager.leer(CLAVES.frases, []); Frases.lista = U.esArray(l) ? l : []; },
+  guardar: function () { return StorageManager.guardar(CLAVES.frases, Frases.lista); },
+  activas: function () { return U.filter(Frases.lista, function (x) { return x.on !== 0; }); },
+  norm: function (t) { return Recol.limpiaOrden(String(t || '').replace(/[¿?¡!«»"“”]/g, ' ')); },
+  comodin: function (s) { return (' ' + s + ' ').replace(/ equis /g, ' algo ').replace(/^ | $/g, ''); },
+  id: function (f) { return 'F' + Recol.hash(Frases.comodin(Frases.norm(f))).replace(/[^A-Z0-9]/g, ''); },
+  buscar: function (f) { var i = Frases.id(f); return U.find(Frases.activas(), function (x) { return x.id === i; }); },
+  expandir: function (t) {
+    if (Frases._prof > 0) return null;
+    var n = Frases.norm(t), l = Frases.activas(), raiz = function (s) { return U.map(s.split(' '), Recol.raiz).join(' '); }, r = null, rn = raiz(n);
+    if (!n) return null;
+    r = U.find(l, function (x) { return x.t !== 'APODO' && raiz(Frases.norm(x.f)) === rn; });
+    if (r) return { t: r.t, x: r.x, de: r };
+    U.each(l, function (x) {
+      var f = Frases.comodin(Frases.norm(x.f)); if (r || x.t === 'APODO' || !/(^| )algo( |$)/.test(f) || f === 'algo') return;
+      var m = n.match(new RegExp('^' + f.replace(/(^| )algo(?= |$)/, '$1(.+)') + '$'));
+      if (m) r = { t: x.t, x: x.x.replace(/\b(algo|equis)\b/i, m[1]), de: x };
+    });
+    if (r) return r;
+    var s = ' ' + n + ' ', ap = U.filter(l, function (x) { return x.t === 'APODO'; }).sort(function (a, b) { return b.f.length - a.f.length; }), de = null;
+    U.each(ap, function (x) { var f = ' ' + Frases.norm(x.f).replace(/^(el|la|los|las) /, '') + ' '; if (f.length > 3 && s.indexOf(f) >= 0) { s = s.replace(f, ' ' + x.x + ' '); de = x; } });
+    return de ? { t: 'ORDEN', x: U.trim(s), de: de, apodo: true } : null;
+  },
+  producto: function (t) {
+    var d = Recol.doc(), w = Recol.numerar(Recol.tokens(t)), l = d ? Recol.buscar(w, Recol.visibles(d)) : [];
+    if (l.length === 1) return { codigo: l[0].c, descripcion: l[0].d };
+    var ps = Asistente.buscarProd(t, Asistente.claves(Recol.utiles(w).join(' ').replace(/(\d) (?=\d)/g, '$1')));
+    return ps.length === 1 ? ps[0] : null;
+  },
+  conoce: function (t) {
+    var d = Recol.doc() || Recol.abiertas()[0] || { id: '', items: [] }, i = Recol.interpretar(t, d), tn = Asistente.norm(t);
+    if (i.a && i.a !== 'ver' && i.a !== 'si' && i.a !== 'cancelar' && !(i.items && !i.items.length && !/\balgo\b|\bequis\b/.test(tn) && /^(cant|suma)$/.test(i.a))) return true;
+    return !!Asistente.modulo(t) || /\brecolector\b/.test(tn) || AsisX.esCotizar(tn) || /^(resumen|pedidos|facturas|boletas|donde|cuando|cuant[oa]s?|que se|muestra|busca)\b/.test(tn);
+  },
+  accion: function (raw) {
+    var t = U.trim(String(raw || '')).replace(/^[«"“']|[»"”'.]$/g, ''), m;
+    if ((m = t.match(/^(?:debes |tienes que |que )?(?:responde|responder|responde que|contesta|contestar|di|decir)(?: que)?\s*[:,]?\s+(.+)$/i))) return { t: 'RESPUESTA', x: m[1] };
+    if ((m = t.match(/^(?:es |son )?(?:el |un )?(?:apodo|sobrenombre|nombre corto)(?: de| del| para)?(?: el| la)?(?: producto| c[oó]digo)?\s+(.+)$/i)) || (m = t.match(/^(?:es|son|se refiere a)\s+(.+)$/i)) || (m = t.match(/^(?:el |la )?((?:producto|c[oó]digo|id)\s+.+)$/i))) {
+      var p = Frases.producto(m[1]);
+      if (p) return { t: 'APODO', x: p.codigo ? 'codigo ' + p.codigo : p.descripcion, nom: p.descripcion || p.codigo };
+      if (!Frases.conoce(m[1])) return /apodo|producto|c[oó]digo/i.test(t) ? { error: 'No encontré un único producto con «' + m[1] + '». Dime su código completo.' } : { t: 'RESPUESTA', x: t };
+      t = m[1];
+    }
+    t = t.replace(/^(?:debes |tienes que |haz |hacer |haga |ejecuta |ejecutar |la orden |es lo mismo que |lo mismo que )+/i, '');
+    return Frases.conoce(t) ? { t: 'ORDEN', x: t } : { t: 'RESPUESTA', x: t, duda: true };
+  },
+  validar: function (f) {
+    var n = Frases.norm(f);
+    if (n.length < 3) return 'La frase es muy corta.';
+    if (n.length > 100) return 'La frase es muy larga: usa menos de 100 letras.';
+    if (Frases.RESERVADAS.test(n)) return '«' + f + '» es una palabra de control: elige otra frase.';
+    return '';
+  },
+  puede: function () { return Sync.modo() === 'local' || Sesion.puede('PEDIDOS'); },
+  poner: function (f, tipo, x) {
+    f = U.trim(f); x = U.trim(x);
+    var e = Frases.validar(f), yo = Recol.yo(), id = Frases.id(f);
+    if (!Frases.puede()) return 'Su perfil no permite enseñar frases (requiere «Crear y editar pedidos»).';
+    if (e) return e;
+    if (!x) return 'Falta indicar qué hacer o responder.';
+    if (x.length > 500) return 'La respuesta es muy larga: usa menos de 500 letras.';
+    if (tipo === 'ORDEN' && Frases.id(x) === id) return 'La orden no puede ser la misma frase.';
+    var o = U.find(Frases.lista, function (y) { return y.id === id; });
+    if (o && o.on !== 0 && !Frases.mia(o)) return 'Esa frase la enseñó ' + o.cp + '. Solo esa persona o un administrador puede cambiarla.';
+    if (!o) { o = { id: id, c: Recol.sello(), cp: yo, a: '' }; Frases.lista.push(o); } else if (o.on === 0) { o.c = Recol.sello(); o.cp = yo; }
+    o.f = f; o.t = tipo; o.x = x; o.on = 1; o.a = Recol.sello(o.a); o.u = yo; o._d = 1;
+    Frases.ultima = id; Frases.olvidarNo(f); Frases.guardar(); Frases.programar(800);
+    return '';
+  },
+  mia: function (o) { return !o.cp || o.cp === Recol.yo() || Sesion.puede('CONFIG') || Sync.modo() === 'local'; },
+  quitar: function (o) {
+    if (!Frases.puede()) return 'Su perfil no permite cambiar frases.';
+    if (!Frases.mia(o)) return 'Esa frase la enseñó ' + o.cp + ': solo esa persona o un administrador puede borrarla.';
+    o.on = 0; o.a = Recol.sello(o.a); o.u = Recol.yo(); o._d = 1; Frases.guardar(); Frases.programar(800); return '';
+  },
+  texto: function (o) { return o.t === 'RESPUESTA' ? 'respondo «' + o.x + '»' : (o.t === 'APODO' ? 'entiendo ' + (o.nom ? '«' + o.nom + '»' : o.x) : 'hago «' + o.x + '»'); },
+  confirmarTxt: function () { var g = Frases.dlg; return 'Cuando digas «' + g.f + '», ' + Frases.texto(g) + '.' + (g.duda ? ' No lo reconozco como una orden, así que lo guardo como respuesta.' : '') + ' ¿Lo guardo?'; },
+  OPS: function () { var g = Frases.dlg; return [['Sí, guardar', 'fr:si', 'mor'], ['No, corregir', 'fr:no']].concat(g.t === 'APODO' ? [] : [[g.t === 'ORDEN' ? 'Es una respuesta' : 'Es una orden', 'fr:tipo']]).concat([['Cancelar', 'fr:x']]); },
+  aConfirmar: function (a) { var g = Frases.dlg; if (a.error) return { t: a.error, ops: [['Cancelar', 'fr:x']] }; g.t = a.t; g.x = a.x; g.nom = a.nom; g.duda = !!a.duda; g.paso = 'conf'; return { t: Frases.confirmarTxt(), ops: Frases.OPS() }; },
+  pideAccion: function () { var g = Frases.dlg; g.paso = 'accion'; return { t: '¿Qué hago cuando digas «' + g.f + '»? Dime una orden que ya conozca, como «marca todos los códigos», o di «responde» y el texto.', ops: [['Cancelar', 'fr:x']] }; },
+  manejar: function (t) {
+    var raw = U.trim(String(t || '')), n = U.sinAcentos(raw).toLowerCase().replace(/[¿?¡!.,;:]+/g, ' ').replace(/\s+/g, ' ').replace(/^ | $/g, ''), g = Frases.dlg, m, e, o;
+    if (g && Date.now() - g.at > 300000) g = Frases.dlg = null;
+    if (g) {
+      g.at = Date.now();
+      if (/^(cancela|cancelar|salir|olvidalo|dejalo|menu|termina)$/.test(n)) { Frases.dlg = null; return { t: 'Cancelado. No guardé nada.' }; }
+      if (g.paso === 'frase') { e = Frases.validar(raw); if (e) return { t: e + ' ¿Qué frase te enseño a reconocer?', mal: true }; g.f = raw.replace(/[¿?¡!«»"“”]/g, ''); o = Frases.buscar(g.f); m = Frases.pideAccion(); if (o) m.t = 'Esa frase ya la conozco: ' + Frases.texto(o) + '. ' + m.t; return m; }
+      if (g.paso === 'accion') return Frases.aConfirmar(Frases.accion(raw));
+      if (/^(si|si guarda|si guardalo|si guardar|guarda|guardar|guardalo|confirmo|correcto|dale|ok|asi es)$/.test(n)) { e = Frases.poner(g.f, g.t, g.x); Frases.dlg = null; return e ? { t: e, mal: true } : { t: 'Aprendido. Cuando digas «' + g.f + '», ' + Frases.texto(g) + '.', ops: [['Probar ahora', 'fr:probar', 'mor'], ['Enseñar otra', 'fr:nueva'], ['Ver mis frases', 'fr:panel']] }; }
+      if (/^(no|no corregir|corregir|corrige|esta mal)$/.test(n)) return Frases.pideAccion();
+      if (/^(es )?(una )?(respuesta|es una respuesta)$/.test(n) || /^(es )?(una )?orden$/.test(n)) { if (g.t !== 'APODO') { g.t = /orden/.test(n) ? 'ORDEN' : 'RESPUESTA'; g.duda = false; } return { t: Frases.confirmarTxt(), ops: Frases.OPS() }; }
+      return { t: 'Di sí para guardar, no para corregir o cancelar. ' + Frases.confirmarTxt(), ops: Frases.OPS() };
+    }
+    if (/^((quiero |te voy a |voy a |te )?(aprende|aprender|ensenar|ensenarte|enseno)( algo| una frase| una orden| un comando)?( nuevo| nueva)?|modo aprender|modo entrenamiento|entrenamiento|entrenar|entrenarte|nueva frase|nuevo comando)$/.test(n)) {
+      if (!Frases.puede()) return { t: 'Su perfil no permite enseñar frases.', mal: true };
+      Frases.dlg = { paso: 'frase', at: Date.now() }; return { t: 'Te escucho. ¿Qué frase o pregunta quieres que aprenda? Dila tal como la usarás.', ops: [['Cancelar', 'fr:x'], ['Ver mis frases', 'fr:panel']] };
+    }
+    m = raw.match(/^(?:aprende|memoriza|recuerda)(?:\s+esto)?\s*[:,]?\s*(?:que\s+)?(?:cu[aá]ndo\s+(?:yo\s+)?(?:te\s+)?(?:diga|digo|pregunte|pregunto|pida|digan)\s+)?(.+?)\s*[,:]?\s+(significa|quiere decir|es lo mismo que|equivale a|debes|tienes que|haz|hace|ejecuta|responde|contesta|es el apodo de|es)\s+(.+)$/i) || raw.match(/^cu[aá]ndo\s+(?:yo\s+)?(?:te\s+)?(?:diga|digo|pregunte|pida|digan)\s+(.+?)\s*[,:]?\s+(significa|quiere decir|debes|tienes que|haz|ejecuta|responde|contesta)\s+(.+)$/i);
+    if (m) {
+      if (!Frases.puede()) return { t: 'Su perfil no permite enseñar frases.', mal: true };
+      var f = m[1].replace(/[¿?¡!«»"“”]/g, ''); e = Frases.validar(f); if (e) return { t: e, mal: true };
+      Frases.dlg = { f: f, at: Date.now(), paso: 'accion' };
+      return Frases.aConfirmar(Frases.accion((/^(responde|contesta|es)/i.test(m[2]) && !/^es lo/i.test(m[2]) ? m[2] + ' ' : '') + m[3]));
+    }
+    if ((m = n.match(/^(?:olvida|desaprende|borra la frase|elimina la frase)(?: (?:la frase|que) )?(?:\s*(.+))$/))) {
+      o = /^(lo ultimo|la ultima)( que aprendiste| frase)?$/.test(U.trim(m[1])) ? U.find(Frases.activas(), function (x) { return x.id === Frases.ultima; }) : Frases.buscar(m[1]);
+      if (!o) return { t: 'No tengo aprendida esa frase.', mal: true, ops: [['Ver mis frases', 'fr:panel']] };
+      e = Frases.quitar(o); return e ? { t: e, mal: true } : { t: 'Listo, olvidé «' + o.f + '».' };
+    }
+    if (/^(que (has |haz )?(aprendiste|aprendido)|que frases (sabes|conoces|aprendiste)|mis frases|ver mis frases|frases aprendidas|lista de frases|ensenar frases|que no entendiste|frases que no entendiste)$/.test(n)) return { t: 'Tengo ' + Frases.activas().length + ' frase(s) aprendidas.', panel: true };
+    return null;
+  },
+  enAsistente: function (t) {
+    var r = Frases.manejar(t);
+    if (r) { if (r.panel) { Asistente.dice(U.esc(r.t)); setTimeout(function () { Frases.panel(); }, 500); } else Asistente.dice((Frases.dlg || /^Aprendido/.test(r.t) ? '🎓 ' : '') + U.esc(r.t), r.ops || [['🎓 Enseñar una frase', 'fr:nueva'], Asistente.OP_MENU]); return true; }
+    var x = Frases.expandir(t); if (!x) return false;
+    if (x.t === 'RESPUESTA') { Asistente.dice(U.esc(x.x).replace(/\n/g, '<br>') + '<br><small>Respuesta enseñada por ' + U.esc(Recol.quien(x.de.cp)) + '</small>', [Asistente.OP_MENU]); return true; }
+    Frases._prof++; try { Asistente.texto(x.x); } finally { Frases._prof--; }
+    return true;
+  },
+  accionAsis: function (a) {
+    if (a === 'ay:voz') { Asistente.msj('Qué puedes pedirme', 'yo'); Asistente.ayudaVoz(); return true; }
+    if (a === 'ay:rec') { Recol.ayuda(); return true; }
+    if (a.indexOf('fr:') !== 0) return false;
+    var k = a.substr(3), g = Frases.dlg, txt = { si: 'sí', no: 'no', x: 'cancelar', nueva: 'aprende' }[k];
+    if (k === 'panel') { Frases.panel(); return true; }
+    if (k === 'esta') { Asistente.msj('Enseñarte esta frase', 'yo'); Frases.dlg = { f: Asistente.ultPregunta || '', at: Date.now(), paso: 'accion' }; var pa = Frases.validar(Frases.dlg.f) ? (Frases.dlg.paso = 'frase', { t: '¿Qué frase te enseño a reconocer?' }) : Frases.pideAccion(); Asistente.dice('🎓 ' + U.esc(pa.t), pa.ops); return true; }
+    if (k === 'tipo' && g) txt = g.t === 'ORDEN' ? 'es una respuesta' : 'es una orden';
+    if (k === 'probar') { var o = U.find(Frases.activas(), function (x) { return x.id === Frases.ultima; }); if (o) { txt = o.t === 'APODO' ? 'ubicación de ' + o.f : o.f.replace(/\b(algo|equis)\b/i, 'guitarra'); } }
+    if (txt) { Asistente.msj(U.esc(txt), 'yo'); Asistente.texto(txt); }
+    return true;
+  },
+
+  NO: 'rdm_frases_no',
+  noLista: function () { try { var l = JSON.parse(localStorage.getItem(Frases.NO) || '[]'); return U.esArray(l) ? l : []; } catch (e) { return []; } },
+  noGuardar: function (l) { try { localStorage.setItem(Frases.NO, JSON.stringify(l.slice(0, 40))); } catch (e) {} },
+  noEntendi: function (t) {
+    t = U.trim(t); var n = Frases.norm(t); if (n.length < 3 || n.length > 100 || /^\d+$/.test(n) || /^(cancel|salir|no |si )/.test(n + ' ')) return;
+    var l = Frases.noLista(), o = U.find(l, function (x) { return Frases.norm(x.f) === n; });
+    if (o) { o.n++; o.a = new Date().toISOString(); } else l.unshift({ f: t, n: 1, a: new Date().toISOString() });
+    l.sort(function (a, b) { return b.n - a.n || (a.a < b.a ? 1 : -1); }); Frases.noGuardar(l);
+  },
+  olvidarNo: function (f) { var n = Frases.norm(f); Frases.noGuardar(U.filter(Frases.noLista(), function (x) { return Frases.norm(x.f) !== n; })); },
+
+  panel: function (pre) {
+    var l = Frases.activas().sort(function (a, b) { return a.f.localeCompare(b.f, 'es'); }), no = Frases.noLista(); pre = pre || {};
+    Recol.pararVoz();
+    var c = Pag.cortar('frases', l, 10);
+    var h = '<div class="muted">Enseñe frases propias para el asistente y la voz del Recolector.' + (Sync.modo() === 'local' || Frases._soporta === false ? ' Por ahora quedan solo en este equipo.' : ' Se comparten con todo el equipo.') + '</div>' +
+      '<label class="lbl" for="frF">CUANDO DIGA O ESCRIBA</label><input id="frF" class="inp sm" maxlength="100" placeholder="Ej.: pedido listo" value="' + U.esc(pre.f || '') + '">' +
+      '<label class="lbl" for="frT">EL ASISTENTE DEBE</label><select id="frT" class="inp sm">' + U.map(['ORDEN', 'RESPUESTA', 'APODO'], function (k) { return '<option value="' + k + '"' + (pre.t === k ? ' selected' : '') + '>' + Frases.TIPOS[k] + '</option>'; }).join('') + '</select>' +
+      '<label class="lbl" for="frX" id="frXl">ORDEN, RESPUESTA O CÓDIGO DEL PRODUCTO</label><input id="frX" class="inp sm" maxlength="500" placeholder="Ej.: marca todos los códigos" value="' + U.esc(pre.x || '') + '">' +
+      '<div class="muted">Use <b>algo</b> como comodín: «pesca algo» → «marca algo».</div><div id="frM" class="rc-msg"></div><button type="button" class="btn btn-ok" data-fr="ok">GUARDAR FRASE</button>' +
+      '<h4 class="rc-ayt">Frases aprendidas (' + l.length + ')</h4><div id="frL">' + (l.length ? Pag.html('frases', c, 'frase(s)', 10) + U.map(c.items, function (x) { return '<div class="fr-it"><div><b>' + U.esc(x.f) + '</b><span>' + Frases.TIPOS[x.t] + ': ' + U.esc(x.x) + '</span><small>' + U.esc(x.cp || '') + (x._d ? ' · sin subir' : '') + '</small></div><button type="button" class="mini" data-fr="ed" data-x="' + x.id + '" aria-label="Editar ' + U.esc(x.f) + '">✎</button><button type="button" class="mini dan" data-fr="no" data-x="' + x.id + '" aria-label="Borrar ' + U.esc(x.f) + '">✕</button></div>'; }).join('') : '<div class="muted">Aún no hay frases. También puede decir «aprende».</div>') + '</div>' +
+      (no.length ? '<h4 class="rc-ayt">No las entendí en este equipo (' + no.length + ')</h4>' + U.map(no.slice(0, 12), function (x, i) { return '<div class="fr-it"><div><b>' + U.esc(x.f) + '</b><span>' + x.n + ' vez(ces)</span></div><button type="button" class="mini" data-fr="ens" data-x="' + i + '">ENSEÑAR</button><button type="button" class="mini dan" data-fr="des" data-x="' + i + '" aria-label="Descartar">✕</button></div>'; }).join('') : '') +
+      '<label class="rc-imp" style="margin-top:12px"><input type="checkbox" id="frV"' + (DB.cfg.asisVoz === false ? '' : ' checked') + '><span><b>Responder en voz alta cuando dicte al asistente</b></span></label>';
+    Pag.registrar('frases', function () { if (U.$('frL')) Frases.panel({ f: U.$('frF').value, t: U.$('frT').value, x: U.$('frX').value }); });
+    UI.modal({ titulo: 'Enseñar al asistente', html: h, alAbrir: function (host) {
+      var msg = function (t, c1) { U.$('frM').className = 'rc-msg on ' + c1; U.$('frM').textContent = t; };
+      host.onchange = function (e) { if (e.target.id === 'frV') { DB.cfg.asisVoz = e.target.checked; DB.guardarCfg(); } };
+      host.onclick = function (e) {
+        var b = U.cerca(e.target, 'data-fr', host); if (!b) return; var k = b.getAttribute('data-fr'), x = b.getAttribute('data-x'), o;
+        if (k === 'ok') {
+          var f = U.$('frF').value, t = U.$('frT').value, v = U.trim(U.$('frX').value);
+          if (t === 'APODO') { var p = Frases.producto(v); if (!p) { msg('No encontré un único producto con ese texto. Escriba su código completo.', 'err'); return; } v = p.codigo ? 'codigo ' + p.codigo : p.descripcion; }
+          if (t === 'ORDEN' && v && !Frases.conoce(v)) { msg('No reconozco «' + v + '» como orden. Revísela o elija «Responder un texto».', 'err'); return; }
+          var er = Frases.poner(f, t, v); if (er) { msg(er, 'err'); return; }
+          UI.toast('Frase guardada', 'ok'); Frases.panel(); return;
+        }
+        if (k === 'ens') { o = Frases.noLista()[+x]; if (o) { Frases.panel({ f: o.f }); U.$('frX').focus(); } return; }
+        if (k === 'des') { o = Frases.noLista()[+x]; if (o) Frases.olvidarNo(o.f); Frases.panel(); return; }
+        o = U.find(Frases.lista, function (y) { return y.id === x; }); if (!o) return;
+        if (k === 'ed') { Frases.panel(o); return; }
+        if (k === 'no') { var e2 = Frases.quitar(o); if (e2) msg(e2, 'err'); else { UI.toast('Frase borrada', 'ok'); Frases.panel(); } }
+      };
+    } });
+  },
+
+  programar: function (ms) { if (Sync.modo() === 'local' || Frases._soporta === false) return; clearTimeout(Frases._t); Frases._t = setTimeout(function () { if (Sesion.valida()) Frases.subir(function () {}); }, ms); },
+  sinSoporte: function (m) { if (!/no permitida|no registrada/i.test(m) || /^PERMISO/.test(m)) return false; Frases._soporta = false; Frases._vioNo = Date.now(); return true; },
+  mezclar: function (srv, env) {
+    var vis = {};
+    U.each(srv, function (s) { vis[s.id] = 1; var l = U.find(Frases.lista, function (x) { return x.id === s.id; }); if (!l) Frases.lista.push(s); else if (!l._d || (s.a || '') > (l.a || '') || (env && env[l.id] === l.a)) { U.assign(l, s); delete l._d; } });
+    Frases.lista = U.filter(Frases.lista, function (x) { return vis[x.id] || (x._d && !(env && env[x.id] === x.a)); });
+    Frases.guardar();
+  },
+  subir: function (cb) {
+    var l = U.filter(Frases.lista, function (x) { return x._d; }).slice(0, 30), env = {};
+    if (!l.length || Frases._enCurso || Frases._soporta === false || !Frases.puede()) { cb(); return; }
+    Frases._enCurso = true;
+    Sync.llamar('satFrasesGuardar', { frases: U.map(l, function (x) { env[x.id] = x.a; return { id: x.id, f: x.f, t: x.t, x: x.x, on: x.on, a: x.a }; }), dispositivo: Sync.firma() }, function (r) {
+      Frases._enCurso = false; Frases._soporta = true; Frases.mezclar((r && r.frases) || [], env); DB.cfg.sync.firmaFra = (r && r.firma) || ''; DB.guardarCfg();
+      U.each((r && r.rechazados) || [], function (x) { UI.toast(x.motivo, 'error', 6000); }); cb();
+    }, function (m) { Frases._enCurso = false; Frases.sinSoporte(String(m)); cb(); });
+  },
+  sincronizar: function (cb) {
+    if (Frases._soporta === false && Date.now() - Frases._vioNo < 600000) { cb(); return; }
+    if (Frases._soporta === false) Frases._soporta = null;
+    Frases.subir(function () {
+      if (Frases._enCurso || Frases._soporta === false) { cb(); return; }
+      Sync.llamar('satFrasesListar', { firma: Frases.lista.length ? (DB.cfg.sync.firmaFra || '') : '' }, function (r) { Frases._soporta = true; if (r && !r.sinCambios && U.esArray(r.frases)) { Frases.mezclar(r.frases); DB.cfg.sync.firmaFra = r.firma || ''; DB.guardarCfg(); } cb(); }, function (m) { Frases.sinSoporte(String(m)); cb(); });
+    });
+  }
 };
 
 
@@ -11774,7 +12302,7 @@ var AsisX = {
     return null;
   },
   extraer: function (txt) {
-    var raw = String(txt || ''), low = U.sinAcentos(raw).toLowerCase(), t = Asistente.norm(raw), r = { limpio: low }, m;
+    var raw = AsisX.hablado(txt), low = U.sinAcentos(raw).toLowerCase(), t = Asistente.norm(raw), r = { limpio: low }, m;
     var quitar = function (s) { r.limpio = r.limpio.replace(s, ' '); };
     if ((m = low.match(/(\d+(?:[.,]\d+)?)\s*(?:cm)?\s*[x×*]\s*(\d+(?:[.,]\d+)?)\s*(?:cm)?\s*[x×*]\s*(\d+(?:[.,]\d+)?)\s*(cms?|mm|mts?|m)?\b/))) {
       var fx = m[4] === 'mm' ? 0.1 : (/^m/.test(m[4] || '') && m[4] !== 'mm' ? 100 : 1);
@@ -11783,6 +12311,8 @@ var AsisX = {
     if ((m = r.limpio.match(/(\d+(?:[.,]\d+)?)\s*(kgs?|kilos?|kilogramos?|k)\b/))) { r.kg = AsisX.num(m[1]); quitar(m[0]); }
     else if ((m = r.limpio.match(/(\d+(?:[.,]\d+)?)\s*(g|gr|grs|gramos?)\b/))) { r.kg = AsisX.num(m[1]) / 1000; quitar(m[0]); }
     if ((m = r.limpio.match(/(\d+)\s*(bultos?|cajas?|paquetes?|unidades?|piezas?|uds?|un)\b/))) { r.cant = Math.max(1, Math.min(50, Number(m[1]))); quitar(m[0]); }
+    if (!r.cant && !r.dims && (m = r.limpio.match(/\b(?:cotiza|cotizar|cotizame|enviar|envio|envios|mandar|despachar|despacho|de)\s+(\d{1,2})\s+(?=[a-zñ]{3,})(?!de\b|del\b|por\b|cm|kilo|metro|mm)/))) { r.cant = Math.max(1, Math.min(50, Number(m[1]))); r.limpio = r.limpio.replace(m[0], m[0].replace(/\d+/, ' ')); }
+    r.parcial = AsisX.parcial;
     r.fecha = AsisX.fechas(t); if (r.fecha && r.fecha.frag) quitar(r.fecha.frag);
     var K = ' ' + Comunas.clave(raw).replace(/\b\d+(?:\s*X\s*\d+){2}\b/g, ' ') + ' ';
     U.each(AsisX.COURIERS, function (c) { if (r.courier) return; U.each(c[1], function (a) { if (!r.courier && K.indexOf(' ' + a + ' ') >= 0) r.courier = c[0]; }); });
@@ -11805,6 +12335,60 @@ var AsisX = {
     r.evento = /\bdespach|\benvi|\bsali|\bmanifiesto/.test(t) ? 'despacho' : (/\bcubic/.test(t) ? 'cubicacion' : 'pedido');
     r.claves = Asistente.claves(r.limpio);
     return r;
+  },
+  parcial: '',
+  numeros: function (s) {
+    var N = Recol.NUMS, C = { cien: 100, ciento: 100, doscientos: 200, trescientos: 300, cuatrocientos: 400, quinientos: 500 }, w = s.split(' '), o = [], i = 0;
+    while (i < w.length) {
+      var t = 0, n = 0, j = i;
+      if (C[w[j]]) { t += C[w[j]]; j++; n = 1; }
+      if (N.hasOwnProperty(w[j]) && N[w[j]] < 100 && (n || !/^(un|una|uno)$/.test(w[j]) || /^(bultos?|cajas?|paquetes?|kilos?|kg|metros?|gramos?)$/.test(w[j + 1] || ''))) {
+        t += N[w[j]]; j++; n = 1;
+        if (N[w[j - 1]] >= 30 && w[j] === 'y' && N[w[j + 1]] > 0 && N[w[j + 1]] < 10) { t += N[w[j + 1]]; j += 2; }
+      }
+      if (n) { o.push(String(t)); i = j; } else o.push(w[i++]);
+    }
+    return o.join(' ');
+  },
+  hablado: function (txt) {
+    var raw = String(txt || ''), s = U.sinAcentos(raw).toLowerCase(), D = '(\\d+(?:[.,]\\d+)?)', L = '(ancho|alto|altura|largo|fondo|profundidad|longitud)', un = '(?:\\s*(cms?|centimetros?|mts?|metros?|m|mm|milimetros?))?', m, v = {}, kg = null;
+    AsisX.parcial = '';
+    s = AsisX.numeros(s.replace(/([,;])(?!\d)/g, ' $1 ').replace(/\s+/g, ' '));
+    s = s.replace(/\bmedio (kilo|metro)/g, '0.5 $1').replace(/(\d+) (?:coma|punto) (\d+)/g, '$1.$2').replace(/(\d+) (kilos?|kg|metros?) y medio/g, '$1.5 $2').replace(/(\d+) y medio/g, '$1.5').replace(/\b(kilo|metro) y medio/g, '1.5 $1').replace(/\bmedio (kilo|metro)/g, '0.5 $1').replace(/(\d+) (?:metros?|mts?) (?:y |con )?(\d{2})(?= |$)(?! ?(?:kilos?|kg))/g, function (a, b, c) { return (Number(b) * 100 + Number(c)) + ' cm'; });
+    s = s.replace(/(\d+(?:[.,]\d+)?) ?(?:metros?|mts?|m)\b(?= |$)/g, function (a, b) { return U.red(AsisX.num(b) * 100, 1) + ' cm'; });
+    s = s.replace(new RegExp(D + '\\s*(cm|centimetros?)?\\s*(?:por|x|equis)\\s*' + D + '\\s*(cm|centimetros?)?\\s*(?:por|x|equis)\\s*' + D, 'g'), '$1x$3x$5');
+    s = s.replace(/(\d) (centimetros?)\b/g, '$1 cm').replace(/(\d) (milimetros?)\b/g, '$1 mm');
+    if (!(new RegExp('\\b' + L + '\\b').test(s) && /\d/.test(s)) && !/\bpes[oa]\b/.test(s)) return /\d/.test(s) ? s : raw;
+    var cm = function (n, u) { n = AsisX.num(n); u = u || ''; return /^(mm|mil)/.test(u) ? n / 10 : (/^m/.test(u) ? n * 100 : n); }, A = new RegExp(D + un + '\\s*(?:de |del )?(?:el )?' + L + '\\b', 'g'), B = new RegExp('\\b' + L + '\\s*(?:de |es |son |: ?|= ?|mide )*' + D + un + '(?![\\dx])', 'g');
+    var nom = function (k) { return /^al/.test(k) ? 'alto' : (k === 'ancho' ? 'ancho' : 'largo'); }, cA = (s.match(A) || []).length, cB = (s.match(B) || []).length;
+    var quita = function (re, f) { s = s.replace(re, function () { f.apply(null, arguments); return ' '; }); };
+    if (cB > cA) quita(B, function (x, k, n, u) { v[nom(k)] = cm(n, u); }); else if (cA) quita(A, function (x, n, u, k) { v[nom(k)] = cm(n, u); });
+    if ((m = s.match(new RegExp('\\b(?:peso|pesa|pesan)\\s*(?:de |es |: ?|= ?|aproximado |estimado )*' + D + '\\s*(kilos?|kg|k|gramos?|grs?|g)?\\b'))) || (m = s.match(new RegExp(D + '\\s*(kilos?|kg|k|gramos?|grs?|g)?\\s*de peso\\b')))) { kg = AsisX.num(m[1]) / (/^g/.test(m[2] || '') ? 1000 : 1); s = s.replace(m[0], ' '); }
+    var f = U.filter(['ancho', 'alto', 'largo'], function (k) { return !(v[k] > 0); });
+    if (f.length === 0) s += ' ' + U.red(v.ancho, 2) + 'x' + U.red(v.alto, 2) + 'x' + U.red(v.largo, 2) + ' cm';
+    else if (f.length < 3) AsisX.parcial = 'el ' + f.join(' y el ');
+    if (kg != null) s += ' ' + U.red(kg, 3) + ' kg';
+    return s.replace(/( (por|y|,))+(?= |$)/g, function (a) { return / por/.test(a) ? ' ' : a; }).replace(/\s+/g, ' ');
+  },
+  porId: function (t) {
+    var s = U.sinAcentos(String(t || '')).toLowerCase(), re = /\b(?:codigos?|id|ids|sku|producto|item)\s+(?:numero\s+|n\s*)?((?:\d[\d.\- ]*\d|\d{3,})|[a-z]+[\-]?\d[\w\-]*)((?:\s*(?:,|y|e)\s+\d{3,}(?![\dx]|\s*(?:kg|kilo|cm|por)))*)/g, m, ks = [], l = [], no = '';
+    while ((m = re.exec(s))) { ks.push(m[1]); U.each(m[2].match(/\d{3,}/g) || [], function (k) { ks.push(k); }); }
+    if (!ks.length) { U.each(Asistente.claves(s), function (k) { if (ks.length || !/\d{4,}|[A-Z]/.test(k)) return; var p = Productos.ficha(k); if (p && !U.find(Asistente.buscarDocs([k]), function (d) { return d.orden === k || U.norm(d.numeroDocumento) === k; })) ks.push(k); }); }
+    if (!ks.length) return null;
+    for (var i = 0; i < ks.length; i++) {
+      var k = ks[i].replace(/\s+/g, '').toUpperCase(), p = Productos.ficha(k) || (/^[\d.\-]+$/.test(k) ? Productos.ficha(k.replace(/\D/g, '')) : null);
+      if (p) { l.push(p); continue; }
+      var c = /^[\d.\-]+$/.test(k) ? Asistente.porFinal(k.replace(/\D/g, '')) : [];
+      if (c.length === 1) { l.push(c[0]); continue; }
+      if (c.length > 1) { if (ks.length === 1) return { varios: c }; no += (no ? ', ' : '') + k + ' (varios productos terminan así)'; continue; }
+      no += (no ? ', ' : '') + k;
+    }
+    return no ? { error: 'No encontré en el catálogo el código <b>' + U.esc(no) + '</b>. Dime el código completo, el nombre del producto, o las medidas y el peso.' } : { l: l };
+  },
+  ctxVarios: function (x, l) {
+    var c = null, er = [];
+    U.each(l, function (p) { var y = AsisX.ctxDe(l.length > 1 ? U.assign(U.clone(x), { cant: 1 }) : x, p, null); if (y.error) { er.push(y.error); return; } if (!c) c = y; else { c.bultos = c.bultos.concat(y.bultos); c.desc += '<br>+ ' + y.desc; c.sinPeso = c.sinPeso || y.sinPeso; } });
+    return er.length ? { error: er.join('<br>') } : c;
   },
   esCotizar: function (t) {
     if (/^(como|que es|para que|donde)\b/.test(t)) return false;
@@ -11831,6 +12415,7 @@ var AsisX = {
       for (var i = 0; i < n; i++) for (var j = 0; j < nb; j++) l.push({ ancho: m.ancho, alto: m.alto, largo: m.largo, peso: m.peso || 0 });
       return { bultos: l, desc: (n > 1 ? n + ' × ' : '') + U.esc(f.descripcion || f.codigo) + ' (' + U.esc(f.codigo) + ')' + (nb > 1 ? ' · va en ' + nb + ' bultos' : '') + (Medidas.estimado(m) ? ' · medidas estimadas' : ''), sinPeso: !m.peso };
     }
+    if (x.parcial && !x.dims) return { error: 'Me falta ' + x.parcial + ' para cotizar. Dime las tres medidas y el peso, por ejemplo: <i>40 de ancho por 30 de alto por 20 de largo y 3 kilos</i>.' };
     if (x.dims || x.kg) {
       var b = { ancho: x.dims ? x.dims[0] : 0, alto: x.dims ? x.dims[1] : 0, largo: x.dims ? x.dims[2] : 0, peso: x.kg || 0 }, l2 = [];
       for (var k = 0; k < n; k++) l2.push(U.clone(b));
@@ -11852,7 +12437,7 @@ var AsisX = {
     var h = '🚚 <b>Envío estimado</b><br>Desde ' + oTxt + ' a <b>' + dTxt + '</b>' + (c.modalidad === 'SUCURSAL' ? ' (retiro en sucursal)' : '') + (c.porPagar ? ' · por pagar' : '') + '<br>' + c.desc;
     if (c.sinPeso) h += '<br><small>⚠ Sin peso: se calculó solo con el peso volumétrico. Indica el peso para afinar.</small>';
     if (c.sinDims) h += '<br><small>⚠ Sin medidas: se calculó solo con el peso real.</small>';
-    var fila = function (r) { var cc = r.conf >= 85 ? '#0a7d24' : (r.conf >= 70 ? '#0b4fb3' : (r.conf >= 50 ? '#9a5b00' : '#c00000')); return '<tr><td><b>' + U.esc(r.nombre) + '</b>' + (r.servicio && r.fuente === 'TARIFA' ? '<br><small>' + U.esc(r.servicio) + '</small>' : '') + '</td><td><b>' + U.clp(r.total) + '</b><br><small>' + U.clp(r.min) + '–' + U.clp(r.max) + '</small></td><td style="color:' + cc + '"><b>' + r.conf + ' %</b><br><small>' + (r.fuente === 'TARIFA' ? 'tarifa' : 'referencia') + '</small></td></tr>'; };
+    var fila = function (r) { var cc = r.conf >= 85 ? '#0a7d24' : (r.conf >= 70 ? '#0b4fb3' : (r.conf >= 50 ? '#9a5b00' : '#c00000')); return '<tr><td><b>' + U.esc(r.nombre) + '</b>' + (r.servicio && r.fuente !== 'ERP' ? '<br><small>' + U.esc(r.servicio) + '</small>' : '') + '</td><td><b>' + U.clp(r.total) + '</b><br><small>' + U.clp(r.min) + '–' + U.clp(r.max) + '</small></td><td style="color:' + cc + '"><b>' + r.conf + ' %</b><br><small>' + (r.fuente === 'TARIFA' ? 'tarifa' : 'referencia') + '</small></td></tr>'; };
     if (c.courier && !sel.length) {
       var no = U.find(res, function (r) { return r.courier === c.courier; });
       h += '<br>' + (no ? '⚠ ' + U.esc(no.nombre) + ': ' + U.esc((Cotizador.ESTADOS[no.estado] || ['', no.estado])[1].toLowerCase()) + (no.motivo ? ' (' + U.esc(no.motivo) + ')' : '') + '.' : '⚠ ' + U.esc(c.courier) + ' no está habilitado en el cotizador (Datos → Listas de selección).');
@@ -11869,6 +12454,7 @@ var AsisX = {
     var ops = [['Abrir en el Cotizador →', 'cz:abrir', 'mor']];
     if (c.courier) ops.push(['Ver todos los couriers', 'cz:todos']);
     ops.push(['Otro destino', 'cz:destino'], Asistente.OP_MENU);
+    Asistente.hablaTxt = sel.length ? (sel.length === 1 ? sel[0].nombre + ': ' : 'Lo más económico a ' + (c.destino.comuna || c.destino.region) + ' es ' + sel[0].nombre + ', ') + U.clp(sel[0].total).replace(/[$.]/g, '') + ' pesos estimados.' : '';
     Asistente.dice(h, ops);
   },
   ctxDe: function (x, prod, doc) {
@@ -11936,6 +12522,7 @@ var AsisX = {
     var tn = Asistente.norm(t), x = AsisX.extraer(t), u = Asistente.ult;
     if (/^(como|que es|para que)\b/.test(tn) && /\bcotiz|\bcuanto cuesta un envio|\bprecio de(l)? envio/.test(tn)) { var fz = U.find(Asistente.FAQ, function (f) { return f.id === 'cotizador'; }); if (fz) { Asistente.modo = ''; Asistente.responderFaq(fz); return true; } }
     if (Asistente.modo === 'consulta') { Asistente.modo = ''; if (x.fecha || x.tipoDoc || x.etapa || x.courier || x.destino) { AsisX.consulta(x); return true; } Asistente.modo = 'consulta'; Asistente.dice(Asistente.guias.consulta); return true; }
+    if (Asistente.modo === 'cotizar' && AsisX.esCotizar(tn)) { Asistente.modo = ''; AsisX.cot = null; }
     if (Asistente.modo === 'cotizar' && AsisX.cot) {
       var c0 = AsisX.fusionar(AsisX.cot, x);
       if (!c0.bultos || !c0.bultos.length) {
@@ -11951,8 +12538,12 @@ var AsisX = {
       if (!x.claves.length && AsisX.esConsulta(tn, x) && !/^(como|que es|para que)\b/.test(tn)) { AsisX.consulta(x); return true; }
       return false;
     }
-    var ctx = null;
-    if (x.dims || x.kg) ctx = AsisX.ctxDe(x, null, null);
+    var parc = x.parcial;
+    var ctx = null, pid = x.dims ? null : AsisX.porId(t);
+    if (pid && pid.varios) { AsisX.cot = AsisX.ctxDe(x, null, null); Asistente.elegir(pid.varios, 'prod', 'cotizar'); return true; }
+    if (pid && pid.error) { x.kg = 0; x.parcial = ''; AsisX.cot = AsisX.ctxDe(x, null, null); AsisX.cot.bultos = null; Asistente.modo = 'cotizar'; Asistente.dice(pid.error); return true; }
+    if (pid) ctx = AsisX.ctxVarios(x, pid.l);
+    else if (x.dims || x.kg || x.parcial) ctx = AsisX.ctxDe(x, null, null);
     else if (x.claves.length) {
       var ds = Asistente.buscarDocs(x.claves);
       if (ds.length === 1) ctx = AsisX.ctxDe(x, null, ds[0]);
@@ -11967,9 +12558,10 @@ var AsisX = {
         else if (ps.length > 1) { AsisX.cot = AsisX.ctxDe(x, null, null); Asistente.elegir(ps, 'prod', 'cotizar'); return true; }
       }
     }
+    if (!ctx && x.claves.length) { AsisX.cot = AsisX.ctxDe(x, null, null); Asistente.modo = 'cotizar'; Asistente.dice('No encontré <b>' + U.esc(x.claves.join(', ')) + '</b> entre los documentos ni los productos. Dime otro número, el nombre del producto, o las medidas y el peso.'); return true; }
     if (!ctx && u && /\b(enviarlo|enviarla|mandarlo|mandarla|despacharlo|despacharla|lo|la|este|esta|ese|esa|eso)\b/.test(tn)) ctx = AsisX.ctxDe(x, u.tipo === 'prod' ? u.p : null, u.tipo === 'doc' ? u.d : null);
     if (!ctx) ctx = AsisX.ctxDe(x, null, null);
-    if (ctx.error) { AsisX.cot = AsisX.ctxDe(x, null, null); AsisX.cot.bultos = null; Asistente.modo = 'cotizar'; Asistente.dice(ctx.error); return true; }
+    if (ctx.error) { x.parcial = ''; x.dims = null; x.kg = 0; AsisX.cot = AsisX.ctxDe(x, null, null); AsisX.cot.bultos = null; Asistente.modo = 'cotizar'; Asistente.dice(ctx.error); return true; }
     AsisX.cotizar(ctx); return true;
   }
 };
@@ -11999,7 +12591,8 @@ var AsisIA = {
       docs.push(r);
     });
     docs = docs.slice(0, 600);
-    var datos = { campos: AsisIA.CAMPOS, hoy: hoy, documentos: docs }, prods = [];
+    var datos = { campos: AsisIA.CAMPOS, hoy: hoy, documentos: docs, aplicacion: { version: APP.version, modulos: U.map(Portal.MODULOS, function (q) { return q[2] + ': ' + q[3]; }) } }, prods = [];
+    if (/recolec|juntar|picking|falta/.test(tn)) datos.recolecciones = U.map(U.filter(Recol.lista, function (d) { return d.estado !== 'ANULADA'; }).slice(0, 20), function (d) { var k = Recol.stats(d); return { documento: d.numero, estado: Recol.estado(d)[0], productos: k.n, completos: k.ok, unidades: k.q, recolectadas: k.r, pendientes: U.map(Recol.faltantes(d).slice(0, 40), function (y) { return { c: y.c, d: y.d, faltan: Recol.pend(y) }; }) }; });
     if (/\b(producto|productos|stock|ubic|medida|mide|pesa|peso|catalogo|codigo|sku|marca|precio|bodega|donde)/.test(tn)) {
       var w = U.filter(Asistente.palabras(x.limpio), function (p) { return p.length >= 3; });
       prods = (w.length ? Asistente.buscarProd(w.join(' '), x.claves) : []).slice(0, 150);
@@ -12042,7 +12635,7 @@ var AsisIA = {
 
 var Asistente = {
   modo: '', intento: '', ult: null, cand: [], rec: null, escuchando: false,
-  STOP: ['el','la','los','las','un','una','unos','unas','de','del','al','a','en','y','o','que','cual','cuales','cuantos','cuantas','cuanto','cuando','donde','como','es','son','esta','estan','fue','iba','iban','va','van','se','me','mi','por','para','con','sin','su','sus','lo','le','hay','tiene','tienen','tenia','x','numero','nro','n','favor','porfa','hola','dime','saber','quiero','necesito','busco','producto','articulo','item','orden','ordenes','ticket','factura','boleta','guia','despacho','documento','doc','oc','compra','pedido','web','ot','courier','currier','bulto','bultos','codigo','id','sku','ubicado','ubicada','ubicacion','ubicaciones','medida','medidas','precio','valor','despacharon','envio','enviado','envie','salio','llevaba','lleva','tracking','seguimiento','estado','etapa','dimension','dimensiones','peso','pesa','mide','tamano','barra','barras','cuesta','vale','queda','encuentra','etiqueta','etiquetas','rotulo','rotulos','pegar','pega','pego','correos','chile','starken','chilexpress','informacion','info','datos','tiene','asociada','asociadas','asociado','mandante','mandantes','embalaje','caja','cajas','y','e','ingreso','ingresos'],
+  STOP: ['indica','indicar','indicame','senala','senalar','senalame','ubica','ubicar','ubicame','localiza','muestra','muestrame','mostrar','dame','consulta','consultar','cotiza','cotizar','cotizame','cotizacion','envios','el','la','los','las','un','una','unos','unas','de','del','al','a','en','y','o','que','cual','cuales','cuantos','cuantas','cuanto','cuando','donde','como','es','son','esta','estan','fue','iba','iban','va','van','se','me','mi','por','para','con','sin','su','sus','lo','le','hay','tiene','tienen','tenia','x','numero','nro','n','favor','porfa','hola','dime','saber','quiero','necesito','busco','producto','articulo','item','orden','ordenes','ticket','factura','boleta','guia','despacho','documento','doc','oc','compra','pedido','web','ot','courier','currier','bulto','bultos','codigo','id','sku','ubicado','ubicada','ubicacion','ubicaciones','medida','medidas','precio','valor','despacharon','envio','enviado','envie','salio','llevaba','lleva','tracking','seguimiento','estado','etapa','dimension','dimensiones','peso','pesa','mide','tamano','barra','barras','cuesta','vale','queda','encuentra','etiqueta','etiquetas','rotulo','rotulos','pegar','pega','pego','correos','chile','starken','chilexpress','informacion','info','datos','tiene','asociada','asociadas','asociado','mandante','mandantes','embalaje','caja','cajas','y','e','ingreso','ingresos'],
   norm: function (s) { return U.sinAcentos(String(s || '')).toLowerCase().replace(/[^a-z0-9ñ\-\/ ]/g, ' ').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); },
   hay: function (t, l) { t = ' ' + t + ' '; for (var i = 0; i < l.length; i++) if (t.indexOf(' ' + l[i]) >= 0) return true; return false; },
   pregunta: function (txt) { var t = Asistente.norm(txt); return /\?/.test(txt) || /^(como|que|para que|por que|porque|cual|cuando debo|puedo|se puede|explica|explicame|ayuda|ayudame|diferencia|necesito saber|en que consiste|de que sirve|donde se)\b/.test(t); },
@@ -12089,13 +12682,48 @@ var Asistente = {
     });
     return ex.length ? ex : par;
   },
+  porFinal: function (n) {
+    var k = n.replace(/^0+(?=\d)/, '');
+    return U.map(U.filter(Catalogo.lista, function (p) { var c = Medidas.sinCeros(p.codigo); return c === k || (n.length >= 3 && c.length > n.length && c.substr(-n.length) === n); }).slice(0, 40), function (p) { return Productos.ficha(p.codigo); });
+  },
+  porRaiz: function (w) {
+    var l = [], rs = U.map(w, function (x) { return U.sinAcentos(Recol.raiz(x)).toUpperCase(); });
+    U.each(Catalogo.lista, function (p) { if (l.length < 40 && !U.find(rs, function (x) { return (' ' + p._s).indexOf(' ' + x) < 0; })) l.push(Productos.ficha(p.codigo)); });
+    return l;
+  },
+  MOD: { requerimientos: 'pedidos', requerimiento: 'pedidos', pedidos: 'pedidos', inicio: 'inicio', portal: 'inicio', etiquetas: 'rotulado', rotulos: 'rotulado', productos: 'catalogo', configuracion: 'datos', despachos: 'despacho', manifiestos: 'manifiesto', cubicar: 'cubicacion', empaque: 'packing', tablero: 'dashboard', panel: 'dashboard', tarifas: 'cotizador' },
+  modulo: function (t) {
+    var s = Recol.limpiaOrden(t), m = s.match(/^(?:abre|abrir|abreme|abra|ir|ve|vamos|anda|entra|entrar|llevame|lleva|muestra|muestrame|pasa|cambia)(?: a| al| en)?(?: el| la| los| las)?(?: modulo| pantalla| seccion| ventana| aplicacion)?(?: de| del)? ([a-z]+)$/);
+    if (!m) return null;
+    var k = m[1], id = Asistente.MOD[k], q = U.find(Portal.MODULOS, function (x) { return x[0] === (id || k) || Asistente.norm(x[2]) === k; });
+    return q || (id === 'inicio' ? ['inicio', '', 'Inicio', ''] : null);
+  },
+  ayudaVoz: function () {
+    Asistente.dice('Puedes pedirme, hablando o escribiendo:<br>' + U.map([
+      ['Abrir una pantalla', '«abre ' + U.map(Portal.MODULOS.slice(0, 4), function (q) { return q[2].toLowerCase(); }).join('», «abre ') + '»… y las demás del inicio'],
+      ['Ubicación y medidas', '«indica la ubicación del 2198», «medidas del ukelele tenor»'],
+      ['Cotizar por producto', '«cotiza el envío del código 2198 a Temuco», «cotiza código 2198 y código 2238 a Chillán por Starken»'],
+      ['Cotizar por medidas', '«cotiza un bulto de 40 de ancho por 30 de alto por 20 de largo y 3 kilos a Temuco»'],
+      ['Pedidos y despachos', '«facturas despachadas hoy», «cuándo se despachó la 89312»'],
+      ['Recolección', '«abrir recolector», «cómo va la recolección 15791», «marca bongo y maracas»'],
+      ['Aprender', '«aprende», «mis frases», «olvida …»']
+    ], function (x) { return '<b>' + x[0] + '</b><br>' + x[1]; }).join('<br>') + '<br><small>Satélite ' + U.esc(APP.version) + ' · ' + Portal.MODULOS.length + ' módulos · ' + Frases.activas().length + ' frases aprendidas</small>', [['Órdenes del Recolector', 'ay:rec', 'mor'], ['🎓 Enseñar frases', 'fr:panel'], Asistente.OP_MENU]);
+  },
+  operativo: function (t) {
+    var s = Recol.limpiaOrden(t), q = Asistente.modulo(t);
+    if (/^(que (puedes|sabes) hacer|que te puedo (pedir|preguntar|decir)|que puedo (pedirte|preguntarte|decir|decirte)|ordenes de voz|comandos( de voz)?|que version (eres|tienes|es)|version|novedades)$/.test(s)) { Asistente.ayudaVoz(); return true; }
+    if (!q || (q[0] === 'recolector')) return false;
+    Asistente.dice('Abriendo ' + U.esc(q[2]) + '…'); setTimeout(function () { Asistente.cerrar(); App.ir(q[0]); }, 700); return true;
+  },
   buscarProd: function (txt, claves) {
     var r = [];
     U.each(claves, function (k) { var p = Productos.ficha(k); if (p && !U.find(r, function (x) { return x.codigo === p.codigo; })) r.push(p); });
+    if (!r.length) U.each(claves, function (k) { if (/^\d{3,}$/.test(k) && !r.length) r = Asistente.porFinal(k); });
     if (r.length) return r;
     var w = Asistente.palabras(txt);
     if (!w.length) return [];
     r = Productos.buscar(w.join(' '), '');
+    if (!r.length) { var af = Asistente.porRaiz(w); if (af.length) return af.slice(0, 40); }
     if (!r.length && w.length > 1) {
       var mejor = [];
       U.each(w, function (x) { if (x.length >= 3) { var t = Productos.buscar(x, ''); if (!mejor.length || (t.length && t.length < mejor.length)) mejor = t; } });
@@ -12151,12 +12779,26 @@ var Asistente = {
     if (r.xs.length === 1 && r.xs[0].tot > 1) h += '<br><small>Compruebe que el rótulo interno del bulto diga <b>' + r.xs[0].pos + '/' + r.xs[0].tot + '</b> antes de pegar.</small>';
     return h;
   },
+  hablaTxt: '',
+  callar: function () { Asistente._habla = null; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} },
+  hablar: function (html) {
+    var t = Asistente.hablaTxt; Asistente.hablaTxt = '';
+    if (DB.cfg.asisVoz === false || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+    if (!t) { var d = document.createElement('div'); d.innerHTML = String(html).split('<table')[0].replace(/<br>/g, '. ').replace(/<small>.*?<\/small>/g, ' '); t = d.textContent.replace(/[^\wáéíóúüñÁÉÍÓÚÜÑ.,:;¿?¡!%()«»\-\/ ]/g, ' ').replace(/(\s*\.)+/g, '.').replace(/\s+/g, ' '); if (t.length > 260) t = t.substr(0, 260).replace(/[^.,;]*$/, ''); }
+    if (!U.trim(t)) return;
+    try {
+      var u = new SpeechSynthesisUtterance(t); u.lang = 'es-CL'; u.rate = 1.05; Asistente._habla = u;
+      u.onend = function () { if (Asistente._habla !== u) return; Asistente._habla = null; if ((Frases.dlg || Asistente.modo === 'cotizar') && U.$('wspPanel').style.display !== 'none' && !Asistente.escuchando) Asistente.mic(); };
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    } catch (e) {}
+  },
   msj: function (html, quien) {
     var d = document.createElement('div'), c = U.$('wspChat');
     d.className = 'msj ' + (quien || 'bot'); d.innerHTML = html; c.appendChild(d); c.scrollTop = c.scrollHeight;
     return d;
   },
   dice: function (html, ops) {
+    if (Asistente.dictado) Asistente.hablar(html);
     var c = U.$('wspChat'), us = U.qa(c, '.bot-ops');
     for (var i = 0; i < us.length; i++) us[i].className = 'bot-ops usado';
     var t = Asistente.msj('<span class="tipeo"><i></i><i></i><i></i></span>', 'bot');
@@ -12180,12 +12822,12 @@ var Asistente = {
   opsMenu: function () {
     return [['1. ¿Dónde está un producto?', 'g:ubicacion'], ['2. Medidas y peso de un producto', 'g:medida'], ['3. Código o ID de un producto', 'g:codigo'],
       ['4. Órdenes del courier de un documento', 'g:courier'], ['5. ¿Qué etiqueta va en cada bulto?', 'g:etiqueta'], ['6. ¿Cuándo se despachó una orden?', 'g:despacho'],
-      ['7. ¿Cuántos bultos iban en una orden?', 'g:bultos'], ['8. ¿Cuánto cuesta un envío?', 'g:cotizar'], ['9. Consultar pedidos y despachos', 'g:consulta'], ['📦 Abrir Recolector', 'ir:recolector']].concat(AsisIA.habilitado() ? [['10. ✨ Analizar con IA (Gemini)', 'ia:modo', 'mor'], ['11. Preguntas frecuentes', 'faq', 'mor'], ['12. Hablar con una persona', 'humano', 'verde']] : [['10. Preguntas frecuentes', 'faq', 'mor'], ['11. Hablar con una persona', 'humano', 'verde']]);
+      ['7. ¿Cuántos bultos iban en una orden?', 'g:bultos'], ['8. ¿Cuánto cuesta un envío?', 'g:cotizar'], ['9. Consultar pedidos y despachos', 'g:consulta'], ['📦 Abrir Recolector', 'ir:recolector'], ['🎓 Enseñar frases', 'fr:panel'], ['🗣 Qué puedes pedirme', 'ay:voz']].concat(AsisIA.habilitado() ? [['10. ✨ Analizar con IA (Gemini)', 'ia:modo', 'mor'], ['11. Preguntas frecuentes', 'faq', 'mor'], ['12. Hablar con una persona', 'humano', 'verde']] : [['10. Preguntas frecuentes', 'faq', 'mor'], ['11. Hablar con una persona', 'humano', 'verde']]);
   },
   guias: { ubicacion: 'Escribe el nombre, marca o código del producto.', medida: 'Escribe el nombre, marca o código del producto (o el N° de orden si buscas las medidas de un envío).', codigo: 'Escribe el nombre o la marca del producto.', despacho: 'Escribe el N° de orden, ticket, factura, boleta, guía u OT courier.', ot: 'Escribe el N° de ticket, orden, factura o boleta.', bultos: 'Escribe el N° de orden, ticket, factura o boleta.',
     courier: 'Escribe el N° de orden, ticket, factura o boleta. Te muestro, bulto por bulto, el courier, su orden y el seguimiento de Correos.',
     etiqueta: 'Escribe el N° de orden, factura o boleta, o el N° de seguimiento / orden que aparece en la etiqueta del courier. Te digo en qué bulto va cada una.',
-    cotizar: 'Dime qué vas a enviar y a dónde. Ej.: <i>«cuánto sale enviar el ACC-48 a Temuco por Starken»</i>, <i>«40x30x20 cm 3 kg a Coyhaique»</i> o <i>«cuánto costaría despachar la factura 89312»</i>.',
+    cotizar: 'Dime qué vas a enviar y a dónde. Ej.: <i>«cotiza el código 2198 a Temuco»</i>, <i>«40 de ancho por 30 de alto por 20 de largo y 3 kilos a Temuco»</i>, <i>«cuánto sale enviar el ACC-48 a Temuco por Starken»</i>, <i>«40x30x20 cm 3 kg a Coyhaique»</i> o <i>«cuánto costaría despachar la factura 89312»</i>.',
     consulta: 'Dime qué buscas con fecha, tipo, courier, estado o destino. Ej.: <i>«facturas despachadas hoy»</i>, <i>«pedidos pendientes»</i>, <i>«qué se envió ayer por Starken»</i> o <i>«boletas a Temuco esta semana»</i>.' },
   FAQ: [
     { id: 'pareo', t: 'Asociar el rótulo interno con la etiqueta del courier', k: ['pare', 'asociar', 'asociacion', 'asocio', 'emparej', 'etiqueta del courier', 'etiqueta de correos', 'etiqueta courier', 'rotulo interno', 'pegar', 'equivoc', 'confund', 'cual etiqueta', 'que etiqueta'],
@@ -12197,7 +12839,9 @@ var Asistente = {
     { id: 'cubicacion', t: 'Cómo cubicar un pedido', k: ['cubicar', 'cubicacion', 'agregar bulto', 'medir', 'repetir medidas', 'otro igual'],
       r: 'En <b>Cubicación</b>: elija el pedido (o escriba orden y documento), busque el producto si quiere traer sus medidas, ingrese ancho, alto, largo y peso, y pulse <b>+ AGREGAR BULTO</b>. <b>REPETIR MEDIDAS</b> y <b>OTRO IGUAL</b> agilizan bultos iguales. Luego imprima las <b>ETIQUETAS</b> y pase a <b>PACKING</b>.', ir: ['Ir a Cubicación', 'ir:cubicacion'] },
     { id: 'recolector', t: 'Recolector: juntar los productos de un pedido', k: ['recolector', 'recolectar', 'recoleccion', 'juntar productos', 'picking', 'importar cotizacion'],
-      r: 'En <b>Recolector</b> importe el Excel de la cotización. Marque la casilla cuando el producto esté completo o escriba la cantidad encontrada: el pendiente se calcula solo. También puede escanear o usar la voz: <i>«marca ukelele tenor»</i>, <i>«marca 2198»</i>, <i>«tres de maracas»</i>, <i>«qué falta»</i>. Al final, <b>TERMINAR</b> cierra el documento, completo o con pendientes.', ir: ['Abrir Recolector', 'ir:recolector'] },
+      r: 'En <b>Recolector</b> importe el Excel de la cotización. Marque la casilla cuando el producto esté completo o escriba la cantidad encontrada: el pendiente se calcula solo. También puede escanear o usar la voz: <i>«marca ukelele tenor»</i>, <i>«marca 2198»</i>, <i>«tres de maracas»</i>, <i>«qué falta»</i>. Toque un producto para ver su ubicación y medidas. <b>GUARDAR Y BLOQUEAR AVANCE</b> protege lo ya recolectado. Al final, <b>TERMINAR</b> cierra el documento, completo o con pendientes.', ir: ['Abrir Recolector', 'ir:recolector'] },
+    { id: 'aprende', t: 'Enseñar frases al asistente', k: ['ensenar', 'aprende', 'entrenar', 'frase', 'comando', 'instruccion'],
+      r: 'Diga o escriba <b>«aprende»</b>: le pido la frase, luego qué debo hacer o responder, y la confirma. También de una vez: <i>«aprende que pedido listo significa terminar»</i>, <i>«aprende que cuando diga horario de bodega responde de 9 a 18 horas»</i> o <i>«aprende que la dorada es el código 2198»</i>. <b>«Mis frases»</b> las muestra para editarlas o borrarlas, junto con lo que no entendí.', ir: ['Enseñar frases', 'fr:panel'] },
     { id: 'packing', t: 'Packing y OT', k: ['packing', 'crear ot', 'nueva ot', 'tomar ot', 'incorporar', 'asignar courier', 'orden de trabajo'],
       r: 'En <b>Packing</b> se crea o toma una <b>OT</b> y se incorporan los documentos ya cubicados (uno a uno o en forma masiva). A cada documento se le asigna el courier. Los bultos conservan su número n DE N de la cubicación.', ir: ['Ir a Packing', 'ir:packing'] },
     { id: 'despacho', t: 'Despacho y verificación', k: ['verificar', 'verificacion', 'escanear', 'escaneo', 'despachar', 'retiro', 'transportista'],
@@ -12209,7 +12853,7 @@ var Asistente = {
     { id: 'correos', t: 'Extensión de Correos de Chile', k: ['extension', 'portal de correos', 'transferir', 'vincular', 'registrar', 'historial de envios', 'correlativo', 'filtro por dia', 'pagar'],
       r: 'La extensión trabaja en el portal de Correos (en Chrome de computador):<br>1. Busque el documento y pulse <b>Transferir medidas y peso</b> (un envío por bulto); también transfiere destinatario y remitente.<br>2. Antes de pagar, <b>Vincular</b> deja el ID de Correos junto al bulto.<br>3. Después de pagar, en «Mi historial de envíos» pulse <b>Registrar</b>: guarda el N° de seguimiento.<br>«Historial por día» filtra los envíos del día y los numera #01, #02… La extensión nunca confirma ni paga: eso lo hace usted.' },
     { id: 'cotizador', t: 'Cotizar un envío por courier', k: ['cotiz', 'cotizar', 'cotizador', 'tarifa', 'precio envio', 'cuanto cuesta', 'peso volumetrico', 'comunas'],
-      r: 'En <b>Cubicación</b> use <b>COTIZAR</b> en la línea del documento (toma sus bultos y el destino del pedido) o junto a REPETIR MEDIDAS (incluye lo que está digitando, sin agregarlo). También está la pantalla <b>COTIZADOR</b> para cotizar sin cubicar. El precio sale de las tarifas reales cargadas en <b>Datos → Cotizador de envíos</b>; si un courier no tiene tarifa, solo se muestra su peso cobrable y el acceso a su sitio. Registre el precio que muestra el sitio para comparar lo estimado con lo real.', ir: ['Ir al Cotizador', 'ir:cotizador'] },
+      r: 'En <b>Cubicación</b> use <b>COTIZAR</b> en la línea del documento (toma sus bultos y el destino del pedido) o junto a REPETIR MEDIDAS (incluye lo que está digitando, sin agregarlo). Al asistente puede pedirle <i>«cotiza el envío del código 2198 a Temuco»</i> o <i>«cotiza un bulto de 40 de ancho por 30 de alto por 20 de largo y 3 kilos a Temuco»</i>. También está la pantalla <b>COTIZADOR</b> para cotizar sin cubicar. El precio sale de las tarifas reales cargadas en <b>Datos → Cotizador de envíos</b>; si un courier no tiene tarifa, solo se muestra su peso cobrable y el acceso a su sitio. Registre el precio que muestra el sitio para comparar lo estimado con lo real.', ir: ['Ir al Cotizador', 'ir:cotizador'] },
     { id: 'envio', t: 'Datos de envío: destinatario y remitente', k: ['destinatario', 'remitente', 'direccion', 'datos de envio', 'comuna', 'region'],
       r: 'Son opcionales. En <b>Pedidos</b> (botón DATOS ENVÍO) o en <b>Cubicación</b> (DATOS DE ENVÍO) se registran nombre, región, comuna, calle, número, referencia, teléfono y correo. El remitente por defecto se configura en <b>Datos</b>. Todo queda en la nube y la extensión lo traspasa al formulario de Correos.', ir: ['Ir a Pedidos', 'ir:pedidos'] },
     { id: 'ubicaciones', t: 'Ubicaciones y números de ingreso', k: ['ubicacion', 'import', 'erp', 'ingreso', 'ubicaciones por ingreso', 'importar ubicaciones', 'cambiar ubicacion', 'corregir ubicacion', 'actualizar ubicacion', 'ingreso erp', 'numero de ingreso', 'xls'],
@@ -12262,7 +12906,7 @@ var Asistente = {
     U.$('wspPanel').style.display = ''; Asistente.ocultarPop();
     if (!U.$('wspChat').children.length) Asistente.inicio();
   },
-  cerrar: function () { U.$('wspPanel').style.display = 'none'; Asistente.pararMic(); },
+  cerrar: function () { U.$('wspPanel').style.display = 'none'; Asistente.pararMic(); Asistente.callar(); },
   ocultarPop: function () { U.$('wspGlobo').style.display = 'none'; try { localStorage.setItem('rdm_pop', '1'); } catch (e) {} },
   fh: function (iso, f, h) { var ts = Seguimiento._ts(iso, f, h); return ts ? U.fechaCL(ts.substr(0, 10)) + (ts.length > 10 ? ' ' + ts.substr(11, 5) : '') : ''; },
   ubicHtml: function (f) {
@@ -12358,6 +13002,8 @@ var Asistente = {
   },
   texto: function (t) {
     if (Asistente.modo === 'humano') { Asistente.enviarWsp(t); return; }
+    if (Frases.enAsistente(t)) return;
+    if (Asistente.operativo(t)) return;
     if (Recol.asistente(t)) return;
     var it = Asistente.intencion(t);
     Asistente.ultPregunta = t;
@@ -12396,10 +13042,12 @@ var Asistente = {
     }
     if (fq) { Asistente.responderFaq(fq.f); return; }
     if (it && Asistente.guias[it] && !cl.length) { Asistente.modo = it; Asistente.dice(Asistente.guias[it]); return; }
-    Asistente.dice('No encontré ' + (cl.length ? 'documentos, productos ni etiquetas con <b>' + U.esc(cl.join(', ')) + '</b>' : 'lo que buscas') + '. Revisa el número o el nombre, prueba otra opción o revisa las preguntas frecuentes.' + (Sync.modo() !== 'local' ? '' : '<br><small>Este equipo no está sincronizado: solo consulto sus datos locales.</small>'), (AsisIA.habilitado() ? [['✨ Preguntar a Gemini', 'ia:q', 'mor']] : []).concat([Asistente.OP_FAQ, Asistente.OP_MENU, Asistente.OP_HUMANO]));
+    Frases.noEntendi(t);
+    Asistente.dice('No encontré ' + (cl.length ? 'documentos, productos ni etiquetas con <b>' + U.esc(cl.join(', ')) + '</b>' : 'lo que buscas') + '. Revisa el número o el nombre, prueba otra opción o revisa las preguntas frecuentes.' + (Sync.modo() !== 'local' ? '' : '<br><small>Este equipo no está sincronizado: solo consulto sus datos locales.</small>'), (AsisIA.habilitado() ? [['✨ Preguntar a Gemini', 'ia:q', 'mor']] : []).concat([['🎓 Enseñarme esta frase', 'fr:esta'], Asistente.OP_FAQ, Asistente.OP_MENU, Asistente.OP_HUMANO]));
   },
   accion: function (a) {
     var u = Asistente.ult;
+    if (Frases.accionAsis(a)) return;
     if (Recol.accionAsis(a)) return;
     if (AsisX.accion(a)) return;
     if (a === 'ia:modo') { Asistente.msj('✨ Analizar con IA', 'yo'); Asistente.modo = 'ia'; Asistente.dice('✨ Escribe tu solicitud y Gemini la analiza con los datos operativos de este equipo (pedidos, documentos, bultos, despachos, couriers y, si la pides, el catálogo). No se envían nombres, RUT, teléfonos, correos ni direcciones. Ej.: <i>«¿qué pedidos llevan más días sin despachar y por qué etapa van?»</i>', [['Salir del análisis con IA', 'menu']]); setTimeout(function () { U.$('wspIn').focus(); }, 400); return; }
@@ -12464,6 +13112,7 @@ var Asistente = {
   pararMic: function () { if (Asistente.rec && Asistente.escuchando) { try { Asistente.rec.stop(); } catch (e) {} } },
   mic: function () {
     if (Asistente.escuchando) { Asistente.pararMic(); return; }
+    Asistente.callar();
     var R = window.SpeechRecognition || window.webkitSpeechRecognition, b = U.$('wspMic'), inp = U.$('wspIn');
     try {
       var r = new R(); r.lang = 'es-CL'; r.interimResults = true; r.maxAlternatives = 1; Asistente.rec = r;
