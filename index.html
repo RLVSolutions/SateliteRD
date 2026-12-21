@@ -884,7 +884,7 @@ html.dv-escritorio .rc-fijo{top:-16px}html.dv-tablet .rc-fijo{top:-14px}
 <div id="printArea"></div>
 
 <script>
-var APP = { nombre: 'RDMusico Packing', version: '2.69.0', build: '2026-12-18', formatoRespaldo: 4 };
+var APP = { nombre: 'RDMusico Packing', version: '2.70.0', build: '2026-12-18', formatoRespaldo: 4 };
 var CLAVES = { config: 'rdm_config', catalogo: 'rdm_catalogo', ordenes: 'rdm_ordenes_transporte', cubicacion: 'rdm_cubicaciones', formatos: 'rdm_formatos_etiqueta', pedidos: 'rdm_pedidos', medidas: 'rdm_medidas', correos: 'rdm_correos', ubicaciones: 'rdm_ubicaciones', archivados: 'rdm_archivados', cotizador: 'rdm_cotizador', conflictos: 'rdm_conflictos', operaciones: 'rdm_operaciones', recoleccion: 'rdm_recoleccion', frases: 'rdm_frases' };
 var CLAVE_LEGACY_DESPACHOS = 'rdm_despachos';
 var CLAVE_LEGACY_RESPALDADA = 'rdm_despachos_respaldado_v150';
@@ -1272,6 +1272,17 @@ var SyncReg = {
   hash: function (o) { var t = SyncReg.estable(o), h = 5381, h2 = 52711; for (var i = 0; i < t.length; i++) { var c = t.charCodeAt(i); h = ((h << 5) + h + c) | 0; h2 = ((h2 << 5) + h2 ^ c) | 0; } return (h >>> 0).toString(36) + (h2 >>> 0).toString(36); },
   marcar: function (o) { if (o) o._e = new Date().toISOString(); return o; },
   sincronizado: function (o, v) { if (v) o._v = v; o._h = SyncReg.hash(o); delete o._e; o._b = Conflictos.limpio(o); return o; },
+  /* Lo que llega de la nube se copia dentro del mismo objeto: una ventana abierta sigue apuntando al registro vigente y no a una copia descartada. */
+  en: function (viejo, nuevo) {
+    if (!viejo || !nuevo || viejo === nuevo || viejo.id !== nuevo.id) return nuevo;
+    var k; for (k in viejo) if (Object.prototype.hasOwnProperty.call(viejo, k)) delete viejo[k];
+    for (k in nuevo) if (Object.prototype.hasOwnProperty.call(nuevo, k)) viejo[k] = nuevo[k];
+    return viejo;
+  },
+  enLista: function (vieja, nueva) {
+    var por = {}; U.each(vieja || [], function (o) { if (o && o.id && !por.hasOwnProperty(o.id)) por[o.id] = o; });
+    return U.map(nueva, function (n) { var v = n && n.id && por.hasOwnProperty(n.id) ? por[n.id] : null; if (!v) return n; delete por[n.id]; return SyncReg.en(v, n); });
+  },
   detectar: function (o) { if (o && !o._e && o._h && SyncReg.hash(o) !== o._h) o._e = new Date().toISOString(); },
   pendiente: function (o) {
     if (!o) return false;
@@ -2630,7 +2641,7 @@ var Pedidos = {
   estados: ['RECIBIDO','EN RECOLECCIÓN','PARA REVISIÓN','REVISADO','EN PREPARACIÓN','CUBICADO','ENVIADO','ENTREGADO','CANCELADO'],
   cargar: function () {
     var l = StorageManager.leer(CLAVES.pedidos, []);
-    Pedidos.lista = U.esArray(l) ? l : [];
+    Pedidos.lista = SyncReg.enLista(Pedidos.lista, U.esArray(l) ? l : []);
   },
   guardar: function () { return StorageManager.guardar(CLAVES.pedidos, Pedidos.lista); },
   clave: function (origen, tipo, numero) { return U.norm(origen || 'MANUAL') + '|' + U.norm(tipo || 'PEDIDO') + '|' + U.norm(numero); },
@@ -3535,7 +3546,7 @@ var Seguridad = {
 var OT = {
   lista: [],
   cargar: function () {
-    var l = StorageManager.leer(CLAVES.ordenes, []); OT.lista = U.esArray(l) ? l : [];
+    var l = StorageManager.leer(CLAVES.ordenes, []); OT.lista = SyncReg.enLista(OT.lista, U.esArray(l) ? l : []);
     U.each(OT.lista, function (ot) {
       ot.documentos = U.esArray(ot.documentos) ? ot.documentos : [];
       ot.bultos = U.esArray(ot.bultos) ? ot.bultos : [];
@@ -5545,7 +5556,7 @@ var Sync = {
         delete n._idLocal;
         if (idx < 0) { Pedidos.lista.push(SyncReg.sincronizado(n, n._v)); return; }
         var fp = Fusion.sync('pedido', Pedidos.lista[idx], n);
-        Pedidos.lista[idx] = fp.o;
+        Pedidos.lista[idx] = SyncReg.en(Pedidos.lista[idx], fp.o);
         if (fp.cambio) nc++;
       });
       U.each(r.rechazados || [], function (x) {
@@ -5553,7 +5564,7 @@ var Sync = {
         if (n) {
           var ix = U.findIdx(Pedidos.lista, function (q) { return q.id === n.id || q.id === x.id; });
           delete n._idLocal;
-          if (ix >= 0) Pedidos.lista[ix] = SyncReg.sincronizado(n, n._v);
+          if (ix >= 0) Pedidos.lista[ix] = SyncReg.en(Pedidos.lista[ix], SyncReg.sincronizado(n, n._v));
         }
         nc++;
         UI.toast('El servidor rechazó el cambio del pedido ' + (x.numero || '') + ': ' + (x.motivo || '') + '. Se restauró la versión del servidor.', 'error', 9000);
@@ -5585,7 +5596,7 @@ var Sync = {
         archivar.push(p); cambio=true;
       });
       if(archivar.length){ SyncReg.archivar('pedido', archivar); UI.toast(archivar.length+' pedido(s) antiguos de este equipo no están en la nube: se archivaron (Datos → Respaldo)','warn',6000); }
-      if(cambio){ Pedidos.lista=nuevaLista; Pedidos.guardar(); Sync._remoto=Date.now(); }
+      if(cambio){ Pedidos.lista=SyncReg.enLista(Pedidos.lista, nuevaLista); Pedidos.guardar(); Sync._remoto=Date.now(); }
       cb(true,cambio?1:0);
     },function(msg){cb(false,msg);});
   },
@@ -5603,10 +5614,10 @@ var Sync = {
         var idx = U.findIdx(CubPool.lista, function (x) { return x.id === n.id; });
         if (idx < 0) { CubPool.lista.push(SyncReg.sincronizado(n, n._v)); return; }
         var fc = Fusion.sync('cubicacion', CubPool.lista[idx], n);
-        CubPool.lista[idx] = fc.o;
+        CubPool.lista[idx] = SyncReg.en(CubPool.lista[idx], fc.o);
         if (fc.cambio) nc++;
       });
-      U.each(r.rechazados || [], function (x) { var ix = x.nube ? U.findIdx(CubPool.lista, function (q) { return q.id === x.id; }) : -1; if (ix >= 0) { CubPool.lista[ix] = SyncReg.sincronizado(x.nube, x.nube._v); nc++; } });
+      U.each(r.rechazados || [], function (x) { var ix = x.nube ? U.findIdx(CubPool.lista, function (q) { return q.id === x.id; }) : -1; if (ix >= 0) { CubPool.lista[ix] = SyncReg.en(CubPool.lista[ix], SyncReg.sincronizado(x.nube, x.nube._v)); nc++; } });
       StorageManager.guardar(CLAVES.cubicacion, CubPool.lista);
       Sync._conf += nc;
       cb(true, { enviados: env.length, conflictos: nc });
@@ -5634,7 +5645,7 @@ var Sync = {
         archivar.push(b); cambio=true;
       });
       if(archivar.length) SyncReg.archivar('cubicacion', archivar);
-      if(cambio){ CubPool.lista=nueva; StorageManager.guardar(CLAVES.cubicacion,CubPool.lista); Sync._remoto=Date.now(); }
+      if(cambio){ CubPool.lista=SyncReg.enLista(CubPool.lista, nueva); StorageManager.guardar(CLAVES.cubicacion,CubPool.lista); Sync._remoto=Date.now(); }
       cb(true,cambio?1:0);
     },function(msg){cb(false,msg);});
   },
@@ -5730,7 +5741,7 @@ var Sync = {
     }
     if (i < 0) { OT.lista.push(Sync._normOT(ro)); OT.recalcularDespacho(ro); return true; }
     if (forzar || (!s.pendOT[ro.id] && (ro.actualizado || '') > (OT.lista[i].actualizado || ''))) {
-      OT.lista[i] = Sync._normOT(ro);
+      OT.lista[i] = SyncReg.en(OT.lista[i], Sync._normOT(ro));
       OT.recalcularDespacho(OT.lista[i]);
       if (forzar) delete s.pendOT[ro.id];
       return true;
@@ -5792,7 +5803,7 @@ var Sync = {
     OT.recalcular(srv); OT.recalcularDespacho(srv);
     srv.actualizado = ahora;
     var i = U.findIdx(OT.lista, function (o) { return o.id === srv.id; });
-    OT.lista[i] = srv;
+    srv = OT.lista[i] = SyncReg.en(OT.lista[i], srv);
     DB.cfg.sync.pendOT[srv.id] = 1;
     return true;
   },
@@ -9252,7 +9263,7 @@ var Valores = {
 var CubPool = {
   lista: [], ultimo: null, filtro: '',
   cargar: function () {
-    var l = StorageManager.leer(CLAVES.cubicacion, []); CubPool.lista = U.esArray(l) ? l : [];
+    var l = StorageManager.leer(CLAVES.cubicacion, []); CubPool.lista = SyncReg.enLista(CubPool.lista, U.esArray(l) ? l : []);
     U.each(CubPool.lista, function (b) {
       if (!b.tipoDocumento) b.tipoDocumento = 'FACTURA';
       if (!b.numeroDocumento) b.numeroDocumento = b.factura || '';
@@ -9679,6 +9690,7 @@ var Cierre = {
       ], alAbrir: function () { setTimeout(function () { if (U.$('caMot')) U.$('caMot').focus(); }, 50); } });
   },
   hacer: function (p, ref, causa, obs, aut) {
+    if (p) { p = Pedidos.porId(p.id); if (!p) return { ok: false, error: 'El requerimiento ya no está en este equipo: actualice la pantalla' }; }
     var key = ref ? ref.key : '', items = Cierre.enOT(p, key), e = (p ? Pedidos.validarCierre(p) : '') || Cierre.bloqueo(items), mot = causa + (obs ? ' · ' + obs : '');
     if (e) return { ok: false, error: e };
     if (items.length && !aut) return { ok: false, error: 'El requerimiento está en una OT: requiere autorización' };
@@ -9700,7 +9712,9 @@ var Cierre = {
       });
       if (r.fallas.length) return { ok: false, error: 'No se cerró: ' + r.fallas[0] };
     }
-    return Pedidos.cerrarAdm(p, mot, { causa: causa, obs: obs, ots: nots, antes: antes || p.estado, usuario: Seguridad.firma(aut) });
+    var rc = Pedidos.cerrarAdm(p, mot, { causa: causa, obs: obs, ots: nots, antes: antes || p.estado, usuario: Seguridad.firma(aut) });
+    if (rc.ok && !Pedidos.esCierreAdm(Pedidos.porId(p.id))) return { ok: false, error: 'El cierre no quedó registrado: vuelva a intentarlo' };
+    return rc;
   }
 };
 
