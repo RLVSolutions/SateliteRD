@@ -884,7 +884,7 @@ html.dv-escritorio .rc-fijo{top:-16px}html.dv-tablet .rc-fijo{top:-14px}
 <div id="printArea"></div>
 
 <script>
-var APP = { nombre: 'RDMusico Packing', version: '2.70.0', build: '2026-12-18', formatoRespaldo: 4 };
+var APP = { nombre: 'RDMusico Packing', version: '2.71.0', build: '2026-12-18', formatoRespaldo: 4 };
 var CLAVES = { config: 'rdm_config', catalogo: 'rdm_catalogo', ordenes: 'rdm_ordenes_transporte', cubicacion: 'rdm_cubicaciones', formatos: 'rdm_formatos_etiqueta', pedidos: 'rdm_pedidos', medidas: 'rdm_medidas', correos: 'rdm_correos', ubicaciones: 'rdm_ubicaciones', archivados: 'rdm_archivados', cotizador: 'rdm_cotizador', conflictos: 'rdm_conflictos', operaciones: 'rdm_operaciones', recoleccion: 'rdm_recoleccion', frases: 'rdm_frases' };
 var CLAVE_LEGACY_DESPACHOS = 'rdm_despachos';
 var CLAVE_LEGACY_RESPALDADA = 'rdm_despachos_respaldado_v150';
@@ -9624,7 +9624,7 @@ var Cierre = {
           var r = Cierre.lote(s, mot, obs, aut);
           if (alFin) alFin(r);
           if (r.fallas.length) UI.modal({ titulo: 'Cierre administrativo: revisar', html: '<div class="msg">Cerrados: <b>' + r.ok + '</b> · No se cerraron: <b>' + r.fallas.length + '</b></div>' + U.map(r.fallas, function (x) { return '<div class="aviso amar" style="font-size:14px"><b>' + U.esc(x.num) + '</b>: ' + U.esc(x.e) + '</div>'; }).join(''), botones: [{ txt: 'ENTENDIDO', cls: 'btn-ok' }] });
-          else UI.toast(r.ok + ' requerimiento(s) con cierre administrativo', 'ok', 4500);
+          else UI.toast(r.ok + ' requerimiento(s) con cierre administrativo (' + mot + '): pasaron a HISTÓRICO', 'ok', 6000);
         };
         Seguridad.con(['CIERRE'], txt, function (aut) { reponer(); UI.cerrarModal(); run(aut); }, mot + (obs ? ' · ' + obs : ''), reponer);
         return false;
@@ -9680,7 +9680,7 @@ var Cierre = {
           if (!mot) { UI.toast('Elija el motivo del cierre', 'error'); U.$('caMot').focus(); return false; }
           var run = function (aut) {
             var r = Cierre.hacer(p, ref, mot, obs, aut);
-            if (r.ok) UI.toast('Cierre administrativo ' + r.id + ' registrado', 'ok', 4000); else UI.toast(r.error, 'error', 6000);
+            if (r.ok) UI.toast(num + ': cierre administrativo ' + r.id + ' (' + mot + ') registrado, pasó a HISTÓRICO', 'ok', 6000); else UI.toast(r.error, 'error', 6000);
             if (alFin) alFin();
           };
           UI.cerrarModal();
@@ -11137,7 +11137,8 @@ Pantallas.pedidos = function (m) {
   var estadoFiltro = PedUI.filtro || 'VIGENTES', canalFiltro = 'TODOS';
   PedUI.filtro = '';
   var marcados = function () { return U.filter(Pedidos.lista, function (p) { return PedUI.sel[p.id] && Cierre.FIN.indexOf(p.estado) < 0; }); };
-  var barraSel = function () { var n = marcados().length, b = U.$('peSelBar'); b.style.display = n || U.qa(U.$('peLista'), 'input[data-psel]').length ? '' : 'none'; U.$('peSelCnt').innerHTML = n ? '<b>' + n + ' marcado(s)</b>' : 'Marque la casilla de cada pedido para cerrarlos juntos'; };
+  var cerrarVarios = function (l) { Cierre.varios(U.map(l, function (p) { return { p: p, ref: null, marcado: true }; }), function () { PedUI.sel = {}; render(); }); };
+  var barraSel = function () { var ms = marcados(), n = ms.length, b = U.$('peSelBar'); U.each(U.qa(U.$('peLista'), 'button[data-a=pedCierre]'), function (x) { var t = n + (U.find(ms, function (p) { return p.id === x.getAttribute('data-x'); }) ? 0 : 1); x.textContent = n && t > 1 ? 'CIERRE ADMINISTRATIVO DE LOS ' + t : 'CIERRE ADMINISTRATIVO'; }); b.style.display = n || U.qa(U.$('peLista'), 'input[data-psel]').length ? '' : 'none'; U.$('peSelCnt').innerHTML = n ? '<b>' + n + ' marcado(s)</b>' : 'Marque la casilla de cada pedido para cerrarlos juntos'; };
   var marcar = function (v) { U.each(U.qa(U.$('peLista'), 'input[data-psel]'), function (c) { c.checked = v; if (v) PedUI.sel[c.getAttribute('data-psel')] = 1; }); if (!v) PedUI.sel = {}; barraSel(); };
   var render = function () {
     var q = U.norm((U.$('peBuscar') && U.$('peBuscar').value) || ''), hh='', n=0;
@@ -11158,7 +11159,7 @@ Pantallas.pedidos = function (m) {
         hh += '<!--pe--><div class="doc" style="border-left:7px solid #6c757d;background:#f4f4f4"><div class="dh"><div class="cnt"><span class="est ANULADO">ELIMINADO</span></div><div class="o">'+U.esc(p.numero)+'</div><div class="s">'+U.esc(p.origen)+' · '+U.esc(U.fechaCL(p.fecha))+(p.numeroDocumento?' · '+U.esc(p.tipoDocumento)+' '+U.esc(p.numeroDocumento):'')+'</div></div><div class="db"><div class="muted">'+U.esc(p.observacion||'')+'</div><div class="btns"><button class="btn btn-sec btn-sm" data-a="pedRestaurar" data-x="'+p.id+'">RESTAURAR</button></div></div></div>';
         return;
       }
-      hh +='<!--pe--><div class="doc'+(Modos.de(p)?' '+Modos.CLS[Modos.de(p)]:'')+'" style="'+(cls==='COMPLETO'?'border-left:7px solid #198754;background:#f1fff6':(cls==='PARCIAL'?'border-left:7px solid #f0ad00;background:#fffaf0':'border-left:7px solid #dc3545;background:#fff5f5'))+'"><div class="dh"><div class="cnt"><span class="est '+cls+'">'+U.esc(Listas.etq('ESTADO',p.estado))+'</span>'+Modos.select('',Modos.valor(p),false,'pe-mod',' data-modo="'+p.id+'" title="Modalidad de envío / courier"')+'</div><div class="o">'+(Cierre.FIN.indexOf(p.estado)<0?'<input type="checkbox" class="pe-sel" data-psel="'+p.id+'" aria-label="Marcar '+U.esc(p.numero)+' para cierre"'+(PedUI.sel[p.id]?' checked':'')+'>':'')+U.esc(p.numero)+(Modos.tag(p)?' '+Modos.tag(p):'')+(Modos.de(p)&&p.modoObs?' <span class="muted">'+U.esc(p.modoObs)+'</span>':'')+(p.porPagar?' <span class="tag pp">POR PAGAR</span>':'')+(p.grupo?' '+ReqForm.tagGrupo(p):'')+Incid.tagPed(p)+'</div><div class="s">'+U.esc(p.origen)+(p.tipo?' · '+U.esc(p.tipo):'')+' · '+U.esc(U.fechaCL(p.fecha))+(p.numeroDocumento?' · '+U.esc(p.tipoDocumento)+' '+U.esc(p.numeroDocumento):' · SIN DOCUMENTO')+(Valores.num(p.monto)!=null?' · '+U.esc(Valores.txt(Valores.num(p.monto))):'')+'</div></div>'+
+      hh +='<!--pe--><div class="doc'+(Modos.de(p)?' '+Modos.CLS[Modos.de(p)]:'')+'" style="'+(cls==='COMPLETO'?'border-left:7px solid #198754;background:#f1fff6':(cls==='PARCIAL'?'border-left:7px solid #f0ad00;background:#fffaf0':'border-left:7px solid #dc3545;background:#fff5f5'))+'"><div class="dh"><div class="cnt"><span class="est '+cls+'">'+U.esc(Listas.etq('ESTADO',p.estado)+(Pedidos.esCierreAdm(p)&&p.cierreAdm&&p.cierreAdm.causa?' · '+p.cierreAdm.causa:''))+'</span>'+Modos.select('',Modos.valor(p),false,'pe-mod',' data-modo="'+p.id+'" title="Modalidad de envío / courier"')+'</div><div class="o">'+(Cierre.FIN.indexOf(p.estado)<0?'<input type="checkbox" class="pe-sel" data-psel="'+p.id+'" aria-label="Marcar '+U.esc(p.numero)+' para cierre"'+(PedUI.sel[p.id]?' checked':'')+'>':'')+U.esc(p.numero)+(Modos.tag(p)?' '+Modos.tag(p):'')+(Modos.de(p)&&p.modoObs?' <span class="muted">'+U.esc(p.modoObs)+'</span>':'')+(p.porPagar?' <span class="tag pp">POR PAGAR</span>':'')+(p.grupo?' '+ReqForm.tagGrupo(p):'')+Incid.tagPed(p)+'</div><div class="s">'+U.esc(p.origen)+(p.tipo?' · '+U.esc(p.tipo):'')+' · '+U.esc(U.fechaCL(p.fecha))+(p.numeroDocumento?' · '+U.esc(p.tipoDocumento)+' '+U.esc(p.numeroDocumento):' · SIN DOCUMENTO')+(Valores.num(p.monto)!=null?' · '+U.esc(Valores.txt(Valores.num(p.monto))):'')+'</div></div>'+
         '<div class="db"><div class="btns"><span class="ord-tag">'+U.esc(p.numero)+'</span><button class="btn btn-sec btn-sm" data-a="pedEditar" data-x="'+p.id+'">EDITAR</button><button class="btn btn-sec btn-sm" data-a="pedEliminar" data-x="'+p.id+'" style="color:#b02a37;border-color:#e4a5ab">ELIMINAR</button><button class="btn btn-sec btn-sm" data-a="pedEnvio" data-x="'+p.id+'">'+(p.retiro?(p.retiroDatos&&p.retiroDatos.fecha&&p.estado==='ENTREGADO'?'✓ ENTREGADO':'ENTREGA / RETIRO'):(p.envio?'✓ DATOS ENVÍO':'DATOS ENVÍO'))+'</button>'+(p.envio&&EnvioDatos.tieneDatos(p.envio.destinatario)?'<button class="btn btn-sec btn-sm" data-a="pedRotulo" data-x="'+p.id+'">RÓTULO</button>':'')+(Pedidos.esCierreAdm(p)?'':'<button class="btn '+(cubYa?'btn-sec':'btn-ok')+' btn-sm" data-a="pedCubicar" data-x="'+p.id+'">'+(cubYa?'VER CUBICACIÓN':'CUBICAR →')+'</button>')+(p.estado==='ENVIADO'||p.estado==='ENTREGADO'?'<button class="btn btn-dan btn-sm" data-a="pedNoEnt" data-x="'+p.id+'">NO SE PUDO ENTREGAR</button>':'')+(Cierre.FIN.indexOf(p.estado)<0?Cierre.boton('pedCierre',p.id):(Pedidos.esCierreAdm(p)?'<button class="btn btn-warn btn-sm" data-a="pedReabrir" data-x="'+p.id+'">REABRIR</button>':''))+'</div>'+Cierre.linea(p)+(p.envio&&EnvioDatos.tieneDatos(p.envio.destinatario)?'<div class="muted" style="margin-top:4px">Para: '+U.esc(EnvioDatos.resumen(p.envio.destinatario))+'</div>':'')+'</div></div>';
     });
     var bloques = hh ? hh.split('<!--pe-->') : [];
@@ -11191,9 +11192,14 @@ Pantallas.pedidos = function (m) {
     pedEliminar:function(id){eliminar(Pedidos.porId(id));},
     pedRestaurar:function(id){var r=Pedidos.restaurar(id);if(!r.ok){UI.toast(r.error,'error');return;}if(Sync.modo()!=='local')Sync.programar(300);render();UI.toast('Pedido '+r.pedido.numero+' restaurado como '+r.pedido.estado,'ok');},
     pedCubicar:function(id){ CubUI.pedidoId=id; App.ir('cubicacion'); },
-    pedCierre: function (id) { var p = Pedidos.porId(id); if (p) Cierre.abrir(p, null, function () { render(); }); },
+    /* Con otras casillas marcadas, el botón de la tarjeta cierra ese pedido y todos los marcados. */
+    pedCierre: function (id) {
+      var p = Pedidos.porId(id); if (!p) return;
+      var l = U.filter(marcados(), function (x) { return x.id !== id; });
+      if (l.length) cerrarVarios([p].concat(l)); else Cierre.abrir(p, null, function () { PedUI.sel = {}; render(); });
+    },
     pedMarcar: function () { marcar(true); }, pedDesmarcar: function () { marcar(false); },
-    pedCierreVar: function () { var l = marcados(); if (!l.length) { UI.toast('Marque la casilla de al menos un pedido', 'warn'); return; } Cierre.varios(U.map(l, function (p) { return { p: p, ref: null, marcado: true }; }), function () { PedUI.sel = {}; render(); }); },
+    pedCierreVar: function () { var l = marcados(); if (!l.length) { UI.toast('Marque la casilla de al menos un pedido', 'warn'); return; } cerrarVarios(l); },
     pedReabrir: function (id) { var p = Pedidos.porId(id); if (p) Dash.reabrirCA(p, function () { Pedidos.reconciliarEstados(); render(); }); },
     pedNoEnt: function (id) { var p = Pedidos.porId(id); if (p) Incid.abrir({ orden: p.numero, tipoDocumento: p.tipoDocumento, numeroDocumento: p.numeroDocumento }, p, function () { App.ir(App.pantalla); }); },
     pedEnvio:function(id){ EnvioDatos.abrir({pedidoId:id},function(){render();}); },
@@ -12106,6 +12112,14 @@ Pantallas.packing = function (m) {
     } else if (e.target.getAttribute('data-bid')) { PackUI.seleccion[e.target.getAttribute('data-bid')] = !!e.target.checked; PackingUI.actualizarSeleccion(); }
   };
 
+  var cierreVar = function (extra) {
+    var l = [], vis = PackUI.masOrden || [], porK = {}, sel = PackUI.masSel || {}, algunas = U.find(vis, function (k) { return sel[k] === false; });
+    U.each(CubPool.lista, function (b) { if (b.estado === 'DISPONIBLE') { var k = OT.docKey(b.orden, b.tipoDocumento, b.numeroDocumento); if (!porK[k]) porK[k] = b; } });
+    var pon = function (d, m) { var x = Cierre.resolver(d); x.marcado = m; l.push(x); };
+    U.each(vis, function (k) { if (porK[k]) pon(porK[k], k === extra || (!!algunas && sel[k] !== false)); });
+    if (ot) U.each(ot.documentos || [], function (d) { if (OT.bultosDoc(ot, d.key).length) pon({ orden: d.orden, tipoDocumento: OT.tipoDoc(d), numeroDocumento: OT.numeroDoc(d) }, false); });
+    Cierre.varios(l, function () { PackUI.seleccion = {}; App.ir('packing'); });
+  };
   UI.delegar(m, {
     paMasivo: function(){
       var o=OT.porId(U.$('paOTDestino')&&U.$('paOTDestino').value);
@@ -12160,15 +12174,11 @@ Pantallas.packing = function (m) {
     ots: PackingUI.elegirOT,
     historico: PackingUI.historico,
     /* Las casillas vienen marcadas para asignar a OT: solo se heredan si se desmarcó alguna, para no proponer cerrar todo. */
-    paCierreVar: function () {
-      var l = [], vis = PackUI.masOrden || [], porK = {}, sel = PackUI.masSel || {}, algunas = U.find(vis, function (k) { return sel[k] === false; });
-      U.each(CubPool.lista, function (b) { if (b.estado === 'DISPONIBLE') { var k = OT.docKey(b.orden, b.tipoDocumento, b.numeroDocumento); if (!porK[k]) porK[k] = b; } });
-      var pon = function (d, m) { var x = Cierre.resolver(d); x.marcado = m; l.push(x); };
-      U.each(vis, function (k) { if (porK[k]) pon(porK[k], !!algunas && sel[k] !== false); });
-      if (ot) U.each(ot.documentos || [], function (d) { if (OT.bultosDoc(ot, d.key).length) pon({ orden: d.orden, tipoDocumento: OT.tipoDoc(d), numeroDocumento: OT.numeroDoc(d) }, false); });
-      Cierre.varios(l, function () { PackUI.seleccion = {}; App.ir('packing'); });
-    },
-    paCierre: function (k) { var b = U.find(CubPool.lista, function (x) { return x.estado === 'DISPONIBLE' && CubUI.keyDe(x) === k; }); if (b) Cierre.deDoc(b, function () { PackUI.seleccion = {}; App.ir('packing'); }); },
+    paCierreVar: function () { cierreVar(); },
+    paCierre: function (k, el) {
+      var vm = PackUI.masOrden || [], sm = PackUI.masSel || {}, caja = U.$('paDocsMasivos'), enMas = caja && el && caja.contains(el);
+      if (enMas && vm.indexOf(k) >= 0 && U.find(vm, function (x) { return sm[x] === false; }) && U.find(vm, function (x) { return x !== k && sm[x] !== false; })) { cierreVar(k); return; }
+      var b = U.find(CubPool.lista, function (x) { return x.estado === 'DISPONIBLE' && CubUI.keyDe(x) === k; }); if (b) Cierre.deDoc(b, function () { PackUI.seleccion = {}; App.ir('packing'); }); },
     entDoc: function (k) { CubUI.entrega(k, function () { PackUI.seleccion = {}; App.ir('packing'); }); },
     limpiar: function () { PackUI.seleccion = {}; var cs = U.qa(m, 'input[data-bid]'); U.each(cs, function (c) { c.checked = false; }); PackingUI.actualizarSeleccion(); },
     incorporar: function () {
