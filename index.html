@@ -299,6 +299,7 @@ textarea.inp{font-size:13px;border-radius:8px}
 .doc .db{border-top:1px solid var(--linea);background:#faf8fb}
 .bl{border-bottom:1px solid var(--linea)}
 .lista-int{max-height:52vh;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--borde);border-radius:10px;padding:4px 6px 72px;background:#fff}
+.cv-lista{border:1px solid var(--borde);border-radius:10px;padding:2px 10px;max-height:38vh;overflow-y:auto;-webkit-overflow-scrolling:touch}.cv-f{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--borde)}.cv-f:last-child{border-bottom:0}.cv-f input{-webkit-flex:0 0 22px;flex:0 0 22px;margin-right:10px}.cv-f small{display:block;font-size:13px;color:#5c6570;font-weight:400}.cv-f.no{opacity:.65}.pe-sel{width:22px;height:22px;vertical-align:middle;margin:0 8px 0 0;accent-color:var(--pri)}@media (max-width:600px){.ped .dh .cnt{float:none;margin:0 0 4px}.pe-bar{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding-right:0}.pe-bar .btn{-webkit-flex:1 1 40%;flex:1 1 40%;margin:3px;font-size:12px;padding:6px;min-height:38px}.pe-bar .btn-warn{-webkit-flex-basis:100%;flex-basis:100%}}
 .accbar{position:-webkit-sticky;position:sticky;bottom:-8px;z-index:6;background:#fff;padding:6px 0 8px;border-top:1px solid var(--borde);box-shadow:0 -6px 10px rgba(0,0,0,.06)}
 .pagbar{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-webkit-align-items:center;align-items:center;font-size:14px;color:var(--txt3);margin:6px 0}
 .pagbar>*{margin:2px 6px 2px 0}
@@ -883,7 +884,7 @@ html.dv-escritorio .rc-fijo{top:-16px}html.dv-tablet .rc-fijo{top:-14px}
 <div id="printArea"></div>
 
 <script>
-var APP = { nombre: 'RDMusico Packing', version: '2.68.0', build: '2026-12-18', formatoRespaldo: 4 };
+var APP = { nombre: 'RDMusico Packing', version: '2.69.0', build: '2026-12-18', formatoRespaldo: 4 };
 var CLAVES = { config: 'rdm_config', catalogo: 'rdm_catalogo', ordenes: 'rdm_ordenes_transporte', cubicacion: 'rdm_cubicaciones', formatos: 'rdm_formatos_etiqueta', pedidos: 'rdm_pedidos', medidas: 'rdm_medidas', correos: 'rdm_correos', ubicaciones: 'rdm_ubicaciones', archivados: 'rdm_archivados', cotizador: 'rdm_cotizador', conflictos: 'rdm_conflictos', operaciones: 'rdm_operaciones', recoleccion: 'rdm_recoleccion', frases: 'rdm_frases' };
 var CLAVE_LEGACY_DESPACHOS = 'rdm_despachos';
 var CLAVE_LEGACY_RESPALDADA = 'rdm_despachos_respaldado_v150';
@@ -6817,7 +6818,8 @@ var Sesion = {
   escribir: function (x) { Sesion.d = x; try { if (x) localStorage.setItem(Sesion.CLAVE, JSON.stringify(x)); else localStorage.removeItem(Sesion.CLAVE); } catch (e) {} Sesion.cabecera(); },
   valida: function () { var d = Sesion.d; return !!(d && d.token && !d.debeCambiar && !d.bloqueada && Date.parse(d.expira) > Date.now()); },
   token: function () { var d = Sesion.d; return d && d.token ? d.token : ''; },
-  puede: function (p) { var d = Sesion.d; return !!(d && d.token && !d.bloqueada && U.esArray(d.permisos) && d.permisos.indexOf(p) >= 0); },
+  /* ADMIN tiene todos los permisos, aunque su sesión venga de un servidor que aún no conoce los más nuevos. */
+  puede: function (p) { var d = Sesion.d; return !!(d && d.token && !d.bloqueada && (d.perfil === 'ADMIN' || (U.esArray(d.permisos) && d.permisos.indexOf(p) >= 0))); },
   etiqueta: function () { var d = Sesion.d; return d && d.usuario ? (d.nombre || d.usuario) + ' · ' + (d.perfil || '') : 'Sin sesión'; },
   hayDatos: function () { var a = StorageManager.leer(CLAVES.archivados, []); return !!((Pedidos.lista || []).length || (OT.lista || []).length || (CubPool.lista || []).length || (Recol.lista.length && !Recol.nPend()) || (U.esArray(a) && a.length)); },
   iniciar: function () {
@@ -9569,10 +9571,75 @@ var Cierre = {
     return '<div class="muted" style="margin-top:4px"><b>Motivo del cierre: ' + U.esc(c.motivo || '—') + '</b>' + (c.usuario ? ' · ' + U.esc(c.usuario) : '') + (c.fecha ? ' · ' + U.esc(U.fechaCL(U.fechaISO(new Date(c.fecha)))) : '') + ' · ' + U.esc(c.id || '') + '</div>';
   },
   /* Documento de Packing: usa su requerimiento o, si no tiene, lo crea al confirmar. */
-  deDoc: function (d, alFin) {
+  resolver: function (d) {
     var num = U.trim(d.numeroDocumento || d.factura || ''), k = OT.docKey(d.orden, d.tipoDocumento, num), b = U.find(CubPool.lista, function (x) { return x.estado !== 'ELIMINADO' && x.pedidoId && CubUI.keyDe(x) === k && Pedidos.porId(x.pedidoId) && Pedidos.porId(x.pedidoId).estado !== 'ELIMINADO'; });
-    if (!U.trim(d.orden)) { UI.toast('El documento no tiene N° de orden: complételo en Cubicación antes de cerrarlo', 'error', 5000); return; }
-    Cierre.abrir(b ? Pedidos.porId(b.pedidoId) : EnvioDatos.buscarPedido(d.orden, d.tipoDocumento, num), { key: k, orden: d.orden, tipoDocumento: num ? d.tipoDocumento || '' : '', numeroDocumento: num }, alFin);
+    return { p: b ? Pedidos.porId(b.pedidoId) : (U.trim(d.orden) ? EnvioDatos.buscarPedido(d.orden, d.tipoDocumento, num) : null), ref: { key: k, orden: d.orden, tipoDocumento: num ? d.tipoDocumento || '' : '', numeroDocumento: num }, sinOrden: !U.trim(d.orden) };
+  },
+  deDoc: function (d, alFin) {
+    var x = Cierre.resolver(d);
+    if (x.sinOrden) { UI.toast('El documento no tiene N° de orden: complételo en Cubicación antes de cerrarlo', 'error', 5000); return; }
+    Cierre.abrir(x.p, x.ref, alFin);
+  },
+  /* Cierre masivo: un motivo y una observación para todos los marcados. l = [{ p, ref, marcado }] */
+  varios: function (l, alFin) {
+    var filas = [], vis = {};
+    U.each(l, function (x) {
+      var id = x.p ? 'p' + x.p.id + '|' + (x.ref ? x.ref.key : '') : 'k' + x.ref.key; if (vis[id]) return; vis[id] = 1;
+      var key = x.ref ? x.ref.key : '', ots = Cierre.enOT(x.p, key), lib = Cierre.libres(x.p, x.ref), nots = [];
+      U.each(ots, function (i) { if (nots.indexOf(i.ot.numero) < 0) nots.push(i.ot.numero); });
+      var e = (x.sinOrden ? 'Sin N° de orden: complételo en Cubicación' : '') || (x.p ? Pedidos.validarCierre(x.p) : '') || Cierre.bloqueo(ots) || (Cierre.permiso(ots.length + lib.length) ? '' : 'Su perfil no permite cerrar requerimientos con bultos');
+      filas.push({ p: x.p, ref: x.ref, num: x.p ? x.p.numero : x.ref.orden || '(sin orden)', nots: nots, nb: ots.length + lib.length, e: e, marcado: !!x.marcado && !e,
+        doc: x.ref && x.ref.numeroDocumento ? x.ref.tipoDocumento + ' ' + x.ref.numeroDocumento : (x.p && x.p.numeroDocumento ? x.p.tipoDocumento + ' ' + x.p.numeroDocumento : 'SIN DOCUMENTO') });
+    });
+    if (!filas.length) { UI.toast('No hay requerimientos para cerrar', 'warn'); return; }
+    var sel = function () { return U.filter(filas, function (f) { return f.marcado; }); };
+    var contar = function () {
+      var s = sel(), nb = 0, no = 0; U.each(s, function (f) { nb += f.nb; if (f.nots.length) no++; });
+      U.$('cvCnt').innerHTML = '<b>' + s.length + ' marcado(s)</b> de ' + filas.length + (nb ? ' · ' + nb + ' bulto(s) salen de Packing' : '') + (no ? ' · <b style="color:#8a4b00">' + no + ' en OT</b>' : '');
+    };
+    UI.modal({ titulo: 'Cierre administrativo de varios',
+      html: '<label class="lbl" for="cvMot">MOTIVO PARA TODOS *</label><select id="cvMot" class="inp sm"><option value="">— ELIJA —</option>' + U.map(Cierre.MOT, function (m) { return '<option>' + U.esc(m) + '</option>'; }).join('') + '</select>' +
+        '<label class="lbl" for="cvObs">OBSERVACIÓN PARA TODOS (opcional)</label><input id="cvObs" class="inp sm" type="text" maxlength="200" autocomplete="off">' +
+        '<label class="lbl" for="cvBus">BUSCAR EN LA LISTA</label><input id="cvBus" class="inp sm" type="search" autocomplete="off" placeholder="Orden, documento u OT">' +
+        '<div class="btns"><button type="button" class="btn btn-sec btn-sm" data-cv="1">MARCAR VISIBLES</button><button type="button" class="btn btn-sec btn-sm" data-cv="0">DESMARCAR VISIBLES</button></div><div id="cvCnt" class="muted" style="margin:6px 0"></div><div class="cv-lista">' +
+        U.map(filas, function (f, i) { return '<label class="chk cv-f' + (f.e ? ' no' : '') + '" data-cv-f="' + i + '"><input type="checkbox" data-cv-i="' + i + '"' + (f.marcado ? ' checked' : '') + (f.e ? ' disabled' : '') + '><span><b>' + U.esc(f.num) + '</b> · ' + U.esc(f.doc) + '<small>' + (f.e ? 'No se puede cerrar: ' + U.esc(f.e) : U.esc(f.p ? (f.p.origen || '—') + ' · ' + Listas.etq('ESTADO', f.p.estado) : 'Sin requerimiento: se crea al cerrar') + (f.nb ? ' · ' + f.nb + ' bulto(s)' : '') + (f.nots.length ? ' · sale de ' + U.esc(f.nots.join(', ')) : '')) + '</small></span></label>'; }).join('') + '</div>' +
+        '<div class="muted" style="margin-top:8px">No se borra nada: cada uno queda con su propio N° de cierre y puede reabrirse.' + (Seguridad.libre(['CIERRE']) ? '' : ' Su perfil no tiene este permiso: se pedirá una sola vez la clave de alguien que lo tenga.') + '</div>',
+      botones: [{ txt: 'CANCELAR', cls: 'btn-sec' }, { txt: 'CERRAR MARCADOS', cls: 'btn-warn', fn: function () {
+        var s = sel(), mot = U.$('cvMot').value, obs = U.trim(U.$('cvObs').value);
+        if (!s.length) { UI.toast('Marque al menos un requerimiento', 'error'); return false; }
+        if (!mot) { UI.toast('Elija el motivo del cierre', 'error'); U.$('cvMot').focus(); return false; }
+        var nums = U.map(s, function (f) { return f.num; }), txt = 'Cierre administrativo de ' + s.length + ' requerimiento(s): ' + nums.slice(0, 12).join(', ') + (nums.length > 12 ? ' y ' + (nums.length - 12) + ' más' : '');
+        var reponer = UI.apartar(), run = function (aut) {
+          var r = Cierre.lote(s, mot, obs, aut);
+          if (alFin) alFin(r);
+          if (r.fallas.length) UI.modal({ titulo: 'Cierre administrativo: revisar', html: '<div class="msg">Cerrados: <b>' + r.ok + '</b> · No se cerraron: <b>' + r.fallas.length + '</b></div>' + U.map(r.fallas, function (x) { return '<div class="aviso amar" style="font-size:14px"><b>' + U.esc(x.num) + '</b>: ' + U.esc(x.e) + '</div>'; }).join(''), botones: [{ txt: 'ENTENDIDO', cls: 'btn-ok' }] });
+          else UI.toast(r.ok + ' requerimiento(s) con cierre administrativo', 'ok', 4500);
+        };
+        Seguridad.con(['CIERRE'], txt, function (aut) { reponer(); UI.cerrarModal(); run(aut); }, mot + (obs ? ' · ' + obs : ''), reponer);
+        return false;
+      } }],
+      alAbrir: function (h) {
+        var cada = function (fn) { U.each(U.qa(h, '[data-cv-f]'), function (el) { fn(el, filas[+el.getAttribute('data-cv-f')]); }); };
+        h.onchange = function (e) { var i = e.target.getAttribute && e.target.getAttribute('data-cv-i'); if (i != null) { filas[+i].marcado = !!e.target.checked; contar(); } };
+        h.oninput = function (e) { if (e.target.id !== 'cvBus') return; var q = U.norm(e.target.value); cada(function (el, f) { el.style.display = !q || U.norm(f.num + ' ' + f.doc + ' ' + f.nots.join(' ')).indexOf(q) >= 0 ? '' : 'none'; }); };
+        U.each(U.qa(h, '[data-cv]'), function (b) { b.onclick = function () { var v = b.getAttribute('data-cv') === '1'; cada(function (el, f) { if (el.style.display === 'none' || f.e) return; f.marcado = v; U.qa(el, 'input')[0].checked = v; }); contar(); }; });
+        contar();
+      } });
+  },
+  /* Cierra uno por uno con las mismas reglas del cierre individual; guarda en disco una sola vez al final. */
+  lote: function (l, mot, obs, aut) {
+    var r = { ok: 0, fallas: [], ids: [] }, hechos = {}, g = StorageManager.guardar, pend = {};
+    StorageManager.guardar = function (k, v) { pend[k] = v; return true; };
+    try {
+      U.each(l, function (f) {
+        var p = f.p || (f.ref ? Cierre.resolver(f.ref).p : null);
+        if (p && hechos[p.id] && !Cierre.enOT(p, f.ref ? f.ref.key : '').length && !Cierre.libres(p, f.ref).length) return;
+        var x; try { x = Cierre.hacer(p, f.ref, mot, obs, aut); } catch (er) { x = { ok: false, error: er.message || String(er) }; }
+        if (!x.ok) { r.fallas.push({ num: f.num, e: x.error }); return; }
+        r.ok++; r.ids.push(x.id); if (p) hechos[p.id] = 1;
+      });
+    } finally { StorageManager.guardar = g; for (var k in pend) StorageManager.guardar(k, pend[k]); }
+    return r;
   },
   libres: function (p, ref) {
     var vis = {}, l = [];
@@ -10496,7 +10563,7 @@ var PorPreparar = {
   }
 };
 
-var PedUI = { filtro: '' };
+var PedUI = { filtro: '', sel: {} };
 var Dash = {
   ir: function (x) {
     var p = String(x || '').split(':'), pant = p[0], op = p[1] || '';
@@ -10652,7 +10719,7 @@ Dash.asignar = function (p, alFin) {
 };
 Dash.cerrarCA = function (p, alFin) { Cierre.abrir(p, null, alFin, alFin); };
 Dash.reabrirCA = function (p, alFin) {
-  Seguridad.admin('Reabrir registro con cierre administrativo ' + (p.cierreAdm ? p.cierreAdm.id : '') + ' · pedido ' + p.numero, function (aut) {
+  Seguridad.conMotivo(['AUTORIZAR'], 'Reabrir registro con cierre administrativo ' + (p.cierreAdm ? p.cierreAdm.id : '') + ' · pedido ' + p.numero, 'Reabrir requerimiento', 'REABRIR', function (aut) {
     var r = Pedidos.reabrirAdm(p, aut);
     if (r.ok) UI.toast('Registro reabierto como ' + r.estado, 'ok', 4000); else UI.toast(r.error, 'error', 5000);
     if (alFin) alFin();
@@ -11055,6 +11122,9 @@ Pantallas.pedidos = function (m) {
   Pedidos.reconciliarEstados();
   var estadoFiltro = PedUI.filtro || 'VIGENTES', canalFiltro = 'TODOS';
   PedUI.filtro = '';
+  var marcados = function () { return U.filter(Pedidos.lista, function (p) { return PedUI.sel[p.id] && Cierre.FIN.indexOf(p.estado) < 0; }); };
+  var barraSel = function () { var n = marcados().length, b = U.$('peSelBar'); b.style.display = n || U.qa(U.$('peLista'), 'input[data-psel]').length ? '' : 'none'; U.$('peSelCnt').innerHTML = n ? '<b>' + n + ' marcado(s)</b>' : 'Marque la casilla de cada pedido para cerrarlos juntos'; };
+  var marcar = function (v) { U.each(U.qa(U.$('peLista'), 'input[data-psel]'), function (c) { c.checked = v; if (v) PedUI.sel[c.getAttribute('data-psel')] = 1; }); if (!v) PedUI.sel = {}; barraSel(); };
   var render = function () {
     var q = U.norm((U.$('peBuscar') && U.$('peBuscar').value) || ''), hh='', n=0;
     var l = Pedidos.lista.slice(0);
@@ -11074,7 +11144,7 @@ Pantallas.pedidos = function (m) {
         hh += '<!--pe--><div class="doc" style="border-left:7px solid #6c757d;background:#f4f4f4"><div class="dh"><div class="cnt"><span class="est ANULADO">ELIMINADO</span></div><div class="o">'+U.esc(p.numero)+'</div><div class="s">'+U.esc(p.origen)+' · '+U.esc(U.fechaCL(p.fecha))+(p.numeroDocumento?' · '+U.esc(p.tipoDocumento)+' '+U.esc(p.numeroDocumento):'')+'</div></div><div class="db"><div class="muted">'+U.esc(p.observacion||'')+'</div><div class="btns"><button class="btn btn-sec btn-sm" data-a="pedRestaurar" data-x="'+p.id+'">RESTAURAR</button></div></div></div>';
         return;
       }
-      hh +='<!--pe--><div class="doc'+(Modos.de(p)?' '+Modos.CLS[Modos.de(p)]:'')+'" style="'+(cls==='COMPLETO'?'border-left:7px solid #198754;background:#f1fff6':(cls==='PARCIAL'?'border-left:7px solid #f0ad00;background:#fffaf0':'border-left:7px solid #dc3545;background:#fff5f5'))+'"><div class="dh"><div class="cnt"><span class="est '+cls+'">'+U.esc(Listas.etq('ESTADO',p.estado))+'</span>'+Modos.select('',Modos.valor(p),false,'pe-mod',' data-modo="'+p.id+'" title="Modalidad de envío / courier"')+'</div><div class="o">'+U.esc(p.numero)+(Modos.tag(p)?' '+Modos.tag(p):'')+(Modos.de(p)&&p.modoObs?' <span class="muted">'+U.esc(p.modoObs)+'</span>':'')+(p.porPagar?' <span class="tag pp">POR PAGAR</span>':'')+(p.grupo?' '+ReqForm.tagGrupo(p):'')+Incid.tagPed(p)+'</div><div class="s">'+U.esc(p.origen)+(p.tipo?' · '+U.esc(p.tipo):'')+' · '+U.esc(U.fechaCL(p.fecha))+(p.numeroDocumento?' · '+U.esc(p.tipoDocumento)+' '+U.esc(p.numeroDocumento):' · SIN DOCUMENTO')+(Valores.num(p.monto)!=null?' · '+U.esc(Valores.txt(Valores.num(p.monto))):'')+'</div></div>'+
+      hh +='<!--pe--><div class="doc'+(Modos.de(p)?' '+Modos.CLS[Modos.de(p)]:'')+'" style="'+(cls==='COMPLETO'?'border-left:7px solid #198754;background:#f1fff6':(cls==='PARCIAL'?'border-left:7px solid #f0ad00;background:#fffaf0':'border-left:7px solid #dc3545;background:#fff5f5'))+'"><div class="dh"><div class="cnt"><span class="est '+cls+'">'+U.esc(Listas.etq('ESTADO',p.estado))+'</span>'+Modos.select('',Modos.valor(p),false,'pe-mod',' data-modo="'+p.id+'" title="Modalidad de envío / courier"')+'</div><div class="o">'+(Cierre.FIN.indexOf(p.estado)<0?'<input type="checkbox" class="pe-sel" data-psel="'+p.id+'" aria-label="Marcar '+U.esc(p.numero)+' para cierre"'+(PedUI.sel[p.id]?' checked':'')+'>':'')+U.esc(p.numero)+(Modos.tag(p)?' '+Modos.tag(p):'')+(Modos.de(p)&&p.modoObs?' <span class="muted">'+U.esc(p.modoObs)+'</span>':'')+(p.porPagar?' <span class="tag pp">POR PAGAR</span>':'')+(p.grupo?' '+ReqForm.tagGrupo(p):'')+Incid.tagPed(p)+'</div><div class="s">'+U.esc(p.origen)+(p.tipo?' · '+U.esc(p.tipo):'')+' · '+U.esc(U.fechaCL(p.fecha))+(p.numeroDocumento?' · '+U.esc(p.tipoDocumento)+' '+U.esc(p.numeroDocumento):' · SIN DOCUMENTO')+(Valores.num(p.monto)!=null?' · '+U.esc(Valores.txt(Valores.num(p.monto))):'')+'</div></div>'+
         '<div class="db"><div class="btns"><span class="ord-tag">'+U.esc(p.numero)+'</span><button class="btn btn-sec btn-sm" data-a="pedEditar" data-x="'+p.id+'">EDITAR</button><button class="btn btn-sec btn-sm" data-a="pedEliminar" data-x="'+p.id+'" style="color:#b02a37;border-color:#e4a5ab">ELIMINAR</button><button class="btn btn-sec btn-sm" data-a="pedEnvio" data-x="'+p.id+'">'+(p.retiro?(p.retiroDatos&&p.retiroDatos.fecha&&p.estado==='ENTREGADO'?'✓ ENTREGADO':'ENTREGA / RETIRO'):(p.envio?'✓ DATOS ENVÍO':'DATOS ENVÍO'))+'</button>'+(p.envio&&EnvioDatos.tieneDatos(p.envio.destinatario)?'<button class="btn btn-sec btn-sm" data-a="pedRotulo" data-x="'+p.id+'">RÓTULO</button>':'')+(Pedidos.esCierreAdm(p)?'':'<button class="btn '+(cubYa?'btn-sec':'btn-ok')+' btn-sm" data-a="pedCubicar" data-x="'+p.id+'">'+(cubYa?'VER CUBICACIÓN':'CUBICAR →')+'</button>')+(p.estado==='ENVIADO'||p.estado==='ENTREGADO'?'<button class="btn btn-dan btn-sm" data-a="pedNoEnt" data-x="'+p.id+'">NO SE PUDO ENTREGAR</button>':'')+(Cierre.FIN.indexOf(p.estado)<0?Cierre.boton('pedCierre',p.id):(Pedidos.esCierreAdm(p)?'<button class="btn btn-warn btn-sm" data-a="pedReabrir" data-x="'+p.id+'">REABRIR</button>':''))+'</div>'+Cierre.linea(p)+(p.envio&&EnvioDatos.tieneDatos(p.envio.destinatario)?'<div class="muted" style="margin-top:4px">Para: '+U.esc(EnvioDatos.resumen(p.envio.destinatario))+'</div>':'')+'</div></div>';
     });
     var bloques = hh ? hh.split('<!--pe-->') : [];
@@ -11082,12 +11152,13 @@ Pantallas.pedidos = function (m) {
     var pp = Pag.cortar('ped', bloques);
     U.$('peLista').innerHTML = U.map(pp.items, function (x, i) { return '<div class="ordblk ped z' + (i % 2) + '">' + x + '</div>'; }).join('') || '<div class="muted" style="padding:12px">Sin pedidos en este filtro.</div>';
     U.$('peConteo').innerHTML = n+' registro(s)' + Pag.html('ped', pp, 'pedido(s)');
+    barraSel();
   };
   m.innerHTML = '<div class="otbar"><div class="n">REQUERIMIENTOS</div><div class="muted">Pedidos, órdenes de compra y requisiciones, antes de Cubicación. El documento de venta puede agregarse después.</div></div>'+
     '<div class="card"><div class="btns"><button class="btn btn-ok" data-a="pedNuevo">+ NUEVO REQUERIMIENTO</button><button class="btn btn-sec" data-a="pedPegar">PEGAR DESDE EXCEL</button></div>'+
     '<div class="fila pe-fil"><div class="c2"><label class="lbl">BUSCAR</label><input id="peBuscar" class="inp sm" placeholder="Pedido, O.C., documento, origen…"></div>'+
     '<div class="c"><label class="lbl">ETAPA / ESTADO</label><select id="peFiltro" class="inp sm">'+U.map(['VIGENTES','ACTIVOS','HISTÓRICO','TODOS'].concat(Pedidos.estados).concat(['CIERRE ADMINISTRATIVO','ELIMINADOS']),function(e){return '<option value="'+U.esc(e)+'"'+(e===estadoFiltro?' selected':'')+'>'+U.esc(Listas.etq('ESTADO',e))+'</option>';}).join('')+'</select></div><div class="c"><label class="lbl">CANAL</label><select id="peCanal" class="inp sm"><option>TODOS</option>'+U.map(Listas.activos('CANAL',U.map(Pedidos.lista,function(x){return x.origen;})),function(c){return '<option>'+U.esc(c)+'</option>';}).join('')+'</select></div></div>'+
-    '<div id="peConteo" class="muted" style="margin:8px 0"></div><div id="peLista" class="lista-int"></div></div>';
+    '<div id="peConteo" class="muted" style="margin:8px 0"></div><div id="peLista" class="lista-int"></div><div id="peSelBar" class="accbar pe-bar"><button class="btn btn-sec btn-sm" data-a="pedMarcar">MARCAR VISIBLES</button><button class="btn btn-sec btn-sm" data-a="pedDesmarcar">DESMARCAR TODOS</button><button class="btn btn-warn btn-sm" data-a="pedCierreVar">CIERRE ADMINISTRATIVO DE MARCADOS</button><span id="peSelCnt" class="muted" style="margin:6px 4px 0"></span></div></div>';
   var editar=function(p){ReqForm.abrir(p,function(){render();});};
   var eliminar=function(p){
     var bloqueo=Pedidos.bloqueoEliminar(p);
@@ -11107,6 +11178,8 @@ Pantallas.pedidos = function (m) {
     pedRestaurar:function(id){var r=Pedidos.restaurar(id);if(!r.ok){UI.toast(r.error,'error');return;}if(Sync.modo()!=='local')Sync.programar(300);render();UI.toast('Pedido '+r.pedido.numero+' restaurado como '+r.pedido.estado,'ok');},
     pedCubicar:function(id){ CubUI.pedidoId=id; App.ir('cubicacion'); },
     pedCierre: function (id) { var p = Pedidos.porId(id); if (p) Cierre.abrir(p, null, function () { render(); }); },
+    pedMarcar: function () { marcar(true); }, pedDesmarcar: function () { marcar(false); },
+    pedCierreVar: function () { var l = marcados(); if (!l.length) { UI.toast('Marque la casilla de al menos un pedido', 'warn'); return; } Cierre.varios(U.map(l, function (p) { return { p: p, ref: null, marcado: true }; }), function () { PedUI.sel = {}; render(); }); },
     pedReabrir: function (id) { var p = Pedidos.porId(id); if (p) Dash.reabrirCA(p, function () { Pedidos.reconciliarEstados(); render(); }); },
     pedNoEnt: function (id) { var p = Pedidos.porId(id); if (p) Incid.abrir({ orden: p.numero, tipoDocumento: p.tipoDocumento, numeroDocumento: p.numeroDocumento }, p, function () { App.ir(App.pantalla); }); },
     pedEnvio:function(id){ EnvioDatos.abrir({pedidoId:id},function(){render();}); },
@@ -11148,7 +11221,7 @@ Pantallas.pedidos = function (m) {
   });
   Pag.registrar('ped', function () { if (U.$('peLista')) render(); });
   m.oninput=function(e){if(e.target.id==='peBuscar'){Pag.reiniciar('ped');render();}};
-  m.onchange=function(e){if(e.target.getAttribute&&e.target.getAttribute('data-modo')){var mv=e.target.value,rr=Pedidos.marcarEntrega(e.target.getAttribute('data-modo'),mv);if(!rr.ok){UI.toast(rr.error,'error');return;}if(Sync.modo()!=='local')Sync.programar(300);render();UI.toast('Pedido '+rr.pedido.numero+': '+(Modos.texto(rr.pedido)||'courier por definir').toLowerCase(),'ok');return;} if(e.target.id==='peFiltro'){estadoFiltro=e.target.value;Pag.reiniciar('ped');render();} if(e.target.id==='peCanal'){canalFiltro=U.norm(e.target.value);Pag.reiniciar('ped');render();}};
+  m.onchange=function(e){var ps=e.target.getAttribute&&e.target.getAttribute('data-psel');if(ps){if(e.target.checked)PedUI.sel[ps]=1;else delete PedUI.sel[ps];barraSel();return;}if(e.target.getAttribute&&e.target.getAttribute('data-modo')){var mv=e.target.value,rr=Pedidos.marcarEntrega(e.target.getAttribute('data-modo'),mv);if(!rr.ok){UI.toast(rr.error,'error');return;}if(Sync.modo()!=='local')Sync.programar(300);render();UI.toast('Pedido '+rr.pedido.numero+': '+(Modos.texto(rr.pedido)||'courier por definir').toLowerCase(),'ok');return;} if(e.target.id==='peFiltro'){estadoFiltro=e.target.value;Pag.reiniciar('ped');render();} if(e.target.id==='peCanal'){canalFiltro=U.norm(e.target.value);Pag.reiniciar('ped');render();}};
   render();
 };
 
@@ -11951,7 +12024,7 @@ Pantallas.packing = function (m) {
     '<div class="pk-c pk-cou"><label class="lbl">COURIER</label><select id="paCourier" class="inp sm">' + opcionesCourier(DB.cfg.courierActual) + '</select></div></div>' +
     '<div class="pk-acc"><div class="btns pk-a2"><button class="btn btn-ok" data-a="nueva">+ NUEVA OT</button><button class="btn btn-sec" data-a="ots">OT PENDIENTES</button><button class="btn btn-sec" data-a="historico">HISTÓRICO</button></div>' +
     '<div class="btns pk-a1"><button class="btn btn-ok" data-a="courierSel">ASIGNAR AL DOCUMENTO</button><button class="btn btn-sec" data-a="courierTodaHead">APLICAR A TODA LA OT</button></div></div></div>' +
-    '<div class="card"><h2>ASIGNACIÓN MASIVA</h2><div class="muted">Filtre por origen, marque los documentos y créelos en una OT nueva (o incorpórelos a la OT seleccionada). Solo se usan los documentos visibles con el filtro.</div><div id="paDocsMasivos"></div><div class="accbar"><button class="btn btn-ok" data-a="paMasivoNueva">CREAR OT NUEVA CON SELECCIONADOS → MANIFIESTO</button><button class="btn btn-sec" data-a="paMasivo">INCORPORAR A LA OT SELECCIONADA</button></div></div><div id="paBody"></div>';
+    '<div class="card"><h2>ASIGNACIÓN MASIVA</h2><div class="muted">Filtre por origen, marque los documentos y créelos en una OT nueva (o incorpórelos a la OT seleccionada). Solo se usan los documentos visibles con el filtro.</div><div id="paDocsMasivos"></div><div class="accbar"><button class="btn btn-ok" data-a="paMasivoNueva">CREAR OT NUEVA CON SELECCIONADOS → MANIFIESTO</button><button class="btn btn-sec" data-a="paMasivo">INCORPORAR A LA OT SELECCIONADA</button><button class="btn btn-sec" data-a="paCierreVar" style="color:#8a4b00;border-color:#e0b070">CIERRE ADMINISTRATIVO DE VARIOS</button></div></div><div id="paBody"></div>';
   m.innerHTML = h;
 
   var masivo = function () {
@@ -12072,6 +12145,15 @@ Pantallas.packing = function (m) {
     },
     ots: PackingUI.elegirOT,
     historico: PackingUI.historico,
+    /* Las casillas vienen marcadas para asignar a OT: solo se heredan si se desmarcó alguna, para no proponer cerrar todo. */
+    paCierreVar: function () {
+      var l = [], vis = PackUI.masOrden || [], porK = {}, sel = PackUI.masSel || {}, algunas = U.find(vis, function (k) { return sel[k] === false; });
+      U.each(CubPool.lista, function (b) { if (b.estado === 'DISPONIBLE') { var k = OT.docKey(b.orden, b.tipoDocumento, b.numeroDocumento); if (!porK[k]) porK[k] = b; } });
+      var pon = function (d, m) { var x = Cierre.resolver(d); x.marcado = m; l.push(x); };
+      U.each(vis, function (k) { if (porK[k]) pon(porK[k], !!algunas && sel[k] !== false); });
+      if (ot) U.each(ot.documentos || [], function (d) { if (OT.bultosDoc(ot, d.key).length) pon({ orden: d.orden, tipoDocumento: OT.tipoDoc(d), numeroDocumento: OT.numeroDoc(d) }, false); });
+      Cierre.varios(l, function () { PackUI.seleccion = {}; App.ir('packing'); });
+    },
     paCierre: function (k) { var b = U.find(CubPool.lista, function (x) { return x.estado === 'DISPONIBLE' && CubUI.keyDe(x) === k; }); if (b) Cierre.deDoc(b, function () { PackUI.seleccion = {}; App.ir('packing'); }); },
     entDoc: function (k) { CubUI.entrega(k, function () { PackUI.seleccion = {}; App.ir('packing'); }); },
     limpiar: function () { PackUI.seleccion = {}; var cs = U.qa(m, 'input[data-bid]'); U.each(cs, function (c) { c.checked = false; }); PackingUI.actualizarSeleccion(); },
@@ -13710,7 +13792,7 @@ var Asistente = {
     { id: 'permisos', t: 'Permisos: quién puede eliminar, cerrar, reasignar o corregir', k: ['permiso', 'permisos', 'perfil', 'restringir', 'autorizar', 'autorizacion', 'pide clave'],
       r: 'El administrador entra a su nombre (arriba a la derecha) → <b>USUARIOS Y PERFILES</b> → <b>PERFILES</b> y marca lo que cada perfil puede hacer: eliminar, cierre administrativo, reasignar o mover bultos, registrar entregas no realizadas y corregir datos. Quien tiene el permiso lo hace directo; quien no, necesita la <b>clave</b> de alguien que sí lo tenga. Al guardar un perfil, sus usuarios deben ingresar de nuevo. Cada autorización queda en <b>AUDITORÍA</b>.', ir: ['Ir a Inicio', 'ir:inicio'] },
     { id: 'cierreadm', t: 'Cierre administrativo de un requerimiento', k: ['cierre administrativo', 'nulo', 'cancelado', 'cerrar requerimiento', 'cerrar pedido', 'reabrir requerimiento'],
-      r: 'En <b>Requerimientos</b> o <b>Packing</b> pulse <b>CIERRE ADMINISTRATIVO</b>, elija el motivo (nulo, cancelado, enviado…) y, si quiere, agregue una observación. El requerimiento deja de figurar como pendiente y sus bultos salen de Packing. Si su perfil no tiene el permiso, pide la clave de alguien que sí; si ya tiene courier registrado o salió, se cierra con el manifiesto o la entrega. Para verlos use el filtro <b>CIERRE ADMINISTRATIVO</b> en Requerimientos; ahí también puede <b>REABRIR</b>.', ir: ['Ir a Requerimientos', 'ir:pedidos'] },
+      r: 'En <b>Requerimientos</b> o <b>Packing</b> pulse <b>CIERRE ADMINISTRATIVO</b>, elija el motivo (nulo, cancelado, enviado…) y, si quiere, agregue una observación. Para cerrar <b>varios a la vez</b>: en Requerimientos marque la casilla de cada pedido y pulse <b>CIERRE ADMINISTRATIVO DE MARCADOS</b>; en Packing pulse <b>CIERRE ADMINISTRATIVO DE VARIOS</b> y marque los documentos. El motivo y la observación valen para todos. El requerimiento deja de figurar como pendiente y sus bultos salen de Packing. Si su perfil no tiene el permiso, pide la clave de alguien que sí; si ya tiene courier registrado o salió, se cierra con el manifiesto o la entrega. Para verlos use el filtro <b>CIERRE ADMINISTRATIVO</b> en Requerimientos; ahí también puede <b>REABRIR</b>.', ir: ['Ir a Requerimientos', 'ir:pedidos'] },
     { id: 'retiro', t: 'Retiro en bodega (cliente retira)', k: ['retir', 'retira', 'retiro en bodega', 'entrega en bodega', 'cliente retira', 'quien retira', 'voucher de entrega'],
       r: 'En <b>Despacho</b>, abra el documento y pulse <b>RETIRO EN BODEGA</b> al pie del control. Ingrese el nombre de quien retira (RUT y teléfono opcionales), marque los bultos que se entregan y pulse <b>REGISTRAR ENTREGA</b>. Queda en la bitácora con fecha y hora, el pedido pasa a ENTREGADO y se genera el voucher de entrega, que puede imprimir o enviar por WhatsApp (también directo al teléfono de quien retira).', ir: ['Ir a Despacho', 'ir:despacho'] },
     { id: 'manifiesto', t: 'Manifiesto', k: ['manifiesto', 'cerrar ot', 'cierre'],
