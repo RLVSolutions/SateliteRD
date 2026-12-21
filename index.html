@@ -874,7 +874,7 @@ html.dv-escritorio .rc-fijo{top:-16px}html.dv-tablet .rc-fijo{top:-14px}
 <div id="wspPanel" class="wsp-panel" style="display:none">
 <div class="wsp-head"><div class="wsp-av">RD</div><div class="wsp-tt"><b>Asistente Satélite</b><span>Productos, órdenes y despachos</span></div><button type="button" id="wspReset" class="wsp-x" title="Volver al inicio">↺</button><button type="button" id="wspX" class="wsp-x" title="Cerrar">×</button></div>
 <div class="wsp-body" id="wspChat"></div>
-<form class="wsp-input" id="wspForm" autocomplete="off"><input id="wspIn" type="text" maxlength="200" placeholder="Escribe tu pregunta…" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="wspMic" class="mic" style="display:none" title="Dictar"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2Z"/></svg></button><button type="submit" title="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button></form>
+<form class="wsp-input" id="wspForm" autocomplete="off"><input id="wspIn" type="text" maxlength="6000" placeholder="Escribe tu pregunta…" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" id="wspMic" class="mic" style="display:none" title="Dictar"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2Z"/></svg></button><button type="submit" title="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button></form>
 </div>
 <div id="wspGlobo" class="wsp-pop" style="display:none"><span class="wsp-dot"></span><b>¿Dudas?</b> Pregúntale al asistente<button type="button" class="x" id="wspPopX">×</button></div><br>
 <button type="button" id="wspBtn" class="wsp-btn" title="Asistente"><svg width="30" height="30" viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.5 1.8 6.4L3 29l7.2-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.2c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.3 9.8 10.1 5.1 16 5.1s10.7 4.7 10.7 10.5S21.9 26.2 16 26.2Zm5.9-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.8 2 .8 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.3Z"/></svg></button>
@@ -884,7 +884,7 @@ html.dv-escritorio .rc-fijo{top:-16px}html.dv-tablet .rc-fijo{top:-14px}
 <div id="printArea"></div>
 
 <script>
-var APP = { nombre: 'RDMusico Packing', version: '2.71.0', build: '2026-12-18', formatoRespaldo: 4 };
+var APP = { nombre: 'RDMusico Packing', version: '2.72.0', build: '2026-12-18', formatoRespaldo: 4 };
 var CLAVES = { config: 'rdm_config', catalogo: 'rdm_catalogo', ordenes: 'rdm_ordenes_transporte', cubicacion: 'rdm_cubicaciones', formatos: 'rdm_formatos_etiqueta', pedidos: 'rdm_pedidos', medidas: 'rdm_medidas', correos: 'rdm_correos', ubicaciones: 'rdm_ubicaciones', archivados: 'rdm_archivados', cotizador: 'rdm_cotizador', conflictos: 'rdm_conflictos', operaciones: 'rdm_operaciones', recoleccion: 'rdm_recoleccion', frases: 'rdm_frases' };
 var CLAVE_LEGACY_DESPACHOS = 'rdm_despachos';
 var CLAVE_LEGACY_RESPALDADA = 'rdm_despachos_respaldado_v150';
@@ -13576,7 +13576,7 @@ var AsisIA = {
     var c = AsisIA.contexto(q);
     Asistente.modo = 'ia';
     Asistente.dice('✨ Consultando a Gemini… <small>(' + U.esc(c.alcance) + ')</small>');
-    Sync.llamar('satIAPreguntar', { pregunta: q, contexto: c.contexto, alcance: c.alcance, historial: AsisIA.hist.slice(-6), usuario: DB.cfg.operador || '', dispositivo: DB.cfg.sync.dispositivo || '' }, function (r) {
+    Sync.llamar('satIAPreguntar', { pregunta: q.substr(0, 1000), contexto: c.contexto, alcance: c.alcance, historial: AsisIA.hist.slice(-6), usuario: DB.cfg.operador || '', dispositivo: DB.cfg.sync.dispositivo || '' }, function (r) {
       AsisIA.hist.push({ rol: 'u', texto: q }); AsisIA.hist.push({ rol: 'b', texto: r.respuesta });
       AsisIA.hist = AsisIA.hist.slice(-12); AsisIA.ult = r;
       var h = '✨ ' + U.esc(r.respuesta).replace(/\n/g, '<br>');
@@ -13593,6 +13593,157 @@ var AsisIA = {
       Asistente.modo = '';
       Asistente.dice('No se pudo consultar a Gemini: ' + U.esc(m), [['✨ Reintentar', 'ia:q', 'mor'], Asistente.OP_MENU]);
     });
+  }
+};
+
+/* Registrar pedidos desde un listado escrito, dictado o pegado en el asistente. Nunca registra sin confirmación. */
+var AsisPed = {
+  p: null, MAX: 200,
+  VERBO: /\b((ingres|registr|agreg|anot)(a|ar|e|en|ame|alos|alas|arlos|arlas|arme|emos)|cargar(los)?|carga(me|los)|cre(a|ar|ame|alos|arlos)|subir(los)?|dar(los)? de alta)\b/,
+  OBJ: /\b(pedidos?|requerimientos?|mercado libre|meli|ordenes de compra)\b/,
+  OTRA: /\b(cotiz\w*|recolec\w*|etiquetas?|rotulos?|manifiesto|frase|aprende|bultos?|cubic\w*)\b/,
+  permiso: function () { return Sync.modo() === 'local' || Sesion.puede('PEDIDOS'); },
+  /* Quita del texto lo que lleva números pero no es un pedido: fechas, montos y cantidades («16 pedidos»). */
+  leer: function (txt) {
+    var r = { filas: [], rep: [], canal: '', td: '', mismo: false, fecha: '', obs: '' }, s = ' ' + U.sinAcentos(String(txt || '')).toUpperCase().replace(/\t/g, ' = ').replace(/[\r\n]+/g, ' ; ') + ' ', m;
+    var F = /\b(\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{4}|\d{4}-\d{1,2}-\d{1,2}|\d{1,2} DE [A-Z]{4,10}(?: (?:DE |DEL )?\d{4})?)\b/g;
+    s = s.replace(F, function (a) { var f = ImpPedidos.fecha(a); if (!f) return a; if (!r.fecha) r.fecha = f; return ' '; });
+    if (!r.fecha && (m = s.match(/\b(ANTEAYER|ANTES DE AYER|AYER|HOY)\b/))) r.fecha = AsisX.fechas(m[1].toLowerCase()).desde;
+    s = s.replace(/\$\s*[\d.,]+/g, ' ').replace(/\b\d{1,3}(?:\.\d{3})+\b/g, function (a) { return a.replace(/\./g, ''); });
+    s = s.replace(/\b\d{1,3}\s+(PEDIDOS|REQUERIMIENTOS|ORDENES|NUMEROS|BOLETAS|FACTURAS|GUIAS|REGISTROS|VENTAS)\b/g, ' $1');
+    var plano = ' ' + Listas.clave(s.replace(/[^A-Z0-9 \-]/g, ' ')) + ' ';
+    /* Canal: primero lo dicho como «canal X», «como X» o «tipificados como X»; luego un canal nombrado; Mercado Libre va en OTRO. */
+    var can = Listas.activos('CANAL', []), meli = /\b(MERCADO LIBRE|MERCADOLIBRE|MELI)\b/.test(plano), forma = function (c) { return Listas.clave(c).replace(/([.*+?^${}()|[\]\\])/g, '\\$1').replace(/ /g, ' +'); };
+    U.each(can, function (c) { if (!r.canal && new RegExp(' (?:COMO|CANAL|ORIGEN|TIPIFICAD[OA]S?|TIPO) (?:COMO |DE |ES |EN |EL )*' + forma(c) + 'S? ').test(plano)) r.canal = c; });
+    if (!r.canal) U.each(can, function (c) { if (!r.canal && c !== 'OTRO' && c !== 'MANUAL' && new RegExp(' ' + forma(c) + 'S? ').test(plano)) r.canal = c; });
+    if (!r.canal && (meli || / = OTROS? | OTROS? = /.test(s)) && can.indexOf('OTRO') >= 0) r.canal = 'OTRO';
+    if (meli) r.obs = 'Mercado Libre';
+    var tds = U.filter(Listas.activos('TIPO_DOC', []), function (x) { return x !== 'OTRO'; }), tdDe = function (w) { w = Listas.clave(w); return U.find(tds, function (t) { var k = Listas.clave(t), p = k.split(' ')[0]; return w === k || w === k + 'S' || (p.length >= 4 && p !== 'NOTA' && p !== 'ORDEN' && (w === p || w === p + 'S')); }) || ''; };
+    U.each(plano.split(' '), function (w) { if (!r.td && w.length >= 4 && !/\d/.test(w)) r.td = tdDe(w); });
+    r.mismo = /\b(REPET\w+|REPIT\w+|MISM[OA]S? (?:N|NRO|NUM|NUMERO|QUE)|IGUAL(?:ES)? (?:AL?|QUE)|IDENTIC\w+)\b/.test(plano);
+    /* «90335 boleta 91455», «90335 = 91455» o columnas pegadas: el segundo número es el documento. */
+    var N = '#?([A-Z]{0,6}-?\\d[A-Z0-9]*(?:-[A-Z0-9]+)*)', T = '((?:GUIA DE DESPACHO|[A-Z]{4,15}))', vis = {};
+    var par = new RegExp('(?:^|[^A-Z0-9\\-#])' + N + '\\s*(?:=\\s*)*(?:' + T + '\\s*(?:N[°ºO]?\\.?|NRO\\.?|NUMERO)?\\s*)?(?:=\\s*)*' + N + '(?![A-Z0-9\\-])', 'g');
+    var pon = function (n, td, nd) { if (vis[n]) { if (r.rep.indexOf(n) < 0) r.rep.push(n); return; } vis[n] = 1; r.filas.push({ n: n, td: td || '', nd: nd || '' }); };
+    var vale = function (n) { return /\d/.test(n) && n.replace(/-/g, '').length >= 3 && !/^(N|NRO|NUM)\d+$/.test(n); };
+    U.each(s.split(/[;,]|\sY\s|:/), function (g) {
+      var q = g, z;
+      par.lastIndex = 0;
+      while ((z = par.exec(q))) {
+        var medio = z[0].substr(z[0].indexOf(z[1]) + z[1].length), td = z[2] ? tdDe(z[2]) : '';
+        if (vale(z[1]) && vale(z[3]) && (td || (!z[2] && medio.indexOf('=') >= 0))) { pon(z[1], td, z[3]); q = q.substr(0, z.index) + ' ' + q.substr(z.index + z[0].length); par.lastIndex = 0; }
+        else par.lastIndex = z.index + 1;
+      }
+      U.each(q.split(/[^A-Z0-9\-]+/), function (w) { w = w.replace(/^-+|-+$/g, ''); if (vale(w)) pon(w); });
+    });
+    return r;
+  },
+  /* Devuelve true si el mensaje era para registrar pedidos. */
+  manejar: function (t) {
+    var tn = Asistente.norm(t), p = AsisPed.p;
+    if (Frases.dlg || Asistente.modo === 'humano') return false;
+    if (p && /^(si|si registra\w*|registra(r|los|lo)?|confirm(o|a|ar)|dale|ok|ya|correcto|adelante)$/.test(tn)) { AsisPed.accion('rp:ok', true); return true; }
+    if (p && /^(no|cancela\w*|anula\w*|olvidalo)$/.test(tn)) { AsisPed.accion('rp:no', true); return true; }
+    if (/^(cuando|quien|quienes|donde|cual|cuales|cuantos|cuantas|busca\w*|consulta\w*|muestra\w*)\b/.test(tn) || AsisPed.OTRA.test(tn)) return false;
+    if (/^como (se )?(registr|ingres|cre|agreg)\w*\b/.test(tn) && AsisPed.OBJ.test(tn) && !/\d{3}/.test(tn)) { Asistente.modo = ''; Asistente.responderFaq(U.find(Asistente.FAQ, function (x) { return x.id === 'pedidos'; })); return true; }
+    var modo = Asistente.modo === 'pedidos', orden = AsisPed.VERBO.test(tn), largos = (tn.match(/\b[a-z]{0,6}-?\d[\w\-]{3,}\b/g) || []).length;
+    var claro = orden && (AsisPed.OBJ.test(tn) || largos >= 3), lista = !claro && !modo && largos >= 3 && Asistente.palabras(t).length <= 3 && Asistente.modo !== 'cotizar' && Asistente.modo !== 'ia';
+    if (!claro && !modo && !lista) return false;
+    if (lista) { var ex = U.map(Asistente.claves(t), function (k) { return U.norm(k); }); if (U.find(Seguimiento.indice(), function (d) { return ex.indexOf(U.norm(d.orden)) >= 0 || (d.numeroDocumento && ex.indexOf(U.norm(d.numeroDocumento)) >= 0) || U.find(d.ordenesCourier, function (o) { return ex.indexOf(o) >= 0; }); })) return false; }
+    var a = AsisPed.leer(t);
+    if (!a.filas.length) {
+      if (modo && !/^(registr|ingres)/.test(tn)) { Asistente.modo = ''; return false; }
+      if (Asistente.pregunta(t)) return false;
+      Asistente.modo = 'pedidos'; Asistente.dice(Asistente.guias.pedidos); return true;
+    }
+    if (!AsisPed.permiso()) { Asistente.modo = ''; Asistente.dice('Su perfil no permite registrar pedidos (requiere «Crear y editar pedidos»).', [Asistente.OP_MENU]); return true; }
+    if (a.filas.length > AsisPed.MAX) { Asistente.dice('El listado trae ' + a.filas.length + ' pedidos. Envíame hasta ' + AsisPed.MAX + ' por vez.', [Asistente.OP_MENU]); return true; }
+    Asistente.modo = '';
+    AsisPed.p = { filas: a.filas, rep: a.rep, canal: a.canal, td: a.td, mismo: a.mismo, fecha: a.fecha || U.fechaISO(), obs: a.obs, lista: lista };
+    AsisPed.preparar(); AsisPed.resumen(); return true;
+  },
+  doc: function (f) {
+    var p = AsisPed.p;
+    if (f.nd) return { td: f.td || p.td, nd: f.nd };
+    return p.td && p.mismo ? { td: p.td, nd: f.n } : { td: '', nd: '' };
+  },
+  /* Compara con lo registrado: el mismo canal y número no se repite; una coincidencia parcial queda sin marcar hasta que la persona decida. */
+  preparar: function () {
+    var p = AsisPed.p;
+    U.each(p.filas, function (f) {
+      var d = AsisPed.doc(f), l = Pedidos.duplicados({ origen: p.canal, tipo: Listas.tipoDeCanal(p.canal) || 'PEDIDO', numero: f.n, tipoDocumento: d.td, numeroDocumento: d.nd }, null);
+      var ya = U.find(l, function (x) { return U.norm(x.p.numero) === U.norm(f.n) && (!p.canal || U.norm(x.p.origen) === U.norm(p.canal)); });
+      f.ya = !!ya; f.aviso = ya ? 'ya registrado · ' + Listas.etq('ESTADO', ya.p.estado) : (l.length ? l[0].motivo + ' que ' + l[0].p.numero + ' (' + (l[0].p.origen || 'sin canal') + ')' : '');
+      if (f.nd && !d.td) f.aviso = f.aviso || 'falta el tipo de documento de ' + f.nd;
+      if (f.ya) f.on = false; else if (f.manual === undefined) f.on = !f.aviso || /^falta/.test(f.aviso); else f.on = f.manual;
+    });
+  },
+  faltas: function () {
+    var p = AsisPed.p, l = [];
+    if (!p.canal) l.push('el canal');
+    if (U.find(p.filas, function (f) { return f.on && f.nd && !AsisPed.doc(f).td; }) || (p.mismo && !p.td)) l.push('el tipo de documento');
+    return l;
+  },
+  sel: function () { return U.filter(AsisPed.p.filas, function (f) { return f.on; }); },
+  textoDoc: function () { var p = AsisPed.p, prop = U.filter(p.filas, function (f) { return f.nd; }).length; return (prop ? prop + ' con su propio N°' + (prop < p.filas.length ? '; los demás: ' : '') : '') + (prop < p.filas.length ? (p.td && p.mismo ? p.td + ' con el mismo N° del pedido' : 'sin documento (se agrega después)') : ''); },
+  resumen: function () {
+    var p = AsisPed.p, s = AsisPed.sel(), no = U.filter(p.filas, function (f) { return !f.on; }), fal = AsisPed.faltas();
+    if (!s.length) { AsisPed.p = null; Asistente.dice('No hay pedidos nuevos en el listado:<br>' + U.map(no.slice(0, 20), function (f) { return '<b>' + U.esc(f.n) + '</b>: ' + U.esc(f.aviso); }).join('<br>'), [['Ver en Requerimientos', 'ir:pedidos', 'mor'], Asistente.OP_MENU]); AsisPed.p = p; return; }
+    var h = (p.lista ? '¿Quieres registrar estos números como pedidos nuevos?' : 'Voy a registrar <b>' + s.length + ' pedido(s)</b>:') + '<table class="tb"><tr><td>Canal</td><td><b>' + (p.canal ? U.esc(Listas.etq('CANAL', p.canal)) : '⚠ por definir') + '</b></td></tr><tr><td>Documento</td><td><b>' + U.esc(AsisPed.textoDoc()) + '</b></td></tr><tr><td>Fecha</td><td><b>' + U.esc(U.fechaCL(p.fecha)) + '</b></td></tr>' + (p.obs ? '<tr><td>Observación</td><td>' + U.esc(p.obs) + '</td></tr>' : '') + '<tr><td>Pedidos</td><td>' + U.esc(U.map(s.slice(0, 40), function (f) { return f.n; }).join(', ')) + (s.length > 40 ? ' y ' + (s.length - 40) + ' más' : '') + '</td></tr></table>';
+    if (no.length) h += '<br>⚠ No se incluyen ' + no.length + ':<br>' + U.map(no.slice(0, 10), function (f) { return U.esc(f.n + ': ' + f.aviso); }).join('<br>') + (no.length > 10 ? '<br>…' : '');
+    if (p.rep.length) h += '<br><small>Repetidos en el listado (se registran una vez): ' + U.esc(p.rep.join(', ')) + '</small>';
+    if (fal.length) h += '<br>Falta indicar ' + fal.join(' y ') + '.';
+    Asistente.dice(h, (fal.length ? [] : [['✓ REGISTRAR ' + s.length, 'rp:ok', 'verde']]).concat([[fal.length ? 'Completar y registrar' : 'Revisar o cambiar datos', 'rp:ver', 'mor'], ['Cancelar', 'rp:no']]));
+  },
+  accion: function (a, escrito) {
+    if (a.indexOf('rp:') !== 0) return false;
+    if (!AsisPed.p) { Asistente.dice('Ese listado ya no está vigente: envíamelo de nuevo.', [Asistente.OP_MENU]); return true; }
+    if (a === 'rp:no') { if (!escrito) Asistente.msj('Cancelar', 'yo'); AsisPed.p = null; Asistente.dice('Listo, no registré nada.', [Asistente.OP_MENU]); return true; }
+    if (a === 'rp:ver') { AsisPed.editar(); return true; }
+    if (!escrito) Asistente.msj('Registrar', 'yo');
+    AsisPed.preparar();
+    if (AsisPed.faltas().length || !AsisPed.sel().length) { AsisPed.resumen(); return true; }
+    AsisPed.registrar(); return true;
+  },
+  registrar: function () {
+    var p = AsisPed.p, ok = [], mal = [];
+    if (!AsisPed.permiso()) { AsisPed.p = null; Asistente.dice('Su perfil no permite registrar pedidos.', [Asistente.OP_MENU]); return; }
+    U.each(AsisPed.sel(), function (f) {
+      var d = AsisPed.doc(f), r = Pedidos.upsert({ nuevo: true, origen: p.canal, tipo: '', numero: f.n, fecha: p.fecha, tipoDocumento: d.td, numeroDocumento: d.nd, observacion: p.obs });
+      if (r.ok) ok.push(f.n); else mal.push(f.n + ': ' + r.error);
+    });
+    AsisPed.p = null;
+    if (ok.length && Sync.modo() !== 'local') Sync.programar(300);
+    if (App.pantalla === 'pedidos' && !UI.abierto()) App.ir('pedidos', true);
+    Asistente.dice('✅ Registré <b>' + ok.length + ' pedido(s)</b> en ' + U.esc(Listas.etq('CANAL', p.canal)) + ', estado RECIBIDO.' + (mal.length ? '<br>⚠ No se registraron:<br>' + U.map(mal, U.esc).join('<br>') : ''), [['Ver en Requerimientos', 'ir:pedidos', 'mor'], ['Registrar otro listado', 'g:pedidos'], Asistente.OP_MENU]);
+  },
+  editar: function () {
+    var p = AsisPed.p, op = function (l, v, vacio) { return '<option value="">' + vacio + '</option>' + U.map(l, function (x) { return '<option' + (x === v ? ' selected' : '') + '>' + U.esc(x) + '</option>'; }).join(''); };
+    var filas = function () { return U.map(p.filas, function (f, i) { var d = AsisPed.doc(f); return '<label class="chk cv-f' + (f.ya ? ' no' : '') + '"><input type="checkbox" data-rp-i="' + i + '"' + (f.on ? ' checked' : '') + (f.ya ? ' disabled' : '') + '><span><b>' + U.esc(f.n) + '</b> · ' + U.esc(d.nd ? (d.td || '(sin tipo)') + ' ' + d.nd : 'SIN DOCUMENTO') + (f.aviso ? '<small>⚠ ' + U.esc(f.aviso) + '</small>' : '') + '</span></label>'; }).join(''); };
+    Asistente.cerrar();
+    UI.modal({ titulo: 'Registrar pedidos del listado',
+      html: '<label class="lbl" for="rpCan">CANAL *</label><select id="rpCan" class="inp sm">' + op(Listas.activos('CANAL', p.canal ? [p.canal] : []), p.canal, '— ELIJA —') + '</select>' +
+        '<label class="lbl" for="rpTd">TIPO DE DOCUMENTO</label><select id="rpTd" class="inp sm">' + op(Listas.activos('TIPO_DOC', p.td ? [p.td] : []), p.td, 'Sin documento por ahora') + '</select>' +
+        '<label class="chk" style="display:block;margin:8px 0"><input type="checkbox" id="rpMis"' + (p.mismo ? ' checked' : '') + '> Usar el N° de pedido como N° de documento</label>' +
+        '<label class="lbl" for="rpFec">FECHA *</label><input id="rpFec" class="inp sm" type="date" value="' + U.esc(p.fecha) + '"><label class="lbl" for="rpObs">OBSERVACIÓN (opcional)</label><input id="rpObs" class="inp sm" maxlength="200" autocomplete="off" value="' + U.esc(p.obs) + '">' +
+        '<div id="rpCnt" class="muted" style="margin:8px 0"></div><div class="cv-lista" id="rpLis"></div>',
+      botones: [{ txt: 'CANCELAR', cls: 'btn-sec', fn: function () { UI.cerrarModal(); Asistente.abrir(); AsisPed.preparar(); AsisPed.resumen(); return false; } }, { txt: 'REGISTRAR', cls: 'btn-ok', fn: function () {
+        var fal = AsisPed.faltas();
+        if (!p.fecha) { UI.toast('Indique la fecha', 'error'); return false; }
+        if (fal.length) { UI.toast('Falta indicar ' + fal.join(' y '), 'error'); return false; }
+        if (p.td && !p.mismo && U.find(AsisPed.sel(), function (f) { return !f.nd; })) { UI.toast('Eligió ' + p.td + ' sin número: marque la casilla para usar el N° de pedido, o elija «Sin documento por ahora»', 'error', 7000); return false; }
+        if (!AsisPed.sel().length) { UI.toast('Marque al menos un pedido', 'error'); return false; }
+        UI.cerrarModal(); Asistente.abrir(); AsisPed.registrar(); return false;
+      } }],
+      alAbrir: function (h) {
+        var pinta = function () { AsisPed.p = p; AsisPed.preparar(); U.$('rpLis').innerHTML = filas(); U.$('rpCnt').innerHTML = '<b>' + AsisPed.sel().length + ' marcado(s)</b> de ' + p.filas.length; };
+        h.onchange = function (e) {
+          var i = e.target.getAttribute && e.target.getAttribute('data-rp-i');
+          if (i != null) p.filas[+i].manual = !!e.target.checked;
+          p.canal = U.$('rpCan').value; p.td = U.$('rpTd').value; p.mismo = U.$('rpMis').checked; p.fecha = U.$('rpFec').value; p.obs = U.trim(U.$('rpObs').value); pinta();
+        };
+        pinta();
+      } });
   }
 };
 
@@ -13668,6 +13819,7 @@ var Asistente = {
       ['Cotizar por producto', '«cotiza el envío del código 2198 a Temuco», «cotiza código 2198 y código 2238 a Chillán por Starken»'],
       ['Cotizar por medidas', '«cotiza un bulto de 40 de ancho por 30 de alto por 20 de largo y 3 kilos a Temuco»'],
       ['Pedidos y despachos', '«facturas despachadas hoy», «cuándo se despachó la 89312»'],
+      ['Registrar pedidos', '«registra los pedidos 90335, 98753 y 50573 como otros, boleta con el mismo número»'],
       ['Recolección', '«abrir recolector», «cómo va la recolección 15791», «marca bongo y maracas»'],
       ['Aprender', '«aprende», «mis frases», «olvida …»']
     ], function (x) { return '<b>' + x[0] + '</b><br>' + x[1]; }).join('<br>') + '<br><small>Satélite ' + U.esc(APP.version) + ' · ' + Portal.MODULOS.length + ' módulos · ' + Frases.activas().length + ' frases aprendidas</small>', [['Órdenes del Recolector', 'ay:rec', 'mor'], ['🎓 Enseñar frases', 'fr:panel'], Asistente.OP_MENU]);
@@ -13785,11 +13937,12 @@ var Asistente = {
   opsMenu: function () {
     return [['1. ¿Dónde está un producto?', 'g:ubicacion'], ['2. Medidas y peso de un producto', 'g:medida'], ['3. Código o ID de un producto', 'g:codigo'],
       ['4. Órdenes del courier de un documento', 'g:courier'], ['5. ¿Qué etiqueta va en cada bulto?', 'g:etiqueta'], ['6. ¿Cuándo se despachó una orden?', 'g:despacho'],
-      ['7. ¿Cuántos bultos iban en una orden?', 'g:bultos'], ['8. ¿Cuánto cuesta un envío?', 'g:cotizar'], ['9. Consultar pedidos y despachos', 'g:consulta'], ['📦 Abrir Recolector', 'ir:recolector'], ['🎓 Enseñar frases', 'fr:panel'], ['🗣 Qué puedes pedirme', 'ay:voz']].concat(AsisIA.habilitado() ? [['10. ✨ Analizar con IA (Gemini)', 'ia:modo', 'mor'], ['11. Preguntas frecuentes', 'faq', 'mor'], ['12. Hablar con una persona', 'humano', 'verde']] : [['10. Preguntas frecuentes', 'faq', 'mor'], ['11. Hablar con una persona', 'humano', 'verde']]);
+      ['7. ¿Cuántos bultos iban en una orden?', 'g:bultos'], ['8. ¿Cuánto cuesta un envío?', 'g:cotizar'], ['9. Consultar pedidos y despachos', 'g:consulta'], ['📝 Registrar pedidos de un listado', 'g:pedidos'], ['📦 Abrir Recolector', 'ir:recolector'], ['🎓 Enseñar frases', 'fr:panel'], ['🗣 Qué puedes pedirme', 'ay:voz']].concat(AsisIA.habilitado() ? [['10. ✨ Analizar con IA (Gemini)', 'ia:modo', 'mor'], ['11. Preguntas frecuentes', 'faq', 'mor'], ['12. Hablar con una persona', 'humano', 'verde']] : [['10. Preguntas frecuentes', 'faq', 'mor'], ['11. Hablar con una persona', 'humano', 'verde']]);
   },
   guias: { ubicacion: 'Escribe el nombre, marca o código del producto.', medida: 'Escribe el nombre, marca o código del producto (o el N° de orden si buscas las medidas de un envío).', codigo: 'Escribe el nombre o la marca del producto.', despacho: 'Escribe el N° de orden, ticket, factura, boleta, guía u OT courier.', ot: 'Escribe el N° de ticket, orden, factura o boleta.', bultos: 'Escribe el N° de orden, ticket, factura o boleta.',
     courier: 'Escribe el N° de orden, ticket, factura o boleta. Te muestro, bulto por bulto, el courier, su orden y el seguimiento de Correos.',
     etiqueta: 'Escribe el N° de orden, factura o boleta, o el N° de seguimiento / orden que aparece en la etiqueta del courier. Te digo en qué bulto va cada una.',
+    pedidos: 'Escribe, dicta o pega los números, el canal y el documento. Ej.: <i>«registra los pedidos de Mercado Libre 90335, 98753 y 50573 como otros, boleta con el mismo número»</i>. Si cada uno tiene su documento: <i>«90335 boleta 91455, 98753 boleta 91456»</i>. Te muestro el resumen y no registro nada hasta que confirmes.',
     cotizar: 'Dime qué vas a enviar y a dónde. Ej.: <i>«cotiza el código 2198 a Temuco»</i>, <i>«40 de ancho por 30 de alto por 20 de largo y 3 kilos a Temuco»</i>, <i>«cuánto sale enviar el ACC-48 a Temuco por Starken»</i>, <i>«40x30x20 cm 3 kg a Coyhaique»</i> o <i>«cuánto costaría despachar la factura 89312»</i>.',
     consulta: 'Dime qué buscas con fecha, tipo, courier, estado o destino. Ej.: <i>«facturas despachadas hoy»</i>, <i>«pedidos pendientes»</i>, <i>«qué se envió ayer por Starken»</i> o <i>«boletas a Temuco esta semana»</i>.' },
   FAQ: [
@@ -13838,7 +13991,7 @@ var Asistente = {
     { id: 'seguimiento', t: 'Pantalla de Seguimiento', k: ['pantalla de seguimiento', 'filtrar', 'filtros', 'exportar csv', 'cuadros'],
       r: '<b>Seguimiento</b> muestra el avance de cada documento: pedido, cubicación, packing, verificación y despacho. Busque por orden, documento, OT, orden courier o ID de Correos, filtre por etapa, courier o fechas, y toque los cuadros (Bultos, En proceso, Despachados) para filtrar la lista.', ir: ['Ir a Seguimiento', 'ir:seguimiento'] },
     { id: 'pedidos', t: 'Registrar pedidos', k: ['registrar pedido', 'nuevo pedido', 'pegar desde excel', 'importar pedidos', 'estados del pedido'],
-      r: 'En <b>Pedidos</b> use <b>+ NUEVO</b> o <b>PEGAR DESDE EXCEL</b>: pegue las filas del monitor de pedidos de Shopify con su fila de títulos (N° de pedido y datos de despacho; la vista previa muestra qué se registra) o el formato de 6 columnas (origen, orden, tipo y N° de documento, fecha, monto). Marque la casilla <b>RETIRO</b> en los pedidos que el cliente retira. El documento puede agregarse después. El estado avanza solo: CUBICADO al cubicar, EN PREPARACIÓN en Packing y ENVIADO al verificar todos sus bultos.', ir: ['Ir a Pedidos', 'ir:pedidos'] }
+      r: 'En <b>Pedidos</b> use <b>+ NUEVO</b> o <b>PEGAR DESDE EXCEL</b>: pegue las filas del monitor de pedidos de Shopify con su fila de títulos (N° de pedido y datos de despacho; la vista previa muestra qué se registra) o el formato de 6 columnas (origen, orden, tipo y N° de documento, fecha, monto). Marque la casilla <b>RETIRO</b> en los pedidos que el cliente retira. El documento puede agregarse después. También puede enviarme aquí el listado de números, el canal y el documento, y los registro cuando confirme. El estado avanza solo: CUBICADO al cubicar, EN PREPARACIÓN en Packing y ENVIADO al verificar todos sus bultos.', ir: ['Ir a Pedidos', 'ir:pedidos'] }
   ],
   faqBuscar: function (txt) {
     var t = Asistente.norm(txt), tok = t.split(' '), mejor = null;
@@ -13973,6 +14126,7 @@ var Asistente = {
   },
   texto: function (t) {
     if (Asistente.modo === 'humano') { Asistente.enviarWsp(t); return; }
+    if (AsisPed.manejar(t)) return;
     if (Frases.enAsistente(t)) return;
     if (Asistente.operativo(t)) return;
     if (Recol.asistente(t)) return;
@@ -14019,6 +14173,7 @@ var Asistente = {
   accion: function (a) {
     var u = Asistente.ult;
     if (Frases.accionAsis(a)) return;
+    if (AsisPed.accion(a)) return;
     if (Recol.accionAsis(a)) return;
     if (AsisX.accion(a)) return;
     if (a === 'ia:modo') { Asistente.msj('✨ Analizar con IA', 'yo'); Asistente.modo = 'ia'; Asistente.dice('✨ Escribe tu solicitud y Gemini la analiza con los datos operativos de este equipo (pedidos, documentos, bultos, despachos, couriers y, si la pides, el catálogo). No se envían nombres, RUT, teléfonos, correos ni direcciones. Ej.: <i>«¿qué pedidos llevan más días sin despachar y por qué etapa van?»</i>', [['Salir del análisis con IA', 'menu']]); setTimeout(function () { U.$('wspIn').focus(); }, 400); return; }
@@ -14102,7 +14257,13 @@ var Asistente = {
   init: function () {
     U.$('wspBtn').onclick = function () { if (U.$('wspPanel').style.display === 'none') Asistente.abrir(); else Asistente.cerrar(); };
     U.$('wspX').onclick = Asistente.cerrar;
-    U.$('wspReset').onclick = Asistente.inicio;
+    U.$('wspReset').onclick = function () { AsisPed.p = null; Asistente.inicio(); };
+    /* Una columna copiada de Excel trae saltos de línea, que la casilla uniría en un solo número. */
+    U.$('wspIn').onpaste = function (e) {
+      var c = e.clipboardData, x = c ? U.trim(c.getData('text')) : '', i = U.$('wspIn'); if (!/[\n\t]/.test(x)) return;
+      e.preventDefault(); x = x.replace(/\r/g, '').replace(/[ ]*\t+[ ]*/g, ' = ').replace(/(?: = )?\s*\n+\s*/g, '; ');
+      var a = i.selectionStart, b = i.selectionEnd; i.value = (i.value.substr(0, a) + x + i.value.substr(b)).substr(0, 6000); i.selectionStart = i.selectionEnd = Math.min(i.value.length, a + x.length);
+    };
     U.$('wspForm').onsubmit = function (e) { if (e && e.preventDefault) e.preventDefault(); Asistente.enviar(); return false; };
     U.$('wspChat').onclick = function (e) { var el = U.cerca(e.target, 'data-bot', U.$('wspChat')); if (el && el.parentNode.className.indexOf('usado') < 0) Asistente.accion(el.getAttribute('data-bot')); };
     U.$('wspGlobo').onclick = function (e) { if (e.target.id === 'wspPopX') Asistente.ocultarPop(); else Asistente.abrir(); };
